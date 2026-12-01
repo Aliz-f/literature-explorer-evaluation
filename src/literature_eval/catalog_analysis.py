@@ -27,6 +27,7 @@ from matplotlib import pyplot as plt  # noqa: E402
 
 DEFAULT_CATALOG = Path("data/private/AI Engineering Literature.xlsx")
 DEFAULT_INVENTORY = Path("data/private/document_inventory.jsonl")
+DEFAULT_SOURCE_DIR = Path("data/source_papers")
 DEFAULT_NORMALIZED_OUTPUT = Path("data/private/catalog_normalized.jsonl")
 DEFAULT_CATALOG_SUMMARY_OUTPUT = Path("data/private/catalog_summary.json")
 DEFAULT_CATEGORY_CSV_OUTPUT = Path("data/private/category_distribution.csv")
@@ -802,15 +803,21 @@ def reconcile(
 
 
 def validate_analysis_paths(
-    catalog_path: Path, inventory_path: Path, output_paths: Mapping[str, Path]
-) -> tuple[Path, Path, dict[str, Path]]:
+    catalog_path: Path,
+    inventory_path: Path,
+    output_paths: Mapping[str, Path],
+    source_dir: Path,
+) -> tuple[Path, Path, Path, dict[str, Path]]:
     """Resolve inputs/outputs and reject aliases, collisions, and temporary symlinks."""
     catalog_path = _resolve_path(catalog_path, "catalog input")
     inventory_path = _resolve_path(inventory_path, "inventory input")
+    source_dir = _resolve_path(source_dir, "source PDF directory")
     if not catalog_path.is_file():
         raise FileNotFoundError(f"Catalog workbook does not exist: {catalog_path}")
     if not inventory_path.is_file():
         raise FileNotFoundError(f"Document inventory does not exist: {inventory_path}")
+    if not source_dir.is_dir():
+        raise FileNotFoundError(f"Source PDF directory does not exist: {source_dir}")
     if set(output_paths) != set(OUTPUT_KEYS):
         raise ValueError("Output path configuration is incomplete")
 
@@ -819,18 +826,26 @@ def validate_analysis_paths(
     }
     protected = {"catalog input": catalog_path, "inventory input": inventory_path}
     candidates: dict[str, Path] = dict(protected)
+    output_candidates: dict[str, Path] = {}
     for name, path in resolved_outputs.items():
-        candidates[f"{name} output"] = path
+        output_label = f"{name} output"
+        candidates[output_label] = path
+        output_candidates[output_label] = path
         temporary = path.with_name(f".{path.name}.tmp")
-        candidates[f"{name} temporary output"] = _resolve_path(
-            temporary, f"{name} temporary output"
-        )
+        temporary_label = f"{name} temporary output"
+        resolved_temporary = _resolve_path(temporary, temporary_label)
+        candidates[temporary_label] = resolved_temporary
+        output_candidates[temporary_label] = resolved_temporary
         if temporary.is_symlink():
             raise ValueError(
                 f"The {name} temporary output must not be a symbolic link: {temporary}"
             )
         if path.is_dir():
             raise ValueError(f"The {name} output path is a directory: {path}")
+
+    for label, path in output_candidates.items():
+        if path == source_dir or path.is_relative_to(source_dir):
+            raise ValueError(f"The {label} path must be outside the source PDF directory: {path}")
 
     for (first_label, first_path), (second_label, second_path) in combinations(
         candidates.items(), 2
@@ -839,7 +854,7 @@ def validate_analysis_paths(
             raise ValueError(
                 f"Path collision: {first_label} and {second_label} both resolve to {first_path}"
             )
-    return catalog_path, inventory_path, resolved_outputs
+    return catalog_path, inventory_path, source_dir, resolved_outputs
 
 
 def _open_atomic_text(path: Path) -> tuple[TextIO, Path]:
@@ -916,10 +931,12 @@ def run_analysis(
     catalog_path: Path,
     inventory_path: Path,
     output_paths: Mapping[str, Path],
+    *,
+    source_dir: Path = DEFAULT_SOURCE_DIR,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Run catalog normalization, quality analysis, and inventory reconciliation."""
-    catalog_path, inventory_path, outputs = validate_analysis_paths(
-        catalog_path, inventory_path, output_paths
+    catalog_path, inventory_path, _, outputs = validate_analysis_paths(
+        catalog_path, inventory_path, output_paths, source_dir
     )
     catalog, workbook_info = load_catalog(catalog_path)
     inventory = load_inventory(inventory_path)
@@ -951,6 +968,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG)
     parser.add_argument("--inventory", type=Path, default=DEFAULT_INVENTORY)
+    parser.add_argument("--source-dir", type=Path, default=DEFAULT_SOURCE_DIR)
     parser.add_argument("--normalized-output", type=Path, default=DEFAULT_NORMALIZED_OUTPUT)
     parser.add_argument(
         "--catalog-summary-output", type=Path, default=DEFAULT_CATALOG_SUMMARY_OUTPUT
@@ -973,7 +991,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         "reconciliation_summary": args.reconciliation_output,
     }
     try:
-        catalog_summary, reconciliation = run_analysis(args.catalog, args.inventory, outputs)
+        catalog_summary, reconciliation = run_analysis(
+            args.catalog, args.inventory, outputs, source_dir=args.source_dir
+        )
     except (FileNotFoundError, OSError, ValueError) as error:
         print(f"Catalog analysis failed: {error}", file=sys.stderr)
         return 1

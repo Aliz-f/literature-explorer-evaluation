@@ -72,8 +72,8 @@ uv run ruff format .
 
 Place the extracted source documents under `data/source_papers/`. The supplied original catalog is
 `data/private/AI Engineering Literature.xlsx`: it contains one worksheet, a title row, the columns
-`Num`, `Title`, `URL`, and `Category`, and 182 populated catalog entries. These private inputs are
-ignored by Git.
+`Num`, `Title`, `URL`, and `Category`, 183 populated catalog entries, and 182 unique identifiers.
+These private inputs are ignored by Git.
 
 Create the inventory from the repository root:
 
@@ -117,11 +117,12 @@ reconciles catalog rows with the Phase 1.1 inventory. It requires these ignored 
 
 - `data/private/AI Engineering Literature.xlsx`
 - `data/private/document_inventory.jsonl`
+- `data/source_papers/` (protected source root; PDF contents are not read by this phase)
 
 Run the analysis from the repository root:
 
 ```bash
-uv run python -m literature_eval.catalog_analysis
+uv run python -m literature_eval.catalog_analysis --source-dir data/source_papers
 ```
 
 The command writes six unreviewed, Git-ignored artifacts under `data/private/`:
@@ -138,8 +139,9 @@ The command writes six unreviewed, Git-ignored artifacts under `data/private/`:
 
 Use `uv run python -m literature_eval.catalog_analysis --help` to see all configurable input and
 per-artifact output arguments. All inputs, outputs, and atomic temporary paths are resolved before
-loading the workbook. Input aliases, output collisions, directories, and temporary-output symlinks
-are rejected.
+loading the workbook. `--source-dir` configures the protected original-PDF root and defaults to
+`data/source_papers/`. Input aliases, output collisions, directories, temporary-output symlinks,
+and final or temporary outputs inside that source tree are rejected after symbolic-link resolution.
 
 ### Catalog normalization and counting
 
@@ -176,6 +178,20 @@ Known limitations: URL validation is syntactic and offline; no catalog link is f
 has no publication-year column, so years are not inferred from identifiers, URLs, filenames, or PDF
 metadata. Filename-prefix evidence does not establish that different paper versions are identical,
 and embedded metadata can be incomplete. Phase 1.2 does not inspect full PDF text.
+
+### Verified catalog findings
+
+The workbook contains 183 populated catalog entries but only 182 unique identifiers because
+identifier `92` appears twice. The first `92` aligns with PDF prefix `092`; the second aligns by
+title with prefix `093`. From that second row through catalog identifier `182`, 91 catalog entries
+have a PDF filename prefix one greater than the catalog identifier. The reconciliation preserves
+both the original identifiers and filenames and records these rows as matches with inconsistencies.
+
+All 183 catalog rows select distinct PDF paths, and all 183 PDFs are represented. Three redundant
+byte-identical PDF copies leave 180 distinct PDF contents, all represented by the catalog. Numeric
+catalog identifiers are therefore not sufficient for reliable document identity; downstream work
+must also retain the unique catalog row reference, PDF relative path, normalized title evidence,
+and SHA-256 content hash.
 
 Ruff is installed in the development dependency group. The configuration loader reads process environment variables; a future entry point will load `.env` using python-dotenv. No live evaluation command exists yet.
 

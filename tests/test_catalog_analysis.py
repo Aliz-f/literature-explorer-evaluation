@@ -24,6 +24,8 @@ class CatalogAnalysisTests(unittest.TestCase):
     def setUp(self):
         self.temporary_directory = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary_directory.name)
+        self.source = self.root / "source_papers"
+        self.source.mkdir()
 
     def tearDown(self):
         self.temporary_directory.cleanup()
@@ -272,9 +274,9 @@ class CatalogAnalysisTests(unittest.TestCase):
         inventory_path = self._write_inventory([self._inventory_record(1, "Paper One", "hash-one")])
         outputs = self._outputs()
 
-        run_analysis(catalog_path, inventory_path, outputs)
+        run_analysis(catalog_path, inventory_path, outputs, source_dir=self.source)
         first = {name: path.read_bytes() for name, path in outputs.items()}
-        run_analysis(catalog_path, inventory_path, outputs)
+        run_analysis(catalog_path, inventory_path, outputs, source_dir=self.source)
 
         self.assertEqual(set(first), set(OUTPUT_KEYS))
         self.assertTrue(all(path.is_file() for path in outputs.values()))
@@ -289,12 +291,12 @@ class CatalogAnalysisTests(unittest.TestCase):
         outputs["normalized_catalog"] = catalog_path
 
         with self.assertRaisesRegex(ValueError, "Path collision"):
-            run_analysis(catalog_path, inventory_path, outputs)
+            run_analysis(catalog_path, inventory_path, outputs, source_dir=self.source)
 
         outputs = self._outputs()
         outputs["catalog_summary"] = outputs["normalized_catalog"]
         with self.assertRaisesRegex(ValueError, "Path collision"):
-            run_analysis(catalog_path, inventory_path, outputs)
+            run_analysis(catalog_path, inventory_path, outputs, source_dir=self.source)
 
     def test_safe_paths_resolve_symbolic_links(self):
         catalog_path = self._write_workbook(
@@ -307,7 +309,54 @@ class CatalogAnalysisTests(unittest.TestCase):
         outputs["normalized_catalog"] = alias
 
         with self.assertRaisesRegex(ValueError, "Path collision"):
-            run_analysis(catalog_path, inventory_path, outputs)
+            run_analysis(catalog_path, inventory_path, outputs, source_dir=self.source)
+
+    def test_safe_paths_reject_output_inside_source_directory(self):
+        catalog_path = self._write_workbook(
+            [(1, "Paper One", "https://example.test/one", "Foundations")]
+        )
+        inventory_path = self._write_inventory([self._inventory_record(1, "Paper One", "hash-one")])
+        outputs = self._outputs()
+        outputs["normalized_catalog"] = self.source / "paper.pdf"
+
+        with self.assertRaisesRegex(ValueError, "outside the source PDF directory"):
+            run_analysis(catalog_path, inventory_path, outputs, source_dir=self.source)
+
+        self.assertFalse((self.source / "paper.pdf").exists())
+
+    def test_safe_paths_reject_symlink_alias_into_source_directory(self):
+        catalog_path = self._write_workbook(
+            [(1, "Paper One", "https://example.test/one", "Foundations")]
+        )
+        inventory_path = self._write_inventory([self._inventory_record(1, "Paper One", "hash-one")])
+        source_alias = self.root / "source-alias"
+        source_alias.symlink_to(self.source, target_is_directory=True)
+        outputs = self._outputs()
+        outputs["catalog_summary"] = source_alias / "summary.json"
+
+        with self.assertRaisesRegex(ValueError, "outside the source PDF directory"):
+            run_analysis(catalog_path, inventory_path, outputs, source_dir=self.source)
+
+        self.assertFalse((self.source / "summary.json").exists())
+
+    def test_safe_paths_reject_temporary_symlink_into_source_directory(self):
+        catalog_path = self._write_workbook(
+            [(1, "Paper One", "https://example.test/one", "Foundations")]
+        )
+        inventory_path = self._write_inventory([self._inventory_record(1, "Paper One", "hash-one")])
+        protected_pdf = self.source / "paper.pdf"
+        protected_pdf.write_text("unchanged")
+        outputs = self._outputs()
+        outputs["normalized_catalog"].parent.mkdir(parents=True)
+        temporary = outputs["normalized_catalog"].with_name(
+            f".{outputs['normalized_catalog'].name}.tmp"
+        )
+        temporary.symlink_to(protected_pdf)
+
+        with self.assertRaisesRegex(ValueError, "temporary output must not be a symbolic link"):
+            run_analysis(catalog_path, inventory_path, outputs, source_dir=self.source)
+
+        self.assertEqual(protected_pdf.read_text(), "unchanged")
 
 
 if __name__ == "__main__":
