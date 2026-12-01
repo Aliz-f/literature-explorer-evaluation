@@ -8,15 +8,15 @@ Assess retrieval quality, generated answers, and observable API behaviour, then 
 
 ## Status
 
-Phase 1.1 inventory, Phase 1.2 catalog analysis, and Phase 1.3 document validation tooling are
-implemented. No document sampling or test-question generation has started, and no endpoint or
-judge requests have been made.
+Phase 1.1 inventory, Phase 1.2 catalog analysis, Phase 1.3 document validation, and Phase 1.4
+document sampling tooling are implemented. No test-question generation has started, and no
+endpoint or judge requests have been made.
 
 ## Evaluation roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
-| 1. Create a test dataset | Source-traceable questions and reference answers | Phases 1.1–1.3 |
+| 1. Create a test dataset | Source-traceable questions and reference answers | Phases 1.1–1.4 |
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Not started |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Not started |
 | 4. Test the overall system | Black-box test results | Not started |
@@ -294,7 +294,73 @@ successful processing, validates an ownership marker (or the complete legacy art
 unknown files in `extracted_text/`, and removes only owned generated artifacts. Prior valid outputs
 are restored if publication fails where practical.
 
-Ruff is installed in the development dependency group. The configuration loader reads process environment variables; a future entry point will load `.env` using python-dotenv. No live evaluation command exists yet.
+## Phase 1.4: document sampling
+
+Phase 1.4 deterministically selects distinct, validated PDF contents for later dataset construction.
+Its primary input is the ignored `data/private/validated_document_manifest.jsonl`; it cross-checks
+`document_validation_summary.json`, source-file provenance, and every extracted-text reference.
+Only `eligible` and `eligible_with_warnings` documents enter the population. `requires_review` and
+`ineligible` records remain reported as exclusions. Missing bibliographic metadata, recoverable
+warnings, catalog-number inconsistencies, and supported-but-not-fully-verified identity do not by
+themselves exclude a document. Supported-only selections carry a requirement to corroborate source
+evidence before accepting later questions or reference answers.
+
+Run the default 40-document, seed-42 sample from the repository root:
+
+```bash
+uv run python -m literature_eval.document_sampling --sample-size 40 --seed 42
+```
+
+The CLI accepts `--manifest`, `--validation-summary`, `--source-dir`, `--output-dir`,
+`--sample-size`, `--seed`, and `--minimum-category-coverage`. The minimum defaults to one selected
+document per eligible category. If the population or requested size cannot satisfy the configured
+coverage, the command fails instead of weakening the constraint.
+
+The algorithm first performs adaptive coverage selection. At each step it chooses a document that
+covers still-deficient categories, prioritizing inverse category population, then the number of
+categories covered; seeded random ranks break substantive ties. Remaining slots are allocated in
+proportion to eligible category-assignment counts using the largest-remainder method. Allocation
+tokens and candidate choices use Python's seeded `random.Random` over sorted inputs. An exhausted
+category's unused allocation is recorded and redistributed to a category with remaining candidates.
+No catalog number, publication metadata, target-system response, expected difficulty, popularity,
+or seed search influences selection.
+
+A multi-category content group is selected at most once but contributes coverage and descriptive
+counts to every associated category. Category proportions use unique eligible or selected document
+counts as their denominators; because assignments overlap, those proportions need not sum to one.
+The sample improves topic coverage deliberately and is not an unbiased or statistically
+representative estimate of whole-corpus performance. The sequential coverage and redistribution
+steps also mean no simple closed-form inclusion probability is claimed.
+
+Generated ignored artifacts under `data/private/` are:
+
+- `selected_documents.jsonl`: selected content groups in selection order with document/catalog
+  provenance, metadata, extraction statistics, selection rationale, and source-verification needs.
+- `document_sampling_summary.json`: population exclusions, coverage, allocations, distribution
+  comparisons, identity/eligibility mix, page/word distributions, metadata availability, and
+  limitations.
+- `sampling_category_distribution.csv` and `.png`: eligible-population versus sample category
+  counts and proportions.
+- `document_sampling_config.json`: algorithm version, configuration, exact input-manifest SHA-256,
+  and ordered selected document IDs.
+
+Identical manifest bytes and configuration produce identical ordered selections and artifacts.
+Changing the seed can produce another valid sample where candidates permit it. Input IDs and hashes
+must be unique and content-derived; categories must be nonempty; original/canonical PDFs and
+content-named extracted-text files must exist without symbolic-link escapes. Output names are
+checked against protected inputs and source paths. Publication uses a unique staging directory and
+an ownership marker, refuses unrelated existing files, and restores prior owned outputs on a failed
+publish where practical.
+
+Known limitations: category labels and eligibility inherit Phase 1.3 judgments; category imbalance
+and overlap create unequal, coupled inclusion chances; minimum coverage intentionally oversamples
+small categories; and sampling does not establish that LiteratureExplorer indexed or can retrieve a
+selected paper. Phase 1.4 does not inspect endpoint behavior, generate questions, or validate the
+semantic correctness of extracted text.
+
+Ruff is installed in the development dependency group. The configuration loader reads process
+environment variables; a future entry point will load `.env` using python-dotenv. No live evaluation
+command exists yet.
 
 ## Layout
 
