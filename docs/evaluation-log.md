@@ -13,7 +13,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 0 — Project initialization | Foundation approved; locked environment verification local |
 | 1.1 — Document inventory | Approved for normal use; local test/lint execution not independently verified |
 | 1.2 — Catalog analysis | Approved for workflow; local rerun/test evidence pending |
-| 1.3 — Document validation | Reviewed; targeted fixes pending |
+| 1.3 — Document validation | Code fixes reviewed; refreshed corpus evidence pending |
 | 1.4 — Document sampling | Not started |
 | 1.5 — Question design | Not started |
 | 1.6 — Question generation | Not started |
@@ -185,3 +185,18 @@ Three duplicate groups remain unchanged; 149 repeated pages were avoided. All 18
 4. Re-run with `--verify-hashes` for final corpus integrity, report refreshed aggregate statistics and tests/Ruff output. Review nine nonverified identity groups using local evidence (five require review, four supported); retain unresolved cases rather than fabricating corroboration.
 
 **Verification status:** uploaded outputs internally consistent; source code and ten new test definitions reviewed (40 tests total with earlier phases), execution logs not supplied. Final approval pending targeted identity/metadata/path-safety fixes and regenerated evidence. No new endpoint requests reported. ChatGPT designed and reviewed methodology, code and outputs; Codex implemented locally.
+
+
+### Phase 1.3 — Follow-up code verification
+
+Recorded 2026-12-02. Reviewed fix commit `8119526e941ce73c19664c75cf1200f87cec9ebf` on `phase1`.
+
+- Filesystem safety: source inventory paths are validated against absolute paths, traversal and symlink aliases. Output artifacts are checked for ancestor/descendant overlaps with protected inputs and source paths. Unique staging and backup directories, generated-artifact ownership checks and rollback improve protection for normal local use.
+- Identity: layout-derived first-page title candidates replace the arbitrary first-4,000-character substring test. Identifier candidates are classified using header/layout heuristics and compared with catalog identifiers. Each catalog association is assessed separately and the group retains the least certain status. Initial-page retention is configurable. These remain heuristics, not definitive bibliographic verification.
+- Metadata: candidate and accepted values are separated; publication, copyright, revision and preprint years are distinguished; arbitrary embedded subjects are no longer accepted as venues; identifiers require corroboration with catalog URLs; suspicious publication-year candidates are flagged. Missing or uncertain metadata must not become a sampling requirement.
+- Nine additional test definitions cover unsafe paths, protected input overlap, unowned cleanup, prior-output preservation, initial-page limit, cited titles/identifiers, conflicting associations and metadata reliability. Total defined tests: 49 (19 document validation, 30 earlier).
+- README documents the updated rules and hash-verification command. No new dependencies or evaluation endpoint calls are evident in the reviewed changes.
+
+**Status:** requested code fixes accepted on static review for the intended local workflow. Final Phase 1.3 data approval remains pending regenerated artifacts and execution evidence. The earlier 175 eligible documents, 171 verified identities and metadata counts are pre-fix observations; stricter heuristics can change them. The updated summary, issue log and manifest are correctly absent from GitHub and have not yet been supplied separately. No fresh SHA-256 integrity results or test/Ruff logs were supplied. Do not claim the nine uncertain identities were resolved or that all hashes were reverified without the new outputs.
+
+**Next action:** run `uv run python -m literature_eval.document_validation --verify-hashes`, verify the full suite and Ruff, then review the regenerated summary, issue log and manifest. Phase 1.4 sampling should consume only the refreshed manifest; unresolved identities may remain excluded with documented reasons, and all 28 category coverage should be reassessed. No requirement to force perfect identity or metadata coverage.
