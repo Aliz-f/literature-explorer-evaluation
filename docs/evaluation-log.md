@@ -13,8 +13,8 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 0 — Project initialization | Foundation approved; locked environment verification local |
 | 1.1 — Document inventory | Approved for normal use; local test/lint execution not independently verified |
 | 1.2 — Catalog analysis | Approved for workflow; local rerun/test evidence pending |
-| 1.3 — Document validation | Code fixes reviewed; refreshed corpus evidence pending |
-| 1.4 — Document sampling | Not started |
+| 1.3 — Document validation | Approved for sampling; local test/lint evidence pending |
+| 1.4 — Document sampling | Ready; not started |
 | 1.5 — Question design | Not started |
 | 1.6 — Question generation | Not started |
 | 1.7 — Dataset validation | Not started |
@@ -200,3 +200,36 @@ Recorded 2026-12-02. Reviewed fix commit `8119526e941ce73c19664c75cf1200f87cec9e
 **Status:** requested code fixes accepted on static review for the intended local workflow. Final Phase 1.3 data approval remains pending regenerated artifacts and execution evidence. The earlier 175 eligible documents, 171 verified identities and metadata counts are pre-fix observations; stricter heuristics can change them. The updated summary, issue log and manifest are correctly absent from GitHub and have not yet been supplied separately. No fresh SHA-256 integrity results or test/Ruff logs were supplied. Do not claim the nine uncertain identities were resolved or that all hashes were reverified without the new outputs.
 
 **Next action:** run `uv run python -m literature_eval.document_validation --verify-hashes`, verify the full suite and Ruff, then review the regenerated summary, issue log and manifest. Phase 1.4 sampling should consume only the refreshed manifest; unresolved identities may remain excluded with documented reasons, and all 28 category coverage should be reassessed. No requirement to force perfect identity or metadata coverage.
+
+
+### Phase 1.3 — Refreshed corpus verification and approval
+
+Recorded 2026-12-02. Code reviewed at `8119526e941ce73c19664c75cf1200f87cec9ebf`. Refreshed student-supplied summary, issues and manifest (second upload) were parsed and cross-checked independently.
+
+| Measure | Before fixes | After fixes |
+| --- | ---: | ---: |
+| Original files / distinct contents | 183 / 180 | 183 / 180 |
+| Source hashes rechecked | 0 | 183 |
+| Missing / size changed / hash mismatched | 0 / 0 / not checked | 0 / 0 / 0 |
+| Successful pages / text-bearing pages | 5,867 / 5,849 | 5,867 / 5,849 |
+| Extraction errors | 0 | 0 |
+| Identity verified by rules | 171 | 164 |
+| Supported but not fully verified | 4 | 15 |
+| Insufficient evidence | 5 | 1 |
+| Eligible without warnings | 72 | 57 |
+| Eligible with warnings | 103 | 122 |
+| Requires review | 5 | 1 |
+| Eligible total | 175 | 179 |
+| Categories represented after eligibility | 28 | 28 |
+| Eligible category assignments | 177 | 181 |
+| Issue records | 124 | 165 |
+
+All 91 offset associations are now either verified (85) or supported (6) by the automated rules. The remaining review-required document is PDF 012, A warning about ‘model welfare’ (Fundamentals, Sheet1!14). Of the five originally review-required documents, 033 and 183 are now verified, 139 and 173 supported, and 012 remains insufficient. Of the original four supported-only documents, 006 and 069 are now verified; 045 and 110 remain supported. No unsupported identity was forced to pass.
+
+Metadata populated after revision: title 179, authors 125, arXiv identifier/preprint year 134 each, DOI 7, publication year 16, copyright year 14, revision year 79, venue/publisher 0. PDF 076 and 167 now have null publication years; the 2018 candidates were rejected/flagged as copyright or publication timeline conflicts respectively. All 36 arbitrary embedded subjects are no longer accepted as venues. Bibliographic metadata remains heuristic and is not required for sampling strata.
+
+**Independent checks on uploaded artifacts:** 180 manifest rows with unique SHA-256 and document IDs; all IDs equal sha256- plus hash and all canonical paths follow the lexical rule; 183 distinct original paths and 183 catalog row references. All 165 issue rows reference existing manifest IDs. Recomputed eligibility, identity counts, page totals, category frequencies and metadata availability agree with summary. Text totals remain 26,154,346 characters and 3,118,573 words, 11 empty and 7 sparse/limited pages, 71 pages with processing warnings, 1 replacement character. The 183 matching hashes are reported by the student's local run, not independently recomputed from PDFs. The full unit-test/Ruff logs are still not supplied; 49 test definitions reviewed, no independent locked-environment run claimed.
+
+**Decision:** approve Phase 1.3 for sampling, conditional on successful local development checks. Use the refreshed manifest, exclude the one unresolved identity from automatic selection, retain all 180 records and exclusion provenance. The 179 eligible documents include 164 rule-verified and 15 supported identities; all 28 categories remain represented even within the rule-verified subset. Do not silently exclude eligible warning-bearing documents. Preserve multi-category associations and verify the actual evidence for any sampled supported-only document before final question/reference acceptance. No year-based quotas due to limited reliable publication-year coverage. No endpoint calls are reported.
+
+**Next:** Phase 1.4 document sampling. Proposed design is a reproducible 40-content-document sample with at least one per category where feasible and extra allocation toward larger categories, based on the 179 eligible content groups rather than catalog row counts. This is a methodological choice, not a required sample size; category-balanced coverage is intentional, not a probability-representative estimate. Preserve separate coverage and sampling denominators, seed and input fingerprint, and avoid using any target endpoint response to select documents.
