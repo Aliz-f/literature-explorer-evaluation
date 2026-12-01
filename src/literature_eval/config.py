@@ -1,7 +1,10 @@
 """Offline configuration validation; this module never makes network calls."""
-from dataclasses import dataclass, field
-from typing import Mapping
+
+from __future__ import annotations
+
 import os
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
 
@@ -16,11 +19,16 @@ class Settings:
     embedding_model: str
 
     @classmethod
-    def from_env(cls, env: Mapping[str, str] | None = None) -> "Settings":
+    def from_env(cls, env: Mapping[str, str] | None = None) -> Settings:
         values = os.environ if env is None else env
         names = (
-            "RAG_BASE_URL", "RAG_API_KEY", "LEHMUS_BASE_URL", "LEHMUS_API_KEY",
-            "LEHMUS_JUDGE_MODEL", "LEHMUS_SECONDARY_MODEL", "LEHMUS_EMBEDDING_MODEL",
+            "RAG_BASE_URL",
+            "RAG_API_KEY",
+            "LEHMUS_BASE_URL",
+            "LEHMUS_API_KEY",
+            "LEHMUS_JUDGE_MODEL",
+            "LEHMUS_SECONDARY_MODEL",
+            "LEHMUS_EMBEDDING_MODEL",
         )
         missing = [name for name in names if not values.get(name, "").strip()]
         if missing:

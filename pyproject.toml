@@ -1,0 +1,38 @@
+[project]
+name = "literature-explorer-evaluation"
+version = "0.1.0"
+description = "Black-box evaluation of the LiteratureExplorer RAG system."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "httpx",
+    "matplotlib",
+    "numpy",
+    "openai",
+    "pandas",
+    "pymupdf",
+    "python-dotenv",
+    "ragas",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.11,<1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/literature_eval"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
