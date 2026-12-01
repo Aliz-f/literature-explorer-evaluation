@@ -8,14 +8,15 @@ Assess retrieval quality, generated answers, and observable API behaviour, then 
 
 ## Status
 
-Phase 1.1 inventory and Phase 1.2 catalog-analysis tooling are implemented. No document sampling or
-test-question generation has started, and no endpoint or judge requests have been made.
+Phase 1.1 inventory, Phase 1.2 catalog analysis, and Phase 1.3 document validation tooling are
+implemented. No document sampling or test-question generation has started, and no endpoint or
+judge requests have been made.
 
 ## Evaluation roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
-| 1. Create a test dataset | Source-traceable questions and reference answers | Phases 1.1–1.2 |
+| 1. Create a test dataset | Source-traceable questions and reference answers | Phases 1.1–1.3 |
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Not started |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Not started |
 | 4. Test the overall system | Black-box test results | Not started |
@@ -192,6 +193,92 @@ byte-identical PDF copies leave 180 distinct PDF contents, all represented by th
 catalog identifiers are therefore not sufficient for reliable document identity; downstream work
 must also retain the unique catalog row reference, PDF relative path, normalized title evidence,
 and SHA-256 content hash.
+
+## Phase 1.3: document validation
+
+Phase 1.3 establishes a trustworthy, content-addressed corpus for later question generation. It
+validates inventory state, extracts page text from each distinct PDF content, corroborates catalog
+mappings against PDF content, conservatively enriches bibliographic metadata, consolidates exact
+duplicates, and assigns automatic eligibility. It does not sample papers, generate questions,
+perform OCR, create embeddings, or contact any network service.
+
+Required ignored inputs are `data/source_papers/`, `data/private/document_inventory.jsonl`,
+`data/private/catalog_normalized.jsonl`, and `data/private/catalog_document_mapping.jsonl`. Run:
+
+```bash
+uv run python -m literature_eval.document_validation
+```
+
+The command accepts `--source-dir`, `--inventory`, `--catalog`, `--mapping`, and `--output-dir`.
+Quality controls include `--text-bearing-chars`, `--sparse-chars`,
+`--minimum-document-words`, `--minimum-text-bearing-ratio`,
+`--ocr-text-bearing-ratio`, and `--maximum-replacement-ratio`.
+`--initial-pages` controls identity inspection, `--progress-every 0` disables intermediate progress,
+and `--verify-hashes` recalculates source hashes. By default every source file is checked for
+existence and inventory-size agreement without needlessly rehashing about 1.1 GB of data.
+
+The ignored outputs are:
+
+- `page_validation.jsonl`: extraction measurements and errors for every page of each distinct
+  content.
+- `extracted_text/`: one content-ID JSONL file per document, with page index, displayed PDF page
+  label, and extracted text.
+- `document_validation.jsonl`: one record per original PDF, including source state, Phase 1.2
+  associations, identity evidence, shared extraction results, metadata, warnings, and eligibility.
+- `validated_document_manifest.jsonl`: one record per distinct SHA-256 content; this is the primary
+  Phase 1.4 input.
+- `document_validation_summary.json`: aggregate counts with original-file and distinct-content
+  denominators.
+- `document_validation_issues.jsonl`: deterministic review items with evidence and follow-up.
+
+### Extraction and quality rules
+
+PyMuPDF opens one document at a time and extracts one page at a time. Page boundaries are retained.
+With defaults, an empty page has zero non-whitespace characters, a sparse or limited page has fewer
+than 50, and a text-bearing page has at least 50. Sparse cover, figure, and intentionally blank pages
+are observations, not automatic failures. A document is flagged for possible OCR only when its
+text-bearing ratio is below 0.2 and at least one page contains an image. Other review indicators are
+page errors, fewer than 200 extracted words, a text-bearing ratio below 0.5, replacement characters
+above 1% of extracted characters, or median page text above 20,000 characters. These thresholds are
+configurable heuristics. Recoverable MuPDF parser warnings are recorded separately from extraction
+failures. None of these signals claims that reading order, columns, formulas, or tables are correct.
+
+### Identity, metadata, deduplication, and eligibility
+
+Comparison normalizes Unicode compatibility characters and ligatures, punctuation, whitespace, and
+case. `verified` requires the catalog title in the first-page title area or an explicit matching
+arXiv identifier on the inspected initial pages. `supported_but_not_fully_verified` requires
+matching or strongly overlapping embedded-title evidence. A filename match alone is not new content
+corroboration. Materially contradictory embedded-title evidence without stronger content evidence
+is `conflicting_evidence`; otherwise absent corroboration is `insufficient_evidence`. Occurrence on
+later initial-page text is retained but is not title proof.
+The original Phase 1.2 status and all evidence remain separate, especially for the 91 numbering
+inconsistencies.
+
+Enriched values use only the original catalog, embedded metadata, and local initial-page text. Every
+value includes provenance and original source values. An explicit publication/copyright statement
+on page one may provide `publication_year`; a year encoded in an arXiv identifier is recorded only
+as `preprint_year`. PDF creation timestamps and unrelated reference years are never publication-year
+evidence. Missing values remain null.
+
+Exact byte duplicates are grouped by inventory SHA-256. Their stable ID is `sha256-` plus the full
+digest, the lexicographically first relative path is canonical, all original paths/catalog rows/
+identifiers/categories are preserved, and content is extracted once. Similar titles alone never
+merge files.
+
+Automatic eligibility is `ineligible` for unavailable/changed files, unreadable PDFs, or no
+successfully processed pages; `requires_review` for unresolved identity, extraction errors, likely
+OCR needs, too little text, or low text-bearing coverage; `eligible_with_warnings` for otherwise
+usable documents with non-blocking warnings; and `eligible` when none apply. Missing bibliographic
+metadata alone does not exclude or warn a usable document. Manual review remains separate, and all
+documents stay in the manifest.
+
+Known limitations: PyMuPDF text success does not establish correct multi-column order, formula or
+table fidelity. Embedded metadata may be stale, title-area detection is deliberately simple, DOI and
+arXiv extraction is pattern-based, and no OCR, table reconstruction, near-duplicate merging, or
+external bibliographic lookup is performed. Repeated runs replace the generated extracted-text
+directory so obsolete pages cannot be mistaken for current output. Inputs, outputs, temporary paths,
+source-tree aliases, and unsafe symlinks are validated before processing.
 
 Ruff is installed in the development dependency group. The configuration loader reads process environment variables; a future entry point will load `.env` using python-dotenv. No live evaluation command exists yet.
 
