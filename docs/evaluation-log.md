@@ -13,7 +13,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 0 — Project initialization | Foundation approved; locked environment verification local |
 | 1.1 — Document inventory | Approved for normal use; local test/lint execution not independently verified |
 | 1.2 — Catalog analysis | Approved for workflow; local rerun/test evidence pending |
-| 1.3 — Document validation | Ready; not started |
+| 1.3 — Document validation | Reviewed; targeted fixes pending |
 | 1.4 — Document sampling | Not started |
 | 1.5 — Question design | Not started |
 | 1.6 — Question generation | Not started |
@@ -139,3 +139,49 @@ Recorded 2026-12-01. Reviewed fix commit `e4fdc01b11b22d8bfc3d8a859d58286b030133
 - Reviewed diff contains no changes to the catalog normalization, matching, or reconciliation algorithms. Earlier supplied statistics remain the working evidence; no fresh post-fix output or local test/Ruff execution logs were supplied to the reviewer. No independent rerun is claimed.
 
 **Decision:** approve Phase 1.2 for progression to document validation, conditional on local checks passing. Phase 1.3 must corroborate selected matches with PDF content (including shortened titles and all 91 offset cases), assess text extractability and create a deduplicated, provenance-preserving candidate corpus for later sampling. Do not equate heuristic matching or text extractability with actual endpoint indexing or retrieval. No new RAG or judge requests are reported.
+
+
+## Phase 1.3 — Document validation (review)
+
+Recorded 2026-12-01. Reviewed branch `phase1`, implementation commit `99b04d7e2bfc2a2275212a4f9af38b952ebae5ce`.
+
+**Purpose:** validate extractability, corroborate catalog associations and construct a deduplicated, provenance-preserving candidate corpus for sampling. No target endpoint evaluation is performed.
+
+**Implementation:** `src/literature_eval/document_validation.py` extracts sorted page text with PyMuPDF, records page-level statistics and processing warnings, checks file existence and size with optional hash verification, groups inventory hashes, verifies identities using initial-page/filename/metadata/identifier evidence, enriches metadata and applies configurable eligibility rules. The canonical path is the lexicographically smallest original path; stable document IDs use the full SHA-256. No new dependencies. README documents method and limitations.
+
+**Reproduction:** `uv run python -m literature_eval.document_validation` (optional `--verify-hashes`). Outputs under ignored data/private/: page_validation.jsonl, extracted_text/, document_validation.jsonl, validated_document_manifest.jsonl, document_validation_summary.json, document_validation_issues.jsonl.
+
+**Evidence:** supplied summary, manifest and issue JSONL analyzed programmatically by reviewer. Verified 180 unique IDs and hashes, 183 unique paths and catalog row references, canonical IDs/path rule, aggregate page statistics, category coverage, warning and eligibility counts, and that all 124 issue records refer to manifest IDs. The original PDFs, page-level text and full extraction run were not independently inspected/reproduced.
+
+| Measure | Result |
+| --- | ---: |
+| Original files / distinct contents | 183 / 180 |
+| Pages processed / successful | 5,867 / 5,867 |
+| Text-bearing pages | 5,849 (99.69%) |
+| Empty / sparse or limited pages | 11 / 7 |
+| Extraction errors | 0 |
+| Pages with images | 1,166 |
+| Processing warnings | 71 pages, 19 documents |
+| Extracted characters / words | 26,154,346 / 3,118,573 |
+| Replacement characters | 1 |
+| Possible OCR requirements by heuristic | 0 |
+| Identity verified / supported / insufficient | 171 / 4 / 5 |
+| Offset associations verified / supported / insufficient | 87 / 1 / 3 (91 total) |
+| Eligible / eligible with warnings / requires review | 72 / 103 / 5 |
+| Ineligible | 0 |
+| Categories before / after eligibility | 28 / 28 |
+| Category assignments before / after | 182 / 177 |
+
+Three duplicate groups remain unchanged; 149 repeated pages were avoided. All 183 source files exist and match inventory sizes; hash verification was disabled (zero hashes independently rechecked in this run). Thresholds: 50 non-whitespace characters for text-bearing pages, 200 minimum words, 0.5 minimum text-bearing ratio, OCR flag below 0.2 with images, 1% maximum replacement-character ratio, median-page character warning threshold 20,000. These are heuristic screening rules, not guarantees of text quality.
+
+**Issue records:** 91 numbering warnings, 19 PyMuPDF warnings, 5 embedded-title conflicts, 4 supported-but-not-fully-verified warnings, and 5 identity-review records; total 124. Five review-required PDF prefixes: 012, 033, 139, 173, 183. Four supported-only: 006, 045, 069, 110. Preserve all originals and categories; attempt evidence-based resolution of these cases without forcing approval.
+
+**Metadata findings:** current manifest populates title 175, authors 125, DOI 32, arXiv identifier 137, preprint year 137, purported publication year 54, and purported venue/publisher 36; revision year 0. These are field availability counts, not accuracy guarantees. Reviewer identified suspicious publication-year candidates for PDFs 076 (2018 vs arXiv year 2025) and 167 (2018 vs arXiv year 2024), and subject fields containing classification tags or topical descriptions incorrectly assigned as venues (e.g. 132, 025, 060, 116). Do not use current publication-year or venue data as verified sampling strata.
+
+**Review findings / fixes pending:**
+1. `validate_paths` checks output directory against source root and equal-path collisions, but not protected input/source descendants of extracted_text or .extracted_text.tmp; these directories are recursively deleted. Reject ancestor/descendant overlaps before any write/delete, prevent unsafe inventory-relative paths and symlink escapes, and restrict cleanup to owned generated artifacts. Use unique safe staging, preserve existing valid outputs on failure where practical. Default paths are not affected by the identified overlap case.
+2. Identity verification calls the first 4,000 extracted characters a title area, and uses a raw substring test for catalog arXiv IDs on initial pages. This can mistake a mention/citation for self-identification. Require actual title-block or self-identifier evidence, preserve page/snippet/method provenance, downgrade uncertain cases, evaluate each catalog association separately, and ensure the configurable initial-pages count is not silently capped at five. Add regression cases.
+3. Enrichment treats the first DOI/arXiv occurrence as the paper's own and arbitrary PDF subject as venue. Publication/copyright regex can capture unrelated dates. Separate candidates from confirmed fields, retain evidence, use null if uncertain, avoid equating copyright and publication year, and flag conflicting dates. Review two suspicious dates and non-venue subjects; avoid year stratification unless reliable.
+4. Re-run with `--verify-hashes` for final corpus integrity, report refreshed aggregate statistics and tests/Ruff output. Review nine nonverified identity groups using local evidence (five require review, four supported); retain unresolved cases rather than fabricating corroboration.
+
+**Verification status:** uploaded outputs internally consistent; source code and ten new test definitions reviewed (40 tests total with earlier phases), execution logs not supplied. Final approval pending targeted identity/metadata/path-safety fixes and regenerated evidence. No new endpoint requests reported. ChatGPT designed and reviewed methodology, code and outputs; Codex implemented locally.
