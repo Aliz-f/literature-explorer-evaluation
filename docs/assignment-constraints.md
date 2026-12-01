@@ -1,0 +1,11 @@
+# Assignment constraints
+
+- Individual assignment, 15 points. Deliver report, code, test set and raw endpoint responses via Moodle as a ZIP or public repository link.
+- Use Ragas for output evaluation and also conduct meaningful black-box system tests.
+- The supplied instructions permit two routes: `POST /v1/chat/completions` and `POST /v1/context`.
+- At most 2–3 parallel endpoint requests; this project chooses 2. Keep the overall count below approximately 1,000 including development and retries. Wait a few seconds before retrying HTTP 429 or 502. Cache responses. No stress testing.
+- Lehmus AI is available on the university network/VPN. Its evaluation calls do not count toward the endpoint limit. Use modest parallelism (initially at most 4 workers), cache outputs, and respect the embedding model's 512-token input limit.
+- Keep both API base URLs and keys secret; load from local environment variables. Never commit the `.env` file.
+- No human user evaluation, no internal logs or implementation access.
+- Report: the assignment permits at most 3 pages excluding optional appendix; the supplied report template states at most 2 pages. Target 2 pages plus optional appendix and retain its three headings and AI-use declaration.
+- Sources: the private assignment instructions and report template, and Lecture 2 on RAG evaluation. Original course files are deliberately not included in this repository.

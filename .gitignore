@@ -1,0 +1,35 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+# Private source material and unreviewed output
+/private/
+/data/source_papers/
+/data/private/
+/results/private/
+/cache/
+/logs/
+*.sqlite
+*.sqlite3
+# Course originals are not for publication
+assignment-2.md
+Evaluation-report.docx
+AI Engineering 2026 - Lecture *.pdf
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

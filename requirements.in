@@ -1,0 +1,9 @@
+# Candidate dependencies. Lock tested versions before executing the evaluation.
+ragas
+openai
+httpx
+python-dotenv
+pandas
+numpy
+pymupdf
+matplotlib

@@ -1,0 +1,39 @@
+# Evaluation plan — proposed, not executed
+
+The six phases below are the agreed workflow. Exact sample sizes, metrics, and thresholds are provisional until the relevant phase. No results or claims about LiteratureExplorer have been established.
+
+## 1. Create a test dataset
+
+Inspect the supplied catalog and source papers. Select a diverse sample covering topics, paper-specific facts, conceptual questions, comparisons, multi-hop reasoning, and technical/numerical questions. Include separate unanswerable and out-of-scope cases. Record question IDs, categories, difficulty, independent reference answers and source identifiers/pages where applicable. Verify references against the papers, deduplicate and freeze the final set before target evaluation. Preserve test-set generation and filtering decisions. Initial target: around 100 questions, adjusted based on feasibility and coverage.
+
+## 2. Send questions to the RAG system
+
+Inspect response schemas using a small pilot. Build a reusable client with bounded delayed retries, timeout handling, concurrency 2, a persistent global request counter, and per-request caching. Store responses, status, elapsed time, question ID, route, trial ID, timestamps and errors. Keep secrets out of logs. Determine whether generation returns its actual context; otherwise use retrieval-only chunks explicitly as a proxy for grounding evaluation.
+
+## 3. Evaluate the outputs using Ragas
+
+Candidate metrics: reference-based context precision, context recall, faithfulness, response relevancy, factual correctness (F1). Check requirements and compatibility of the installed Ragas version and Lehmus models before selecting final metrics. Use GPT OSS 120B as proposed primary judge and Gemma4 26B MoE as secondary on a subset. Use the supplied embedding model only where required and respect its input limit. Calibrate judges with controlled cases, compare scores on a fixed subset, cache judge calls and record failed or undefined scores. Evaluate abstention separately where reference-based metrics do not apply. Pin and record dependencies and run settings.
+
+## 4. Test the overall system
+
+Candidate tests: API functionality and schema, latency (both routes), error handling and input validation, sampled document retrievability, repeated-question consistency, paraphrase robustness, multi-hop and numerical accuracy, citation attribution if exposed, hallucinations and appropriate abstention, multilingual robustness, and benign task-boundary probes if relevant to the intended product. Do not stress test or perform invasive security testing. Define expected behaviour, document any assumptions and record raw results. Reuse evidence from phase 2 where possible.
+
+## 5. Analyze the results
+
+Aggregate scores by question type and difficulty with sample sizes and missing-score counts. Analyze latency median/spread/tails, document hit rates, consistency, paraphrase robustness and judge disagreement. Review representative concrete failures, including misleading metric scores. Distinguish observed behaviour from suspected retrieval, indexing or generation causes. Discuss uncertainty, sampling limitations and judge limitations. Produce prioritized recommendations supported by evidence and suggest verification tests.
+
+## 6. Write a report and prepare submission
+
+Use the supplied template with Evaluation approach, Findings, Final verdict and areas to improve, plus AI-use declaration. Target two pages excluding optional appendix. Include complete reproducible code, README, test set and shareable raw responses. Audit secrets and publication rights before making the repository public or packaging a ZIP.
+
+## Provisional endpoint request budget
+
+| Purpose | Requests reserved |
+| --- | ---: |
+| 100 questions, two routes | 200 |
+| 10 questions, two additional trials, two routes | 40 |
+| Additional system and paraphrase tests | 30 |
+| Pilot, development and retry allowance | 50 |
+| Total initial estimate | 320 |
+
+All actual endpoint attempts will count, including errors and retries. This is a planning estimate, not a measured total. Maintain a conservative hard stop below 1,000; judge and embedding requests are separate.
