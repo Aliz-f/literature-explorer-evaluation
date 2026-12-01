@@ -10,6 +10,7 @@ import re
 import shutil
 import statistics
 import sys
+import tempfile
 import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping, Sequence
@@ -35,6 +36,8 @@ OUTPUT_NAMES = {
     "summary": "document_validation_summary.json",
     "issues": "document_validation_issues.jsonl",
 }
+OWNERSHIP_MARKER = ".literature_eval_document_validation.json"
+OWNERSHIP_VALUE = {"owner": "literature_eval.document_validation", "schema_version": 1}
 LIGATURES = str.maketrans(
     {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl"}
 )
@@ -44,8 +47,12 @@ ARXIV_PATTERN = re.compile(
     re.IGNORECASE,
 )
 PUBLICATION_YEAR_PATTERN = re.compile(
-    r"(?:published|publication|copyright|©)\D{0,40}((?:19|20)\d{2})",
+    r"(?:first\s+published|published|publication\s+date).{0,40}?((?:19|20)\d{2})",
     re.IGNORECASE,
+)
+COPYRIGHT_YEAR_PATTERN = re.compile(r"(?:copyright|©).{0,20}?((?:19|20)\d{2})", re.I)
+REVISION_YEAR_PATTERN = re.compile(
+    r"(?:revised|revision|last\s+revised|updated).{0,40}?((?:19|20)\d{2})", re.I
 )
 
 
@@ -84,7 +91,11 @@ def normalize_comparison_text(value: object) -> str:
     """Normalize Unicode, ligatures, punctuation, whitespace, and case."""
     if value is None:
         return ""
-    text = unicodedata.normalize("NFKC", str(value).translate(LIGATURES)).casefold()
+    text = unicodedata.normalize("NFKC", str(value).translate(LIGATURES))
+    # Some PDFs encode small caps as separated initial/remainder spans: "A GENT".
+    for _ in range(2):
+        text = re.sub(r"\b([A-Z])\s+([A-Z]{2,})\b", r"\1\2", text)
+    text = text.casefold()
     return " ".join(re.sub(r"[^\w]+", " ", text, flags=re.UNICODE).split())
 
 
@@ -119,6 +130,29 @@ def _resolve(path: Path, label: str) -> Path:
         raise ValueError(f"Cannot resolve {label} path {path}: {error}") from error
 
 
+def _paths_overlap(first: Path, second: Path) -> bool:
+    return first == second or first.is_relative_to(second) or second.is_relative_to(first)
+
+
+def _safe_inventory_path(source: Path, relative_value: object) -> Path:
+    """Resolve an inventory path while rejecting escapes and source-tree symlinks."""
+    relative = Path(str(relative_value))
+    if not str(relative_value) or relative.is_absolute() or ".." in relative.parts:
+        raise ValueError(f"Unsafe inventory relative path: {relative_value!r}")
+    if any(part in {"", "."} for part in relative.parts):
+        raise ValueError(f"Unsafe inventory relative path: {relative_value!r}")
+    candidate = source.joinpath(*relative.parts)
+    resolved = _resolve(candidate, "inventory source file")
+    if not resolved.is_relative_to(source):
+        raise ValueError(f"Inventory path escapes source directory: {relative_value!r}")
+    cursor = source
+    for part in relative.parts:
+        cursor /= part
+        if cursor.is_symlink():
+            raise ValueError(f"Inventory path uses a symbolic link: {relative_value!r}")
+    return resolved
+
+
 def validate_paths(
     source_dir: Path,
     inventory_path: Path,
@@ -146,30 +180,34 @@ def validate_paths(
     if output.exists() and not output.is_dir():
         raise ValueError(f"Output path is not a directory: {output}")
 
-    candidates: dict[str, Path] = dict(inputs)
+    protected = {"source directory": source, **inputs}
+    candidates: dict[str, Path] = {}
     for key, name in OUTPUT_NAMES.items():
         path = _resolve(output / name, f"{key} output")
-        temporary = _resolve(output / f".{name}.tmp", f"{key} temporary output")
         candidates[f"{key} output"] = path
-        candidates[f"{key} temporary output"] = temporary
         if (output / name).is_dir():
             raise ValueError(f"Output file path is a directory: {path}")
-        if (output / f".{name}.tmp").is_symlink():
-            raise ValueError(f"Temporary output must not be a symbolic link: {temporary}")
+        if (output / name).is_symlink():
+            raise ValueError(f"Output file path must not be a symbolic link: {output / name}")
     text_dir = output / "extracted_text"
-    staging_text_dir = output / ".extracted_text.tmp"
-    for label, path in (
-        ("extracted-text output", text_dir),
-        ("extracted-text temporary output", staging_text_dir),
-    ):
-        resolved = _resolve(path, label)
-        candidates[label] = resolved
-        if path.is_symlink():
-            raise ValueError(f"{label.capitalize()} must not be a symbolic link: {path}")
+    resolved_text_dir = _resolve(text_dir, "extracted-text output")
+    candidates["extracted-text output"] = resolved_text_dir
+    if text_dir.is_symlink():
+        raise ValueError(f"Extracted-text output must not be a symbolic link: {text_dir}")
+    marker = _resolve(output / OWNERSHIP_MARKER, "ownership marker")
+    candidates["ownership marker"] = marker
+
+    for output_label, output_path in candidates.items():
+        for protected_label, protected_path in protected.items():
+            if _paths_overlap(output_path, protected_path):
+                raise ValueError(
+                    f"Path overlap: {output_label} {output_path} overlaps protected "
+                    f"{protected_label} {protected_path}"
+                )
     for (first_label, first), (second_label, second) in combinations(candidates.items(), 2):
-        if first == second:
+        if _paths_overlap(first, second):
             raise ValueError(
-                f"Path collision: {first_label} and {second_label} both resolve to {first}"
+                f"Path overlap: {first_label} {first} and {second_label} {second} overlap"
             )
     return (
         source,
@@ -221,7 +259,6 @@ def _is_title_prefix(shorter: str, longer: str) -> bool:
 
 def _file_state(source: Path, inventory: Mapping[str, Any], verify_hashes: bool) -> dict[str, Any]:
     relative = str(inventory.get("relative_path", ""))
-    path = source / relative
     state: dict[str, Any] = {
         "exists": False,
         "size_matches_inventory": False,
@@ -229,14 +266,14 @@ def _file_state(source: Path, inventory: Mapping[str, Any], verify_hashes: bool)
         "hash_matches_inventory": None,
         "actual_size_bytes": None,
         "actual_sha256": None,
+        "resolved_path": None,
         "errors": [],
     }
     try:
+        path = _safe_inventory_path(source, relative)
+        state["resolved_path"] = path.as_posix()
         if not path.is_file():
             state["errors"].append("source_file_missing")
-            return state
-        if path.is_symlink():
-            state["errors"].append("source_file_symbolic_link_rejected")
             return state
         state["exists"] = True
         state["actual_size_bytes"] = path.stat().st_size
@@ -249,6 +286,8 @@ def _file_state(source: Path, inventory: Mapping[str, Any], verify_hashes: bool)
             state["hash_matches_inventory"] = state["actual_sha256"] == inventory.get("sha256")
             if not state["hash_matches_inventory"]:
                 state["errors"].append("source_file_hash_changed")
+    except ValueError as error:
+        state["errors"].append(f"unsafe_source_path: {error}")
     except OSError as error:
         state["errors"].append(f"source_file_check_error: {type(error).__name__}: {error}")
     return state
@@ -261,15 +300,112 @@ def _page_label(page: pymupdf.Page, index: int) -> str:
         return str(index + 1)
 
 
+def _page_layout_context(
+    page: pymupdf.Page, page_index: int, page_number: str, text: str
+) -> dict[str, Any]:
+    """Collect transparent, inexpensive title and identifier layout evidence."""
+    page_dict = page.get_text("dict", sort=True)
+    blocks: list[dict[str, Any]] = []
+    for block in page_dict.get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        spans = [
+            span
+            for line in block.get("lines", [])
+            for span in line.get("spans", [])
+            if str(span.get("text", "")).strip()
+        ]
+        if not spans:
+            continue
+        block_text = " ".join(str(span["text"]).strip() for span in spans).strip()
+        sizes = [float(span.get("size", 0.0)) for span in spans]
+        blocks.append(
+            {
+                "text": block_text,
+                "bbox": [round(float(value), 3) for value in block["bbox"]],
+                "maximum_font_size": round(max(sizes), 3),
+            }
+        )
+    title_blocks = [
+        block
+        for block in blocks
+        if page_index == 0
+        and block["bbox"][1] <= page.rect.height * 0.75
+        and block["maximum_font_size"] >= 13.5
+        and len(normalize_comparison_text(block["text"]).split()) >= 2
+        and not normalize_comparison_text(block["text"]).startswith(
+            ("abstract", "introduction", "references", "acknowledgements")
+        )
+    ]
+    title_candidates: list[dict[str, Any]] = []
+    for start in range(len(title_blocks)):
+        for length in range(1, min(3, len(title_blocks) - start) + 1):
+            selected = title_blocks[start : start + length]
+            if length > 1:
+                vertical_gap = selected[-1]["bbox"][1] - selected[0]["bbox"][3]
+                if vertical_gap > 80:
+                    continue
+            candidate_text = " ".join(block["text"] for block in selected)
+            title_candidates.append(
+                {
+                    "text": candidate_text,
+                    "snippet": candidate_text[:240],
+                    "page_index": page_index,
+                    "page_number": page_number,
+                    "blocks": selected,
+                    "method": "large_font_first_page_block",
+                }
+            )
+    identifier_candidates: list[dict[str, Any]] = []
+    for block in blocks:
+        for identifier_type, pattern in (("doi", DOI_PATTERN), ("arxiv", ARXIV_PATTERN)):
+            for match in pattern.finditer(block["text"]):
+                normalized_block = normalize_comparison_text(block["text"])
+                if identifier_type == "arxiv":
+                    self_identifying = (
+                        page_index == 0
+                        and normalized_block.startswith("arxiv ")
+                        and block["bbox"][1] <= page.rect.height * 0.75
+                    )
+                    value = match.group(1)
+                else:
+                    self_identifying = page_index == 0 and (
+                        block["bbox"][1] <= page.rect.height * 0.25
+                        or "acm reference format" in normalized_block
+                        or "publication date" in normalized_block
+                    )
+                    value = match.group(0).rstrip(".,;)")
+                identifier_candidates.append(
+                    {
+                        "type": identifier_type,
+                        "value": value,
+                        "page_index": page_index,
+                        "page_number": page_number,
+                        "bbox": block["bbox"],
+                        "snippet": block["text"][:240],
+                        "self_identifying": self_identifying,
+                    }
+                )
+    return {
+        "page_index": page_index,
+        "page_number": page_number,
+        "text": text,
+        "title_candidates": title_candidates,
+        "identifier_candidates": identifier_candidates,
+        "blocks": blocks,
+    }
+
+
 def extract_pdf(
     path: Path,
     document_id: str,
     text_output: Path,
     thresholds: ValidationThresholds,
-) -> tuple[list[dict[str, Any]], dict[str, Any], list[str]]:
+    initial_pages: int,
+) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict[str, Any]]]:
     """Extract one PDF incrementally and preserve page boundaries in JSON Lines."""
     pages: list[dict[str, Any]] = []
-    first_page_texts: list[str] = []
+    initial_page_contexts: list[dict[str, Any]] = []
     text_output.parent.mkdir(parents=True, exist_ok=True)
     output, temporary = _open_atomic(text_output)
     open_error: str | None = None
@@ -294,6 +430,8 @@ def extract_pdf(
                     text = page.get_text("text", sort=True)
                     block_count = len(page.get_text("blocks", sort=True))
                     image_count = len(page.get_images(full=True))
+                    if index < initial_pages:
+                        initial_page_contexts.append(_page_layout_context(page, index, label, text))
                 except Exception as extraction_error:
                     error = f"{type(extraction_error).__name__}: {extraction_error}"
                 extraction_warnings = [
@@ -328,8 +466,6 @@ def extract_pdf(
                     "extraction_warnings": extraction_warnings,
                 }
                 pages.append(record)
-                if len(first_page_texts) < 5:
-                    first_page_texts.append(text)
                 output.write(
                     json.dumps(
                         {
@@ -405,7 +541,7 @@ def extract_pdf(
         "potential_text_quality_problems": potential_problems,
         "pdf_open_error": open_error,
     }
-    return pages, statistics_record, first_page_texts
+    return pages, statistics_record, initial_page_contexts
 
 
 def _catalog_url(record: Mapping[str, Any]) -> str | None:
@@ -413,67 +549,168 @@ def _catalog_url(record: Mapping[str, Any]) -> str | None:
     return normalized.get("url") if isinstance(normalized, dict) else None
 
 
+def _title_similarity(first: object, second: object) -> float:
+    first_words = normalize_comparison_text(first).split()
+    second_words = normalize_comparison_text(second).split()
+    if not first_words or not second_words:
+        return 0.0
+    first_set = set(first_words)
+    second_set = set(second_words)
+    return len(first_set & second_set) / max(len(first_set), len(second_set))
+
+
+def _title_containment(first: object, second: object) -> float:
+    first_words = set(normalize_comparison_text(first).split())
+    second_words = set(normalize_comparison_text(second).split())
+    if not first_words or not second_words:
+        return 0.0
+    return len(first_words & second_words) / min(len(first_words), len(second_words))
+
+
+def _identifier_from_url(url: str | None, identifier_type: str) -> str | None:
+    pattern = ARXIV_PATTERN if identifier_type == "arxiv" else DOI_PATTERN
+    match = pattern.search(url or "")
+    if not match:
+        return None
+    value = match.group(1) if identifier_type == "arxiv" else match.group(0)
+    if identifier_type == "doi":
+        value = re.sub(r"/(?:full|pdf)$", "", value, flags=re.I)
+    return value.rstrip(".,;)").casefold()
+
+
 def verify_identity(
     associations: Sequence[Mapping[str, Any]],
     catalog_by_reference: Mapping[str, Mapping[str, Any]],
     canonical_path: str,
     embedded_metadata: Mapping[str, Any],
-    initial_page_texts: Sequence[str],
-    initial_pages: int,
+    initial_page_contexts: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    """Corroborate mappings with title-area, filename, metadata, and identifier evidence."""
-    title_area = normalize_comparison_text(
-        initial_page_texts[0][:4000] if initial_page_texts else ""
-    )
-    initial_text = normalize_comparison_text("\n".join(initial_page_texts[:initial_pages]))
+    """Evaluate every catalog association using layout-derived, self-identifying evidence."""
     filename_title = _filename_title(canonical_path)
     embedded_title = embedded_metadata.get("title")
-    evidence: list[dict[str, Any]] = []
+    title_candidates = [
+        candidate
+        for page in initial_page_contexts
+        for candidate in page.get("title_candidates", [])
+    ]
+    identifier_candidates = [
+        candidate
+        for page in initial_page_contexts
+        for candidate in page.get("identifier_candidates", [])
+    ]
+    association_results: list[dict[str, Any]] = []
     supported_titles: list[str] = []
-    conflicts: list[str] = []
     for association in associations:
         reference = str(association.get("record_reference", ""))
         catalog = catalog_by_reference.get(reference, {})
         original = catalog.get("original") or {}
         title = association.get("original_catalog_title") or original.get("title")
         normalized_title = normalize_comparison_text(title)
-        if not normalized_title:
-            continue
-        methods: list[str] = []
-        if normalized_title in title_area:
-            methods.append("catalog_title_in_first_page_title_area")
-        normalized_embedded_title = normalize_comparison_text(embedded_title)
-        if normalized_embedded_title == normalized_title:
-            methods.append("catalog_title_matches_embedded_title")
-        elif normalized_embedded_title:
-            embedded_words = set(normalized_embedded_title.split())
-            title_words = set(normalized_title.split())
-            overlap = len(embedded_words & title_words) / max(
-                1, min(len(embedded_words), len(title_words))
+        evidence: list[dict[str, Any]] = []
+        exact_layout_match = False
+        similar_layout_match = False
+        best_layout_similarity = 0.0
+        for candidate in title_candidates:
+            similarity = _title_similarity(title, candidate["text"])
+            best_layout_similarity = max(best_layout_similarity, similarity)
+            if normalize_comparison_text(candidate["text"]) == normalized_title:
+                exact_layout_match = True
+                evidence.append(
+                    {
+                        **candidate,
+                        "layout_candidate_method": candidate["method"],
+                        "method": "catalog_title_matches_large_font_first_page_blocks",
+                    }
+                )
+            elif similarity >= 0.6:
+                similar_layout_match = True
+                evidence.append(
+                    {
+                        **candidate,
+                        "layout_candidate_method": candidate["method"],
+                        "method": "catalog_title_similar_to_large_font_first_page_blocks",
+                        "similarity": round(similarity, 6),
+                    }
+                )
+        embedded_similarity = _title_containment(title, embedded_title)
+        embedded_exact = bool(
+            normalized_title and normalize_comparison_text(embedded_title) == normalized_title
+        )
+        if embedded_exact or embedded_similarity >= 0.72:
+            evidence.append(
+                {
+                    "method": (
+                        "catalog_title_matches_embedded_title"
+                        if embedded_exact
+                        else "catalog_title_similar_to_embedded_title"
+                    ),
+                    "similarity": round(embedded_similarity, 6),
+                    "snippet": str(embedded_title)[:240],
+                    "page_index": None,
+                    "page_number": None,
+                }
             )
-            if overlap >= 0.6:
-                methods.append("catalog_title_similar_to_embedded_title")
         normalized_filename = normalize_comparison_text(filename_title)
         if normalized_filename == normalized_title:
-            methods.append("catalog_title_matches_filename")
+            evidence.append({"method": "catalog_title_matches_filename", "snippet": filename_title})
         elif _is_title_prefix(filename_title, str(title)):
-            methods.append("shortened_filename_matches_catalog_title_prefix")
-        if (
-            normalized_title in initial_text
-            and "catalog_title_in_first_page_title_area" not in methods
-        ):
-            methods.append("catalog_title_occurs_on_initial_pages_outside_title_area")
+            evidence.append(
+                {
+                    "method": "shortened_filename_matches_catalog_title_prefix",
+                    "snippet": filename_title,
+                }
+            )
         url = _catalog_url(catalog)
-        arxiv = ARXIV_PATTERN.search(url or "")
-        if arxiv and arxiv.group(1).lower() in " ".join(initial_page_texts[:initial_pages]).lower():
-            methods.append("catalog_arxiv_identifier_in_initial_pages")
-        if methods:
+        explicit_identifier_match = False
+        for identifier_type in ("arxiv", "doi"):
+            catalog_identifier = _identifier_from_url(url, identifier_type)
+            if not catalog_identifier:
+                continue
+            for candidate in identifier_candidates:
+                if (
+                    candidate["type"] == identifier_type
+                    and candidate["self_identifying"]
+                    and (
+                        re.sub(r"v\d+$", "", str(candidate["value"]).casefold())
+                        if identifier_type == "arxiv"
+                        else str(candidate["value"]).casefold()
+                    )
+                    == (
+                        re.sub(r"v\d+$", "", catalog_identifier)
+                        if identifier_type == "arxiv"
+                        else catalog_identifier
+                    )
+                ):
+                    explicit_identifier_match = True
+                    evidence.append(
+                        {
+                            "method": f"catalog_{identifier_type}_matches_self_identifying_pdf_header",
+                            **candidate,
+                        }
+                    )
+        has_strong_title_conflict = bool(
+            title_candidates
+            and best_layout_similarity < 0.35
+            and not exact_layout_match
+            and not explicit_identifier_match
+        )
+        if exact_layout_match or explicit_identifier_match:
+            association_status = "verified"
+        elif similar_layout_match or embedded_exact or embedded_similarity >= 0.72:
+            association_status = "supported_but_not_fully_verified"
+        elif has_strong_title_conflict:
+            association_status = "conflicting_evidence"
+        else:
+            association_status = "insufficient_evidence"
+        if association_status in {"verified", "supported_but_not_fully_verified"}:
             supported_titles.append(str(title))
-        evidence.append(
+        association_results.append(
             {
                 "record_reference": reference,
                 "catalog_title": title,
-                "methods": methods,
+                "status": association_status,
+                "evidence": evidence,
+                "best_layout_title_similarity": round(best_layout_similarity, 6),
                 "phase_1_2_matching_status": association.get("matching_status"),
                 "phase_1_2_matching_method": association.get("matching_method"),
                 "identifier_inconsistencies": association.get(
@@ -481,60 +718,31 @@ def verify_identity(
                 ),
             }
         )
-    exact_title_area = any(
-        "catalog_title_in_first_page_title_area" in item["methods"] for item in evidence
-    )
-    explicit_identifier = any(
-        "catalog_arxiv_identifier_in_initial_pages" in item["methods"] for item in evidence
-    )
-    supporting = any(
-        set(item["methods"])
-        & {
-            "catalog_title_matches_embedded_title",
-            "catalog_title_similar_to_embedded_title",
-        }
-        for item in evidence
-    )
-    embedded_normalized = normalize_comparison_text(embedded_title)
-    catalog_normalized = {
-        normalize_comparison_text(item["catalog_title"])
-        for item in evidence
-        if item["catalog_title"]
-    }
-    embedded_words = set(embedded_normalized.split())
-    maximum_overlap = max(
-        (
-            len(embedded_words & set(title.split()))
-            / max(1, min(len(embedded_words), len(set(title.split()))))
-            for title in catalog_normalized
-        ),
-        default=0.0,
-    )
-    if (
-        embedded_normalized
-        and catalog_normalized
-        and embedded_normalized not in catalog_normalized
-        and not any(title in embedded_normalized for title in catalog_normalized)
-        and maximum_overlap < 0.5
-    ):
-        conflicts.append("embedded_title_conflicts_with_associated_catalog_titles")
-    if exact_title_area or explicit_identifier:
-        status = "verified"
-    elif supporting and not conflicts:
-        status = "supported_but_not_fully_verified"
-    elif conflicts and not (exact_title_area or explicit_identifier):
+    statuses = {result["status"] for result in association_results}
+    if "conflicting_evidence" in statuses:
         status = "conflicting_evidence"
-    else:
+    elif "insufficient_evidence" in statuses or not statuses:
         status = "insufficient_evidence"
+    elif "supported_but_not_fully_verified" in statuses:
+        status = "supported_but_not_fully_verified"
+    else:
+        status = "verified"
+    conflicts = [
+        f"association_{result['record_reference']}_{result['status']}"
+        for result in association_results
+        if result["status"] in {"conflicting_evidence", "insufficient_evidence"}
+    ]
     return {
         "status": status,
         "criteria": (
-            "verified requires a catalog title in the first-page title area or an explicit "
-            "catalog identifier on initial pages; supported status requires matching or strongly "
-            "overlapping embedded-title evidence; filename-only evidence, conflicts, and missing "
-            "corroboration remain reviewable"
+            "Each catalog association is evaluated independently. Verified requires an exact "
+            "large-font first-page title match or a catalog identifier matching an explicitly "
+            "self-identifying PDF header. Strongly similar layout or embedded titles are only "
+            "supported. Filename-only, body-text, citation, and raw identifier occurrences do "
+            "not verify identity. The content-group status retains the least certain association."
         ),
-        "evidence": evidence,
+        "association_results": association_results,
+        "evidence": association_results,
         "conflicts": conflicts,
         "supported_titles": sorted(set(supported_titles), key=normalize_comparison_text),
     }
@@ -545,13 +753,14 @@ def enrich_metadata(
     associations: Sequence[Mapping[str, Any]],
     catalog_by_reference: Mapping[str, Mapping[str, Any]],
     embedded_metadata: Mapping[str, Any],
-    initial_page_texts: Sequence[str],
+    initial_page_contexts: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    """Extract conservative bibliographic fields and explicit provenance."""
+    """Separate local metadata candidates from conservatively corroborated values."""
     values: dict[str, Any] = {
         "title": None,
         "authors": None,
         "publication_year": None,
+        "copyright_year": None,
         "preprint_year": None,
         "revision_year": None,
         "doi": None,
@@ -559,57 +768,151 @@ def enrich_metadata(
         "venue_or_publisher": None,
     }
     provenance: dict[str, Any] = {key: None for key in values}
+    candidates: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
+    warnings: list[str] = []
     supported = identity.get("supported_titles") or []
     if supported and identity.get("status") in {"verified", "supported_but_not_fully_verified"}:
         values["title"] = supported[0]
         references = [
             item.get("record_reference")
-            for item in identity.get("evidence", [])
+            for item in identity.get("association_results", [])
             if item.get("catalog_title") == supported[0]
         ]
         provenance["title"] = {"source": "original_catalog", "record_references": references}
     authors = embedded_metadata.get("authors") or embedded_metadata.get("author")
     if authors:
-        values["authors"] = str(authors).strip()
-        provenance["authors"] = {"source": "embedded_pdf_metadata"}
+        author_candidate = str(authors).strip()
+        candidates["authors"].append({"value": author_candidate, "source": "embedded_pdf_metadata"})
+        if "anonymous" not in author_candidate.casefold() and identity.get("status") in {
+            "verified",
+            "supported_but_not_fully_verified",
+        }:
+            values["authors"] = author_candidate
+            provenance["authors"] = {"source": "embedded_pdf_metadata"}
+        else:
+            warnings.append("embedded_authors_not_reliably_attributed")
     subject = embedded_metadata.get("subject")
     if subject:
-        values["venue_or_publisher"] = str(subject).strip()
-        provenance["venue_or_publisher"] = {"source": "embedded_pdf_metadata_subject"}
+        candidates["venue_or_publisher"].append(
+            {
+                "value": str(subject).strip(),
+                "source": "embedded_pdf_metadata_subject",
+                "reliable": False,
+                "reason": "PDF subject fields may contain citations, classifications, or topics",
+            }
+        )
+        warnings.append("embedded_subject_not_accepted_as_venue")
 
-    initial_text = "\n".join(initial_page_texts)
-    doi = DOI_PATTERN.search(initial_text)
-    if doi:
-        values["doi"] = doi.group(0).rstrip(".,;)")
-        provenance["doi"] = {"source": "initial_pdf_pages"}
-    arxiv = ARXIV_PATTERN.search(initial_text)
-    arxiv_source = "initial_pdf_pages"
-    if not arxiv:
-        for association in associations:
-            catalog = catalog_by_reference.get(str(association.get("record_reference", "")), {})
-            candidate = ARXIV_PATTERN.search(_catalog_url(catalog) or "")
+    catalog_identifiers: dict[str, set[str]] = {"doi": set(), "arxiv": set()}
+    for association in associations:
+        catalog = catalog_by_reference.get(str(association.get("record_reference", "")), {})
+        for identifier_type in catalog_identifiers:
+            candidate = _identifier_from_url(_catalog_url(catalog), identifier_type)
             if candidate:
-                arxiv = candidate
-                arxiv_source = "original_catalog_url"
-                break
-    if arxiv:
-        identifier = arxiv.group(1)
-        values["arxiv_identifier"] = identifier
-        provenance["arxiv_identifier"] = {"source": arxiv_source}
+                catalog_identifiers[identifier_type].add(candidate)
+    layout_identifiers = [
+        candidate
+        for page in initial_page_contexts
+        for candidate in page.get("identifier_candidates", [])
+    ]
+    for candidate in layout_identifiers:
+        identifier_type = candidate["type"]
+        value = str(candidate["value"]).casefold()
+        comparable = re.sub(r"v\d+$", "", value) if identifier_type == "arxiv" else value
+        catalog_values = {
+            re.sub(r"v\d+$", "", item) if identifier_type == "arxiv" else item
+            for item in catalog_identifiers[identifier_type]
+        }
+        reliable = bool(candidate["self_identifying"] and comparable in catalog_values)
+        candidates[identifier_type].append({**candidate, "reliable": reliable})
+        if (
+            reliable
+            and values[f"{identifier_type}_identifier" if identifier_type == "arxiv" else "doi"]
+            is None
+        ):
+            field = "arxiv_identifier" if identifier_type == "arxiv" else "doi"
+            values[field] = candidate["value"]
+            provenance[field] = {
+                "source": "self_identifying_pdf_header_and_catalog_url",
+                "page_number": candidate["page_number"],
+                "snippet": candidate["snippet"],
+            }
+    if values["arxiv_identifier"]:
+        identifier = str(values["arxiv_identifier"])
         year_two_digits = int(identifier[:2])
         values["preprint_year"] = (
             2000 + year_two_digits if year_two_digits < 90 else 1900 + year_two_digits
         )
         provenance["preprint_year"] = {
-            "source": arxiv_source,
-            "interpretation": "year encoded in modern arXiv identifier; not treated as publication year",
+            **provenance["arxiv_identifier"],
+            "interpretation": "year encoded in corroborated arXiv identifier",
         }
-    publication_year = PUBLICATION_YEAR_PATTERN.search(
-        initial_page_texts[0][:10_000] if initial_page_texts else ""
-    )
-    if publication_year:
-        values["publication_year"] = int(publication_year.group(1))
-        provenance["publication_year"] = {"source": "explicit_statement_on_initial_pdf_pages"}
+
+    first_page_blocks = initial_page_contexts[0].get("blocks", []) if initial_page_contexts else []
+    publication_candidates: list[dict[str, Any]] = []
+    for block in first_page_blocks:
+        normalized_block = normalize_comparison_text(block["text"])
+        for field, pattern in (
+            ("publication_year", PUBLICATION_YEAR_PATTERN),
+            ("copyright_year", COPYRIGHT_YEAR_PATTERN),
+            ("revision_year", REVISION_YEAR_PATTERN),
+        ):
+            for match in pattern.finditer(block["text"]):
+                candidate = {
+                    "value": int(match.group(1)),
+                    "source": "explicit_first_page_statement",
+                    "page_number": initial_page_contexts[0]["page_number"],
+                    "snippet": block["text"][:240],
+                }
+                if field == "publication_year":
+                    candidate["self_identifying"] = normalized_block.startswith(
+                        ("published ", "publication date ", "first published ")
+                    )
+                elif field == "copyright_year":
+                    candidate["self_identifying"] = normalized_block.startswith("copyright ") or (
+                        "©" in block["text"][:40]
+                    )
+                else:
+                    candidate["self_identifying"] = normalized_block.startswith(
+                        ("revised ", "revision ", "last revised ", "updated ")
+                    )
+                candidates[field].append(candidate)
+                if field == "publication_year":
+                    publication_candidates.append(candidate)
+                elif candidate["self_identifying"] and values[field] is None:
+                    values[field] = candidate["value"]
+                    provenance[field] = candidate
+    if values["arxiv_identifier"]:
+        header = provenance["arxiv_identifier"]["snippet"]
+        version_match = re.search(r"v(\d+)", str(values["arxiv_identifier"]), re.I)
+        date_years = re.findall(r"\b((?:19|20)\d{2})\b", header)
+        if version_match and int(version_match.group(1)) > 1 and date_years:
+            values["revision_year"] = int(date_years[-1])
+            provenance["revision_year"] = {
+                "source": "corroborated_arxiv_revision_header",
+                "page_number": provenance["arxiv_identifier"]["page_number"],
+                "snippet": header,
+            }
+    if publication_candidates:
+        publication = next(
+            (candidate for candidate in publication_candidates if candidate["self_identifying"]),
+            publication_candidates[0],
+        )
+        preprint_year = values["preprint_year"]
+        suspicious = bool(preprint_year and publication["value"] < preprint_year)
+        if suspicious:
+            warnings.append("publication_year_candidate_conflicts_with_preprint_timeline")
+        elif publication["self_identifying"]:
+            values["publication_year"] = publication["value"]
+            provenance["publication_year"] = publication
+    if (
+        values["copyright_year"]
+        and values["preprint_year"]
+        and values["copyright_year"] < values["preprint_year"]
+    ):
+        warnings.append("copyright_year_candidate_conflicts_with_preprint_timeline")
+        values["copyright_year"] = None
+        provenance["copyright_year"] = None
     source_values = {
         "embedded_pdf_metadata": dict(sorted(embedded_metadata.items())),
         "catalog_records": [
@@ -625,7 +928,13 @@ def enrich_metadata(
             for association in associations
         ],
     }
-    return {"values": values, "provenance": provenance, "source_values": source_values}
+    return {
+        "values": values,
+        "provenance": provenance,
+        "candidates": dict(sorted(candidates.items())),
+        "warnings": sorted(set(warnings)),
+        "source_values": source_values,
+    }
 
 
 def classify_eligibility(
@@ -831,7 +1140,103 @@ def build_summary(
     }
 
 
-def run_validation(
+def _read_ownership_marker(path: Path) -> bool:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")) == OWNERSHIP_VALUE
+    except (OSError, json.JSONDecodeError):
+        return False
+
+
+def _validate_existing_outputs_are_owned(output: Path) -> None:
+    """Reject cleanup when fixed output names might belong to unrelated user data."""
+    targets = [output / name for name in OUTPUT_NAMES.values()] + [output / "extracted_text"]
+    existing = [path for path in targets if path.exists() or path.is_symlink()]
+    if not existing:
+        return
+    marker = output / OWNERSHIP_MARKER
+    marker_valid = marker.is_file() and not marker.is_symlink() and _read_ownership_marker(marker)
+    # Also permit a one-time migration for artifacts produced by the pre-marker implementation.
+    manifest_path = output / OUTPUT_NAMES["manifest"]
+    summary_path = output / OUTPUT_NAMES["summary"]
+    text_dir = output / "extracted_text"
+    if not all(path.exists() and not path.is_symlink() for path in targets):
+        raise ValueError("Existing validation outputs are partial and have no ownership marker")
+    try:
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        manifest = _load_jsonl(manifest_path, "existing validation manifest")
+        expected_text_files = {
+            Path(record["extracted_text_location"]).name
+            for record in manifest
+            if record.get("extracted_text_location")
+        }
+        actual_text_files = {
+            path.name for path in text_dir.iterdir() if path.is_file() and not path.is_symlink()
+        }
+        has_unsafe_entry = any(
+            path.is_symlink() or not path.is_file() for path in text_dir.iterdir()
+        )
+        if (
+            summary.get("schema_version") != 1
+            or len(manifest) != summary.get("distinct_content_groups")
+            or actual_text_files != expected_text_files
+            or has_unsafe_entry
+            or (marker.exists() and not marker_valid)
+        ):
+            raise ValueError("legacy artifact validation failed")
+    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as error:
+        raise ValueError(
+            "Existing output names are not proven to be owned generated artifacts; refusing cleanup"
+        ) from error
+
+
+def _remove_created_directory(path: Path, parent: Path, prefix: str) -> None:
+    """Remove only a unique directory created by this invocation."""
+    if not path.exists():
+        return
+    if path.is_symlink() or path.parent != parent or not path.name.startswith(prefix):
+        raise ValueError(f"Refusing unsafe cleanup of staging path: {path}")
+    shutil.rmtree(path)
+
+
+def _publish_staged_outputs(stage: Path, output: Path) -> None:
+    """Publish generated artifacts transactionally enough to restore prior valid outputs."""
+    _validate_existing_outputs_are_owned(output)
+    names = [*OUTPUT_NAMES.values(), "extracted_text", OWNERSHIP_MARKER]
+    backup = Path(tempfile.mkdtemp(prefix=".document-validation-backup-", dir=output))
+    moved_old: list[str] = []
+    published_new: list[str] = []
+    try:
+        for name in names:
+            current = output / name
+            if current.exists() or current.is_symlink():
+                current.replace(backup / name)
+                moved_old.append(name)
+        for name in names:
+            staged = stage / name
+            if not staged.exists() or staged.is_symlink():
+                raise ValueError(f"Staged artifact is missing or unsafe: {staged}")
+            staged.replace(output / name)
+            published_new.append(name)
+    except Exception:
+        for name in reversed(published_new):
+            current = output / name
+            if current.is_dir() and not current.is_symlink():
+                _remove_created_directory(current, output, "extracted_text")
+            elif current.exists() or current.is_symlink():
+                current.unlink()
+        try:
+            for name in moved_old:
+                (backup / name).replace(output / name)
+        except Exception as restore_error:
+            raise RuntimeError(
+                f"Output publication failed and rollback is incomplete; preserved backup: {backup}"
+            ) from restore_error
+        _remove_created_directory(backup, output, ".document-validation-backup-")
+        raise
+    _remove_created_directory(backup, output, ".document-validation-backup-")
+
+
+def _run_validation_impl(
     source_dir: Path = DEFAULT_SOURCE_DIR,
     inventory_path: Path = DEFAULT_INVENTORY,
     catalog_path: Path = DEFAULT_CATALOG,
@@ -843,6 +1248,7 @@ def run_validation(
     progress_every: int = 10,
     verify_hashes: bool = False,
     progress: Callable[[str], None] | None = None,
+    stage: Path,
 ) -> dict[str, Any]:
     """Validate the inventory, extract distinct content once, and write all artifacts."""
     thresholds = thresholds or ValidationThresholds()
@@ -857,6 +1263,8 @@ def run_validation(
     inventory = sorted(
         _load_jsonl(inventory_path, "document inventory"), key=lambda row: row["relative_path"]
     )
+    for record in inventory:
+        _safe_inventory_path(source, record.get("relative_path"))
     catalog = _load_jsonl(catalog_path, "normalized catalog")
     mappings = _load_jsonl(mapping_path, "catalog mapping")
     catalog_by_reference = {str(row["record_reference"]): row for row in catalog}
@@ -874,12 +1282,7 @@ def run_validation(
         else:
             no_hash.append(record)
 
-    output.mkdir(parents=True, exist_ok=True)
-    staging_text = output / ".extracted_text.tmp"
-    if staging_text.exists():
-        if staging_text.is_symlink() or not staging_text.is_dir():
-            raise ValueError(f"Unsafe extracted-text temporary output: {staging_text}")
-        shutil.rmtree(staging_text)
+    staging_text = stage / "extracted_text"
     staging_text.mkdir(mode=0o700)
     all_pages: list[dict[str, Any]] = []
     document_records: list[dict[str, Any]] = []
@@ -904,7 +1307,7 @@ def run_validation(
         )
         available = extraction_source_path is not None
         page_records: list[dict[str, Any]] = []
-        initial_texts: list[str] = []
+        initial_contexts: list[dict[str, Any]] = []
         text_location = f"extracted_text/{document_id}.jsonl"
         empty_statistics = {
             "total_pages": 0,
@@ -926,11 +1329,13 @@ def run_validation(
         }
         text_statistics = empty_statistics
         if available:
-            page_records, text_statistics, initial_texts = extract_pdf(
-                source / extraction_source_path,
+            extraction_path = _safe_inventory_path(source, extraction_source_path)
+            page_records, text_statistics, initial_contexts = extract_pdf(
+                extraction_path,
                 document_id,
                 staging_text / f"{document_id}.jsonl",
                 thresholds,
+                initial_pages,
             )
         all_pages.extend(page_records)
         associations = sorted(
@@ -950,17 +1355,17 @@ def run_validation(
             catalog_by_reference,
             canonical_path,
             metadata,
-            initial_texts,
-            initial_pages,
+            initial_contexts,
         )
         bibliography = enrich_metadata(
-            identity, associations, catalog_by_reference, metadata, initial_texts
+            identity, associations, catalog_by_reference, metadata, initial_contexts
         )
         warnings = sorted(
             set(
                 [error for state in states.values() for error in state["errors"]]
                 + text_statistics["potential_text_quality_problems"]
                 + identity["conflicts"]
+                + bibliography["warnings"]
                 + (
                     ["identity_supported_not_fully_verified"]
                     if identity["status"] == "supported_but_not_fully_verified"
@@ -1104,18 +1509,51 @@ def run_validation(
     summary = build_summary(
         document_records, manifests, all_pages, issues, thresholds, verify_hashes
     )
-    _write_jsonl(output / OUTPUT_NAMES["pages"], all_pages)
-    _write_jsonl(output / OUTPUT_NAMES["documents"], document_records)
-    _write_jsonl(output / OUTPUT_NAMES["manifest"], manifests)
-    _write_jsonl(output / OUTPUT_NAMES["issues"], issues)
-    _write_json(output / OUTPUT_NAMES["summary"], summary)
-    final_text = output / "extracted_text"
-    if final_text.exists():
-        if final_text.is_symlink() or not final_text.is_dir():
-            raise ValueError(f"Unsafe existing extracted-text output: {final_text}")
-        shutil.rmtree(final_text)
-    staging_text.replace(final_text)
+    _write_jsonl(stage / OUTPUT_NAMES["pages"], all_pages)
+    _write_jsonl(stage / OUTPUT_NAMES["documents"], document_records)
+    _write_jsonl(stage / OUTPUT_NAMES["manifest"], manifests)
+    _write_jsonl(stage / OUTPUT_NAMES["issues"], issues)
+    _write_json(stage / OUTPUT_NAMES["summary"], summary)
+    _write_json(stage / OWNERSHIP_MARKER, OWNERSHIP_VALUE)
+    _publish_staged_outputs(stage, output)
     return summary
+
+
+def run_validation(
+    source_dir: Path = DEFAULT_SOURCE_DIR,
+    inventory_path: Path = DEFAULT_INVENTORY,
+    catalog_path: Path = DEFAULT_CATALOG,
+    mapping_path: Path = DEFAULT_MAPPING,
+    output_dir: Path = DEFAULT_OUTPUT_DIR,
+    *,
+    thresholds: ValidationThresholds | None = None,
+    initial_pages: int = 3,
+    progress_every: int = 10,
+    verify_hashes: bool = False,
+    progress: Callable[[str], None] | None = None,
+) -> dict[str, Any]:
+    """Validate using a unique owned stage and preserve prior outputs on failure."""
+    _, _, _, _, output = validate_paths(
+        source_dir, inventory_path, catalog_path, mapping_path, output_dir
+    )
+    output.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=".document-validation-stage-", dir=output))
+    try:
+        return _run_validation_impl(
+            source_dir,
+            inventory_path,
+            catalog_path,
+            mapping_path,
+            output_dir,
+            thresholds=thresholds,
+            initial_pages=initial_pages,
+            progress_every=progress_every,
+            verify_hashes=verify_hashes,
+            progress=progress,
+            stage=stage,
+        )
+    finally:
+        _remove_created_directory(stage, output, ".document-validation-stage-")
 
 
 def _positive_int(value: str) -> int:

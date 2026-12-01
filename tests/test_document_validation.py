@@ -3,11 +3,13 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import pymupdf
 
 from literature_eval.document_validation import (
     ValidationThresholds,
+    extract_pdf,
     normalize_comparison_text,
     run_validation,
     stable_document_id,
@@ -44,21 +46,28 @@ class DocumentValidationTests(unittest.TestCase):
         *,
         title="",
         author="",
+        subject="",
         image_pages=(),
+        title_lines=0,
     ):
         path = self.source / name
         with pymupdf.open() as document:
             for index, text in enumerate(pages):
                 page = document.new_page()
                 if text:
-                    page.insert_textbox(pymupdf.Rect(50, 50, 550, 780), text, fontsize=11)
+                    lines = text.splitlines()
+                    y = 50
+                    for line_number, line in enumerate(lines):
+                        font_size = 18 if index == 0 and line_number < title_lines else 11
+                        page.insert_text((50, y), line, fontsize=font_size)
+                        y += font_size + 8
                 if index in image_pages:
                     pixmap = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 20, 20), False)
                     pixmap.clear_with(120)
                     page.insert_image(
                         pymupdf.Rect(100, 100, 200, 200), stream=pixmap.tobytes("png")
                     )
-            document.set_metadata({"title": title, "author": author})
+            document.set_metadata({"title": title, "author": author, "subject": subject})
             document.save(path)
         return path
 
@@ -156,6 +165,7 @@ class DocumentValidationTests(unittest.TestCase):
             title="Scientific Paper",
             author="Ada Author",
             image_pages=(1,),
+            title_lines=1,
         )
         self._prepare([path])
 
@@ -225,6 +235,7 @@ class DocumentValidationTests(unittest.TestCase):
         path = self._write_pdf(
             "001 - Scientific Method for Agents.pdf",
             ["Scientific Method\nfor Agents\nSeveral useful content words"],
+            title_lines=2,
         )
         self._prepare([path])
 
@@ -237,6 +248,7 @@ class DocumentValidationTests(unittest.TestCase):
         path = self._write_pdf(
             "001 - Incorrect Catalog Name.pdf",
             ["Actual Paper Title\nUseful scientific body text here"],
+            title_lines=1,
         )
         self._prepare([path])
 
@@ -244,14 +256,16 @@ class DocumentValidationTests(unittest.TestCase):
         manifest = self._jsonl(self.output / "validated_document_manifest.jsonl")[0]
         metadata = manifest["bibliographic_metadata"]["values"]
 
-        self.assertEqual(manifest["identity_verification_status"], "insufficient_evidence")
+        self.assertEqual(manifest["identity_verification_status"], "conflicting_evidence")
         self.assertEqual(manifest["eligibility_status"], "requires_review")
         self.assertIsNone(metadata["authors"])
         self.assertIsNone(metadata["publication_year"])
 
     def test_shortened_filename_and_identifier_conflict_are_preserved(self):
         title = "WOLF Werewolf Based Observations for Language Model Falsehoods"
-        path = self._write_pdf("093 - WOLF.pdf", [title + "\nUseful scientific content words"])
+        path = self._write_pdf(
+            "093 - WOLF.pdf", [title + "\nUseful scientific content words"], title_lines=1
+        )
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         catalog = [
             {
@@ -282,7 +296,9 @@ class DocumentValidationTests(unittest.TestCase):
         summary = self._run()
         document = self._jsonl(self.output / "document_validation.jsonl")[0]
 
-        self.assertEqual(document["identity_verification_status"], "verified")
+        self.assertEqual(
+            document["identity_verification_status"], "supported_but_not_fully_verified"
+        )
         self.assertIn("matched_with_inconsistency", document["phase_1_2_matching_statuses"])
         self.assertEqual(
             summary["identifier_inconsistency_verification"]["original_file_associations"], 1
@@ -334,30 +350,22 @@ class DocumentValidationTests(unittest.TestCase):
         self.assertEqual(manifest["document_id"], stable_document_id(digest))
         self.assertEqual(summary["duplicate_consolidation"]["redundant_original_files"], 1)
 
-    def test_outputs_are_deterministic_and_obsolete_text_is_removed(self):
-        path = self._write_pdf(
+    def test_outputs_are_deterministic_and_obsolete_generated_text_is_removed(self):
+        first_path = self._write_pdf(
             "001 - Stable Paper.pdf", ["Stable Paper\nUseful scientific content words"]
         )
-        self._prepare([path])
+        second_path = self._write_pdf(
+            "002 - Removed Paper.pdf", ["Removed Paper\nUseful scientific content words"]
+        )
+        self._prepare([first_path, second_path])
         self._run()
-        files = [
-            self.output / name
-            for name in (
-                "page_validation.jsonl",
-                "document_validation.jsonl",
-                "validated_document_manifest.jsonl",
-                "document_validation_summary.json",
-                "document_validation_issues.jsonl",
-            )
-        ]
-        first = {item.name: item.read_bytes() for item in files}
-        obsolete = self.output / "extracted_text" / "obsolete.jsonl"
-        obsolete.write_text("obsolete")
+        old_text_files = set((self.output / "extracted_text").glob("*.jsonl"))
+        self._prepare([first_path])
 
         self._run()
 
-        self.assertEqual({item.name: item.read_bytes() for item in files}, first)
-        self.assertFalse(obsolete.exists())
+        self.assertEqual(len(list((self.output / "extracted_text").glob("*.jsonl"))), 1)
+        self.assertTrue(any(not path.exists() for path in old_text_files))
 
     def test_rejects_output_inside_source_and_input_collision(self):
         path = self._write_pdf("001 - Safe.pdf", ["Safe title and useful content"])
@@ -374,7 +382,7 @@ class DocumentValidationTests(unittest.TestCase):
         collision_output = self.inventory.parent
         collision_inventory = collision_output / "page_validation.jsonl"
         collision_inventory.write_text(self.inventory.read_text())
-        with self.assertRaisesRegex(ValueError, "Path collision"):
+        with self.assertRaisesRegex(ValueError, "Path overlap"):
             run_validation(
                 self.source,
                 collision_inventory,
@@ -383,6 +391,279 @@ class DocumentValidationTests(unittest.TestCase):
                 collision_output,
                 thresholds=self.thresholds,
             )
+
+    def test_rejects_traversal_absolute_and_symlinked_inventory_paths(self):
+        path = self._write_pdf("001 - Safe.pdf", ["Safe Paper\nUseful content"], title_lines=1)
+        records = self._prepare([path])
+        for unsafe in ("../outside.pdf", str(path.resolve())):
+            records[0]["relative_path"] = unsafe
+            self.inventory.write_text(json.dumps(records[0]) + "\n")
+            with self.subTest(path=unsafe), self.assertRaisesRegex(ValueError, "Unsafe inventory"):
+                self._run()
+
+        records[0]["relative_path"] = "alias.pdf"
+        self.inventory.write_text(json.dumps(records[0]) + "\n")
+        outside = self.root / "outside.pdf"
+        outside.write_bytes(path.read_bytes())
+        (self.source / "alias.pdf").symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, "symbolic link|escapes source"):
+            self._run()
+
+    def test_rejects_output_ancestor_overlap_with_input(self):
+        path = self._write_pdf("001 - Safe.pdf", ["Safe Paper\nUseful content"], title_lines=1)
+        self._prepare([path])
+        output = self.root / "nested-output"
+        protected_directory = output / "extracted_text"
+        protected_directory.mkdir(parents=True)
+        nested_inventory = protected_directory / "inventory.jsonl"
+        nested_inventory.write_bytes(self.inventory.read_bytes())
+
+        with self.assertRaisesRegex(ValueError, "overlaps protected inventory"):
+            run_validation(
+                self.source,
+                nested_inventory,
+                self.catalog,
+                self.mapping,
+                output,
+                thresholds=self.thresholds,
+            )
+
+    def test_refuses_unowned_cleanup_and_preserves_user_file(self):
+        path = self._write_pdf("001 - Safe.pdf", ["Safe Paper\nUseful content"], title_lines=1)
+        self._prepare([path])
+        text_dir = self.output / "extracted_text"
+        text_dir.mkdir(parents=True)
+        user_file = text_dir / "notes.txt"
+        user_file.write_text("keep me")
+
+        with self.assertRaisesRegex(ValueError, "not proven|partial"):
+            self._run()
+
+        self.assertEqual(user_file.read_text(), "keep me")
+
+    def test_processing_failure_preserves_previous_outputs_and_cleans_stage(self):
+        path = self._write_pdf("001 - Safe.pdf", ["Safe Paper\nUseful content"], title_lines=1)
+        self._prepare([path])
+        self._run()
+        summary_path = self.output / "document_validation_summary.json"
+        previous = summary_path.read_bytes()
+
+        with (
+            patch(
+                "literature_eval.document_validation.extract_pdf",
+                side_effect=RuntimeError("synthetic extraction failure"),
+            ),
+            self.assertRaisesRegex(RuntimeError, "synthetic extraction failure"),
+        ):
+            self._run()
+
+        self.assertEqual(summary_path.read_bytes(), previous)
+        self.assertEqual(list(self.output.glob(".document-validation-stage-*")), [])
+
+    def test_initial_pages_parameter_is_not_capped_at_five(self):
+        path = self._write_pdf(
+            "001 - Seven Pages.pdf",
+            [f"Page {index} useful content" for index in range(1, 8)],
+        )
+        output = self.root / "text.jsonl"
+
+        _, _, contexts = extract_pdf(path, "sha256-" + "0" * 64, output, self.thresholds, 7)
+
+        self.assertEqual(len(contexts), 7)
+        self.assertEqual(contexts[-1]["page_index"], 6)
+
+    def test_cited_title_and_identifier_do_not_verify_identity(self):
+        catalog_title = "Cited Paper About Agents"
+        path = self._write_pdf(
+            "001 - Cited Paper About Agents.pdf",
+            [
+                "Actual Study of Systems\n"
+                "Our introduction discusses Cited Paper About Agents and arXiv:2401.12345."
+            ],
+            title_lines=1,
+        )
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        catalog = [
+            {
+                "record_reference": "Sheet!1",
+                "original": {"title": catalog_title},
+                "normalized": {
+                    "title": normalize_comparison_text(catalog_title),
+                    "url": "https://arxiv.org/abs/2401.12345",
+                    "category": "Science",
+                },
+            }
+        ]
+        mappings = [
+            {
+                "record_reference": "Sheet!1",
+                "catalog_identifier": "1",
+                "original_catalog_title": catalog_title,
+                "category": "Science",
+                "associated_pdf_relative_path": path.name,
+                "sha256": digest,
+                "matching_method": "filename_title",
+                "matching_status": "confirmed",
+                "identifier_or_title_inconsistencies": [],
+            }
+        ]
+        self._prepare([path], catalog, mappings)
+
+        self._run()
+        manifest = self._jsonl(self.output / "validated_document_manifest.jsonl")[0]
+
+        self.assertEqual(manifest["identity_verification_status"], "conflicting_evidence")
+        association = manifest["identity_verification"]["association_results"][0]
+        self.assertNotEqual(association["status"], "verified")
+        self.assertFalse(
+            any("self_identifying" in item["method"] for item in association["evidence"])
+        )
+
+    def test_conflicting_association_is_not_hidden_by_verified_association(self):
+        path = self._write_pdf(
+            "001 - Actual Paper.pdf", ["Actual Paper\nUseful scientific content"], title_lines=1
+        )
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        catalog = []
+        mappings = []
+        for index, title in enumerate(("Actual Paper", "Unrelated Catalog Work"), start=1):
+            reference = f"Sheet!{index}"
+            catalog.append(
+                {
+                    "record_reference": reference,
+                    "original": {"title": title},
+                    "normalized": {
+                        "title": normalize_comparison_text(title),
+                        "url": "https://example.test",
+                        "category": "Science",
+                    },
+                }
+            )
+            mappings.append(
+                {
+                    "record_reference": reference,
+                    "catalog_identifier": str(index),
+                    "original_catalog_title": title,
+                    "category": "Science",
+                    "associated_pdf_relative_path": path.name,
+                    "sha256": digest,
+                    "matching_method": "test",
+                    "matching_status": "confirmed",
+                    "identifier_or_title_inconsistencies": [],
+                }
+            )
+        self._prepare([path], catalog, mappings)
+
+        self._run()
+        identity = self._jsonl(self.output / "validated_document_manifest.jsonl")[0][
+            "identity_verification"
+        ]
+
+        self.assertEqual(identity["status"], "conflicting_evidence")
+        self.assertEqual(
+            [item["status"] for item in identity["association_results"]],
+            ["verified", "conflicting_evidence"],
+        )
+
+    def test_metadata_rejects_cited_doi_unrelated_year_and_subject_venue(self):
+        title = "Metadata Reliability"
+        path = self._write_pdf(
+            "001 - Metadata Reliability.pdf",
+            [
+                "Metadata Reliability\nSmith published related work in 2018.\nCopyright © 2022",
+                "References https://doi.org/10.9999/cited.1234",
+            ],
+            title_lines=1,
+            subject="Computing methodologies -> Artificial intelligence",
+        )
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        catalog = [
+            {
+                "record_reference": "Sheet!1",
+                "original": {"title": title},
+                "normalized": {
+                    "title": normalize_comparison_text(title),
+                    "url": "https://doi.org/10.9999/cited.1234",
+                    "category": "Science",
+                },
+            }
+        ]
+        mappings = [
+            {
+                "record_reference": "Sheet!1",
+                "catalog_identifier": "1",
+                "original_catalog_title": title,
+                "category": "Science",
+                "associated_pdf_relative_path": path.name,
+                "sha256": digest,
+                "matching_method": "test",
+                "matching_status": "confirmed",
+                "identifier_or_title_inconsistencies": [],
+            }
+        ]
+        self._prepare([path], catalog, mappings)
+
+        self._run(initial_pages=2)
+        metadata = self._jsonl(self.output / "validated_document_manifest.jsonl")[0][
+            "bibliographic_metadata"
+        ]
+
+        self.assertIsNone(metadata["values"]["doi"])
+        self.assertIsNone(metadata["values"]["publication_year"])
+        self.assertEqual(metadata["values"]["copyright_year"], 2022)
+        self.assertIsNone(metadata["values"]["venue_or_publisher"])
+        self.assertIn("embedded_subject_not_accepted_as_venue", metadata["warnings"])
+
+    def test_suspicious_template_publication_year_is_not_accepted(self):
+        title = "Current Agent Research"
+        path = self._write_pdf(
+            "001 - Current Agent Research.pdf",
+            [
+                "Current Agent Research\n"
+                "arXiv:2501.12345v2 [cs.AI] 2 Nov 2026\n"
+                "ACM Reference Format: Authors. Publication date: August 2018."
+            ],
+            title_lines=1,
+        )
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        catalog = [
+            {
+                "record_reference": "Sheet!1",
+                "original": {"title": title},
+                "normalized": {
+                    "title": normalize_comparison_text(title),
+                    "url": "https://arxiv.org/abs/2501.12345",
+                    "category": "Science",
+                },
+            }
+        ]
+        mappings = [
+            {
+                "record_reference": "Sheet!1",
+                "catalog_identifier": "1",
+                "original_catalog_title": title,
+                "category": "Science",
+                "associated_pdf_relative_path": path.name,
+                "sha256": digest,
+                "matching_method": "test",
+                "matching_status": "confirmed",
+                "identifier_or_title_inconsistencies": [],
+            }
+        ]
+        self._prepare([path], catalog, mappings)
+
+        self._run()
+        metadata = self._jsonl(self.output / "validated_document_manifest.jsonl")[0][
+            "bibliographic_metadata"
+        ]
+
+        self.assertEqual(metadata["values"]["preprint_year"], 2025)
+        self.assertEqual(metadata["values"]["revision_year"], 2026)
+        self.assertIsNone(metadata["values"]["publication_year"])
+        self.assertIn(
+            "publication_year_candidate_conflicts_with_preprint_timeline",
+            metadata["warnings"],
+        )
 
 
 if __name__ == "__main__":

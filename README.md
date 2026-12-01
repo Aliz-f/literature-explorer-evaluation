@@ -216,6 +216,11 @@ Quality controls include `--text-bearing-chars`, `--sparse-chars`,
 `--initial-pages` controls identity inspection, `--progress-every 0` disables intermediate progress,
 and `--verify-hashes` recalculates source hashes. By default every source file is checked for
 existence and inventory-size agreement without needlessly rehashing about 1.1 GB of data.
+For a complete integrity audit, run:
+
+```bash
+uv run python -m literature_eval.document_validation --verify-hashes
+```
 
 The ignored outputs are:
 
@@ -246,20 +251,26 @@ failures. None of these signals claims that reading order, columns, formulas, or
 ### Identity, metadata, deduplication, and eligibility
 
 Comparison normalizes Unicode compatibility characters and ligatures, punctuation, whitespace, and
-case. `verified` requires the catalog title in the first-page title area or an explicit matching
-arXiv identifier on the inspected initial pages. `supported_but_not_fully_verified` requires
-matching or strongly overlapping embedded-title evidence. A filename match alone is not new content
-corroboration. Materially contradictory embedded-title evidence without stronger content evidence
-is `conflicting_evidence`; otherwise absent corroboration is `insufficient_evidence`. Occurrence on
-later initial-page text is retained but is not title proof.
-The original Phase 1.2 status and all evidence remain separate, especially for the 91 numbering
-inconsistencies.
+case. Plausible titles are built from adjacent first-page text blocks of at least 13.5-point font,
+retaining bounding boxes, page labels, font sizes, matching methods, and short snippets. This
+supports multiline titles without treating abstract, introduction, or reference occurrences as the
+paper title. `verified` requires an exact layout-title match or a catalog DOI/arXiv value matching an
+explicitly self-identifying PDF header. Strong layout or embedded-title similarity is only
+`supported_but_not_fully_verified`; filename evidence and raw identifier substrings cannot verify a
+document. Every catalog association is evaluated separately, and the content-group status retains
+the least certain association so one match cannot hide a conflict. `--initial-pages` is honored
+without an internal five-page cap. The original Phase 1.2 status and all evidence remain separate,
+especially for the 91 numbering inconsistencies.
 
-Enriched values use only the original catalog, embedded metadata, and local initial-page text. Every
-value includes provenance and original source values. An explicit publication/copyright statement
-on page one may provide `publication_year`; a year encoded in an arXiv identifier is recorded only
-as `preprint_year`. PDF creation timestamps and unrelated reference years are never publication-year
-evidence. Missing values remain null.
+Enriched values use only the original catalog, embedded metadata, and local initial-page layout.
+Candidates are retained separately from accepted values. DOI and arXiv values require a
+self-identifying PDF header corroborated by the catalog URL; citations do not qualify. Explicit
+first-page publication, copyright, and revision statements populate separate fields, while a
+corroborated arXiv identifier supplies only `preprint_year`. Conflicts such as a template publication
+year preceding the paper's preprint year are flagged and left null. Embedded PDF subjects are
+preserved as candidates but are not accepted as venues because they often contain classifications,
+topics, or full citations. Provenance includes page numbers and short snippets. PDF creation
+timestamps and unrelated reference years are never publication-year evidence.
 
 Exact byte duplicates are grouped by inventory SHA-256. Their stable ID is `sha256-` plus the full
 digest, the lexicographically first relative path is canonical, all original paths/catalog rows/
@@ -274,11 +285,14 @@ metadata alone does not exclude or warn a usable document. Manual review remains
 documents stay in the manifest.
 
 Known limitations: PyMuPDF text success does not establish correct multi-column order, formula or
-table fidelity. Embedded metadata may be stale, title-area detection is deliberately simple, DOI and
-arXiv extraction is pattern-based, and no OCR, table reconstruction, near-duplicate merging, or
-external bibliographic lookup is performed. Repeated runs replace the generated extracted-text
-directory so obsolete pages cannot be mistaken for current output. Inputs, outputs, temporary paths,
-source-tree aliases, and unsafe symlinks are validated before processing.
+table fidelity. Embedded metadata may be stale, large-font title detection remains heuristic, DOI
+and arXiv extraction is pattern-based, and no OCR, table reconstruction, near-duplicate merging, or
+external bibliographic lookup is performed. Inventory paths must be relative, traversal-free, and
+free of source-tree symbolic-link aliases. Output artifacts are checked for ancestor/descendant
+overlap with the source and inputs. Each run uses a unique staging directory, publishes only after
+successful processing, validates an ownership marker (or the complete legacy artifact set), refuses
+unknown files in `extracted_text/`, and removes only owned generated artifacts. Prior valid outputs
+are restored if publication fails where practical.
 
 Ruff is installed in the development dependency group. The configuration loader reads process environment variables; a future entry point will load `.env` using python-dotenv. No live evaluation command exists yet.
 
