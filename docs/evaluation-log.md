@@ -14,8 +14,8 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 1.1 — Document inventory | Approved for normal use; local test/lint execution not independently verified |
 | 1.2 — Catalog analysis | Approved for workflow; local rerun/test evidence pending |
 | 1.3 — Document validation | Approved for sampling; local test/lint evidence pending |
-| 1.4 — Document sampling | Ready; not started |
-| 1.5 — Question design | Not started |
+| 1.4 — Document sampling | Approved; selection independently reproduced |
+| 1.5 — Question design | Ready; not started |
 | 1.6 — Question generation | Not started |
 | 1.7 — Dataset validation | Not started |
 | 1.8 — Dataset finalization | Not started |
@@ -233,3 +233,36 @@ Metadata populated after revision: title 179, authors 125, arXiv identifier/prep
 **Decision:** approve Phase 1.3 for sampling, conditional on successful local development checks. Use the refreshed manifest, exclude the one unresolved identity from automatic selection, retain all 180 records and exclusion provenance. The 179 eligible documents include 164 rule-verified and 15 supported identities; all 28 categories remain represented even within the rule-verified subset. Do not silently exclude eligible warning-bearing documents. Preserve multi-category associations and verify the actual evidence for any sampled supported-only document before final question/reference acceptance. No year-based quotas due to limited reliable publication-year coverage. No endpoint calls are reported.
 
 **Next:** Phase 1.4 document sampling. Proposed design is a reproducible 40-content-document sample with at least one per category where feasible and extra allocation toward larger categories, based on the 179 eligible content groups rather than catalog row counts. This is a methodological choice, not a required sample size; category-balanced coverage is intentional, not a probability-representative estimate. Preserve separate coverage and sampling denominators, seed and input fingerprint, and avoid using any target endpoint response to select documents.
+
+
+## Phase 1.4 — Document sampling (approved)
+
+Recorded 2026-12-02. Reviewed implementation commit `55a18623d9e58b4790170f6dcd3067d577a948d7` on `phase1`.
+
+**Purpose:** select a diverse, reproducible document sample independently of LiteratureExplorer's behavior. **Implementation:** `src/literature_eval/document_sampling.py` validates manifest/provenance, excludes review-required and ineligible records, selects minimum category coverage first using inverse-category-population rarity, seeded random ranks for ties, then distributes additional slots in proportion to eligible category-assignment counts via largest remainders, seeded random candidate selection and redistribution if needed. Multi-category documents contribute to all their categories but count once in sample size. No new dependencies.
+
+**Reproduction:** `uv run python -m literature_eval.document_sampling --sample-size 40 --seed 42`. Minimum coverage 1; algorithm category-stratified-v1. Exact input manifest SHA-256: `ba680ad0145fae022f7caf530e482ed601257f1cc7e5286d891e07aa3256164c`.
+
+**Artifacts:** selected_documents.jsonl, document_sampling_summary.json, sampling_category_distribution.csv/.png, document_sampling_config.json under ignored data/private/. Reviewer received all except PNG. All results below refer to these supplied artifacts.
+
+| Measure | Result |
+| --- | ---: |
+| Eligible population / excluded | 179 / 1 |
+| Selected distinct documents | 40 (22.35% of eligible population) |
+| Eligible categories covered | 28/28 |
+| Coverage-stage / additional-stage selections | 27 / 13 |
+| Additional allocation redistributions | 0 |
+| Category assignments in population / sample | 181 / 41 |
+| Verified / supported-only identities in sample | 37 / 3 |
+| Eligible / eligible with warnings in sample | 12 / 28 |
+| Selected pages / extracted words | 1,314 / 652,698 |
+| Sample median pages / words | 27 / 14,818.5 |
+| Population median pages / words | 25 / 14,414 |
+
+One selected multi-category content group is ReAct (PDFs 017/037, Building Agents and Prompt Engineering/Context Engineering). The three supported-only selections are PDF 179 (Emergent Abilities / In-Context Learning), 029 (Sufficient Context), 172 (Ethical Coordination of LLM Multi-Agent Systems). Retain source corroboration requirements before accepting any associated question/reference. No source was removed because it had ordinary warnings. The largest categories Building Agents, Applications: Science and Evaluating Agents each have three selected documents; small categories are deliberately overrepresented. The 28 category proportions use unique document denominators (179 and 40) and overlap, so they need not sum to one.
+
+**Independent verification:** reviewer parsed all four artifacts and previous refreshed manifest in Python, recalculated the exact manifest SHA-256, checked 40 unique IDs/hashes and sequential order against both config and summary, compared every selected record's retained provenance, metadata, eligibility, warnings and text statistics against its manifest entry, recomputed category frequencies and proportions, and compared CSV rows against JSON. Independently reimplemented the selection procedure from reviewed code on the exact manifest: seed 42 produced the identical ordered 40 IDs and additional quotas. No discrepancies found. This is an independent replay of selection logic, not execution of the full locked CLI against local PDFs or extracted text.
+
+**Limitations:** no probability-representative claim; coverage selection is greedy, so for tighter configurations a failure to find coverage is not a proof of mathematical infeasibility. Input validation currently expects original and extracted-text files even for excluded records; this is not a blocker for the supplied intact corpus but limits use with missing/unreadable ineligible records. Filesystem ownership and staging reviewed for intended normal local use. Thirteen new test definitions reviewed, bringing total to 62; full local test/Ruff logs not supplied. No independent locked test run or extracted-text file existence checks performed by reviewer. No evaluation endpoint requests reported.
+
+**Decision:** approve Phase 1.4 for progression, conditional on local checks passing. Freeze this sample/configuration; do not tune seed or replace sources based on target behavior. Use the sample for question/reference construction and preserve independent wider-corpus coverage checks for later system testing. Next Phase 1.5: define question types, quotas, difficulty and evidence requirements before generation; no endpoint queries.
