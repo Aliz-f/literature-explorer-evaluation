@@ -12,8 +12,8 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | --- | --- |
 | 0 — Project initialization | Foundation approved; locked environment verification local |
 | 1.1 — Document inventory | Approved for normal use; local test/lint execution not independently verified |
-| 1.2 — Catalog analysis | Reviewed; minor safety/documentation fixes pending |
-| 1.3 — Document validation | Not started |
+| 1.2 — Catalog analysis | Approved for workflow; local rerun/test evidence pending |
+| 1.3 — Document validation | Ready; not started |
 | 1.4 — Document sampling | Not started |
 | 1.5 — Question design | Not started |
 | 1.6 — Question generation | Not started |
@@ -127,3 +127,15 @@ Top six categories: Building Agents 28; Applications: Science 27; Evaluating Age
 **Review findings / remaining fixes:** (1) README Phase 1.1 still states 182 populated entries; correct to 183 rows / 182 unique IDs. (2) `validate_analysis_paths` protects the two input files, output collisions and temporary symlinks, but does not prohibit output or temporary paths inside the source PDF tree, including aliases. Default destinations are safe, but arbitrary CLI paths could overwrite a source PDF; add configurable source-root protection with tests before final approval. (3) Prefix-only matching is a heuristic and must be corroborated during Phase 1.3; do not treat all selected associations as independently proven. The 11 new catalog tests were reviewed (27 tests total with prior phases); full test execution and Ruff results were not supplied or independently reproduced. Review did not execute either endpoint.
 
 **Status:** analysis outputs accepted as internally consistent; final Phase 1.2 approval pending small safety/documentation fix and local checks. No new endpoint requests reported. ChatGPT reviewed code and supplied outputs; Codex implemented the phase.
+
+
+### Phase 1.2 — Follow-up verification and approval
+
+Recorded 2026-12-01. Reviewed fix commit `e4fdc01b11b22d8bfc3d8a859d58286b030133ae` on `phase1`.
+
+- Both requested fixes are implemented. The catalog CLI now accepts `--source-dir` (default `data/source_papers/`); it resolves the protected root, all output paths and temporary paths and rejects destinations inside the source root, ordinary symlink aliases, temporary symlinks and existing input/output collisions before reading the workbook.
+- README now correctly reports 183 populated rows, 182 unique identifiers, duplicate ID 92, 91 offset matches and 180 distinct PDF contents; it documents the source-directory option and cautions against identifier-only matching.
+- Three additional regression tests cover direct output into the source directory, a symlinked source directory alias and a temporary symlink pointing at a source PDF. Total test definitions: 30 (4 configuration, 12 inventory, 14 catalog).
+- Reviewed diff contains no changes to the catalog normalization, matching, or reconciliation algorithms. Earlier supplied statistics remain the working evidence; no fresh post-fix output or local test/Ruff execution logs were supplied to the reviewer. No independent rerun is claimed.
+
+**Decision:** approve Phase 1.2 for progression to document validation, conditional on local checks passing. Phase 1.3 must corroborate selected matches with PDF content (including shortened titles and all 91 offset cases), assess text extractability and create a deduplicated, provenance-preserving candidate corpus for later sampling. Do not equate heuristic matching or text extractability with actual endpoint indexing or retrieval. No new RAG or judge requests are reported.
