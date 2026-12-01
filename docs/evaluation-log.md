@@ -12,7 +12,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | --- | --- |
 | 0 — Project initialization | Foundation approved; locked environment verification local |
 | 1.1 — Document inventory | Approved for normal use; local test/lint execution not independently verified |
-| 1.2 — Catalog analysis | Ready; not started |
+| 1.2 — Catalog analysis | Reviewed; minor safety/documentation fixes pending |
 | 1.3 — Document validation | Not started |
 | 1.4 — Document sampling | Not started |
 | 1.5 — Question design | Not started |
@@ -83,3 +83,47 @@ The README records 182 populated catalog entries, one worksheet and columns Num,
 **AI assistance:** ChatGPT helped design the workflow and review GitHub code and the supplied summary; Codex was used for local implementation. Record actual additional AI use as phases progress.
 
 **Next:** Phase 1.2 — Catalog analysis. No question generation, sampling or API testing yet.
+
+
+## Phase 1.2 — Catalog analysis (review)
+
+Recorded 2026-12-01. Reviewed branch `phase1`, implementation commit `e972f527cd877f3ff33ebe4f77d55f4a6b228a57`.
+
+**Purpose:** characterize the catalog and reconcile its rows with the local source corpus before document validation and sampling.
+
+**Implementation:** `src/literature_eval/catalog_analysis.py` loads Excel via openpyxl, preserves row references, original cell/formula values, cached values and hyperlinks, normalizes identifiers/titles/URLs/category labels, analyzes missing and duplicate values, and reconciles rows with inventory paths and SHA-256 hashes. The matching rules compare filename prefixes, normalized titles, shortened filename titles and embedded metadata; title matches conflicting with identifiers are explicitly marked. No fuzzy matching or network requests are used. openpyxl 3.1.5 is present in the lockfile.
+
+**Reproduction:** `uv run python -m literature_eval.catalog_analysis`. Generated ignored artifacts: catalog_normalized.jsonl, catalog_summary.json, category_distribution.csv, category_distribution.png, catalog_document_mapping.jsonl, catalog_reconciliation_summary.json.
+
+**Evidence reviewed:** student-supplied catalog_summary.json, catalog_reconciliation_summary.json and category_distribution.csv. Reviewer cross-checked all 28 CSV rows against the JSON distribution; counts and percentages match, counts sum to 183, percentages to 99.999995 due to rounding. Per-row mapping JSONL and original workbook/PDF contents not independently inspected.
+
+| Measure | Result |
+| --- | ---: |
+| Populated catalog rows | 183 |
+| Unique identifiers | 182 |
+| Worksheets / header row | 1 / 2 |
+| Extracted hyperlinks | 183 |
+| Missing identifiers, titles, URLs or categories | 0 each |
+| Invalid identifiers / syntactically invalid URLs | 0 / 0 |
+| Duplicate identifier groups | 1 |
+| Repeated normalized title groups | 3 |
+| Repeated normalized URL groups | 1 |
+| Completely duplicated normalized rows | 0 |
+| Category labels | 28 |
+| Largest category | Building Agents (28) |
+| Smallest category size | 1 (seven categories) |
+| Largest-to-smallest ratio | 28:1 |
+| Top 3 categories | 78/183 (42.6%) |
+| Top 6 categories | 121/183 (66.1%) |
+
+Top six categories: Building Agents 28; Applications: Science 27; Evaluating Agents 23; Fundamentals 15; Applications: Simulations 14; Challenges: Safety and Security 14. These counts describe catalog rows before hash deduplication. No publication-year column; URL validation is syntactic, not a reachability check.
+
+**Correction to Phase 1.1:** The earlier README statement of 182 populated catalog entries is incorrect according to Phase 1.2 output. There are 183 populated rows and 182 unique identifiers. ID 92 appears twice (Sheet1!94 and Sheet1!95). All 91 reported identifier conflicts have a +1 PDF-prefix offset, from catalog ID 92 / PDF prefix 93 through catalog ID 182 / PDF prefix 183. This explains the earlier apparent count mismatch and strongly suggests a numbering shift; no missing PDFs are indicated by the matching algorithm.
+
+**Reconciliation results:** 92 rows classified confirmed by the matching rules; 91 matched_with_inconsistency; zero potential-only, ambiguous or unmatched rows; zero PDFs without selected catalog matches and zero PDFs assigned to multiple rows. 97 rows have multiple initial candidates (91 conflicting-ID rows and six rows involving three duplicate-content groups). All 180 distinct hashes are represented by selected matches. The three exact duplicate groups match Phase 1.1. These are algorithmic associations, not independent full-text confirmations.
+
+**Decisions:** retain original catalog identifiers and source filenames; use unique row references, paths, content hashes and verified title evidence for document identity. Do not select solely by numeric ID. Validate conflicting and shortened-title associations against source text in Phase 1.3. Prefer stratified sampling with minimum category coverage after deduplication; retain multi-category provenance where duplicate content spans categories. No final sampling quotas established.
+
+**Review findings / remaining fixes:** (1) README Phase 1.1 still states 182 populated entries; correct to 183 rows / 182 unique IDs. (2) `validate_analysis_paths` protects the two input files, output collisions and temporary symlinks, but does not prohibit output or temporary paths inside the source PDF tree, including aliases. Default destinations are safe, but arbitrary CLI paths could overwrite a source PDF; add configurable source-root protection with tests before final approval. (3) Prefix-only matching is a heuristic and must be corroborated during Phase 1.3; do not treat all selected associations as independently proven. The 11 new catalog tests were reviewed (27 tests total with prior phases); full test execution and Ruff results were not supplied or independently reproduced. Review did not execute either endpoint.
+
+**Status:** analysis outputs accepted as internally consistent; final Phase 1.2 approval pending small safety/documentation fix and local checks. No new endpoint requests reported. ChatGPT reviewed code and supplied outputs; Codex implemented the phase.
