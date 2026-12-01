@@ -8,15 +8,15 @@ Assess retrieval quality, generated answers, and observable API behaviour, then 
 
 ## Status
 
-Phase 1.1 inventory, Phase 1.2 catalog analysis, Phase 1.3 document validation, and Phase 1.4
-document sampling tooling are implemented. No test-question generation has started, and no
-endpoint or judge requests have been made.
+Phase 1.1 inventory, Phase 1.2 catalog analysis, Phase 1.3 document validation, Phase 1.4 document
+sampling, and Phase 1.5 question-design tooling are implemented. Phase 1.5 contains specifications
+only: no evaluation-question wording, reference answers, endpoint calls, or judge requests exist.
 
 ## Evaluation roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
-| 1. Create a test dataset | Source-traceable questions and reference answers | Phases 1.1–1.4 |
+| 1. Create a test dataset | Source-traceable questions and reference answers | Phases 1.1–1.5 |
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Not started |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Not started |
 | 4. Test the overall system | Black-box test results | Not started |
@@ -357,6 +357,65 @@ and overlap create unequal, coupled inclusion chances; minimum coverage intentio
 small categories; and sampling does not establish that LiteratureExplorer indexed or can retrieve a
 selected paper. Phase 1.4 does not inspect endpoint behavior, generate questions, or validate the
 semantic correctness of extracted text.
+
+## Phase 1.5: question design
+
+Phase 1.5 creates a reproducible blueprint for later question generation without creating question
+wording or reference answers. It consumes the frozen Phase 1.4 artifacts, validated manifest and
+catalog, and selected documents' page-level extracted text. It never calls LiteratureExplorer, an
+external AI service, an embedding model, or Ragas.
+
+Run from the repository root:
+
+```bash
+uv run python -m literature_eval.question_design
+```
+
+Use `--help` for configurable input and output paths. Inputs and protected source trees are resolved
+before output; aliases, symbolic links, collisions, and destinations within original PDFs or
+extracted text are rejected. The generated artifacts are:
+
+- `docs/question-design.md`: methodology, acceptance rules, bias controls, and limitations.
+- `schemas/evaluation_question.schema.json`: finalized-dataset schema with claims and evidence.
+- `schemas/question_specification.schema.json`: planning schema requiring question and reference
+  fields to remain null.
+- `data/private/question_design_config.json`: quotas, targets, versions, allocation settings, and
+  exact input fingerprints.
+- `data/private/document_question_suitability.jsonl`: one preliminary deterministic analysis per
+  selected paper.
+- `data/private/question_specifications.jsonl`: exactly 100 stable planned slots.
+- `data/private/question_design_summary.json`: planned coverage, metrics, verification gates, and
+  unresolved concerns.
+- `data/private/question_design_distribution.csv` and `.png`: exact quota table and stacked chart.
+
+The six mutually exclusive primary types are conceptual (20), paper-specific (25), comparative
+(20), multi-hop (15), numerical/technical (10), and unanswerable (10). Their fixed difficulty totals
+are 30 easy, 40 medium, and 30 hard. Easy items need direct, clearly localized evidence; medium
+items need qualified interpretation, multiple details, or two reasonably local passages; hard
+items need distant or cross-paper synthesis, careful technical comparison, or difficult
+answerability analysis. Difficulty is independent of target-system performance.
+
+The 90 planned-answerable slots cover all 40 documents and all 28 categories. Ten comparative and
+eight multi-hop slots are cross-document plans. Multi-category documents contribute to each
+associated category, but every specification counts once. Primary and supporting assignments are
+retained; planned allocation coverage is not final validated-dataset coverage. Deterministic
+heading, keyword, and numeric-token checks locate candidate pages, but they cannot establish
+semantic suitability, table/formula accuracy, or experimental comparability.
+
+Later Ragas construction maps validated question text to `user_input`, validated reference text to
+`reference`, the observed LiteratureExplorer answer to `response`, and observed retrieval output to
+`retrieved_contexts`. Answerable plans support reference-based Context Precision, Context Recall,
+Faithfulness, Response Relevancy, and Factual Correctness. Unanswerable plans do not receive invented
+references: reference-dependent metrics remain not applicable, while response behavior uses
+relevancy, conditional faithfulness, and a separate abstention/unsupported-claim assessment. A
+retrieval-only endpoint's contexts may only proxy the context used by generation.
+
+Known limitations: selected-sample absence cannot prove corpus-level unanswerability; all ten such
+plans require a later full-corpus check. Shared categories do not prove a meaningful comparison.
+Candidate passages, essential claims, and source identity must be verified against original PDFs in
+Phases 1.6–1.7. PDFs 029, 172, and 179 retain their supported-but-not-fully-verified identity status
+and an explicit corroboration gate. The frozen sample must not be changed based on anticipated or
+observed evaluation performance.
 
 Ruff is installed in the development dependency group. The configuration loader reads process
 environment variables; a future entry point will load `.env` using python-dotenv. No live evaluation
