@@ -15,8 +15,8 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 1.2 — Catalog analysis | Approved for workflow; local rerun/test evidence pending |
 | 1.3 — Document validation | Approved for sampling; local test/lint evidence pending |
 | 1.4 — Document sampling | Approved; selection independently reproduced |
-| 1.5 — Question design | Ready; not started |
-| 1.6 — Question generation | Not started |
+| 1.5 — Question design | Structural blueprint approved; generation preflight required |
+| 1.6 — Question generation | Ready with mandatory evidence preflight |
 | 1.7 — Dataset validation | Not started |
 | 1.8 — Dataset finalization | Not started |
 | Steps 2–6 | Not started |
@@ -266,3 +266,28 @@ One selected multi-category content group is ReAct (PDFs 017/037, Building Agent
 **Limitations:** no probability-representative claim; coverage selection is greedy, so for tighter configurations a failure to find coverage is not a proof of mathematical infeasibility. Input validation currently expects original and extracted-text files even for excluded records; this is not a blocker for the supplied intact corpus but limits use with missing/unreadable ineligible records. Filesystem ownership and staging reviewed for intended normal local use. Thirteen new test definitions reviewed, bringing total to 62; full local test/Ruff logs not supplied. No independent locked test run or extracted-text file existence checks performed by reviewer. No evaluation endpoint requests reported.
 
 **Decision:** approve Phase 1.4 for progression, conditional on local checks passing. Freeze this sample/configuration; do not tune seed or replace sources based on target behavior. Use the sample for question/reference construction and preserve independent wider-corpus coverage checks for later system testing. Next Phase 1.5: define question types, quotas, difficulty and evidence requirements before generation; no endpoint queries.
+
+
+## Phase 1.5 — Question design (structural approval; generation preflight required)
+
+Recorded 2026-12-02. Reviewed implementation commit `ca856d2b9a0d92c01d0708201da84c0c64ef9e13` on `phase1`.
+
+**Purpose:** establish a frozen question-design blueprint independently of LiteratureExplorer. Implementation: `src/literature_eval/question_design.py`, `docs/question-design.md`, two versioned JSON schemas, updated README and evaluation plan. Deterministic quota expansion, round-robin source allocation, category-based cross-document pairing and local keyword/heading/numeric-token page heuristics. No new dependencies. Reproduce with `uv run python -m literature_eval.question_design`. Outputs are ignored under data/private/: question_design_config.json, document_question_suitability.jsonl, question_specifications.jsonl, question_design_summary.json, question_design_distribution.csv/.png.
+
+| Type | Easy | Medium | Hard | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Conceptual | 10 | 8 | 2 | 20 |
+| Paper-specific | 10 | 10 | 5 | 25 |
+| Comparative | 0 | 10 | 10 | 20 |
+| Multi-hop | 0 | 7 | 8 | 15 |
+| Numerical/technical | 5 | 3 | 2 | 10 |
+| Unanswerable | 5 | 2 | 3 | 10 |
+| Total | 30 | 40 | 30 | 100 |
+
+**Independent artifact review:** parsed all five supplied outputs and compared with prior frozen sample/manifest. Exactly 100 unique specification IDs, 40 suitability records, quota matrix matches config/summary/CSV; 90 planned-answerable and 10 planned-unanswerable. Answerable assignments cover all 40 documents and 28 categories; 72 single-document and 18 cross-document (10 comparative, 8 multi-hop). Eight planned-unanswerable slots have one assigned source and two have none. All question and reference-answer fields remain null. All 583 candidate locations in suitability records are preliminary; specification locations match their suitability records, assigned document IDs and physical page numbering, and are within manifest page counts. Five prior-input SHA-256 fingerprints were independently recalculated and match (selected documents, sampling config, sampling summary, category CSV, refreshed validation manifest). Normalized catalog and extracted-text bytes were not independently accessible. No claim of independent full CLI execution or verification of passages in original PDFs.
+
+**Review findings:** all 100 slots are explicitly pending evidence validation; 29 have additional feasibility concerns (18 cross-document relationships, 10 unanswerable slots, and QSPEC-064 within-document comparison of AI Agent Traps lacking a second candidate passage). The information-target text is generic (11 distinct templates across 100 slots); QSPEC-094 and QSPEC-098 have the same generic out-of-scope target but different planned difficulty. Category membership is not sufficient scientific evidence for comparison: QSPEC-047 pairs Sufficient Context with Language Models Do Not Embed Numbers Continuously; QSPEC-066 pairs ShadAR with Autodata; these require a substantive shared dimension or reassignment within the frozen sample, not forced questions. Nine specifications reference at least one supported-only identity; retain corroboration for PDFs 029, 172 and 179. Page heuristic can select references or misleading section headings. No actual evidence, answerability, difficulty or scientific relationship is considered verified.
+
+**Schema/engineering limitations:** finalized-question schema currently allows answerable records with null reference answers and empty claim/evidence lists, and inconsistent answerability/status combinations; its custom validator implements only a subset of JSON Schema. Require a real schema validator or explicit equivalent semantic checks before accepting generated items (nonempty references and essential claims, verified evidence with valid page provenance, bidirectional claim/evidence linkage, answerability consistency, validated status). Faithfulness and response relevancy are planned, not guaranteed computable for abstentions or empty contexts; separate non-applicability from failure at execution. Output final paths are protected, but predictable temporary paths (especially chart writer) lack complete collision/symlink protection; use unique temp paths or validate them before rerunning with custom destinations. Frozen-sample observations are hard-coded, which limits generality but is acceptable for this specific experiment. Eleven additional test definitions (73 total); local execution and Ruff logs not supplied. No target endpoint or external AI calls reported.
+
+**Decision:** accept the structural blueprint and quotas; ready to begin Phase 1.6 with a mandatory source-grounding preflight rather than another extensive offline design iteration. Preserve sample and IDs, quotas, document/category coverage and cross-document targets. Verify or revise provisional source assignments/evidence plans using actual source content before generating each item. Log rejected plans and replacements; if targets are genuinely infeasible, obtain explicit review rather than silently relaxing them. Strengthen schema/semantic validation and safe artifact handling as part of generation setup, before accepting any candidates. Distinguish source-reference verification from human evaluation of target outputs (not permitted). Freeze the final verified dataset before target requests. No new RAG requests reported.
