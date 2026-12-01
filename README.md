@@ -99,6 +99,10 @@ uv run python -m literature_eval.document_inventory \
   --progress-every 10
 ```
 
+The command resolves output and atomic temporary paths before document discovery. It rejects paths
+inside the source tree (including paths reached through symbolic links), identical inventory and
+summary destinations, and any collision between requested and temporary outputs.
+
 Run `uv run python -m literature_eval.document_inventory --help` for all options. Hashing is
 streamed in 1 MiB chunks by default; files are processed individually and in sorted relative-path
 order. A PDF is readable when PyMuPDF can open it without a password and load every page. The

@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import pymupdf
 
@@ -119,6 +120,86 @@ class DocumentInventoryTests(unittest.TestCase):
                 self.root / "inventory.jsonl",
                 self.root / "summary.json",
             )
+
+    def test_rejects_output_inside_source_before_processing(self):
+        (self.source / "paper.txt").write_text("source must not be processed")
+        summary_path = self.root / "output" / "summary.json"
+
+        with (
+            patch(
+                "literature_eval.document_inventory.discover_documents",
+                side_effect=AssertionError("discovery must not start"),
+            ),
+            self.assertRaisesRegex(ValueError, "outside the source directory"),
+        ):
+            create_inventory(
+                self.source,
+                self.source / "inventory.jsonl",
+                summary_path,
+            )
+
+        self.assertFalse(summary_path.exists())
+
+    def test_rejects_symlinked_output_directory_inside_source(self):
+        output_link = self.root / "output-link"
+        output_link.symlink_to(self.source, target_is_directory=True)
+
+        with self.assertRaisesRegex(ValueError, "outside the source directory"):
+            create_inventory(
+                self.source,
+                output_link / "inventory.jsonl",
+                self.root / "summary.json",
+            )
+
+        self.assertFalse((self.source / "inventory.jsonl").exists())
+
+    def test_rejects_outputs_that_resolve_to_same_location(self):
+        output = self.root / "output.json"
+        output_alias = self.root / "output-alias.json"
+        output.write_text("unchanged")
+        output_alias.symlink_to(output)
+
+        with self.assertRaisesRegex(ValueError, "resolve to the same location"):
+            create_inventory(self.source, output, output_alias)
+
+        self.assertEqual(output.read_text(), "unchanged")
+
+    def test_rejects_temporary_path_colliding_with_requested_output(self):
+        inventory_path = self.root / "inventory.jsonl"
+        summary_path = self.root / ".inventory.jsonl.tmp"
+
+        with self.assertRaisesRegex(ValueError, "Output path collision"):
+            create_inventory(self.source, inventory_path, summary_path)
+
+        self.assertFalse(inventory_path.exists())
+        self.assertFalse(summary_path.exists())
+
+    def test_rejects_symlinked_temporary_path_collision(self):
+        inventory_path = self.root / "inventory.jsonl"
+        summary_path = self.root / "summary.json"
+        inventory_temporary_path = self.root / ".inventory.jsonl.tmp"
+        inventory_temporary_path.symlink_to(summary_path)
+
+        with self.assertRaisesRegex(ValueError, "Output path collision"):
+            create_inventory(self.source, inventory_path, summary_path)
+
+        self.assertTrue(inventory_temporary_path.is_symlink())
+        self.assertFalse(inventory_path.exists())
+        self.assertFalse(summary_path.exists())
+
+    def test_rejects_symlinked_temporary_path_without_collision(self):
+        inventory_path = self.root / "inventory.jsonl"
+        summary_path = self.root / "summary.json"
+        unrelated_target = self.root / "unrelated.txt"
+        unrelated_target.write_text("unchanged")
+        (self.root / ".inventory.jsonl.tmp").symlink_to(unrelated_target)
+
+        with self.assertRaisesRegex(ValueError, "must not be a symbolic link"):
+            create_inventory(self.source, inventory_path, summary_path)
+
+        self.assertEqual(unrelated_target.read_text(), "unchanged")
+        self.assertFalse(inventory_path.exists())
+        self.assertFalse(summary_path.exists())
 
 
 if __name__ == "__main__":

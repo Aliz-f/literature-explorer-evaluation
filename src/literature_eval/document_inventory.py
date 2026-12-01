@@ -9,6 +9,7 @@ import os
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable, Sequence
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,58 @@ DEFAULT_SOURCE_DIR = Path("data/source_papers")
 DEFAULT_INVENTORY_OUTPUT = Path("data/private/document_inventory.jsonl")
 DEFAULT_SUMMARY_OUTPUT = Path("data/private/document_inventory_summary.json")
 DEFAULT_CHUNK_SIZE = 1024 * 1024
+
+
+def _resolve_path(path: Path, label: str) -> Path:
+    try:
+        return path.resolve()
+    except (OSError, RuntimeError) as error:
+        raise ValueError(f"Cannot resolve {label} path {path}: {error}") from error
+
+
+def validate_output_paths(
+    source_dir: Path, inventory_output: Path, summary_output: Path
+) -> tuple[Path, Path]:
+    """Resolve output paths and reject configurations that could alter source files."""
+    source_dir = _resolve_path(source_dir, "source directory")
+    inventory_output = _resolve_path(inventory_output, "inventory output")
+    summary_output = _resolve_path(summary_output, "summary output")
+
+    if inventory_output == summary_output:
+        raise ValueError(
+            f"Inventory and summary output paths resolve to the same location: {inventory_output}"
+        )
+
+    temporary_candidates = {
+        "inventory temporary output": inventory_output.with_name(f".{inventory_output.name}.tmp"),
+        "summary temporary output": summary_output.with_name(f".{summary_output.name}.tmp"),
+    }
+    paths = {
+        "inventory output": inventory_output,
+        "summary output": summary_output,
+        **{label: _resolve_path(path, label) for label, path in temporary_candidates.items()},
+    }
+
+    for label, path in paths.items():
+        if path == source_dir or path.is_relative_to(source_dir):
+            raise ValueError(f"The {label} path must be outside the source directory: {path}")
+
+    for (first_label, first_path), (second_label, second_path) in combinations(paths.items(), 2):
+        if first_path == second_path:
+            raise ValueError(
+                f"Output path collision: {first_label} and {second_label} "
+                f"both resolve to {first_path}"
+            )
+
+    for label, path in temporary_candidates.items():
+        if path.is_symlink():
+            raise ValueError(f"The {label} path must not be a symbolic link: {path}")
+
+    for label in ("inventory output", "summary output"):
+        if paths[label].is_dir():
+            raise ValueError(f"The {label} path is a directory: {paths[label]}")
+
+    return inventory_output, summary_output
 
 
 def discover_documents(source_dir: Path) -> tuple[list[Path], list[str]]:
@@ -173,7 +226,9 @@ def build_summary(
 def _atomic_jsonl_write(path: Path, records: Sequence[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = path.with_name(f".{path.name}.tmp")
-    with temporary_path.open("w", encoding="utf-8", newline="\n") as output:
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    descriptor = os.open(temporary_path, flags, 0o600)
+    with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as output:
         for record in records:
             output.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
     temporary_path.replace(path)
@@ -182,7 +237,9 @@ def _atomic_jsonl_write(path: Path, records: Sequence[dict[str, Any]]) -> None:
 def _atomic_json_write(path: Path, value: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = path.with_name(f".{path.name}.tmp")
-    with temporary_path.open("w", encoding="utf-8", newline="\n") as output:
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    descriptor = os.open(temporary_path, flags, 0o600)
+    with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as output:
         json.dump(value, output, ensure_ascii=False, indent=2, sort_keys=True)
         output.write("\n")
     temporary_path.replace(path)
@@ -205,6 +262,9 @@ def create_inventory(
     source_dir = source_dir.resolve()
     if not source_dir.is_dir():
         raise FileNotFoundError(f"Source directory does not exist: {source_dir}")
+    inventory_output, summary_output = validate_output_paths(
+        source_dir, inventory_output, summary_output
+    )
 
     paths, discovery_errors = discover_documents(source_dir)
     if progress:
