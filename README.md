@@ -8,13 +8,13 @@ Assess retrieval quality, generated answers, and observable API behaviour, then 
 
 ## Status
 
-Repository foundation only. No test questions have been generated, no source documents have been collected, and no endpoint or judge requests have been made. There are no experimental results yet.
+Phase 1.1 document inventory tooling is implemented. No test questions have been generated, and no endpoint or judge requests have been made. There are no experimental results yet.
 
 ## Evaluation roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
-| 1. Create a test dataset | Source-traceable questions and reference answers | Not started |
+| 1. Create a test dataset | Source-traceable questions and reference answers | Phase 1.1 only |
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Not started |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Not started |
 | 4. Test the overall system | Black-box test results | Not started |
@@ -66,6 +66,44 @@ To apply automatic fixes and formatting:
 uv run ruff check --fix .
 uv run ruff format .
 ```
+
+## Phase 1.1: document inventory
+
+Place the extracted source documents under `data/source_papers/`. The supplied original catalog is
+`data/private/AI Engineering Literature.xlsx`: it contains one worksheet, a title row, the columns
+`Num`, `Title`, `URL`, and `Category`, and 182 populated catalog entries. These private inputs are
+ignored by Git.
+
+Create the inventory from the repository root:
+
+```bash
+uv run python -m literature_eval.document_inventory
+```
+
+The default command recursively reads `data/source_papers/` and writes these unreviewed, ignored
+artifacts:
+
+- `data/private/document_inventory.jsonl`: one deterministic JSON record per file, including its
+  relative path, size, SHA-256 hash, readability, errors, duplicate relationship, and PDF page and
+  metadata fields.
+- `data/private/document_inventory_summary.json`: collection counts, bytes, formats, PDF
+  readability and pages, exact duplicates, missing PDF metadata, and discovery errors.
+
+Paths and processing settings are configurable. Output paths should remain outside the source tree:
+
+```bash
+uv run python -m literature_eval.document_inventory \
+  --source-dir data/source_papers \
+  --inventory-output data/private/document_inventory.jsonl \
+  --summary-output data/private/document_inventory_summary.json \
+  --progress-every 10
+```
+
+Run `uv run python -m literature_eval.document_inventory --help` for all options. Hashing is
+streamed in 1 MiB chunks by default; files are processed individually and in sorted relative-path
+order. A PDF is readable when PyMuPDF can open it without a password and load every page. The
+missing-metadata count includes PDFs lacking either an embedded title or author value. Duplicate
+file counts exclude the first (canonical) path in each exact SHA-256 group.
 
 Ruff is installed in the development dependency group. The configuration loader reads process environment variables; a future entry point will load `.env` using python-dotenv. No live evaluation command exists yet.
 

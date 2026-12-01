@@ -36,8 +36,10 @@ class Settings:
         for name in ("RAG_BASE_URL", "LEHMUS_BASE_URL"):
             try:
                 url = urlsplit(values[name].strip())
-                valid = url.scheme == "https" and bool(url.hostname) and not (
-                    url.username or url.password or url.query or url.fragment
+                valid = (
+                    url.scheme == "https"
+                    and bool(url.hostname)
+                    and not (url.username or url.password or url.query or url.fragment)
                 )
             except ValueError:
                 valid = False
