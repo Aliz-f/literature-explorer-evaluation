@@ -8,13 +8,14 @@ Assess retrieval quality, generated answers, and observable API behaviour, then 
 
 ## Status
 
-Phase 1.1 document inventory tooling is implemented. No test questions have been generated, and no endpoint or judge requests have been made. There are no experimental results yet.
+Phase 1.1 inventory and Phase 1.2 catalog-analysis tooling are implemented. No document sampling or
+test-question generation has started, and no endpoint or judge requests have been made.
 
 ## Evaluation roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
-| 1. Create a test dataset | Source-traceable questions and reference answers | Phase 1.1 only |
+| 1. Create a test dataset | Source-traceable questions and reference answers | Phases 1.1–1.2 |
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Not started |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Not started |
 | 4. Test the overall system | Black-box test results | Not started |
@@ -108,6 +109,73 @@ streamed in 1 MiB chunks by default; files are processed individually and in sor
 order. A PDF is readable when PyMuPDF can open it without a password and load every page. The
 missing-metadata count includes PDFs lacking either an embedded title or author value. Duplicate
 file counts exclude the first (canonical) path in each exact SHA-256 group.
+
+## Phase 1.2: catalog analysis
+
+Phase 1.2 normalizes the original Excel catalog, reports catalog and category quality, and
+reconciles catalog rows with the Phase 1.1 inventory. It requires these ignored local inputs:
+
+- `data/private/AI Engineering Literature.xlsx`
+- `data/private/document_inventory.jsonl`
+
+Run the analysis from the repository root:
+
+```bash
+uv run python -m literature_eval.catalog_analysis
+```
+
+The command writes six unreviewed, Git-ignored artifacts under `data/private/`:
+
+- `catalog_normalized.jsonl`: one record per populated catalog row.
+- `catalog_summary.json`: workbook structure, quality findings, duplicate candidates, and category
+  statistics.
+- `category_distribution.csv`: category counts and percentages.
+- `category_distribution.png`: horizontal frequency chart.
+- `catalog_document_mapping.jsonl`: one deterministic catalog-to-PDF mapping record per catalog
+  row.
+- `catalog_reconciliation_summary.json`: aggregate match, inconsistency, unmatched-file, and exact
+  content-duplicate findings.
+
+Use `uv run python -m literature_eval.catalog_analysis --help` to see all configurable input and
+per-artifact output arguments. All inputs, outputs, and atomic temporary paths are resolved before
+loading the workbook. Input aliases, output collisions, directories, and temporary-output symlinks
+are rejected.
+
+### Catalog normalization and counting
+
+Header detection scans each worksheet for the required case-insensitive columns `Num`, `Title`,
+`URL`, and `Category`, allowing introductory and empty rows. Each JSONL record retains workbook,
+worksheet, header-row and Excel-row provenance. The `original` object preserves formulas and cell
+values, cached display values, and hyperlink destinations; `normalized` stores a positive-integer
+identifier, punctuation-insensitive title, offline-validated HTTP(S) URL, and whitespace-normalized
+category. Validation errors remain on malformed records rather than causing rows to be dropped.
+
+Each populated Category cell is preserved and counted as one label. No delimiter is assumed or
+split because the inspected workbook uses one label per cell. Percentages use the number of
+non-empty category assignments as the denominator. The summary reports the largest-to-smallest
+count ratio and range without assigning an arbitrary imbalance threshold. Repeated normalized
+titles or URLs are potential duplicates; only rows identical across normalized identifier, title,
+URL, and category are reported as confirmed catalog duplicates.
+
+### Document matching
+
+Matching first compares normalized catalog identifiers with numeric PDF filename prefixes, then
+compares normalized catalog titles with filename titles. Exact embedded PDF titles are supporting
+evidence. Deliberately shortened filenames may match a leading title prefix of at least two words,
+or a single token of at least four characters. For filenames at least 80 normalized characters
+long, the last token may be a prefix of at least three characters. The output records this evidence
+as a prefix method rather than silently treating it as an exact title.
+
+A unique identifier/title agreement is `confirmed`. A unique title pointing somewhere other than
+the identifier is retained as `matched_with_inconsistency`, with the identifier candidate preserved
+as an alternative. Identifier-only, title-only, and embedded-title-only evidence is
+`potential_match`; multiple viable title candidates are `ambiguous`. No edit-distance, semantic,
+network, or AI matching is used.
+
+Known limitations: URL validation is syntactic and offline; no catalog link is fetched. The catalog
+has no publication-year column, so years are not inferred from identifiers, URLs, filenames, or PDF
+metadata. Filename-prefix evidence does not establish that different paper versions are identical,
+and embedded metadata can be incomplete. Phase 1.2 does not inspect full PDF text.
 
 Ruff is installed in the development dependency group. The configuration loader reads process environment variables; a future entry point will load `.env` using python-dotenv. No live evaluation command exists yet.
 
