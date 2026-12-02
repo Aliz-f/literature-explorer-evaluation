@@ -61,11 +61,13 @@ def safe_source(path: Path) -> Path:
     source = path if path.is_absolute() else ROOT / path
     allowed = {PRIVATE.resolve(), (ROOT / "results/private").resolve()}
     if source.is_symlink() or source.resolve().parent not in allowed:
-        raise ValueError(f"Only direct generated artifacts in private data/results are allowed: {path.name}")
+        raise ValueError(
+            f"Only direct generated artifacts in private data/results are allowed: {path.name}"
+        )
     if not source.is_file() or source.suffix not in {".json", ".jsonl", ".csv"}:
         raise ValueError(f"Not a generated JSON/JSONL/CSV artifact: {path.name}")
-    if source.name.startswith("."):
-        raise ValueError("Hidden files cannot be exported")
+    if source.name.startswith(".") or source.name == "manifest.json":
+        raise ValueError("Hidden files and the reserved manifest name cannot be exported")
     return source
 
 
@@ -123,7 +125,9 @@ def invalid_response_cache() -> bytes:
     latest = {}
     for row in read_jsonl(PRIVATE / "dataset_validation_results.jsonl"):
         question_id = row.get("question_id")
-        if row.get("provenance", {}).get("candidate_fingerprint") == candidates.get(question_id):
+        if question_id in candidates and (
+            row.get("provenance", {}).get("candidate_fingerprint") == candidates[question_id]
+        ):
             latest[question_id] = row
     wanted = {
         fingerprint({**row["provenance"], "logical_request_id": question_id})
@@ -192,8 +196,10 @@ def export(phase: str, paths: list[Path], include_invalid_cache: bool) -> Path:
             parts = split_parts(data)
             chunks = []
             for index, part in enumerate(parts, 1):
-                filename = name if len(parts) == 1 else (
-                    f"{Path(name).stem}.part{index:03d}{Path(name).suffix}"
+                filename = (
+                    name
+                    if len(parts) == 1
+                    else f"{Path(name).stem}.part{index:03d}{Path(name).suffix}"
                 )
                 (stage / filename).write_bytes(part)
                 chunks.append({"file": filename, "bytes": len(part), "sha256": digest(part)})
