@@ -147,6 +147,35 @@ class RAGClientTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(delays, [4.0, 6.0])
         self.assertEqual(count_historical_attempts(self.root / "events.jsonl"), 3)
 
+    async def test_retry_after_is_not_shortened_by_local_cap(self) -> None:
+        statuses = iter((429, 200))
+        delays = []
+
+        async def fake_sleep(delay: float) -> None:
+            delays.append(delay)
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            status = next(statuses)
+            return httpx.Response(
+                status,
+                headers={"Retry-After": "45"} if status == 429 else {},
+                json={"choices": [{"message": {"content": "ok"}}]},
+            )
+
+        client = self.client(
+            handler,
+            retry_policy=RetryPolicy(
+                maximum_retries=1, maximum_delay_seconds=30, jitter_seconds=0
+            ),
+            sleep=fake_sleep,
+        )
+        async with client:
+            result = await client.request(
+                endpoint="generation", question_id="Q-001", question="retry"
+            )
+        self.assertTrue(result.http_success)
+        self.assertEqual(delays, [45.0])
+
     async def test_authentication_fails_without_retry(self) -> None:
         client = self.client(lambda request: httpx.Response(401, text="no"))
         async with client:
