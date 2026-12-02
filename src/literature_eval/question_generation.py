@@ -735,9 +735,10 @@ async def generate_one(
                     question=question,
                     alternative_terms=_string_list(parsed.get("alternative_terminology"))[:12],
                 )
-                if not last_investigation["search_complete"] or not last_investigation[
-                    "distinct_document_contents_available"
-                ]:
+                if (
+                    not last_investigation["search_complete"]
+                    or not last_investigation["distinct_document_contents_available"]
+                ):
                     raise StructuredOutputError("Incomplete question-specific corpus search")
                 assessment_prompt = (
                     "Preliminarily assess the proposed scientific question using the ranked "
@@ -795,7 +796,8 @@ async def generate_one(
                 attempts.append(assessment_attempt)
                 selected_matches = set(_string_list(assessment.get("match_ids")))
                 matches = [
-                    match for match in last_investigation["candidate_matches"]
+                    match
+                    for match in last_investigation["candidate_matches"]
                     if match["match_id"] in selected_matches
                 ]
                 status = assessment.get("observed_answerability_status", "unresolved")
@@ -807,10 +809,11 @@ async def generate_one(
                     status = "unresolved"
                 if status == "confirmed_contradiction" and not matches:
                     status = "unresolved"
-                if status != required_status or not str(
-                    assessment.get("expected_behavior") or ""
-                ).strip() or not isinstance(assessment.get("reasoning_requirements"), dict) or not (
-                    assessment["reasoning_requirements"]
+                if (
+                    status != required_status
+                    or not str(assessment.get("expected_behavior") or "").strip()
+                    or not isinstance(assessment.get("reasoning_requirements"), dict)
+                    or not (assessment["reasoning_requirements"])
                 ):
                     status = "unresolved"
                 last_investigation["preliminary_classification"] = status
@@ -837,9 +840,14 @@ async def generate_one(
                 investigation = last_investigation
             else:
                 proposed_evidence = parsed.get("evidence")
-                if not isinstance(proposed_evidence, list) or not proposed_evidence or not all(
-                    isinstance(item, dict) and (item.get("passage_id") or item.get("passage_ids"))
-                    for item in proposed_evidence
+                if (
+                    not isinstance(proposed_evidence, list)
+                    or not proposed_evidence
+                    or not all(
+                        isinstance(item, dict)
+                        and (item.get("passage_id") or item.get("passage_ids"))
+                        for item in proposed_evidence
+                    )
                 ):
                     raise StructuredOutputError("New evidence must use supplied passage IDs")
             candidate = (
