@@ -41,6 +41,7 @@ PRIVATE = ROOT / "data/private"
 SCHEMA_PATH = ROOT / "schemas/dataset_validation.schema.json"
 PROMPT_PATH = ROOT / "prompts/dataset_validation_v1.md"
 VERSION = "dataset-validation-v1"
+PARSER_COMPATIBILITY_VERSION = "semantic-parser-compatibility-v1"
 PILOT_IDS = ("Q-001", "Q-021", "Q-046", "Q-066", "Q-081", "Q-091")
 TYPE_DIFFICULTY_QUOTA = {
     "conceptual": (10, 8, 2),
@@ -562,6 +563,106 @@ def _result_index(records: Sequence[Mapping[str, Any]]) -> dict[str, Mapping[str
     return index
 
 
+def _is_current_compatible_result(record: Mapping[str, Any], candidate_fingerprint: str) -> bool:
+    if record.get("provenance", {}).get("candidate_fingerprint") != candidate_fingerprint:
+        return False
+    replay = record.get("replay_provenance", {})
+    return (
+        record.get("provenance", {}).get("prompt_fingerprint") == fingerprint(PROMPT_PATH)
+        and record.get("provenance", {}).get("schema_fingerprint") == fingerprint(SCHEMA_PATH)
+    ) or (
+        replay.get("current_prompt_fingerprint") == fingerprint(PROMPT_PATH)
+        and replay.get("current_schema_fingerprint") == fingerprint(SCHEMA_PATH)
+        and replay.get("parser_compatibility_version") == PARSER_COMPATIBILITY_VERSION
+    )
+
+
+def replay_cached_pilot_responses(
+    results_path: Path,
+    event_path: Path,
+    cache_directory: Path,
+    candidates: Mapping[str, Mapping[str, Any]],
+    response_schema: Mapping[str, Any],
+    *,
+    numerical_reviewed_ids: set[str],
+    unanswerability_errors: Mapping[str, Sequence[str]],
+) -> None:
+    """Recover prior pilot completions locally, retaining request and replay provenance."""
+    records = load_jsonl(results_path) if results_path.is_file() else []
+    replayed = {str(item.get("replay_of_provenance")) for item in records}
+    cache_keys = {
+        str(item.get("logical_request_id")): str(item.get("cache_key"))
+        for item in load_jsonl(event_path)
+        if item.get("event_kind") == "http_attempt_started"
+    }
+    for original in records:
+        original_provenance = str(original.get("provenance_fingerprint"))
+        question_id = str(original.get("question_id"))
+        if (
+            original.get("semantic_status") not in {"complete", "invalid_response"}
+            or original_provenance in replayed
+            or question_id not in candidates
+        ):
+            continue
+        cache_key = cache_keys.get(question_id)
+        cached = ResponseCache(cache_directory).load(cache_key) if cache_key else None
+        if cached is None:
+            continue
+        candidate = candidates[question_id]
+        try:
+            semantic = parse_semantic_response(
+                str(cached.get("content", "")),
+                {
+                    str(item["claim_id"])
+                    for item in candidate.get("reference_claims", [])
+                    if item.get("essential")
+                },
+                {
+                    str(item["claim_id"]): set(map(str, item.get("evidence_ids", [])))
+                    for item in candidate.get("reference_claims", [])
+                    if item.get("essential")
+                },
+                response_schema,
+            )
+            replay_provenance = {
+                "parser_compatibility_version": PARSER_COMPATIBILITY_VERSION,
+                "current_prompt_fingerprint": fingerprint(PROMPT_PATH),
+                "current_schema_fingerprint": fingerprint(SCHEMA_PATH),
+                "cache_key": cache_key,
+            }
+            _append_result(
+                results_path,
+                {
+                    "question_id": question_id,
+                    "provenance_fingerprint": _fingerprint_value(
+                        {"replay_of": original_provenance, "replay": replay_provenance}
+                    ),
+                    "provenance": original.get("provenance", {}),
+                    "replay_of_provenance": original_provenance,
+                    "replay_provenance": replay_provenance,
+                    "semantic_status": "complete",
+                    "semantic_validation": semantic,
+                    "generation_model": original.get("generation_model"),
+                    "validation_model": cached.get("model") or original.get("validation_model"),
+                    "cache_hit": True,
+                    "attempts": 0,
+                    "token_usage": {},
+                    "finish_reason": cached.get("finish_reason"),
+                    "validation_status": decide_status(
+                        [],
+                        semantic,
+                        numerical_reviewed=question_id in numerical_reviewed_ids,
+                        unanswerability_investigation_ok=not unanswerability_errors.get(
+                            question_id
+                        ),
+                        question_type=str(candidate.get("question_type")),
+                    ),
+                },
+            )
+        except StructuredOutputError:
+            continue
+
+
 def record_cached_invalid_diagnostics(
     results_path: Path,
     event_path: Path,
@@ -659,6 +760,11 @@ async def semantic_validate(
         str(item.get("question_id"))
         for item in existing
         if item.get("semantic_status") == "invalid_response"
+    }
+    invalid_ids -= {
+        str(item.get("question_id"))
+        for item in existing
+        if item.get("semantic_status") == "complete"
     }
     prior = _journal_accounting(output / OUTPUTS["events"])["request_attempts"]
     budget = RequestBudget(max(0, maximum_attempts - prior))
@@ -799,10 +905,9 @@ def build_summary(
     semantic = {
         str(item["question_id"]): item
         for item in results
-        if item.get("provenance", {}).get("candidate_fingerprint")
-        == current_fingerprints.get(str(item.get("question_id")))
-        and item.get("provenance", {}).get("prompt_fingerprint") == fingerprint(PROMPT_PATH)
-        and item.get("provenance", {}).get("schema_fingerprint") == fingerprint(SCHEMA_PATH)
+        if _is_current_compatible_result(
+            item, current_fingerprints.get(str(item.get("question_id")), "")
+        )
     }
     final = Counter()
     status_by_type: dict[str, Counter[str]] = {}
@@ -842,7 +947,10 @@ def build_summary(
     semantic_issue_count = sum(
         item.get("semantic_status") != "complete" or item.get("validation_status") != "validated"
         for item in semantic.values()
-    ) + sum(item.get("semantic_status") == "invalid_response_diagnostic" for item in results)
+    )
+    historical_diagnostic_count = sum(
+        item.get("semantic_status") == "invalid_response_diagnostic" for item in results
+    )
     return {
         "phase": "1.7",
         "version": VERSION,
@@ -889,6 +997,7 @@ def build_summary(
             "structural": structural_issue_count,
             "semantic": semantic_issue_count,
         },
+        "historical_parser_diagnostics": historical_diagnostic_count,
         "api": {
             **accounting,
             "token_usage": accounting["prompt_tokens"] + accounting["completion_tokens"],
@@ -994,6 +1103,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         {str(candidate["question_id"]): candidate for candidate in candidates},
         response_schema,
     )
+    numerical_reviewed_ids = {
+        str(candidate["question_id"])
+        for candidate in candidates
+        if numerical_review_ready(candidate, pdf)
+    }
+    replay_cached_pilot_responses(
+        PRIVATE / OUTPUTS["results"],
+        PRIVATE / OUTPUTS["events"],
+        PRIVATE / ".dataset_validation_cache",
+        {str(candidate["question_id"]): candidate for candidate in candidates},
+        response_schema,
+        numerical_reviewed_ids=numerical_reviewed_ids,
+        unanswerability_errors=unanswerability_errors,
+    )
     results = (
         load_jsonl(PRIVATE / OUTPUTS["results"]) if (PRIVATE / OUTPUTS["results"]).is_file() else []
     )
@@ -1013,11 +1136,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 resume=args.resume or args.pilot,
                 selected=selected,
                 response_schema=response_schema,
-                numerical_reviewed_ids={
-                    str(candidate["question_id"])
-                    for candidate in candidates
-                    if numerical_review_ready(candidate, pdf)
-                },
+                numerical_reviewed_ids=numerical_reviewed_ids,
                 unanswerability_errors=unanswerability_errors,
                 retry_identity=args.retry_identity,
                 retry_invalid_only=args.retry_invalid,
@@ -1029,10 +1148,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     current_results = {
         str(item["question_id"]): item
         for item in results
-        if item.get("provenance", {}).get("candidate_fingerprint")
-        == current_candidate_fingerprints.get(str(item.get("question_id")))
-        and item.get("provenance", {}).get("prompt_fingerprint") == fingerprint(PROMPT_PATH)
-        and item.get("provenance", {}).get("schema_fingerprint") == fingerprint(SCHEMA_PATH)
+        if _is_current_compatible_result(
+            item, current_candidate_fingerprints.get(str(item.get("question_id")), "")
+        )
     }
     semantic_issues = [
         {
