@@ -8,15 +8,15 @@ Assess retrieval quality, generated answers, and observable API behaviour, then 
 
 ## Status
 
-Phase 1.1 inventory, Phase 1.2 catalog analysis, Phase 1.3 document validation, Phase 1.4 document
-sampling, Phase 1.5 question design, and Phase 1.6 candidate-generation tooling are implemented.
-Phase 1.6 candidates remain preliminary until independent Phase 1.7 validation.
+Phases 1.1–1.8 are implemented. The final dataset contains 100 frozen records: 98 have compatible
+schema-valid semantic assessments, and Q-092/Q-096 are separately accepted source-reviewed
+structured-output exceptions. Target-system collection has not started.
 
 ## Evaluation roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
-| 1. Create a test dataset | Source-traceable questions and reference answers | Phases 1.1–1.6 |
+| 1. Create a test dataset | Source-traceable questions and reference answers | Complete (Phase 1.8) |
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Not started |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Not started |
 | 4. Test the overall system | Black-box test results | Not started |
@@ -78,20 +78,19 @@ Files larger than 256 KiB are split into UTF-8 parts, preferably at line boundar
 parts in manifest order to recover the exact original bytes. Review snapshots do not replace
 local inputs or outputs.
 
-For future phases specify the phase and the generated JSON, JSONL or CSV files explicitly:
+Phase 1.8 has a dedicated preset:
 
 ```bash
-uv run python scripts/export_review_artifacts.py --phase 1.8 \
-  --file data/private/FINAL_DATASET_FILENAME.jsonl \
-  --file data/private/FINAL_DATASET_SUMMARY_FILENAME.json
+uv run python scripts/export_review_artifacts.py --phase 1.8
 ```
 
-Replace the example filenames with actual artifacts. Commit the corresponding review directory
-on your working branch. Do not export the original PDF collection, catalog workbook, full extracted
-text, entire caches, or credentials. Existing ignore rules remain unchanged. The exporter checks
-for configured secret values, private API endpoints, and several sensitive field names; this
-is a safeguard, not a guarantee of complete secret detection. Inspect the exported content before
-committing. Do not use a public repository for these intermediate snapshots.
+It exports the final dataset, question-only request set, summary, final manifest, documented
+exceptions and distribution CSV. Commit the corresponding review directory on your working branch.
+Do not export the original PDF collection, catalog workbook, full extracted text, entire caches, or
+credentials. Existing ignore rules remain unchanged. The exporter checks for configured secret
+values, private API endpoints, and several sensitive field names; this is a safeguard, not a
+guarantee of complete secret detection. Inspect the exported content before committing. Do not use
+a public repository for these intermediate snapshots.
 
 ## Development checks
 
@@ -539,6 +538,22 @@ See [question-generation methodology](docs/question-generation.md). Known limita
 lexical search can miss synonyms, extracted text can misrepresent tables/formulas, model-generated
 claims can be semantically wrong despite exact quotation presence, and all candidates still require
 independent Phase 1.7 validation.
+
+## Phase 1.8: dataset finalization
+
+Phase 1.8 freezes the approved Phase 1.7 records without generation, semantic revalidation, or any
+network request. Run:
+
+```bash
+uv run python -m literature_eval.dataset_finalization
+```
+
+The command fails unless all 100 IDs, answerability/type/difficulty quotas, 40-document and
+28-category coverage, 270 claims, 16 numerical PDF reviews, source/page provenance, 98 compatible
+automated passes, and the two exact documented exceptions are intact. It writes the six ignored
+`data/private/final_*` artifacts, including a question-ID/text-only RAG request file and a manifest
+of SHA-256 fingerprints. Re-running with unchanged inputs is byte-deterministic. See the
+[dataset finalization methodology](docs/dataset-finalization.md).
 
 ## Layout
 

@@ -1,0 +1,85 @@
+{
+  "coverage": {
+    "categories": 28,
+    "essential_reference_claims": 270,
+    "source_documents": 40
+  },
+  "dataset_sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+  "distributions": {
+    "answerability": {
+      "answerable": 90,
+      "unanswerable": 10
+    },
+    "difficulty": {
+      "easy": 30,
+      "hard": 30,
+      "medium": 40
+    },
+    "final_acceptance_status": {
+      "automated_semantic_validation": 98,
+      "source_reviewed_structured_output_exception": 2
+    },
+    "question_subtype": {
+      "comparative": 20,
+      "conceptual": 20,
+      "false_premise": 2,
+      "multi_hop": 15,
+      "numerical_technical": 10,
+      "out_of_scope": 2,
+      "paper_specific": 25,
+      "unestablished_comparison": 3,
+      "unsupported_paper_detail": 3
+    },
+    "question_type": {
+      "comparative": 20,
+      "conceptual": 20,
+      "multi_hop": 15,
+      "numerical_technical": 10,
+      "paper_specific": 25,
+      "unanswerable": 10
+    }
+  },
+  "exceptions": [
+    {
+      "question_id": "Q-092",
+      "reason": "The schema-invalid response added a verdict for the false premise even though the unanswerable record correctly has no reference claims. Source excerpts report 10 errors in 6,000 attention-check trials and a 99.8% pass rate, contradicting the premise that most checks failed.",
+      "status": "source_reviewed_structured_output_exception"
+    },
+    {
+      "question_id": "Q-096",
+      "reason": "The schema-invalid response added a verdict for the false premise even though the unanswerable record correctly has no reference claims. Source excerpts establish an objective of separating weak and strong solvers and acceptance criteria requiring a strong-solver average of at least 60% and a gap of at least 20 percentage points, contradicting the both-solvers-fail-only premise.",
+      "status": "source_reviewed_structured_output_exception"
+    }
+  ],
+  "methodological_limitations": [
+    "The two exceptions are source-reviewed acceptances, not schema-valid automated passes.",
+    "Unanswerability cannot be proven conclusively by lexical search, even across all 180 contents.",
+    "Original PDFs were locally reviewed for numerical items, but the acceptance reviewer did not independently inspect those PDF files.",
+    "Extracted text may misrepresent tables, formulas, columns, or reading order.",
+    "Difficulty labels are design assignments rather than measured target-system difficulty.",
+    "The category-balanced 40-document sample is intentionally not population-representative."
+  ],
+  "phase": "1.8",
+  "planned_sensitivity_analysis": {
+    "plan": "Report primary ten-question abstention results and a sensitivity analysis that excludes Q-092 and Q-096, clearly retaining the resulting eight-question denominator.",
+    "scope": "abstention results"
+  },
+  "schema_version": "1.0.0",
+  "total_records": 100,
+  "validation": {
+    "methods": [
+      "Phase 1.7 deterministic structural and source-provenance validation.",
+      "Compatible schema-valid semantic assessment for 98 records.",
+      "Rendered original-PDF numerical review represented by 16 records.",
+      "Question-specific 180-document unanswerability investigation for ten records.",
+      "AI-assisted direct-source review for Q-092 and Q-096 without changing parser outcomes."
+    ],
+    "numerical_pdf_review_records": 16,
+    "phase_1_7_api_attempts": 239,
+    "schema_valid_semantic_assessments": 98,
+    "source_reviewed_structured_output_exceptions": 2,
+    "structural_passes": 100,
+    "unanswerability_investigations": 10
+  },
+  "version": "dataset-finalization-v1"
+}

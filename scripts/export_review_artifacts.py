@@ -40,6 +40,14 @@ PHASE17_OPTIONAL = (
     "document_sampling_summary.json",
     "question_design_summary.json",
 )
+PHASE18_REQUIRED = (
+    "final_evaluation_dataset.jsonl",
+    "final_rag_requests.jsonl",
+    "final_dataset_summary.json",
+    "final_dataset_manifest.json",
+    "final_dataset_exceptions.jsonl",
+    "final_dataset_distribution.csv",
+)
 SENSITIVE_FIELDS = {"api_key", "authorization", "base_url", "access_token", "password"}
 
 
@@ -247,6 +255,8 @@ def main() -> None:
     elif args.phase == "1.7":
         paths = [PRIVATE / name for name in PHASE17_REQUIRED]
         paths += [PRIVATE / name for name in PHASE17_OPTIONAL if (PRIVATE / name).is_file()]
+    elif args.phase == "1.8":
+        paths = [PRIVATE / name for name in PHASE18_REQUIRED]
     else:
         parser.error("Use --file for each artifact in a new phase")
     include_cache = args.phase == "1.7" and not args.file and not args.no_invalid_cache

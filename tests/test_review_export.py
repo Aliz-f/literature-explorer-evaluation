@@ -10,6 +10,19 @@ from scripts import export_review_artifacts as exporter
 
 
 class ReviewExportTests(unittest.TestCase):
+    def test_phase18_preset_contains_only_finalization_artifacts(self) -> None:
+        self.assertEqual(
+            exporter.PHASE18_REQUIRED,
+            (
+                "final_evaluation_dataset.jsonl",
+                "final_rag_requests.jsonl",
+                "final_dataset_summary.json",
+                "final_dataset_manifest.json",
+                "final_dataset_exceptions.jsonl",
+                "final_dataset_distribution.csv",
+            ),
+        )
+
     def test_round_trip_large_utf8_file(self) -> None:
         data = ("αβγ " * 120000).encode("utf-8")
         parts = exporter.split_parts(data)

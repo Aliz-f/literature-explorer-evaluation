@@ -1,0 +1,81 @@
+{
+  "dataset_sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+  "deterministic": true,
+  "inputs": [
+    {
+      "bytes": 808338,
+      "path": "data/private/dataset_validation_candidates.jsonl",
+      "sha256": "6b2e6f91811323230853ecb6e8478e0a84911d390170726ebaa9cc3b94ef29ae"
+    },
+    {
+      "bytes": 1442888,
+      "path": "data/private/dataset_validation_results.jsonl",
+      "sha256": "d6b92890b8a238b36d8d7221948672984e8b197d3a059c345f3a17186360c193"
+    },
+    {
+      "bytes": 32666,
+      "path": "data/private/dataset_validation_pdf_review.jsonl",
+      "sha256": "7d01e80a954e0b6498d37ecf7f9bf8b221dbf3fab975e18e6b66a976f06e0ad2"
+    },
+    {
+      "bytes": 91000,
+      "path": "data/private/dataset_validation_unanswerability_reviews_phase1_7.jsonl",
+      "sha256": "9f313d4aaa78b79b34f9e7837f6c3b63192cb4963502b9cd72d9ceec7a6da8ef"
+    },
+    {
+      "bytes": 2184,
+      "path": "data/private/dataset_validation_summary.json",
+      "sha256": "5701f7f31217b266ad0c2163c2270dc7f04c6f0b6f3b16b6bc60cee6b9423d12"
+    },
+    {
+      "bytes": 1473768,
+      "path": "data/private/validated_document_manifest.jsonl",
+      "sha256": "ba680ad0145fae022f7caf530e482ed601257f1cc7e5286d891e07aa3256164c"
+    },
+    {
+      "bytes": 8546,
+      "path": "schemas/final_evaluation_record.schema.json",
+      "sha256": "424986f06f16acd1635da248a590dac1da9c317f6d2c7e98447a609e1904bd18"
+    },
+    {
+      "bytes": 5362,
+      "path": "data/private/.dataset_validation_cache/02f5bc58ac36cdd7eea5bdb6503027c6cc0c384feb4b8bc733e7ee155ad9491b.json",
+      "sha256": "6c6191d9d69108f16ef9431ccf124688a49fc2f7ed722f8345f869103a2bdc29"
+    },
+    {
+      "bytes": 5563,
+      "path": "data/private/.dataset_validation_cache/18db61473aaa5dbe5fd7b7fca5008b7557e2ced77927ca9dc6316fd89b0db205.json",
+      "sha256": "0a5a94439de2974d5746e9feea3e7d46b4641f9e2921d04b80443854134a88d5"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 1947,
+      "path": "data/private/final_dataset_distribution.csv",
+      "sha256": "d400eb4da5b8958c09fb8acb5f23f9c2ec1e406fb1daf7735b2ff5d178cfa144"
+    },
+    {
+      "bytes": 17007,
+      "path": "data/private/final_dataset_exceptions.jsonl",
+      "sha256": "c3097f2df9c731d7be4cdaeb6c4576154edb329f7bb47eea0daaf98a48d2bd12"
+    },
+    {
+      "bytes": 3641,
+      "path": "data/private/final_dataset_summary.json",
+      "sha256": "56f92cab8dc651114b8fb53116922b5fe9e1a9257e1f4a8f445c8dc9e178d799"
+    },
+    {
+      "bytes": 911600,
+      "path": "data/private/final_evaluation_dataset.jsonl",
+      "sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0"
+    },
+    {
+      "bytes": 26520,
+      "path": "data/private/final_rag_requests.jsonl",
+      "sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060"
+    }
+  ],
+  "phase": "1.8",
+  "schema_version": "1.0.0",
+  "version": "dataset-finalization-v1"
+}
