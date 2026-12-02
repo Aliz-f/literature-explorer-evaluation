@@ -158,6 +158,22 @@ class DatasetValidationTests(unittest.TestCase):
                 json.dumps(alias), {"C1"}, {"C1": {"E1"}, "C2": {"E2"}}, schema
             )["claim_verdicts"][0]["verdict"],
         )
+        relationship_alias = json.loads(valid)
+        relationship_alias["relationship_assessment"]["shared_dimension_meaning_ful"] = (
+            relationship_alias["relationship_assessment"].pop("shared_dimension_meaningful")
+        )
+        parsed = parse_semantic_response(
+            json.dumps(relationship_alias), {"C1"}, {"C1": {"E1"}}, schema
+        )
+        self.assertIn("shared_dimension_meaningful", parsed["relationship_assessment"])
+        with self.assertRaises(StructuredOutputError):
+            parse_semantic_response(
+                json.dumps(relationship_alias),
+                {"C1"},
+                {"C1": {"E1"}},
+                schema,
+                normalize_common_aliases=False,
+            )
 
     def test_decision_keeps_uncertain_and_unreviewed_numerical_pending(self) -> None:
         semantic = {

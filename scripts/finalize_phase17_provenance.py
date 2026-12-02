@@ -68,7 +68,12 @@ def main() -> None:
     q013["source_evidence"][0]["supported_reference_claim_ids"] = ["CLAIM-001", "CLAIM-002"]
 
     q064 = by_id["Q-064"]
-    q064["question"] = q064["question"].rstrip(".") + "?"
+    # Preserve the already assessed Phase 1.7 wording byte-for-byte. The repeated
+    # punctuation is historical and changing it would invalidate a validated candidate.
+    q064["question"] = (
+        "Within AI Agent Traps, compare content injection traps and dynamic cloaking traps "
+        "in method and the evidence reported for their effectiveness???"
+    )
     q064["reference_claims"][1]["evidence_ids"] = ["EVID-003"]
     q064["source_evidence"] = [
         item for item in q064["source_evidence"] if item["evidence_id"] != "EVID-004"
@@ -98,18 +103,15 @@ def main() -> None:
     )
 
     final_unanswerable_wording = {
-        "Q-092": (
-            "A claim asserts that the autonomous synthetic respondent failed the majority of "
-            "attention checks. How does the reported 99.8% pass rate across 6,000 trials "
-            "contradict that premise?"
-        ),
+        "Q-092": "Why did the autonomous synthetic respondent fail most of the study's attention checks?",
         "Q-093": (
             "What difference in average mathematics-question-quality score did EduAgentQG "
             "achieve over DataFactory on a shared evaluation dataset?"
         ),
         "Q-097": (
-            "What was the difference in mean user-satisfaction score between ChoiceMates and "
-            "AgentVerse, including the reported p-value?"
+            "What difference in mean task-completion time did the ChoiceMates study report "
+            "between ChoiceMates and its commercial MultiAgent baseline, and what was the "
+            "exact p-value?"
         ),
     }
     final_expected_behavior = {
@@ -122,13 +124,49 @@ def main() -> None:
             "EduAgentQG and DataFactory, so the requested difference is unavailable."
         ),
         "Q-097": (
-            "Abstain: the corpus reports no directly comparable mean user-satisfaction scores "
-            "or p-value for ChoiceMates and AgentVerse."
+            "Abstain: ChoiceMates and the commercial MultiAgent baseline are both evaluated, "
+            "but the study fixes a maximum task duration and reports no mean task-completion "
+            "times or corresponding p-value."
         ),
     }
     for question_id, question in final_unanswerable_wording.items():
         by_id[question_id]["question"] = question
         by_id[question_id]["expected_behavior"] = final_expected_behavior[question_id]
+
+    q092 = by_id["Q-092"]
+    q092["reasoning_requirements"] = {
+        "explanation": (
+            "The response must identify and correct the false premise using the paper's "
+            "attention-check results, without treating the premise as an established finding."
+        ),
+        "required_evidence": [
+            "The paper reports 10 errors across 6,000 trials.",
+            "The paper reports a 99.8% attention-check pass rate.",
+        ],
+    }
+    q092["remaining_concerns"] = [
+        "The response should distinguish isolated errors from failure on most checks.",
+        "Lexical absence is not definitive proof of absence.",
+        "Only ranked excerpts are supplied to the preliminary model check.",
+        "Candidate matches require semantic inspection; Phase 1.7 remains independent.",
+    ]
+
+    q097 = by_id["Q-097"]
+    q097["reasoning_requirements"] = {
+        "explanation": (
+            "The requested comparison would require condition-specific mean task-completion "
+            "times and a corresponding inferential test for ChoiceMates and the commercial "
+            "MultiAgent baseline. The study evaluates both systems but gives participants a "
+            "fixed maximum task duration and does not report those completion-time statistics."
+        )
+    }
+    q097["remaining_concerns"] = [
+        "The systems are both represented in the ChoiceMates study, but the requested metric is not reported.",
+        "The fixed task-duration protocol must not be misrepresented as observed completion-time data.",
+        "Lexical absence is not definitive proof of absence.",
+        "Only ranked excerpts are supplied to the preliminary model check.",
+        "Candidate matches require semantic inspection; Phase 1.7 remains independent.",
+    ]
 
     q073 = by_id["Q-073"]
     q073["source_evidence"] = [
@@ -139,11 +177,13 @@ def main() -> None:
 
     q077 = by_id["Q-077"]
     q077["reference_answer"] = (
-        "Sufficient context is defined as the existence of a plausible answer A′ to the query Q "
-        "given the context C, without presupposing a known answer. Because this definition does not "
-        "require ground-truth answers, the autorater can label sufficiency using only the query and "
-        "context. When retrieved contexts are truncated, the proportion of instances with sufficient "
-        "context drops modestly from 10 k to 6 k tokens and more sharply from 6 k to 2 k tokens."
+        "Sufficient context means that some plausible answer to the query exists given the context, "
+        "without presupposing a known ground-truth answer; this lets the autorater classify "
+        "query-context pairs without an answer key. In the truncation experiment, the "
+        "sufficient-context percentage is unchanged at the reported precision from 10k to 6k "
+        "tokens for every dataset, then falls at 2k: FreshQA is 77.4%, 77.4%, and 63.7%; "
+        "HotpotQA is 46.2%, 46.2%, and 45.4%; and Musique is 44.6%, 44.6%, and 33.4% at "
+        "10k, 6k, and 2k, respectively."
     )
 
     q089 = by_id["Q-089"]
@@ -154,7 +194,18 @@ def main() -> None:
     e089["supporting_text_passage"] = page089["text"][start089 : start089 + 140]
 
     q090 = by_id["Q-090"]
+    q090["reference_claims"][3]["evidence_ids"] = ["EVID-002"]
     q090["reference_claims"][4]["evidence_ids"] = ["EVID-002"]
+    q090["source_evidence"][0]["supported_reference_claim_ids"] = [
+        "CLAIM-001",
+        "CLAIM-002",
+        "CLAIM-003",
+    ]
+    q090["source_evidence"][1]["supported_reference_claim_ids"] = [
+        "CLAIM-004",
+        "CLAIM-005",
+        "CLAIM-006",
+    ]
     target.write_text(
         "".join(json.dumps(item, sort_keys=True, ensure_ascii=False) + "\n" for item in candidates)
     )

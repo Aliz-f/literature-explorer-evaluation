@@ -117,23 +117,24 @@ def split_parts(data: bytes) -> list[bytes]:
 
 
 def invalid_response_cache() -> bytes:
-    """Export only original successful completions for current invalid semantic results."""
+    """Export cached completions and exact diagnostics needed by the revalidation plan."""
     candidates = {
         row["question_id"]: fingerprint(row)
         for row in read_jsonl(PRIVATE / "dataset_validation_candidates.jsonl")
     }
-    latest = {}
-    for row in read_jsonl(PRIVATE / "dataset_validation_results.jsonl"):
-        question_id = row.get("question_id")
-        if question_id in candidates and (
-            row.get("provenance", {}).get("candidate_fingerprint") == candidates[question_id]
+    results = read_jsonl(PRIVATE / "dataset_validation_results.jsonl")
+    plan = json.loads((PRIVATE / "dataset_validation_revalidation_plan.json").read_text())
+    target_ids = set(plan["semantic_revalidation_required_ids"])
+    latest_result = {}
+    diagnostics = {}
+    for row in results:
+        if (
+            row.get("semantic_status") in {"complete", "invalid_response"}
+            and row.get("question_id") in target_ids
         ):
-            latest[question_id] = row
-    wanted = {
-        fingerprint({**row["provenance"], "logical_request_id": question_id})
-        for question_id, row in latest.items()
-        if row.get("semantic_status") == "invalid_response"
-    }
+            latest_result[str(row["question_id"])] = row
+        if row.get("semantic_status") == "invalid_response_diagnostic":
+            diagnostics[str(row.get("diagnostic_of_provenance"))] = row
     records = []
     cache = PRIVATE / ".dataset_validation_cache"
     if cache.is_symlink():
@@ -143,15 +144,28 @@ def invalid_response_cache() -> bytes:
             continue
         row = json.loads(path.read_text(encoding="utf-8"))
         provenance = row.get("provenance", {})
-        if row.get("status") == "success" and fingerprint(provenance) in wanted:
+        question_id = str(provenance.get("logical_request_id"))
+        invalid = latest_result.get(question_id)
+        if not invalid or invalid.get("semantic_status") != "invalid_response":
+            continue
+        expected = {**dict(invalid.get("provenance", {})), "logical_request_id": question_id}
+        if row.get("status") == "success" and provenance == expected:
+            diagnostic = diagnostics.get(str(invalid.get("provenance_fingerprint")), {})
             records.append(
                 {
                     "cache_key": path.stem,
+                    "question_id": question_id,
+                    "candidate_is_current": (
+                        invalid.get("provenance", {}).get("candidate_fingerprint")
+                        == candidates.get(question_id)
+                    ),
                     "provenance": provenance,
                     "content": row.get("content"),
                     "model": row.get("model"),
                     "finish_reason": row.get("finish_reason"),
                     "usage": row.get("usage"),
+                    "parser_error_type": diagnostic.get("error_type"),
+                    "parser_error_message": diagnostic.get("error_message"),
                 }
             )
     return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in records).encode()

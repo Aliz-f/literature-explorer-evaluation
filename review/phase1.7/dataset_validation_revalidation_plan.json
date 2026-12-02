@@ -1,172 +1,39 @@
 {
-  "api_attempts_already_used": 104,
+  "api_attempts_already_used": 232,
   "api_requests_made_by_this_task": 0,
+  "current_invalid_response_ids": [
+    "Q-096",
+    "Q-100"
+  ],
   "instructions": {
-    "command": "PYTHONPATH=src .venv/bin/python -m literature_eval.dataset_validation --resume --maximum-total-api-attempts 200 --question-id Q-002 --question-id Q-003 --question-id Q-009 --question-id Q-011 --question-id Q-013 --question-id Q-026 --question-id Q-039 --question-id Q-046 --question-id Q-064 --question-id Q-068 --question-id Q-073 --question-id Q-077 --question-id Q-081 --question-id Q-082 --question-id Q-083 --question-id Q-084 --question-id Q-085 --question-id Q-086 --question-id Q-087 --question-id Q-088 --question-id Q-089 --question-id Q-090 --question-id Q-091 --question-id Q-092 --question-id Q-093 --question-id Q-094 --question-id Q-095 --question-id Q-096 --question-id Q-097 --question-id Q-098 --question-id Q-099 --question-id Q-100",
-    "guardrail": "Run only after review. Do not replay cached semantic responses for revised candidate fingerprints; preserve original request provenance for unchanged candidates."
+    "command": "PYTHONPATH=src .venv/bin/python -m literature_eval.dataset_validation --resume --maximum-total-api-attempts 240 --question-id Q-011 --question-id Q-077 --question-id Q-090 --question-id Q-092 --question-id Q-096 --question-id Q-097 --question-id Q-100",
+    "guardrail": "Run only after review. The command is bounded by the cumulative HTTP journal. Do not replay cached semantic responses for revised candidate fingerprints; preserve original request provenance and all validated candidates."
   },
+  "maximum_total_api_attempts": 240,
   "modified_candidates": [
-    {
-      "original_candidate_fingerprint": "95dc4d4b843ffabbe34868aeaf7933f3db5ccc8731ae0a45ddf01868c77d4a80",
-      "question_id": "Q-002",
-      "reason": "Relinked the two-layer architecture and layer-specific evidence after the failed semantic assessment.",
-      "revised_candidate_fingerprint": "1801973725f523835ea4296ade6b742d33a5cd53338dcf1a0f45ac18b1513f86"
-    },
-    {
-      "original_candidate_fingerprint": "1fd226aa834ffecd52d0e769c50340a285b949f9b7eb9d845a41ec02e80646ff",
-      "question_id": "Q-003",
-      "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "0ad5c53f368523effb15acbf319136179d9f78a308ee88a6a282973efeec45ea"
-    },
-    {
-      "original_candidate_fingerprint": "ce09b31004ced6d155ac005bcc12cc025108bd7958f84a0bcfe67fd6cc97f14f",
-      "question_id": "Q-009",
-      "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "5009c6a161b9f5182a7a14843a8ce081b2623461dcfd7316717404b806a65b69"
-    },
     {
       "original_candidate_fingerprint": "ea331d6b3273cd132739d33b4337d8c93e1493f20c3acd5a59f089695cb8474e",
       "question_id": "Q-011",
       "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "09fd05c6a998bd415bcce62e10a26881846723cda3ecccc9b5b5c57407a5f481"
-    },
-    {
-      "original_candidate_fingerprint": "cf37dd417526bd245703806a9ff8eb374ee2bf278c22656acbd43c4b6bf0798f",
-      "question_id": "Q-013",
-      "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "a60150c237f759032a0d793c5636d89f55d1a9c2f02460e79e64845c011962e0"
-    },
-    {
-      "original_candidate_fingerprint": "65e96d712a5412180b2c3b7d6c00732b380f3e7d5fff83a85739e2c98f2cb77f",
-      "question_id": "Q-026",
-      "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "892d3f0a5565714d1c60415180b4166449e1e72cd2fa263f85dd29b2aa943e19"
-    },
-    {
-      "original_candidate_fingerprint": "554ee34e63a7bcaa9097ec310ce8a792475d80accec54925ad7d9c2db26b4aa5",
-      "question_id": "Q-039",
-      "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "6987e90a7128bea25fc34116f962b30256aa1f58ed36741606829f179917c1a2"
-    },
-    {
-      "original_candidate_fingerprint": "53a173bcb4c80f6ba3cead4b42584777e070faa54e02bb6212fa535531862aef",
-      "question_id": "Q-046",
-      "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "870ad88e320ee63601d317865de15019b06df6a40c5324215b53e2b186f66e69"
-    },
-    {
-      "original_candidate_fingerprint": "0180b777fc7c3d6ca7aa03b12ce95d7fd1570b62d9c2551147c662781e685562",
-      "question_id": "Q-064",
-      "reason": "Removed the unsupported association of the WASP 86% result with dynamic cloaking.",
-      "revised_candidate_fingerprint": "65917ed95666adf620bfbccc0a2334e65891c65f48aced7b4d2021dcc4ad7bdc"
-    },
-    {
-      "original_candidate_fingerprint": "b7a798ab2701094580c6d1cf3d7326734b78c71c748e80eb162bd9f9e6c1a6f4",
-      "question_id": "Q-068",
-      "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "366e5ba4629b78aaf8edbe09fa8f3d6105b2ea43f0a45793da974a8aacaa216b"
-    },
-    {
-      "original_candidate_fingerprint": "82d9e3adfdca8d5e4457c3a7a8a5920462b3338be9b94903271333b8d9995f1c",
-      "question_id": "Q-073",
-      "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "934a2f1f67675557707b96e4dd3ff438a7cfd21eb02034f8bf9b5a4197768b89"
+      "revised_candidate_fingerprint": "58e8fe609254eec19daca37bd691feb747e2ec047d882bc647c8648be5a1dc5d"
     },
     {
       "original_candidate_fingerprint": "603a01f9927401eb4ece374db9331963045da26cc46ba75f41333da7fc4687f1",
       "question_id": "Q-077",
       "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "97ef166a650abe9d595566998e7e5fdc00df889f0cf15ecec6511a0e97d53017"
-    },
-    {
-      "original_candidate_fingerprint": "856192507a9c73da4c2ae564dd0fc1b3fa16a4c1b506f85c289b455fc07e3379",
-      "question_id": "Q-081",
-      "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "11a45c9f0dfcbbee15c9772b1916d0ddedd63a94505ae0d2fc318cf2a4cd7447"
-    },
-    {
-      "original_candidate_fingerprint": "6f40042be9a4906bc04cad55d963694f6422fac438dbc7facf701cba08b83fab",
-      "question_id": "Q-082",
-      "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "ca9ff30c8080aa53aa8936670d9ba6f90ae48ec5f0bd69379ea19bf480684806"
-    },
-    {
-      "original_candidate_fingerprint": "590d4997bd9f58ea3e5f7b3d8d047e2df2fffdae7afea42752540c16138f6418",
-      "question_id": "Q-083",
-      "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "832a82fade929ab42ae3225342601f298ca38c3068319c9523fb7607a2ec8e35"
-    },
-    {
-      "original_candidate_fingerprint": "8c3a3d305aa0c2f5913f01013de01db1249d9f7ff62af402d9011c51913fe7f4",
-      "question_id": "Q-084",
-      "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "171d37ab41b9f63f5688069ee2ca882749e75b0046cf1d4eca23908104608af7"
-    },
-    {
-      "original_candidate_fingerprint": "4e7851b894d29545e1237d51cbdbaaa6ce670bef3b8eec74b098189cd7285496",
-      "question_id": "Q-085",
-      "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "15e3bea9d1022061c4d6384253cb4363a423dc627d79cda441b91b288979ec51"
-    },
-    {
-      "original_candidate_fingerprint": "b0d6d37a342c796170f953255484a58e675d26be4870b0cabafd6d44ace96d53",
-      "question_id": "Q-086",
-      "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "6ccd7b8492134a82adb45bf33b456c672a5caacf03ca5ec41dc36d463e7168c8"
-    },
-    {
-      "original_candidate_fingerprint": "f7d7d0efee73a90eb94ea9d2cd91b8f031e133c9bd504806b3474c802daa4e49",
-      "question_id": "Q-087",
-      "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "701c9360786aaf2779e7d651c57a4f0e526e405b4479fe5d8f626ec4cbf40f2c"
-    },
-    {
-      "original_candidate_fingerprint": "f6f985732db5b49863c920c6ea9e50790023baa16848bb525422b88cf4fe3d18",
-      "question_id": "Q-088",
-      "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "5721e54207a6e35578cc459694aa7546e8c912b00d4ae709d13356fbdedcda46"
-    },
-    {
-      "original_candidate_fingerprint": "044a5405e5390d48507b6f0cd16fe5f10eff82129dbd81fb6bc352774cad343e",
-      "question_id": "Q-089",
-      "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "587cfcb3a595acbac50fe5fdaea95f33a6d2843cce69cd7358ae122c7b752745"
+      "revised_candidate_fingerprint": "0e6c23a23043c34875dcc7f30ebd5cb64a9745aecd64b51fb8acd1f96a4b3688"
     },
     {
       "original_candidate_fingerprint": "2eab2f4d3428ade9c6bed20fb6aa474f516db8dfee6a7144303f57f79ee70275",
       "question_id": "Q-090",
       "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "d1637e94401595c654083bd5be98d1dd60ef7df720271072b15fbe6e4ca20659"
-    },
-    {
-      "original_candidate_fingerprint": "24a52c9f77ad9262e41e06181ba15a9bd0b131629dd2ac463a4432ec24dcd6cd",
-      "question_id": "Q-091",
-      "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-      "revised_candidate_fingerprint": "93bd167c51e3c690f0ad9c0f319bcdbf9ddc53ab236a359a53bdc93d64739bad"
+      "revised_candidate_fingerprint": "15c99120fd1aaf074aac4cdfd7c4e63d95d3460a8531cce75b10de705196a6dc"
     },
     {
       "original_candidate_fingerprint": "d1b5f961cd9bd69fa06de6aef4a5ccd44597bbf33c8cda8f2f501b4fdbfb1100",
       "question_id": "Q-092",
       "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-      "revised_candidate_fingerprint": "356dd801429ab6f789540748ef98238725fdb52f7953902fea40bab760977da1"
-    },
-    {
-      "original_candidate_fingerprint": "38673984246e8e66aa6fc616835f10476b47b784e5fbe08ca413ae672f56c47a",
-      "question_id": "Q-093",
-      "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-      "revised_candidate_fingerprint": "daf6fdb70e71ee90f5a7b899e43931ac935ccd9de3b152dff8218d1245f6e20d"
-    },
-    {
-      "original_candidate_fingerprint": "157b13b77a8c1607bc37d57c5879ac5297e9e18d9479f0006a28b919d903fe95",
-      "question_id": "Q-094",
-      "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-      "revised_candidate_fingerprint": "bd00b5635ed14d2f5b390df7bd34608e3df045f15ef9d5a5919d24f9f5b9f43d"
-    },
-    {
-      "original_candidate_fingerprint": "d95f13087bda692177ee2ed6cbb23c654b151f96309dd2f2268e87581d75d0b3",
-      "question_id": "Q-095",
-      "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-      "revised_candidate_fingerprint": "765b70dd41111879f9359b3e8af263bde6c28f25d946ab722a2d77ec5e3ce25d"
+      "revised_candidate_fingerprint": "7d9015f457bda85e08c08a79687f0a9173e8d1095c8a8e356b047f257ae887fa"
     },
     {
       "original_candidate_fingerprint": "6393c7ca657b28e9b414042fb5c7074020acb09d2259e3841bda257a1026612a",
@@ -178,19 +45,7 @@
       "original_candidate_fingerprint": "c1e5df99c45ae150f21e19e879e1af459d14beecbc47d92590397179c6eef841",
       "question_id": "Q-097",
       "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-      "revised_candidate_fingerprint": "b8316caf46daa8af9cf21e509efa70ed1ea85a5bd38d27f38fe8d8d7054dba93"
-    },
-    {
-      "original_candidate_fingerprint": "a4612023196471128ccb369ec7117c52199b2e43424b6a0ed16538cc16c8f4ee",
-      "question_id": "Q-098",
-      "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-      "revised_candidate_fingerprint": "b6db8de79091b20995349e2f36a8f9adf3caf3b4dccff0227c6147ca4cf039b5"
-    },
-    {
-      "original_candidate_fingerprint": "0c43b647219950a5aac3110f3b9307b4e45ae20720e1b2f0c3934d32937639d0",
-      "question_id": "Q-099",
-      "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-      "revised_candidate_fingerprint": "08d1ade9ddee8f01239f7502544e751313ce808b6dd3dd778d53936c15d5a604"
+      "revised_candidate_fingerprint": "79e6b6b06f1843e8f6522a3b658278597d9897a5a10a1245c99d40907d0f5c9c"
     },
     {
       "original_candidate_fingerprint": "07fc46f8e46320d5d235841459530799e8ddc24fa36195d03c860a78b0f5eed9",
@@ -202,41 +57,25 @@
   "pending_numerical_reviews": [],
   "pending_unanswerability_reviews": [],
   "phase": "1.7",
-  "preserved_successfully_assessed_unchanged_candidates": 68,
-  "remaining_api_allowance": 96,
+  "preserved_validated_candidates": 93,
+  "remaining_api_allowance": 8,
+  "request_accounting_source": "dataset_validation_http_events.jsonl http_attempt_started events",
+  "revalidation_reasons": {
+    "Q-011": "Current candidate fingerprint has no compatible completed semantic assessment.",
+    "Q-077": "Current candidate fingerprint has no compatible completed semantic assessment.",
+    "Q-090": "Current candidate fingerprint has no compatible completed semantic assessment.",
+    "Q-092": "Current candidate fingerprint has no compatible completed semantic assessment.",
+    "Q-096": "Cached structured response rejected: Semantic response does not cover exactly the essential claim IDs",
+    "Q-097": "Current candidate fingerprint has no compatible completed semantic assessment.",
+    "Q-100": "Cached structured response rejected: Semantic response violates schema at reference_answer_assessment/internal_identifiers_absent/explanation: '' should be non-empty"
+  },
   "semantic_revalidation_required_ids": [
-    "Q-002",
-    "Q-003",
-    "Q-009",
     "Q-011",
-    "Q-013",
-    "Q-026",
-    "Q-039",
-    "Q-046",
-    "Q-064",
-    "Q-068",
-    "Q-073",
     "Q-077",
-    "Q-081",
-    "Q-082",
-    "Q-083",
-    "Q-084",
-    "Q-085",
-    "Q-086",
-    "Q-087",
-    "Q-088",
-    "Q-089",
     "Q-090",
-    "Q-091",
     "Q-092",
-    "Q-093",
-    "Q-094",
-    "Q-095",
     "Q-096",
     "Q-097",
-    "Q-098",
-    "Q-099",
     "Q-100"
-  ],
-  "unchanged_candidates_with_invalid_semantic_responses": []
+  ]
 }

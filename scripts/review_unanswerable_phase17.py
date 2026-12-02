@@ -37,9 +37,9 @@ ALTERNATIVE_TERMS = {
         "object detection performance metrics",
     ],
     "Q-092": [
-        "accuracy rate on attention checks",
-        "pass rate for attention checks",
-        "success rate on ACQs",
+        "failure rate on attention checks",
+        "attention-check errors by autonomous synthetic respondent",
+        "pass rate for standard attention checks",
     ],
     "Q-093": [
         "comparative quality of EduAgentQG and DataFactory",
@@ -61,9 +61,9 @@ ALTERNATIVE_TERMS = {
         "Does the agent prioritize data where both solvers fail?",
     ],
     "Q-097": [
-        "mean user satisfaction score difference",
-        "ChoiceMates versus AgentVerse p-value",
-        "statistical comparison between ChoiceMates and AgentVerse",
+        "mean task-completion time",
+        "ChoiceMates versus MultiAgent completion duration",
+        "task efficiency p-value for ChoiceMates and MultiAgent",
     ],
     "Q-098": [
         "exact exoplanet count",
@@ -90,7 +90,7 @@ DECISIONS = {
     "Q-094": "No corpus source establishes the PFAS enzyme or the requested kinetic measurement; this is out of scope.",
     "Q-095": "VOYAGER discusses automatic-curriculum behavior, but the corpus does not report a benchmark-wide count of hallucinated armor recipes.",
     "Q-096": "The Agentic Self-Instruct paper contradicts the premise: it seeks questions that distinguish weak from strong solvers, not questions both fail.",
-    "Q-097": "The corpus reports no directly comparable ChoiceMates-versus-AgentVerse mean user-satisfaction score difference or p-value.",
+    "Q-097": "The ChoiceMates paper evaluates ChoiceMates and its commercial MultiAgent baseline under a fixed maximum task duration, but reports no condition-specific mean task-completion times or corresponding p-value.",
     "Q-098": "No corpus source establishes the requested exoplanet count; this is out of scope.",
     "Q-099": "EcoEcho reports free-form NPC dialogue but no exact count of Security Guard prompts per 30-minute session.",
     "Q-100": "The two papers describe their own frameworks, but the corpus provides no explicit dimension-by-dimension mapping between them.",

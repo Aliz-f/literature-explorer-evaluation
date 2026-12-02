@@ -411,6 +411,12 @@ def parse_semantic_response(
         quality = value["question_quality"]
         if "scientific_meaningful" in quality and "scientific_meaningfulness" not in quality:
             quality["scientific_meaningfulness"] = quality.pop("scientific_meaningful")
+    if normalize_common_aliases and isinstance(value.get("relationship_assessment"), dict):
+        relationship = value["relationship_assessment"]
+        misspelled = "shared_dimension_meaning_ful"
+        canonical = "shared_dimension_meaningful"
+        if misspelled in relationship and canonical not in relationship:
+            relationship[canonical] = relationship.pop(misspelled)
     if normalize_common_aliases and question_type != "unanswerable":
         assessment = value.get("unanswerability_assessment")
         if isinstance(assessment, Mapping):
@@ -727,20 +733,25 @@ def record_cached_invalid_diagnostics(
     """Append immutable diagnostics for earlier invalid pilot results without network use."""
     records = load_jsonl(results_path) if results_path.is_file() else []
     diagnosed = {str(item.get("diagnostic_of_provenance")) for item in records}
-    cache_keys = {
-        str(item.get("logical_request_id")): str(item.get("cache_key"))
-        for item in load_jsonl(event_path)
-        if item.get("event_kind") == "http_attempt_started"
-    }
+    cache = ResponseCache(cache_directory)
     for record in records:
         provenance = str(record.get("provenance_fingerprint"))
         question_id = str(record.get("question_id"))
         if record.get("semantic_status") != "invalid_response" or provenance in diagnosed:
             continue
-        cache_key = cache_keys.get(question_id)
-        if not cache_key or question_id not in candidates:
+        if question_id not in candidates:
             continue
-        cached = ResponseCache(cache_directory).load(cache_key)
+        expected_provenance = {
+            **dict(record.get("provenance", {})),
+            "logical_request_id": question_id,
+        }
+        cache_key = None
+        cached = None
+        for path in sorted(cache_directory.glob("*.json")):
+            candidate_cache = cache.load(path.stem)
+            if candidate_cache and candidate_cache.get("provenance") == expected_provenance:
+                cache_key, cached = path.stem, candidate_cache
+                break
         if cached is None:
             continue
         candidate = candidates[question_id]
@@ -785,6 +796,7 @@ def record_cached_invalid_diagnostics(
                 "finish_reason": cached.get("finish_reason"),
                 "error_type": "StructuredOutputError",
                 "error_message": error_message,
+                "diagnostic_parser_mode": "strict_without_compatibility_aliases",
             },
         )
 

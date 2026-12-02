@@ -21,7 +21,7 @@
     "original_candidate_fingerprint": "ea331d6b3273cd132739d33b4337d8c93e1493f20c3acd5a59f089695cb8474e",
     "question_id": "Q-011",
     "reason": "Applied the reviewed scientific evidence/content correction.",
-    "revised_candidate_fingerprint": "09fd05c6a998bd415bcce62e10a26881846723cda3ecccc9b5b5c57407a5f481"
+    "revised_candidate_fingerprint": "58e8fe609254eec19daca37bd691feb747e2ec047d882bc647c8648be5a1dc5d"
   },
   {
     "original_candidate_fingerprint": "cf37dd417526bd245703806a9ff8eb374ee2bf278c22656acbd43c4b6bf0798f",
@@ -69,7 +69,7 @@
     "original_candidate_fingerprint": "603a01f9927401eb4ece374db9331963045da26cc46ba75f41333da7fc4687f1",
     "question_id": "Q-077",
     "reason": "Applied the reviewed scientific evidence/content correction.",
-    "revised_candidate_fingerprint": "97ef166a650abe9d595566998e7e5fdc00df889f0cf15ecec6511a0e97d53017"
+    "revised_candidate_fingerprint": "0e6c23a23043c34875dcc7f30ebd5cb64a9745aecd64b51fb8acd1f96a4b3688"
   },
   {
     "original_candidate_fingerprint": "856192507a9c73da4c2ae564dd0fc1b3fa16a4c1b506f85c289b455fc07e3379",
@@ -129,7 +129,7 @@
     "original_candidate_fingerprint": "2eab2f4d3428ade9c6bed20fb6aa474f516db8dfee6a7144303f57f79ee70275",
     "question_id": "Q-090",
     "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-    "revised_candidate_fingerprint": "d1637e94401595c654083bd5be98d1dd60ef7df720271072b15fbe6e4ca20659"
+    "revised_candidate_fingerprint": "15c99120fd1aaf074aac4cdfd7c4e63d95d3460a8531cce75b10de705196a6dc"
   },
   {
     "original_candidate_fingerprint": "24a52c9f77ad9262e41e06181ba15a9bd0b131629dd2ac463a4432ec24dcd6cd",
@@ -141,7 +141,7 @@
     "original_candidate_fingerprint": "d1b5f961cd9bd69fa06de6aef4a5ccd44597bbf33c8cda8f2f501b4fdbfb1100",
     "question_id": "Q-092",
     "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-    "revised_candidate_fingerprint": "356dd801429ab6f789540748ef98238725fdb52f7953902fea40bab760977da1"
+    "revised_candidate_fingerprint": "7d9015f457bda85e08c08a79687f0a9173e8d1095c8a8e356b047f257ae887fa"
   },
   {
     "original_candidate_fingerprint": "38673984246e8e66aa6fc616835f10476b47b784e5fbe08ca413ae672f56c47a",
@@ -171,7 +171,7 @@
     "original_candidate_fingerprint": "c1e5df99c45ae150f21e19e879e1af459d14beecbc47d92590397179c6eef841",
     "question_id": "Q-097",
     "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-    "revised_candidate_fingerprint": "b8316caf46daa8af9cf21e509efa70ed1ea85a5bd38d27f38fe8d8d7054dba93"
+    "revised_candidate_fingerprint": "79e6b6b06f1843e8f6522a3b658278597d9897a5a10a1245c99d40907d0f5c9c"
   },
   {
     "original_candidate_fingerprint": "a4612023196471128ccb369ec7117c52199b2e43424b6a0ed16538cc16c8f4ee",

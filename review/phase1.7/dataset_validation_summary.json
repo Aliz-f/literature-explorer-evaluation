@@ -1,7 +1,7 @@
 {
   "api": {
     "cache_hits": 0,
-    "completed_records": 95,
+    "completed_records": 93,
     "completion_tokens": 193142,
     "prompt_tokens": 990095,
     "request_attempts": 232,
@@ -22,15 +22,14 @@
     "unanswerable": 10
   },
   "claim_level_support_distribution": {
-    "insufficient_evidence": 2,
-    "supported": 259
+    "supported": 258
   },
   "coverage": {
     "answerable_categories": 28,
     "answerable_documents": 40
   },
-  "evaluated_candidates": 95,
-  "historical_parser_diagnostics": 9,
+  "evaluated_candidates": 93,
+  "historical_parser_diagnostics": 14,
   "methodological_limitations": [
     "Offline checks establish structure and extracted-text quotation presence, not semantic entailment.",
     "Unanswerability absence cannot be proven by lexical search alone."
@@ -41,14 +40,14 @@
   },
   "phase": "1.7",
   "reference_answer_findings": {
-    "semantic_results_available": 95
+    "semantic_results_available": 93
   },
   "remaining_issue_breakdown": {
     "offline_investigation_and_dataset": 10,
-    "semantic": 8,
+    "semantic": 7,
     "structural": 0
   },
-  "remaining_issues": 18,
+  "remaining_issues": 17,
   "structural_status_distribution": {
     "pass": 100
   },
@@ -60,16 +59,15 @@
   },
   "validation_status_by_difficulty": {
     "easy": {
-      "pending_review": 2,
-      "validated": 28
+      "pending_review": 1,
+      "validated": 29
     },
     "hard": {
       "pending_review": 3,
       "validated": 27
     },
     "medium": {
-      "pending_review": 2,
-      "requires_major_revision": 1,
+      "pending_review": 3,
       "validated": 37
     }
   },
@@ -86,22 +84,20 @@
       "validated": 14
     },
     "numerical_technical": {
-      "pending_review": 2,
-      "validated": 8
+      "pending_review": 1,
+      "validated": 9
     },
     "paper_specific": {
       "validated": 25
     },
     "unanswerable": {
-      "pending_review": 3,
-      "requires_major_revision": 1,
+      "pending_review": 4,
       "validated": 6
     }
   },
   "validation_status_distribution": {
     "pending_review": 7,
-    "requires_major_revision": 1,
-    "validated": 92
+    "validated": 93
   },
   "version": "dataset-validation-v1"
 }

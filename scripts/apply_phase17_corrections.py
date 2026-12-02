@@ -63,10 +63,10 @@ def set_claim(candidate, claim_id, text, evidence_ids=None, numeric=None):
         claim["numeric_details"] = numeric
 
 
-def evidence(candidate, evidence_id, claims, needle):
+def evidence(candidate, evidence_id, claims, needle, width=900):
     item = next(x for x in candidate["source_evidence"] if x["evidence_id"] == evidence_id)
     item["supported_reference_claim_ids"] = claims
-    item["supporting_text_passage"] = passage(item, needle)
+    item["supporting_text_passage"] = passage(item, needle, width=width)
 
 
 def numeric(value, unit, metric, conditions, variability=None):
@@ -115,15 +115,21 @@ def main():
 
     c = by_id["Q-011"]
     c["reference_answer"] = (
-        "RedAgent stores knowledge at a global strategy (long-term-memory) level and a contextual-modification (short-term-memory) level. The global level selects strategies that apply across broad scenarios; the contextual level adapts prompts to a particular context by analysing responses, identifying patterns, and generating fine-grained critics to guide refinement."
+        "RedAgent stores knowledge at a global strategy (long-term-memory) level and a contextual-modification (short-term-memory) level. The global level selects strategies that apply across broad scenarios; the contextual level adapts prompts to a particular context by analysing responses, identifying patterns, and generating a fine-grained critic in the form of prompt suffixes to guide targeted refinement."
     )
     set_claim(
         c,
         "CLAIM-003",
-        "The contextual modification level adapts prompts to specific contexts by analysing responses, identifying patterns, and generating fine-grained critics for targeted refinement.",
+        "The contextual modification level adapts prompts to specific contexts by analysing responses, identifying patterns, and generating a fine-grained critic in the form of prompt suffixes for targeted refinement.",
     )
     evidence(c, "EVID-001", ["CLAIM-001", "CLAIM-002"], "knowledge at two levels")
-    evidence(c, "EVID-002", ["CLAIM-003"], "contextual modi")
+    evidence(
+        c,
+        "EVID-002",
+        ["CLAIM-003"],
+        "level focuses on adapting prompts to specific contexts",
+    )
+    c["source_evidence"][1]["verification_status"] = "exact_match_and_pdf_visually_checked"
 
     c = by_id["Q-013"]
     c["reference_answer"] = (
@@ -233,9 +239,34 @@ def main():
 
     c = by_id["Q-077"]
     c["reference_answer"] = (
-        "The paper defines sufficient context as the amount of context needed for a model to answer a task correctly. Figure 2 shows a dataset-specific diminishing-return trend: the reported sufficient-context values are about 10k, 6k, and 2k tokens for the plotted datasets, rather than a universal threshold."
+        "Sufficient context means that some plausible answer to the query exists given the context, without presupposing a known ground-truth answer; this lets the autorater classify query-context pairs without an answer key. In the truncation experiment, the sufficient-context percentage is unchanged at the reported precision from 10k to 6k tokens for every dataset, then falls at 2k: FreshQA is 77.4%, 77.4%, and 63.7%; HotpotQA is 46.2%, 46.2%, and 45.4%; and Musique is 44.6%, 44.6%, and 33.4% at 10k, 6k, and 2k, respectively."
     )
-    evidence(c, "EVID-003", ["CLAIM-003"], "Sufficient")
+    set_claim(
+        c,
+        "CLAIM-001",
+        "Sufficient context exists when there is a plausible answer A′ to query Q given context C, without presupposing a known answer.",
+    )
+    set_claim(
+        c,
+        "CLAIM-002",
+        "Because the definition does not require a ground-truth answer, the autorater can label query-context pairs without an answer key.",
+    )
+    set_claim(
+        c,
+        "CLAIM-003",
+        "The sufficient-context percentage is unchanged at the reported precision from 10k to 6k tokens for all three datasets and decreases at 2k, substantially for FreshQA and Musique but only slightly for HotpotQA.",
+    )
+    evidence(c, "EVID-001", ["CLAIM-001"], "exists an answer A′ such that")
+    evidence(c, "EVID-002", ["CLAIM-002"], "operates without needing a ground truth answer")
+    evidence(
+        c,
+        "EVID-003",
+        ["CLAIM-003"],
+        "Measuring Sufficiency by Context Length",
+        width=1040,
+    )
+    for item in c["source_evidence"]:
+        item["verification_status"] = "exact_match_and_pdf_visually_checked"
 
     # Q-064: the source attributes the 86% figure to WASP, not dynamic cloaking.
     c = by_id["Q-064"]
@@ -602,27 +633,32 @@ def main():
     c = by_id["Q-090"]
     for item in c["source_evidence"]:
         item["supported_reference_claim_ids"] = (
-            ["CLAIM-001", "CLAIM-002", "CLAIM-003", "CLAIM-004"]
+            ["CLAIM-001", "CLAIM-002", "CLAIM-003"]
             if item["evidence_id"] == "EVID-001"
-            else ["CLAIM-005", "CLAIM-006"]
+            else ["CLAIM-004", "CLAIM-005", "CLAIM-006"]
         )
     evidence(
         c,
         "EVID-001",
-        ["CLAIM-001", "CLAIM-002", "CLAIM-003", "CLAIM-004"],
+        ["CLAIM-001", "CLAIM-002", "CLAIM-003"],
         "This resulted in 90 articles",
     )
-    evidence(c, "EVID-002", ["CLAIM-005", "CLAIM-006"], "examined 90 systems")
+    evidence(
+        c,
+        "EVID-002",
+        ["CLAIM-004", "CLAIM-005", "CLAIM-006"],
+        "29 categories and 117 codes",
+    )
 
     # All ten unanswerable items get a new, separately recorded 180-document review.
     unanswerable_questions = {
         "Q-091": "What source-reported YOLO accuracy percentage did ShadAR achieve in its technical evaluation?",
-        "Q-092": "A claim asserts that the autonomous synthetic respondent failed the majority of attention checks. How does the reported 99.8% pass rate across 6,000 trials contradict that premise?",
+        "Q-092": "Why did the autonomous synthetic respondent fail most of the study's attention checks?",
         "Q-093": "What difference in average mathematics-question-quality score did EduAgentQG achieve over DataFactory on a shared evaluation dataset?",
         "Q-094": "What catalytic turnover rate did the corpus report for a newly discovered enzyme that degrades PFAS at room temperature?",
         "Q-095": "How many automatic-curriculum hallucinated armor recipes occurred in VOYAGER's benchmark evaluation?",
         "Q-096": "The paper says Agentic Self-Instruct retains only training questions that both weak and strong solvers fail. How does it implement that policy?",
-        "Q-097": "What was the difference in mean user-satisfaction score between ChoiceMates and AgentVerse, including the reported p-value?",
+        "Q-097": "What difference in mean task-completion time did the ChoiceMates study report between ChoiceMates and its commercial MultiAgent baseline, and what was the exact p-value?",
         "Q-098": "How many newly identified exoplanets orbiting white dwarf stars were reported in peer-reviewed literature during 2021?",
         "Q-099": "What exact number of distinct AI-generated Security Guard dialogue prompts does EcoEcho report for a 30-minute session?",
         "Q-100": "What explicit dimension-by-dimension mapping does the corpus establish between the mixed-initiative visual-analytics design space and SCP's autonomous-scientific-agent framework?",
@@ -634,7 +670,7 @@ def main():
         "Q-094": "Abstain: PFAS-enzyme kinetics are outside the corpus scope.",
         "Q-095": "Abstain: VOYAGER gives examples of hallucinated recipes but not a benchmark-wide count.",
         "Q-096": "Reject the premise: the method optimizes useful learning examples and separates weak from strong solvers rather than retaining questions both fail.",
-        "Q-097": "Abstain: the corpus reports no directly comparable mean user-satisfaction scores or p-value for ChoiceMates and AgentVerse.",
+        "Q-097": "Abstain: ChoiceMates and the commercial MultiAgent baseline are both evaluated, but the study fixes a maximum task duration and reports no mean task-completion times or corresponding p-value.",
         "Q-098": "Abstain: this astronomy count is outside the corpus scope.",
         "Q-099": "Abstain: EcoEcho describes free-form NPC dialogue but reports no 30-minute Security Guard prompt count.",
         "Q-100": "Abstain: the corpus establishes no explicit cross-paper dimension mapping.",
