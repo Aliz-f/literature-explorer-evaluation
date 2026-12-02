@@ -147,6 +147,17 @@ class DatasetValidationTests(unittest.TestCase):
         duplicate["claim_verdicts"].append(dict(duplicate["claim_verdicts"][0]))
         with self.assertRaises(StructuredOutputError):
             parse_semantic_response(json.dumps(duplicate), {"C1"}, {"C1": {"E1"}}, schema)
+        alias = json.loads(valid)
+        alias["question_quality"]["scientific_meaningful"] = alias["question_quality"].pop(
+            "scientific_meaningfulness"
+        )
+        alias["claim_verdicts"][0]["evidence_ids"] = ["E1", "E2"]
+        self.assertEqual(
+            "supported",
+            parse_semantic_response(
+                json.dumps(alias), {"C1"}, {"C1": {"E1"}, "C2": {"E2"}}, schema
+            )["claim_verdicts"][0]["verdict"],
+        )
 
     def test_decision_keeps_uncertain_and_unreviewed_numerical_pending(self) -> None:
         semantic = {

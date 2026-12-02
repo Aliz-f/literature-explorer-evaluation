@@ -385,8 +385,14 @@ def parse_semantic_response(
     essential_claim_ids: set[str],
     claim_evidence_ids: Mapping[str, set[str]],
     response_schema: Mapping[str, Any],
+    *,
+    normalize_common_aliases: bool = True,
 ) -> dict[str, Any]:
     value = parse_structured_json(content)
+    if normalize_common_aliases and isinstance(value.get("question_quality"), dict):
+        quality = value["question_quality"]
+        if "scientific_meaningful" in quality and "scientific_meaningfulness" not in quality:
+            quality["scientific_meaningfulness"] = quality.pop("scientific_meaningful")
     errors = sorted(
         Draft202012Validator(response_schema).iter_errors(value), key=lambda error: list(error.path)
     )
@@ -413,7 +419,7 @@ def parse_semantic_response(
             )
         if verdict["verdict"] == "supported" and (
             not verdict["evidence_ids"]
-            or not set(verdict["evidence_ids"]) <= claim_evidence_ids[verdict["claim_id"]]
+            or not set(verdict["evidence_ids"]) & claim_evidence_ids[verdict["claim_id"]]
         ):
             raise StructuredOutputError("Supported claim must cite evidence linked to that claim")
     return value
@@ -556,6 +562,78 @@ def _result_index(records: Sequence[Mapping[str, Any]]) -> dict[str, Mapping[str
     return index
 
 
+def record_cached_invalid_diagnostics(
+    results_path: Path,
+    event_path: Path,
+    cache_directory: Path,
+    candidates: Mapping[str, Mapping[str, Any]],
+    response_schema: Mapping[str, Any],
+) -> None:
+    """Append immutable diagnostics for earlier invalid pilot results without network use."""
+    records = load_jsonl(results_path) if results_path.is_file() else []
+    diagnosed = {str(item.get("diagnostic_of_provenance")) for item in records}
+    cache_keys = {
+        str(item.get("logical_request_id")): str(item.get("cache_key"))
+        for item in load_jsonl(event_path)
+        if item.get("event_kind") == "http_attempt_started"
+    }
+    for record in records:
+        provenance = str(record.get("provenance_fingerprint"))
+        question_id = str(record.get("question_id"))
+        if record.get("semantic_status") != "invalid_response" or provenance in diagnosed:
+            continue
+        cache_key = cache_keys.get(question_id)
+        if not cache_key or question_id not in candidates:
+            continue
+        cached = ResponseCache(cache_directory).load(cache_key)
+        if cached is None:
+            continue
+        candidate = candidates[question_id]
+        try:
+            parsed = parse_semantic_response(
+                str(cached.get("content", "")),
+                {
+                    str(item["claim_id"])
+                    for item in candidate.get("reference_claims", [])
+                    if item.get("essential")
+                },
+                {
+                    str(item["claim_id"]): set(map(str, item.get("evidence_ids", [])))
+                    for item in candidate.get("reference_claims", [])
+                    if item.get("essential")
+                },
+                response_schema,
+                normalize_common_aliases=False,
+            )
+            claim_links = {
+                str(item["claim_id"]): set(map(str, item.get("evidence_ids", [])))
+                for item in candidate.get("reference_claims", [])
+                if item.get("essential")
+            }
+            if any(
+                item["verdict"] == "supported"
+                and not set(item["evidence_ids"]) <= claim_links[item["claim_id"]]
+                for item in parsed["claim_verdicts"]
+            ):
+                error_message = "Supported claim must cite evidence linked to that claim"
+            else:
+                error_message = "No strict parser error reproduced"
+        except StructuredOutputError as error:
+            error_message = str(error)
+        _append_result(
+            results_path,
+            {
+                "question_id": question_id,
+                "diagnostic_of_provenance": provenance,
+                "semantic_status": "invalid_response_diagnostic",
+                "cache_key": cache_key,
+                "finish_reason": cached.get("finish_reason"),
+                "error_type": "StructuredOutputError",
+                "error_message": error_message,
+            },
+        )
+
+
 async def semantic_validate(
     candidates: Sequence[Mapping[str, Any]],
     specs: Mapping[str, Mapping[str, Any]],
@@ -571,10 +649,17 @@ async def semantic_validate(
     response_schema: Mapping[str, Any],
     numerical_reviewed_ids: set[str],
     unanswerability_errors: Mapping[str, Sequence[str]],
+    retry_identity: str | None = None,
+    retry_invalid_only: bool = False,
 ) -> list[dict[str, Any]]:
     results_path = output / OUTPUTS["results"]
     existing = load_jsonl(results_path) if resume and results_path.is_file() else []
     done = _result_index(existing)
+    invalid_ids = {
+        str(item.get("question_id"))
+        for item in existing
+        if item.get("semantic_status") == "invalid_response"
+    }
     prior = _journal_accounting(output / OUTPUTS["events"])["request_attempts"]
     budget = RequestBudget(max(0, maximum_attempts - prior))
     client = LehmusClient(
@@ -606,7 +691,11 @@ async def semantic_validate(
             "evidence_context_fingerprint": _fingerprint_value(messages[1]),
             "model_requested": route_validation_model(candidate, settings),
         }
+        if retry_identity:
+            provenance["retry_identity"] = retry_identity
         provenance_fingerprint = _fingerprint_value(provenance)
+        if retry_invalid_only and candidate_id not in invalid_ids:
+            return
         if (
             selected is not None and candidate_id not in selected
         ) or provenance_fingerprint in done:
@@ -712,6 +801,8 @@ def build_summary(
         for item in results
         if item.get("provenance", {}).get("candidate_fingerprint")
         == current_fingerprints.get(str(item.get("question_id")))
+        and item.get("provenance", {}).get("prompt_fingerprint") == fingerprint(PROMPT_PATH)
+        and item.get("provenance", {}).get("schema_fingerprint") == fingerprint(SCHEMA_PATH)
     }
     final = Counter()
     status_by_type: dict[str, Counter[str]] = {}
@@ -747,6 +838,11 @@ def build_summary(
         for item in pdf_reviews
         if item.get("review_status") == "pending_original_pdf_review"
     }
+    structural_issue_count = sum(bool(item.get("structural_errors")) for item in structural)
+    semantic_issue_count = sum(
+        item.get("semantic_status") != "complete" or item.get("validation_status") != "validated"
+        for item in semantic.values()
+    ) + sum(item.get("semantic_status") == "invalid_response_diagnostic" for item in results)
     return {
         "phase": "1.7",
         "version": VERSION,
@@ -787,7 +883,12 @@ def build_summary(
             ),
             "answerable_categories": len({c for x in answerable for c in x.get("categories", [])}),
         },
-        "remaining_issues": len(issues),
+        "remaining_issues": len(issues) + structural_issue_count + semantic_issue_count,
+        "remaining_issue_breakdown": {
+            "offline_investigation_and_dataset": len(issues),
+            "structural": structural_issue_count,
+            "semantic": semantic_issue_count,
+        },
         "api": {
             **accounting,
             "token_usage": accounting["prompt_tokens"] + accounting["completion_tokens"],
@@ -812,11 +913,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--maximum-total-api-attempts", type=int, default=200)
     parser.add_argument("--max-concurrent-requests", type=int, default=2)
     parser.add_argument("--pdf-review-decisions", type=Path)
+    parser.add_argument("--retry-invalid", action="store_true")
+    parser.add_argument("--retry-identity")
     args = parser.parse_args(argv)
     if args.max_concurrent_requests < 1 or args.max_concurrent_requests > 4:
         parser.error("--max-concurrent-requests must be 1..4")
     if args.offline and args.pilot:
         parser.error("--offline and --pilot cannot be combined")
+    if args.retry_invalid and not args.retry_identity:
+        parser.error("--retry-invalid requires a new --retry-identity")
     paths = {
         "candidates": PRIVATE / "question_generation_candidates.jsonl",
         "specifications": PRIVATE / "revised_question_specifications.jsonl",
@@ -881,6 +986,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     results: list[dict[str, Any]] = (
         load_jsonl(PRIVATE / OUTPUTS["results"]) if (PRIVATE / OUTPUTS["results"]).is_file() else []
     )
+    response_schema = load_schema(SCHEMA_PATH)
+    record_cached_invalid_diagnostics(
+        PRIVATE / OUTPUTS["results"],
+        PRIVATE / OUTPUTS["events"],
+        PRIVATE / ".dataset_validation_cache",
+        {str(candidate["question_id"]): candidate for candidate in candidates},
+        response_schema,
+    )
+    results = (
+        load_jsonl(PRIVATE / OUTPUTS["results"]) if (PRIVATE / OUTPUTS["results"]).is_file() else []
+    )
     if not args.offline:
         settings = LehmusSettings.from_env()
         selected = set(args.question_id or (PILOT_IDS if args.pilot else ())) or None
@@ -896,13 +1012,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                 concurrency=args.max_concurrent_requests,
                 resume=args.resume or args.pilot,
                 selected=selected,
-                response_schema=load_schema(SCHEMA_PATH),
+                response_schema=response_schema,
                 numerical_reviewed_ids={
                     str(candidate["question_id"])
                     for candidate in candidates
                     if numerical_review_ready(candidate, pdf)
                 },
                 unanswerability_errors=unanswerability_errors,
+                retry_identity=args.retry_identity,
+                retry_invalid_only=args.retry_invalid,
             )
         )
     current_candidate_fingerprints = {
@@ -913,6 +1031,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         for item in results
         if item.get("provenance", {}).get("candidate_fingerprint")
         == current_candidate_fingerprints.get(str(item.get("question_id")))
+        and item.get("provenance", {}).get("prompt_fingerprint") == fingerprint(PROMPT_PATH)
+        and item.get("provenance", {}).get("schema_fingerprint") == fingerprint(SCHEMA_PATH)
     }
     semantic_issues = [
         {
@@ -925,6 +1045,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         for item in current_results.values()
         if item.get("semantic_status") != "complete" or item.get("validation_status") != "validated"
     ]
+    semantic_issues.extend(
+        {
+            "scope": "question",
+            "question_id": item.get("question_id"),
+            "code": "semantic_response_diagnostic",
+            "status": item.get("semantic_status"),
+            "cache_key": item.get("cache_key"),
+            "finish_reason": item.get("finish_reason"),
+            "error_message": item.get("error_message"),
+        }
+        for item in results
+        if item.get("semantic_status") == "invalid_response_diagnostic"
+    )
     _atomic_write(
         PRIVATE / OUTPUTS["issues"],
         issues
