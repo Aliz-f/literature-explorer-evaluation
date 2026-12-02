@@ -388,12 +388,19 @@ def parse_semantic_response(
     response_schema: Mapping[str, Any],
     *,
     normalize_common_aliases: bool = True,
+    question_type: str = "",
 ) -> dict[str, Any]:
     value = parse_structured_json(content)
     if normalize_common_aliases and isinstance(value.get("question_quality"), dict):
         quality = value["question_quality"]
         if "scientific_meaningful" in quality and "scientific_meaningfulness" not in quality:
             quality["scientific_meaningfulness"] = quality.pop("scientific_meaningful")
+    if normalize_common_aliases and question_type != "unanswerable":
+        assessment = value.get("unanswerability_assessment")
+        if isinstance(assessment, Mapping):
+            for item in assessment.values():
+                if isinstance(item, dict) and item.get("status") == "not_applicable":
+                    item["status"] = "pass"
     errors = sorted(
         Draft202012Validator(response_schema).iter_errors(value), key=lambda error: list(error.path)
     )
@@ -433,6 +440,7 @@ def decide_status(
     numerical_reviewed: bool,
     unanswerability_investigation_ok: bool = True,
     question_type: str = "",
+    question_subtype: str = "",
 ) -> str:
     if structural_errors:
         return "requires_major_revision"
@@ -442,7 +450,11 @@ def decide_status(
     answer = semantic["reference_answer_assessment"]
     claim_verdicts = semantic.get("claim_verdicts", [])
     values = [item.get("verdict") for item in claim_verdicts if isinstance(item, Mapping)]
-    assessments = [*quality.values(), *answer.values()]
+    assessments = list(quality.values())
+    if question_type != "unanswerable":
+        assessments.extend(answer.values())
+    elif question_subtype == "out_of_scope":
+        assessments = [item for key, item in quality.items() if key != "relevance"]
     if question_type in {"comparative", "multi_hop"}:
         assessments.extend(semantic["relationship_assessment"].values())
     if question_type == "unanswerable":
@@ -590,22 +602,28 @@ def replay_cached_pilot_responses(
     """Recover prior pilot completions locally, retaining request and replay provenance."""
     records = load_jsonl(results_path) if results_path.is_file() else []
     replayed = {str(item.get("replay_of_provenance")) for item in records}
-    cache_keys = {
-        str(item.get("logical_request_id")): str(item.get("cache_key"))
-        for item in load_jsonl(event_path)
-        if item.get("event_kind") == "http_attempt_started"
-    }
+    cache = ResponseCache(cache_directory)
     for original in records:
         original_provenance = str(original.get("provenance_fingerprint"))
         question_id = str(original.get("question_id"))
         if (
             original.get("semantic_status") not in {"complete", "invalid_response"}
+            or original.get("replay_of_provenance")
             or original_provenance in replayed
             or question_id not in candidates
         ):
             continue
-        cache_key = cache_keys.get(question_id)
-        cached = ResponseCache(cache_directory).load(cache_key) if cache_key else None
+        expected_provenance = {
+            **dict(original.get("provenance", {})),
+            "logical_request_id": question_id,
+        }
+        cache_key = None
+        cached = None
+        for path in cache_directory.glob("*.json"):
+            candidate_cache = cache.load(path.stem)
+            if candidate_cache and candidate_cache.get("provenance") == expected_provenance:
+                cache_key, cached = path.stem, candidate_cache
+                break
         if cached is None:
             continue
         candidate = candidates[question_id]
@@ -623,6 +641,7 @@ def replay_cached_pilot_responses(
                     if item.get("essential")
                 },
                 response_schema,
+                question_type=str(candidate.get("question_type")),
             )
             replay_provenance = {
                 "parser_compatibility_version": PARSER_COMPATIBILITY_VERSION,
@@ -656,11 +675,23 @@ def replay_cached_pilot_responses(
                             question_id
                         ),
                         question_type=str(candidate.get("question_type")),
+                        question_subtype=str(candidate.get("question_subtype")),
                     ),
                 },
             )
-        except StructuredOutputError:
-            continue
+        except StructuredOutputError as error:
+            _append_result(
+                results_path,
+                {
+                    "question_id": question_id,
+                    "replay_of_provenance": original_provenance,
+                    "semantic_status": "cached_replay_unrecoverable",
+                    "cache_key": cache_key,
+                    "finish_reason": cached.get("finish_reason"),
+                    "error_type": type(error).__name__,
+                    "error_message": str(error),
+                },
+            )
 
 
 def record_cached_invalid_diagnostics(
@@ -840,6 +871,7 @@ async def semantic_validate(
                     if item.get("essential")
                 },
                 response_schema,
+                question_type=str(candidate.get("question_type")),
             )
             await persist(
                 {
@@ -861,6 +893,7 @@ async def semantic_validate(
                             candidate_id
                         ),
                         question_type=str(candidate.get("question_type")),
+                        question_subtype=str(candidate.get("question_subtype")),
                     ),
                 }
             )
@@ -891,12 +924,34 @@ async def semantic_validate(
     return load_jsonl(results_path) if results_path.is_file() else existing
 
 
+def effective_validation_status(
+    candidate: Mapping[str, Any],
+    structural_errors: Sequence[str],
+    result: Mapping[str, Any] | None,
+    pdf_reviews: Sequence[Mapping[str, Any]],
+    unanswerability_errors: Mapping[str, Sequence[str]],
+) -> str:
+    if not result or result.get("semantic_status") != "complete":
+        return "pending_review" if not structural_errors else "requires_major_revision"
+    return decide_status(
+        structural_errors,
+        result["semantic_validation"],
+        numerical_reviewed=numerical_review_ready(candidate, pdf_reviews),
+        unanswerability_investigation_ok=not unanswerability_errors.get(
+            str(candidate["question_id"])
+        ),
+        question_type=str(candidate.get("question_type")),
+        question_subtype=str(candidate.get("question_subtype")),
+    )
+
+
 def build_summary(
     candidates: Sequence[Mapping[str, Any]],
     structural: Sequence[Mapping[str, Any]],
     issues: Sequence[Mapping[str, Any]],
     results: Sequence[Mapping[str, Any]],
     pdf_reviews: Sequence[Mapping[str, Any]],
+    unanswerability_errors: Mapping[str, Sequence[str]],
 ) -> dict[str, Any]:
     status = {str(x["question_id"]): str(x["structural_status"]) for x in structural}
     current_fingerprints = {
@@ -917,14 +972,13 @@ def build_summary(
     claims = Counter()
     for candidate in candidates:
         result = semantic.get(str(candidate["question_id"]))
-        decision = (
-            str(result.get("validation_status"))
-            if result
-            else (
-                "pending_review"
-                if status.get(candidate["question_id"]) == "pass"
-                else "requires_major_revision"
-            )
+        structural_errors = next(
+            item["structural_errors"]
+            for item in structural
+            if item["question_id"] == candidate["question_id"]
+        )
+        decision = effective_validation_status(
+            candidate, structural_errors, result, pdf_reviews, unanswerability_errors
         )
         final[decision] += 1
         status_by_type.setdefault(str(candidate["question_type"]), Counter())[decision] += 1
@@ -1157,11 +1211,32 @@ def main(argv: Sequence[str] | None = None) -> int:
             "scope": "question",
             "question_id": item.get("question_id"),
             "code": "semantic_validation",
-            "status": item.get("semantic_status"),
+            "status": effective_validation_status(
+                next(
+                    candidate
+                    for candidate in candidates
+                    if candidate["question_id"] == item["question_id"]
+                ),
+                structural_by_id[str(item["question_id"])]["structural_errors"],
+                item,
+                pdf,
+                unanswerability_errors,
+            ),
             "error_type": item.get("error_type"),
         }
         for item in current_results.values()
-        if item.get("semantic_status") != "complete" or item.get("validation_status") != "validated"
+        if effective_validation_status(
+            next(
+                candidate
+                for candidate in candidates
+                if candidate["question_id"] == item["question_id"]
+            ),
+            structural_by_id[str(item["question_id"])]["structural_errors"],
+            item,
+            pdf,
+            unanswerability_errors,
+        )
+        != "validated"
     ]
     semantic_issues.extend(
         {
@@ -1184,7 +1259,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         jsonl=True,
     )
     _atomic_write(
-        PRIVATE / OUTPUTS["summary"], build_summary(candidates, structural, issues, results, pdf)
+        PRIVATE / OUTPUTS["summary"],
+        build_summary(candidates, structural, issues, results, pdf, unanswerability_errors),
     )
     return 0
 
