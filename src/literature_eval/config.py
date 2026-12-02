@@ -77,6 +77,47 @@ class LehmusSettings:
 
 
 @dataclass(frozen=True)
+class RAGSettings:
+    """Credentials for LiteratureExplorer-only work.
+
+    The private URL and API key are deliberately omitted from representations. Loading this
+    class never requires any Lehmus settings.
+    """
+
+    base_url: str = field(repr=False)
+    api_key: str = field(repr=False)
+
+    @classmethod
+    def from_env(
+        cls,
+        env: Mapping[str, str] | None = None,
+        *,
+        dotenv_path: str | os.PathLike[str] | None = ".env",
+    ) -> RAGSettings:
+        values: dict[str, str] = {}
+        if env is None:
+            if dotenv_path is not None:
+                values.update(
+                    {
+                        key: value
+                        for key, value in dotenv_values(dotenv_path).items()
+                        if value is not None
+                    }
+                )
+            values.update(os.environ)
+        else:
+            values.update(env)
+        required = ("RAG_BASE_URL", "RAG_API_KEY")
+        missing = [name for name in required if not values.get(name, "").strip()]
+        if missing:
+            raise ValueError("Missing environment variables: " + ", ".join(missing))
+        return cls(
+            base_url=_validate_https_url(values["RAG_BASE_URL"], "RAG_BASE_URL"),
+            api_key=values["RAG_API_KEY"].strip(),
+        )
+
+
+@dataclass(frozen=True)
 class Settings:
     rag_base_url: str = field(repr=False)
     rag_api_key: str = field(repr=False)

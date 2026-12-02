@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -47,6 +48,15 @@ PHASE18_REQUIRED = (
     "final_dataset_manifest.json",
     "final_dataset_exceptions.jsonl",
     "final_dataset_distribution.csv",
+)
+PHASE22_REQUIRED = (
+    "rag_raw_responses.jsonl",
+    "rag_collection_results.jsonl",
+    "rag_http_events.jsonl",
+    "rag_collection_summary.json",
+    "rag_collection_config.json",
+    "rag_response_schema_observations.json",
+    "rag_collection_issues.jsonl",
 )
 SENSITIVE_FIELDS = {"api_key", "authorization", "base_url", "access_token", "password"}
 
@@ -102,6 +112,57 @@ def check_content(data: bytes, suffix: str, secrets: list[bytes]) -> None:
             if line.strip():
                 check_fields(json.loads(line))
     data.decode("utf-8")
+
+
+def _sanitize_value(value: Any, secrets: list[bytes], key: str | None = None) -> Any:
+    """Redact secret-bearing fields and strings in a derived review-only copy."""
+    if key and key.casefold() in SENSITIVE_FIELDS:
+        return None
+    if isinstance(value, dict):
+        return {
+            child_key: _sanitize_value(child, secrets, str(child_key))
+            for child_key, child in value.items()
+        }
+    if isinstance(value, list):
+        return [_sanitize_value(child, secrets) for child in value]
+    if isinstance(value, str):
+        if key == "body_base64":
+            try:
+                raw = base64.b64decode(value, validate=True)
+            except (ValueError, TypeError):
+                return value
+            for secret in secrets:
+                raw = raw.replace(secret, b"[REDACTED]")
+            raw = re.sub(
+                rb"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s,}\"']+",
+                rb"\1[REDACTED]",
+                raw,
+            )
+            return base64.b64encode(raw).decode("ascii")
+        result = value
+        for secret in secrets:
+            result = result.replace(secret.decode("utf-8", errors="ignore"), "[REDACTED]")
+        return re.sub(
+            r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s,}\"']+",
+            r"\1[REDACTED]",
+            result,
+        )
+    return value
+
+
+def sanitize_review_artifact(data: bytes, suffix: str, secrets: list[bytes]) -> bytes:
+    """Create a sanitized export copy while leaving the local raw artifact untouched."""
+    if suffix == ".json":
+        value = _sanitize_value(json.loads(data), secrets)
+        return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+    if suffix == ".jsonl":
+        rows = [
+            _sanitize_value(json.loads(line), secrets) for line in data.splitlines() if line.strip()
+        ]
+        return "".join(
+            json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows
+        ).encode()
+    return data
 
 
 def split_parts(data: bytes) -> list[bytes]:
@@ -183,18 +244,25 @@ def export(phase: str, paths: list[Path], include_invalid_cache: bool) -> Path:
     if not re.fullmatch(r"\d+(?:\.\d+)*", phase):
         raise ValueError("Phase must be numeric, for example 1.7")
     local_env = dotenv_values(ROOT / ".env") if (ROOT / ".env").is_file() else {}
-    secrets = [
-        value.encode()
-        for name in SECRET_NAMES
-        for value in (local_env.get(name), os.environ.get(name))
-        if value
-    ]
+    secrets = sorted(
+        {
+            variant.encode()
+            for name in SECRET_NAMES
+            for value in (local_env.get(name), os.environ.get(name))
+            if value
+            for variant in (value, value.rstrip("/"))
+            if variant
+        }
+    )
     artifacts = {}
     for requested in paths:
         path = safe_source(requested)
         if path.name in artifacts:
             raise ValueError(f"Duplicate artifact name: {path.name}")
-        artifacts[path.name] = (str(path.relative_to(ROOT)), path.read_bytes())
+        data = path.read_bytes()
+        if phase == "2.2":
+            data = sanitize_review_artifact(data, path.suffix, secrets)
+        artifacts[path.name] = (str(path.relative_to(ROOT)), data)
     if include_invalid_cache:
         artifacts["dataset_validation_invalid_response_cache.jsonl"] = (
             "derived: current invalid semantic response cache",
@@ -257,6 +325,8 @@ def main() -> None:
         paths += [PRIVATE / name for name in PHASE17_OPTIONAL if (PRIVATE / name).is_file()]
     elif args.phase == "1.8":
         paths = [PRIVATE / name for name in PHASE18_REQUIRED]
+    elif args.phase == "2.2":
+        paths = [PRIVATE / name for name in PHASE22_REQUIRED]
     else:
         parser.error("Use --file for each artifact in a new phase")
     include_cache = args.phase == "1.7" and not args.file and not args.no_invalid_cache

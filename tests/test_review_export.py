@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 import tempfile
 import unittest
@@ -22,6 +23,38 @@ class ReviewExportTests(unittest.TestCase):
                 "final_dataset_distribution.csv",
             ),
         )
+
+    def test_phase22_preset_contains_collection_artifacts(self) -> None:
+        self.assertEqual(
+            exporter.PHASE22_REQUIRED,
+            (
+                "rag_raw_responses.jsonl",
+                "rag_collection_results.jsonl",
+                "rag_http_events.jsonl",
+                "rag_collection_summary.json",
+                "rag_collection_config.json",
+                "rag_response_schema_observations.json",
+                "rag_collection_issues.jsonl",
+            ),
+        )
+
+    def test_phase22_sanitizes_text_and_base64_without_changing_source(self) -> None:
+        secret = b"https://private.example.invalid"
+        row = {
+            "base_url": secret.decode(),
+            "response": {
+                "body_text": secret.decode(),
+                "body_base64": base64.b64encode(secret).decode(),
+            },
+        }
+        original = (json.dumps(row) + "\n").encode()
+        sanitized = exporter.sanitize_review_artifact(original, ".jsonl", [secret])
+        self.assertNotIn(secret, sanitized)
+        exported = json.loads(sanitized)
+        self.assertIsNone(exported["base_url"])
+        decoded = base64.b64decode(exported["response"]["body_base64"])
+        self.assertNotIn(secret, decoded)
+        self.assertEqual((json.dumps(row) + "\n").encode(), original)
 
     def test_round_trip_large_utf8_file(self) -> None:
         data = ("αβγ " * 120000).encode("utf-8")

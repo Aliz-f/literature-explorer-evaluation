@@ -8,16 +8,17 @@ Assess retrieval quality, generated answers, and observable API behaviour, then 
 
 ## Status
 
-Phases 1.1–1.8 are implemented. The final dataset contains 100 frozen records: 98 have compatible
-schema-valid semantic assessments, and Q-092/Q-096 are separately accepted source-reviewed
-structured-output exceptions. Target-system collection has not started.
+Phases 1.1–1.8 are complete. Phase 2.1 implements the bounded LiteratureExplorer client and Phase
+2.2 completed the six-question pilot with 12/12 successful HTTP responses and no retries. The final
+dataset remains frozen at 100 records: 98 have compatible schema-valid semantic assessments, and
+Q-092/Q-096 are separately accepted source-reviewed structured-output exceptions.
 
 ## Evaluation roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
 | 1. Create a test dataset | Source-traceable questions and reference answers | Complete (Phase 1.8) |
-| 2. Send questions to the RAG system | Cached raw responses and request metadata | Not started |
+| 2. Send questions to the RAG system | Cached raw responses and request metadata | Six-question pilot complete |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Not started |
 | 4. Test the overall system | Black-box test results | Not started |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
@@ -91,6 +92,16 @@ credentials. Existing ignore rules remain unchanged. The exporter checks for con
 values, private API endpoints, and several sensitive field names; this is a safeguard, not a
 guarantee of complete secret detection. Inspect the exported content before committing. Do not use
 a public repository for these intermediate snapshots.
+
+Phase 2.2 has a preset for the seven collection artifacts. It sanitizes configured secrets and the
+private endpoint in the review-only copy without changing local raw responses:
+
+```bash
+uv run python scripts/export_review_artifacts.py --phase 2.2
+```
+
+See [LiteratureExplorer response collection](docs/rag-collection.md) for frozen-input verification,
+pilot/resume commands, request accounting, cache identity, response parsing and limitations.
 
 ## Development checks
 
