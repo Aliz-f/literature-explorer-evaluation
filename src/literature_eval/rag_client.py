@@ -467,12 +467,13 @@ class LiteratureExplorerClient:
                 if retry_index >= self.retry_policy.maximum_retries:
                     return result
                 retry_after = _retry_after_seconds(response.headers.get("retry-after"))
-                delay = min(
-                    max(
+                # The local backoff cap must never shorten the server's requested delay.
+                delay = max(
+                    min(
                         self.retry_policy.initial_delay_seconds * (2**retry_index),
-                        retry_after or 0.0,
+                        self.retry_policy.maximum_delay_seconds,
                     ),
-                    self.retry_policy.maximum_delay_seconds,
+                    retry_after or 0.0,
                 ) + random.uniform(0.0, self.retry_policy.jitter_seconds)
                 await self.sleep(delay)
             except AuthenticationFailure:
