@@ -210,6 +210,43 @@ def revise_relationship_assignments(
                 "method": "manual_local_section_inspection_recorded_in_phase_1_6",
                 "inspected_scope": "titles, abstracts, methods, results/discussion, and limitations",
             }
+        elif original["question_id"] == "QSPEC-088":
+            # The ethics commentary remains covered by QSPEC-008. The numerical slot
+            # needs a source with an actual, verifiable quantitative observation.
+            replacement_title = "Deliberate Lab: A Platform for Real-Time Human-AI Social Experiments"
+            matches = [
+                document_id
+                for document_id, document in by_id.items()
+                if document["document_title"] == replacement_title
+            ]
+            if len(matches) != 1:
+                raise ValueError("Cannot identify the reviewed QSPEC-088 replacement")
+            replacement_id = matches[0]
+            pages = load_jsonl(extracted_text_dir / f"{replacement_id}.jsonl")
+            page = next((p for p in pages if p["pdf_page_index"] == 1), None)
+            if page is None or not quote_present(
+                "88 experimenters, 597 created experiments, and 9,195 participants",
+                str(page.get("text", "")),
+            ):
+                raise ValueError("QSPEC-088 replacement counts need source verification")
+            assigned = [replacement_id]
+            explanation = (
+                "Reassigned the numerical slot from the ethics commentary after repeated "
+                "generation failures. QSPEC-008 retains Ethics coverage. The replacement "
+                "is in the frozen sample and its deployment counts are present in local "
+                "extracted text; the revised task interprets aggregate deployment scale."
+            )
+            evidence = {
+                "method": "reviewed_candidate_evidence_and_local_exact_text_check",
+                "source_document_id": replacement_id,
+                "pdf_page_index": 1,
+            }
+            item["information_target"] = (
+                "Ask about the reported Deliberate Lab deployment counts of experimenters "
+                "and created experiments and their aggregate experiments-to-experimenters "
+                "ratio, rounded to one decimal place. Explain that this aggregate ratio "
+                "does not establish the distribution of experiments per individual."
+            )
         elif str(original["question_id"]) in REVIEW_RETENTION_EXPLANATIONS:
             explanation = REVIEW_RETENTION_EXPLANATIONS[str(original["question_id"])]
             evidence = {
@@ -253,6 +290,24 @@ def revise_relationship_assignments(
             for location in original["candidate_evidence_locations"]
             if location["document_id"] in assigned
         ]
+        if original["question_id"] == "QSPEC-088":
+            item["candidate_evidence_locations"] = [
+                {
+                    "document_id": assigned[0],
+                    "pdf_page_index": 1,
+                    "physical_pdf_page_number": 2,
+                    "detection_method": "reviewed quantitative deployment evidence",
+                    "verification_status": "preliminary_unverified",
+                }
+            ]
+        elif original["question_id"] == "QSPEC-085":
+            item["information_target"] = (
+                "Ask for the wooden, stone and iron tech-tree unlocking speed-up factors "
+                "reported for VOYAGER versus baselines, measured in prompting iterations. "
+                "Use the numerical results passage, and provide separate structured "
+                "numeric_details for each speed-up factor. Do not ask for a diamond "
+                "speed-up factor where no comparative value was reported."
+            )
         revised.append(item)
     return revised
 
@@ -322,7 +377,12 @@ def build_evidence_package(
             # Sentence-bounded local passages let the model select evidence without reproducing it.
             # Offsets are into the untruncated extracted page text and therefore remain auditable.
             for sentence_index, match in enumerate(
-                re.finditer(r"[^\n.!?]+(?:[.!?]+|$)", text[:maximum_characters_per_page]), 1
+                re.finditer(
+                    r"\S.*?(?:[.!?](?=\s|$)|(?=\n\s*\n)|\Z)",
+                    text[:maximum_characters_per_page],
+                    flags=re.DOTALL,
+                ),
+                1
             ):
                 passage_text = match.group(0).strip()[:1200]
                 if len(passage_text) < 35:
