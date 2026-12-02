@@ -5,11 +5,13 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import os
 import random
 import re
 import tempfile
 import threading
 import time
+import uuid
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -98,6 +100,7 @@ class RequestEventJournal:
         with self._lock, self.path.open("a", encoding="utf-8") as output:
             output.write(json.dumps(safe, ensure_ascii=False, sort_keys=True) + "\n")
             output.flush()
+            os.fsync(output.fileno())
 
 
 @dataclass(frozen=True)
@@ -228,10 +231,13 @@ class LehmusClient:
         cache_key = self.cache.key(payload, provenance)
         cached = self.cache.load(cache_key)
         if cached is not None and cached.get("status") == "success":
+            if self.event_journal is not None:
+                self.event_journal.record({"event_kind": "cache_hit", "cache_key": cache_key,
+                                           "model_requested": model})
             return CompletionResult(
                 content=str(cached["content"]),
                 model=str(cached.get("model") or model),
-                usage={str(k): int(v) for k, v in (cached.get("usage") or {}).items()},
+                usage={},  # Cached responses consume no additional tokens.
                 cache_key=cache_key,
                 cache_hit=True,
                 attempts=0,
@@ -254,12 +260,26 @@ class LehmusClient:
                 self.budget.consume()
                 attempts += 1
                 started_at = time.time()
+                event_id = uuid.uuid4().hex
+                if self.event_journal is not None:
+                    self.event_journal.record(
+                        {
+                            "event_kind": "http_attempt_started",
+                            "event_id": event_id,
+                            "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started_at)),
+                            "cache_key": cache_key,
+                            "logical_request_id": str(provenance.get("logical_request_id", cache_key)),
+                            "retry_index": retry_index,
+                            "model_requested": model,
+                        }
+                    )
                 try:
                     response = await client.post("chat/completions", headers=headers, json=payload)
                     if self.event_journal is not None:
                         self.event_journal.record(
                             {
-                                "event_kind": "http_attempt",
+                                "event_kind": "http_attempt_finished",
+                                "event_id": event_id,
                                 "timestamp_utc": time.strftime(
                                     "%Y-%m-%dT%H:%M:%SZ", time.gmtime(started_at)
                                 ),
@@ -294,6 +314,11 @@ class LehmusClient:
                         for key, value in (body.get("usage") or {}).items()
                         if isinstance(value, int)
                     }
+                    if self.event_journal is not None:
+                        self.event_journal.record(
+                            {"event_kind": "http_usage", "event_id": event_id,
+                             "model_requested": model, "token_usage": usage}
+                        )
                     stored = {
                         "status": "success",
                         "content": content,
@@ -321,7 +346,8 @@ class LehmusClient:
                     if self.event_journal is not None:
                         self.event_journal.record(
                             {
-                                "event_kind": "http_attempt",
+                                "event_kind": "http_attempt_finished",
+                                "event_id": event_id,
                                 "timestamp_utc": time.strftime(
                                     "%Y-%m-%dT%H:%M:%SZ", time.gmtime(started_at)
                                 ),
