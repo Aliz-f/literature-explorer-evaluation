@@ -1,0 +1,84 @@
+{
+  "answerability_distribution": {
+    "candidate_answerable": 90,
+    "confirmed_contradiction": 2,
+    "no_sufficient_evidence_found": 6,
+    "out_of_scope": 2
+  },
+  "api": {
+    "actual_request_attempts": 339,
+    "attempt_records": 660,
+    "cache_hits": 305,
+    "historical_attempt_baseline": 247,
+    "historical_usage_note": "Pre-journal totals are uncertain.",
+    "journaled_attempts": 92,
+    "journaled_retries": 0,
+    "journaled_token_usage": {
+      "completion_tokens": 93828,
+      "prompt_tokens": 1471445,
+      "total_tokens": 1565273
+    },
+    "retries": 0,
+    "token_usage": {
+      "completion_tokens": 468063,
+      "prompt_tokens": 3271796,
+      "total_tokens": 3739859
+    }
+  },
+  "artifact_status": "generated_candidates_pending_independent_phase_1_7_validation",
+  "coverage": {
+    "answerable_categories": 28,
+    "answerable_documents": 40,
+    "selected_categories": 28,
+    "selected_documents": 40
+  },
+  "cross_document": {
+    "comparative": 10,
+    "multi_hop": 8
+  },
+  "difficulty_distribution": {
+    "easy": 30,
+    "hard": 30,
+    "medium": 40
+  },
+  "duplicates": [],
+  "evidence": {
+    "count": 255,
+    "exact_extracted_text_matches": 255,
+    "original_pdf_visual_checks": 0
+  },
+  "generated_usable_candidates": 100,
+  "limitations": [
+    "Candidates are not independently validated; Phase 1.7 is required.",
+    "Exact extracted-text matching establishes quotation presence, not semantic entailment.",
+    "Numerical tables and formulas still require recorded original-PDF visual checks.",
+    "Lexical full-corpus searches cannot prove absence."
+  ],
+  "model_usage": {
+    "azsydsttjnlbfjbgqnwd": 392,
+    "wnofibsjlomanbprgbdp": 268
+  },
+  "planned_questions": 100,
+  "preliminary_screening_successes": 100,
+  "question_type_distribution": {
+    "comparative": 20,
+    "conceptual": 20,
+    "multi_hop": 15,
+    "numerical_technical": 10,
+    "paper_specific": 25,
+    "unanswerable": 10
+  },
+  "reference_claims": {
+    "count": 272,
+    "essential": 272
+  },
+  "request_budget": {
+    "configured": 400,
+    "consumed_this_process": 12,
+    "previously_consumed": 327,
+    "remaining_at_start": 73
+  },
+  "schema_version": "1.0.0-candidate",
+  "source_reassignments": 3,
+  "unresolved_slots": []
+}

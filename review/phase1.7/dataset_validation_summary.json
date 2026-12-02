@@ -1,0 +1,107 @@
+{
+  "api": {
+    "cache_hits": 0,
+    "completed_records": 95,
+    "completion_tokens": 193142,
+    "prompt_tokens": 990095,
+    "request_attempts": 232,
+    "retries": 60,
+    "token_usage": 1183237
+  },
+  "by_difficulty": {
+    "easy": 30,
+    "hard": 30,
+    "medium": 40
+  },
+  "by_question_type": {
+    "comparative": 20,
+    "conceptual": 20,
+    "multi_hop": 15,
+    "numerical_technical": 10,
+    "paper_specific": 25,
+    "unanswerable": 10
+  },
+  "claim_level_support_distribution": {
+    "insufficient_evidence": 2,
+    "supported": 259
+  },
+  "coverage": {
+    "answerable_categories": 28,
+    "answerable_documents": 40
+  },
+  "evaluated_candidates": 95,
+  "historical_parser_diagnostics": 9,
+  "methodological_limitations": [
+    "Offline checks establish structure and extracted-text quotation presence, not semantic entailment.",
+    "Unanswerability absence cannot be proven by lexical search alone."
+  ],
+  "numerical_verification": {
+    "pending_original_pdf_review": 0,
+    "total": 10
+  },
+  "phase": "1.7",
+  "reference_answer_findings": {
+    "semantic_results_available": 95
+  },
+  "remaining_issue_breakdown": {
+    "offline_investigation_and_dataset": 10,
+    "semantic": 8,
+    "structural": 0
+  },
+  "remaining_issues": 18,
+  "structural_status_distribution": {
+    "pass": 100
+  },
+  "total_candidates": 100,
+  "unanswerability_classifications": {
+    "confirmed_contradiction": 2,
+    "no_sufficient_evidence_found": 6,
+    "out_of_scope": 2
+  },
+  "validation_status_by_difficulty": {
+    "easy": {
+      "pending_review": 2,
+      "validated": 28
+    },
+    "hard": {
+      "pending_review": 3,
+      "validated": 27
+    },
+    "medium": {
+      "pending_review": 2,
+      "requires_major_revision": 1,
+      "validated": 37
+    }
+  },
+  "validation_status_by_question_type": {
+    "comparative": {
+      "validated": 20
+    },
+    "conceptual": {
+      "pending_review": 1,
+      "validated": 19
+    },
+    "multi_hop": {
+      "pending_review": 1,
+      "validated": 14
+    },
+    "numerical_technical": {
+      "pending_review": 2,
+      "validated": 8
+    },
+    "paper_specific": {
+      "validated": 25
+    },
+    "unanswerable": {
+      "pending_review": 3,
+      "requires_major_revision": 1,
+      "validated": 6
+    }
+  },
+  "validation_status_distribution": {
+    "pending_review": 7,
+    "requires_major_revision": 1,
+    "validated": 92
+  },
+  "version": "dataset-validation-v1"
+}
