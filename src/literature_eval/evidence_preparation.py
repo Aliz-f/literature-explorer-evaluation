@@ -213,7 +213,9 @@ def revise_relationship_assignments(
         elif original["question_id"] == "QSPEC-088":
             # The ethics commentary remains covered by QSPEC-008. The numerical slot
             # needs a source with an actual, verifiable quantitative observation.
-            replacement_title = "Deliberate Lab: A Platform for Real-Time Human-AI Social Experiments"
+            replacement_title = (
+                "Deliberate Lab: A Platform for Real-Time Human-AI Social Experiments"
+            )
             matches = [
                 document_id
                 for document_id, document in by_id.items()
@@ -382,7 +384,7 @@ def build_evidence_package(
                     text[:maximum_characters_per_page],
                     flags=re.DOTALL,
                 ),
-                1
+                1,
             ):
                 passage_text = match.group(0).strip()[:1200]
                 if len(passage_text) < 35:
