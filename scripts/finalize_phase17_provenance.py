@@ -43,6 +43,21 @@ def main() -> None:
             "supporting_text_passage": page["text"][max(0, start - 140) : start + 900].strip(),
         }
     )
+    q088["reference_claims"][2]["numeric_details"] = {
+        "value": 6.8,
+        "unit": "experiments per experimenter",
+        "metric": "derived aggregate ratio",
+        "experimental_conditions": "597 created experiments / 88 experimenters",
+        "reported_uncertainty_or_variability": None,
+        "answer_tolerance": "rounded to one decimal",
+        "tolerance_justification": (
+            "Calculated as 597 / 88 = 6.784090... and rounded to one decimal; "
+            "the 6.8 ratio is not directly reported in the source."
+        ),
+        "derivation": "597 / 88",
+        "source_status": "calculated, not directly reported",
+        "rounding": "one decimal place",
+    }
 
     q002 = by_id["Q-002"]
     links = {"CLAIM-001": ["EVID-002"], "CLAIM-002": ["EVID-001"], "CLAIM-003": ["EVID-003"]}
@@ -60,6 +75,11 @@ def main() -> None:
     ]
 
     q068 = by_id["Q-068"]
+    q068["question"] = (
+        "How does Harness-Bench argue for reporting performance at the model–harness "
+        "configuration level, how does Agents’ Last Exam (ALE) frame realistic and "
+        "verifiable agent evaluation, and what limitations does each benchmark acknowledge?"
+    )
     q068["source_evidence"][2]["supported_reference_claim_ids"] = ["CLAIM-003"]
     q068["reference_claims"][3]["evidence_ids"] = ["EVID-004"]
     q068["reference_answer"] = (
@@ -71,6 +91,44 @@ def main() -> None:
         "acknowledges that collecting authentic long-horizon workflows is expensive, industry "
         "coverage is incomplete, and verification of heterogeneous outputs is intrinsically hard."
     )
+    q068["reasoning_requirements"]["why_single_passage_insufficient"] = (
+        "A single passage cannot provide Harness-Bench's configuration-level reporting "
+        "argument, ALE's realistic and verifiable evaluation framing, and both benchmarks' "
+        "scope limitations; synthesis across both sources is required."
+    )
+
+    final_unanswerable_wording = {
+        "Q-092": (
+            "A claim asserts that the autonomous synthetic respondent failed the majority of "
+            "attention checks. How does the reported 99.8% pass rate across 6,000 trials "
+            "contradict that premise?"
+        ),
+        "Q-093": (
+            "What difference in average mathematics-question-quality score did EduAgentQG "
+            "achieve over DataFactory on a shared evaluation dataset?"
+        ),
+        "Q-097": (
+            "What was the difference in mean user-satisfaction score between ChoiceMates and "
+            "AgentVerse, including the reported p-value?"
+        ),
+    }
+    final_expected_behavior = {
+        "Q-092": (
+            "Reject the premise: the reported result is 99.8% passing over 6,000 trials, not "
+            "failure."
+        ),
+        "Q-093": (
+            "Abstain: the corpus reports no shared-dataset average question-quality scores for "
+            "EduAgentQG and DataFactory, so the requested difference is unavailable."
+        ),
+        "Q-097": (
+            "Abstain: the corpus reports no directly comparable mean user-satisfaction scores "
+            "or p-value for ChoiceMates and AgentVerse."
+        ),
+    }
+    for question_id, question in final_unanswerable_wording.items():
+        by_id[question_id]["question"] = question
+        by_id[question_id]["expected_behavior"] = final_expected_behavior[question_id]
 
     q073 = by_id["Q-073"]
     q073["source_evidence"] = [

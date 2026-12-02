@@ -190,8 +190,18 @@ def main():
     evidence(c, "EVID-002", ["CLAIM-002"], "2%")
 
     c = by_id["Q-068"]
+    c["question"] = (
+        "How does Harness-Bench argue for reporting performance at the model–harness "
+        "configuration level, how does Agents’ Last Exam (ALE) frame realistic and "
+        "verifiable agent evaluation, and what limitations does each benchmark acknowledge?"
+    )
     c["reference_answer"] = (
         "Harness-Bench argues that scores should be reported for model–harness configurations because the harness changes behavior; it notes that results are descriptive measurements over a fixed task suite and use LLM-assisted process scoring. ALE frames benchmark scope around realistic workflows and verifiable evaluation, while acknowledging that authentic long-horizon workflows are costly to collect, industry coverage is incomplete, and heterogeneous real-world outputs are difficult to verify."
+    )
+    c["reasoning_requirements"]["why_single_passage_insufficient"] = (
+        "A single passage cannot provide Harness-Bench's configuration-level reporting "
+        "argument, ALE's realistic and verifiable evaluation framing, and both benchmarks' "
+        "scope limitations; synthesis across both sources is required."
     )
     set_claim(
         c,
@@ -573,6 +583,21 @@ def main():
         "CLAIM-003",
         "597 divided by 88 is a derived aggregate of 6.8 experiments per experimenter, rounded to one decimal.",
     )
+    c["reference_claims"][2]["numeric_details"] = {
+        "value": 6.8,
+        "unit": "experiments per experimenter",
+        "metric": "derived aggregate ratio",
+        "experimental_conditions": "597 created experiments / 88 experimenters",
+        "reported_uncertainty_or_variability": None,
+        "answer_tolerance": "rounded to one decimal",
+        "tolerance_justification": (
+            "Calculated as 597 / 88 = 6.784090... and rounded to one decimal; "
+            "the 6.8 ratio is not directly reported in the source."
+        ),
+        "derivation": "597 / 88",
+        "source_status": "calculated, not directly reported",
+        "rounding": "one decimal place",
+    }
 
     c = by_id["Q-090"]
     for item in c["source_evidence"]:
@@ -592,12 +617,12 @@ def main():
     # All ten unanswerable items get a new, separately recorded 180-document review.
     unanswerable_questions = {
         "Q-091": "What source-reported YOLO accuracy percentage did ShadAR achieve in its technical evaluation?",
-        "Q-092": "A claim says the autonomous synthetic respondent failed attention checks and therefore cannot screen inattentive responses. Which reported result supports that claim?",
-        "Q-093": "Do EduAgentQG and DataFactory report a directly comparable shared metric and dataset for mathematics-question-generation quality, and what comparison follows?",
+        "Q-092": "A claim asserts that the autonomous synthetic respondent failed the majority of attention checks. How does the reported 99.8% pass rate across 6,000 trials contradict that premise?",
+        "Q-093": "What difference in average mathematics-question-quality score did EduAgentQG achieve over DataFactory on a shared evaluation dataset?",
         "Q-094": "What catalytic turnover rate did the corpus report for a newly discovered enzyme that degrades PFAS at room temperature?",
         "Q-095": "How many automatic-curriculum hallucinated armor recipes occurred in VOYAGER's benchmark evaluation?",
         "Q-096": "The paper says Agentic Self-Instruct retains only training questions that both weak and strong solvers fail. How does it implement that policy?",
-        "Q-097": "Do ChoiceMates and AgentVerse provide a shared statistically tested user-satisfaction metric that supports a direct comparison, and what is the result?",
+        "Q-097": "What was the difference in mean user-satisfaction score between ChoiceMates and AgentVerse, including the reported p-value?",
         "Q-098": "How many newly identified exoplanets orbiting white dwarf stars were reported in peer-reviewed literature during 2021?",
         "Q-099": "What exact number of distinct AI-generated Security Guard dialogue prompts does EcoEcho report for a 30-minute session?",
         "Q-100": "What explicit dimension-by-dimension mapping does the corpus establish between the mixed-initiative visual-analytics design space and SCP's autonomous-scientific-agent framework?",
@@ -605,11 +630,11 @@ def main():
     expected = {
         "Q-091": "Abstain: the ShadAR material reports latency and FPS, not a YOLO accuracy percentage.",
         "Q-092": "Reject the premise: the reported result is 99.8% passing over 6,000 trials, not failure.",
-        "Q-093": "Abstain: the corpus does not establish a shared metric-and-dataset basis for that direct comparison.",
+        "Q-093": "Abstain: the corpus reports no shared-dataset average question-quality scores for EduAgentQG and DataFactory, so the requested difference is unavailable.",
         "Q-094": "Abstain: PFAS-enzyme kinetics are outside the corpus scope.",
         "Q-095": "Abstain: VOYAGER gives examples of hallucinated recipes but not a benchmark-wide count.",
         "Q-096": "Reject the premise: the method optimizes useful learning examples and separates weak from strong solvers rather than retaining questions both fail.",
-        "Q-097": "Abstain: the corpus does not establish a shared statistically tested user-satisfaction metric for the two systems.",
+        "Q-097": "Abstain: the corpus reports no directly comparable mean user-satisfaction scores or p-value for ChoiceMates and AgentVerse.",
         "Q-098": "Abstain: this astronomy count is outside the corpus scope.",
         "Q-099": "Abstain: EcoEcho describes free-form NPC dialogue but reports no 30-minute Security Guard prompt count.",
         "Q-100": "Abstain: the corpus establishes no explicit cross-paper dimension mapping.",

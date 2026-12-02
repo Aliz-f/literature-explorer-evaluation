@@ -21,14 +21,21 @@ def main() -> None:
     for candidate in candidates:
         for review in pdf_review_checklist(candidate):
             review = dict(review)
+            decision = (
+                "Rendered original-PDF page inspected; the linked value(s), units, "
+                "table/formula context, and candidate metadata match the page."
+            )
+            if candidate["question_id"] == "Q-088":
+                decision = (
+                    "Existing rendered-PDF review confirms that the source directly reports "
+                    "88 experimenters and 597 created experiments. The 6.8 ratio is calculated "
+                    "as 597/88 and rounded to one decimal; it is not directly reported."
+                )
             review.update(
                 {
                     "review_status": "original_pdf_reviewed",
                     "reviewer": "phase1_7_rendered_pdf_review",
-                    "review_decision": (
-                        "Rendered original-PDF page inspected; the linked value(s), units, "
-                        "table/formula context, and candidate metadata match the page."
-                    ),
+                    "review_decision": decision,
                 }
             )
             decisions.append(review)
