@@ -17,6 +17,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator
+
 from literature_eval.candidate_validation import (
     find_duplicates,
     load_schema,
@@ -88,6 +90,38 @@ def _atomic_write(path: Path, value: Any, *, jsonl: bool = False) -> None:
             out.write("\n")
     temporary.chmod(0o600)
     temporary.replace(path)
+
+
+def _append_result(path: Path, record: Mapping[str, Any]) -> None:
+    """Atomically publish a checkpoint by replacing a complete JSONL snapshot."""
+    existing = load_jsonl(path) if path.is_file() else []
+    _atomic_write(path, [*existing, dict(record)], jsonl=True)
+
+
+def _fingerprint_value(value: Any) -> str:
+    return hashlib.sha256(
+        json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def _journal_accounting(path: Path) -> dict[str, int]:
+    events = load_jsonl(path) if path.is_file() else []
+    starts = [item for item in events if item.get("event_kind") == "http_attempt_started"]
+    return {
+        "request_attempts": len(starts),
+        "retries": sum(int(item.get("retry_index", 0)) > 0 for item in starts),
+        "cache_hits": sum(item.get("event_kind") == "cache_hit" for item in events),
+        "prompt_tokens": sum(
+            int((item.get("token_usage") or {}).get("prompt_tokens", 0))
+            for item in events
+            if item.get("event_kind") == "http_usage"
+        ),
+        "completion_tokens": sum(
+            int((item.get("token_usage") or {}).get("completion_tokens", 0))
+            for item in events
+            if item.get("event_kind") == "http_usage"
+        ),
+    }
 
 
 def _id_set(records: Sequence[Mapping[str, Any]], key: str) -> tuple[set[str], list[str]]:
@@ -232,10 +266,17 @@ def validate_unanswerability(
         )
         if not check:
             errors.append("missing_unanswerable_investigation")
+        searched_question = investigation.get("question_searched") if investigation else None
         if check and check.get("question") not in {None, candidate.get("question")}:
             errors.append("investigated_question_wording_mismatch")
+        if searched_question != candidate.get("question"):
+            errors.append("investigation_does_not_match_actual_question")
         if investigation and not investigation.get("search_complete", False):
             errors.append("incomplete_corpus_investigation")
+        if investigation and investigation.get("distinct_document_contents_available") != 180:
+            errors.append("investigation_does_not_cover_180_distinct_documents")
+        if investigation and investigation.get("documents_searched") != 180:
+            errors.append("investigation_does_not_search_180_distinct_documents")
         findings.append(
             {
                 "scope": "question",
@@ -319,19 +360,37 @@ def build_validation_messages(
     ]
 
 
-def parse_semantic_response(content: str, essential_claim_ids: set[str]) -> dict[str, Any]:
+def parse_semantic_response(
+    content: str,
+    essential_claim_ids: set[str],
+    known_evidence_ids: set[str],
+    response_schema: Mapping[str, Any],
+) -> dict[str, Any]:
     value = parse_structured_json(content)
+    errors = sorted(
+        Draft202012Validator(response_schema).iter_errors(value), key=lambda error: list(error.path)
+    )
+    if errors:
+        first = errors[0]
+        location = "/".join(str(part) for part in first.absolute_path) or "<root>"
+        raise StructuredOutputError(
+            f"Semantic response violates schema at {location}: {first.message}"
+        )
     verdicts = value.get("claim_verdicts")
-    if not isinstance(verdicts, list):
-        raise StructuredOutputError("Semantic response lacks claim_verdicts")
-    returned = {str(item.get("claim_id")) for item in verdicts if isinstance(item, Mapping)}
+    returned_ids = [str(item.get("claim_id")) for item in verdicts]
+    returned = set(returned_ids)
+    if len(returned_ids) != len(returned):
+        raise StructuredOutputError("Semantic response contains duplicate essential claim IDs")
     if returned != essential_claim_ids:
         raise StructuredOutputError(
             "Semantic response does not cover exactly the essential claim IDs"
         )
-    allowed = {"supported", "partially_supported", "contradicted", "insufficient_evidence"}
-    if any(item.get("verdict") not in allowed for item in verdicts):
-        raise StructuredOutputError("Semantic response has an invalid claim verdict")
+    for verdict in verdicts:
+        unknown = set(verdict["evidence_ids"]) - known_evidence_ids
+        if unknown:
+            raise StructuredOutputError(
+                f"Semantic response cites unknown evidence IDs: {sorted(unknown)}"
+            )
     return value
 
 
@@ -340,35 +399,29 @@ def decide_status(
     semantic: Mapping[str, Any] | None,
     *,
     numerical_reviewed: bool,
+    question_type: str = "",
 ) -> str:
     if structural_errors:
         return "requires_major_revision"
     if semantic is None:
         return "pending_review"
-    quality = semantic.get("question_quality", {})
-    answer = semantic.get("reference_answer_assessment", {})
+    quality = semantic["question_quality"]
+    answer = semantic["reference_answer_assessment"]
     claim_verdicts = semantic.get("claim_verdicts", [])
     values = [item.get("verdict") for item in claim_verdicts if isinstance(item, Mapping)]
-    states = (
-        [item.get("status") for item in quality.values() if isinstance(item, Mapping)]
-        if isinstance(quality, Mapping)
-        else []
-    )
-    if "contradicted" in values or answer.get("answers_question") == "fail":
-        return "rejected"
+    assessments = [*quality.values(), *answer.values()]
+    if question_type in {"comparative", "multi_hop"}:
+        assessments.extend(semantic["relationship_assessment"].values())
+    if question_type == "unanswerable":
+        assessments.extend(semantic["unanswerability_assessment"].values())
+    states = [item["status"] for item in assessments]
     if not numerical_reviewed:
         return "pending_review"
-    if (
-        "uncertain" in states
-        or "insufficient_evidence" in values
-        or answer.get("completeness") == "uncertain"
-    ):
+    if "uncertain" in states or "insufficient_evidence" in values:
         return "pending_review"
-    if (
-        "fail" in states
-        or "partially_supported" in values
-        or answer.get("unsupported_statements") == "fail"
-    ):
+    if "contradicted" in values or "fail" in states:
+        return "requires_major_revision"
+    if "partially_supported" in values:
         return "requires_minor_revision"
     return "validated"
 
@@ -384,14 +437,23 @@ def pdf_review_checklist(candidate: Mapping[str, Any]) -> list[dict[str, Any]]:
             for item in evidence.get("supported_reference_claim_ids", [])
             if item in claims
         ]
-        numeric = [item.get("numeric_details") for item in linked if item.get("numeric_details")]
-        if numeric:
+        if linked:
+            missing_metadata = [
+                item["claim_id"]
+                for item in linked
+                if not isinstance(item.get("numeric_details"), Mapping)
+                or not {"value", "unit", "experimental_conditions", "answer_tolerance"}
+                <= set(item["numeric_details"])
+            ]
             result.append(
                 {
                     "question_id": candidate["question_id"],
+                    "candidate_fingerprint": _fingerprint_value(candidate),
+                    "evidence_fingerprint": _fingerprint_value(evidence),
                     "source_pdf_path": evidence["canonical_pdf_relative_path"],
                     "physical_pdf_page_number": evidence["physical_pdf_page_number"],
                     "numerical_claims": [item["claim_text"] for item in linked],
+                    "incomplete_numerical_metadata_claim_ids": missing_metadata,
                     "supporting_passage": evidence["supporting_text_passage"],
                     "visual_verification_items": [
                         "Confirm values, units, metric/dataset and experimental conditions in original PDF.",
@@ -402,6 +464,35 @@ def pdf_review_checklist(candidate: Mapping[str, Any]) -> list[dict[str, Any]]:
                 }
             )
     return result
+
+
+def merge_pdf_reviews(
+    generated: Sequence[Mapping[str, Any]],
+    existing: Sequence[Mapping[str, Any]],
+    decisions: Sequence[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Preserve explicit reviews only when tied to unchanged candidate/evidence content."""
+    prior = {
+        (str(item.get("candidate_fingerprint")), str(item.get("evidence_fingerprint"))): item
+        for item in [*existing, *decisions]
+        if item.get("review_status") in {"original_pdf_reviewed", "original_pdf_review_rejected"}
+    }
+    merged = []
+    for item in generated:
+        record = dict(item)
+        reviewed = prior.get(
+            (str(item["candidate_fingerprint"]), str(item["evidence_fingerprint"]))
+        )
+        if reviewed:
+            record.update(
+                {
+                    key: value
+                    for key, value in reviewed.items()
+                    if key not in {"numerical_claims", "supporting_passage"}
+                }
+            )
+        merged.append(record)
+    return merged
 
 
 def route_validation_model(candidate: Mapping[str, Any], settings: LehmusSettings) -> str:
@@ -417,8 +508,8 @@ def route_validation_model(candidate: Mapping[str, Any], settings: LehmusSetting
 def _result_index(records: Sequence[Mapping[str, Any]]) -> dict[str, Mapping[str, Any]]:
     index: dict[str, Mapping[str, Any]] = {}
     for item in records:
-        key = item.get("candidate_fingerprint")
-        if key and item.get("semantic_status") == "complete":
+        key = item.get("provenance_fingerprint")
+        if key and item.get("semantic_status") in {"complete", "invalid_response"}:
             index[str(key)] = item
     return index
 
@@ -435,11 +526,14 @@ async def semantic_validate(
     concurrency: int,
     resume: bool,
     selected: set[str] | None,
+    response_schema: Mapping[str, Any],
+    numerical_reviewed_ids: set[str],
 ) -> list[dict[str, Any]]:
     results_path = output / OUTPUTS["results"]
     existing = load_jsonl(results_path) if resume and results_path.is_file() else []
     done = _result_index(existing)
-    budget = RequestBudget(maximum_attempts)
+    prior = _journal_accounting(output / OUTPUTS["events"])["request_attempts"]
+    budget = RequestBudget(max(0, maximum_attempts - prior))
     client = LehmusClient(
         settings,
         ResponseCache(output / ".dataset_validation_cache"),
@@ -447,20 +541,39 @@ async def semantic_validate(
         event_journal=RequestEventJournal(output / OUTPUTS["events"]),
     )
     semaphore = asyncio.Semaphore(concurrency)
-    new: list[dict[str, Any]] = []
+    checkpoint_lock = asyncio.Lock()
+
+    async def persist(record: Mapping[str, Any]) -> None:
+        async with checkpoint_lock:
+            _append_result(results_path, record)
 
     async def one(candidate: Mapping[str, Any]) -> None:
         candidate_id = str(candidate["question_id"])
-        candidate_fingerprint = hashlib.sha256(
-            json.dumps(candidate, sort_keys=True, ensure_ascii=False).encode()
-        ).hexdigest()
-        if (selected is not None and candidate_id not in selected) or candidate_fingerprint in done:
+        messages = build_validation_messages(
+            candidate, specs[str(candidate["specification_id"])], extracted
+        )
+        provenance = {
+            "phase": "1.7",
+            "candidate_fingerprint": _fingerprint_value(candidate),
+            "specification_fingerprint": _fingerprint_value(
+                specs[str(candidate["specification_id"])]
+            ),
+            "prompt_fingerprint": fingerprint(PROMPT_PATH),
+            "schema_fingerprint": fingerprint(SCHEMA_PATH),
+            "evidence_context_fingerprint": _fingerprint_value(messages[1]),
+            "model_requested": route_validation_model(candidate, settings),
+        }
+        provenance_fingerprint = _fingerprint_value(provenance)
+        if (
+            selected is not None and candidate_id not in selected
+        ) or provenance_fingerprint in done:
             return
         if structural[candidate_id]["structural_errors"]:
-            new.append(
+            await persist(
                 {
                     "question_id": candidate_id,
-                    "candidate_fingerprint": candidate_fingerprint,
+                    "provenance_fingerprint": provenance_fingerprint,
+                    "provenance": provenance,
                     "semantic_status": "skipped_structural_failure",
                     "validation_status": "requires_major_revision",
                 }
@@ -469,15 +582,9 @@ async def semantic_validate(
         try:
             async with semaphore:
                 completion = await client.complete(
-                    model=route_validation_model(candidate, settings),
-                    messages=build_validation_messages(
-                        candidate, specs[str(candidate["specification_id"])], extracted
-                    ),
-                    provenance={
-                        "phase": "1.7",
-                        "logical_request_id": candidate_id,
-                        "candidate_fingerprint": candidate_fingerprint,
-                    },
+                    model=provenance["model_requested"],
+                    messages=messages,
+                    provenance={**provenance, "logical_request_id": candidate_id},
                     native_json=True,
                 )
             claims = {
@@ -485,11 +592,17 @@ async def semantic_validate(
                 for item in candidate.get("reference_claims", [])
                 if item.get("essential")
             }
-            semantic = parse_semantic_response(completion.content, claims)
-            new.append(
+            semantic = parse_semantic_response(
+                completion.content,
+                claims,
+                {str(item["evidence_id"]) for item in candidate.get("source_evidence", [])},
+                response_schema,
+            )
+            await persist(
                 {
                     "question_id": candidate_id,
-                    "candidate_fingerprint": candidate_fingerprint,
+                    "provenance_fingerprint": provenance_fingerprint,
+                    "provenance": provenance,
                     "semantic_status": "complete",
                     "semantic_validation": semantic,
                     "generation_model": candidate.get("generation_metadata", {}).get("model"),
@@ -500,15 +613,28 @@ async def semantic_validate(
                     "validation_status": decide_status(
                         structural[candidate_id]["structural_errors"],
                         semantic,
-                        numerical_reviewed=candidate.get("question_type") != "numerical_technical",
+                        numerical_reviewed=(candidate_id in numerical_reviewed_ids),
+                        question_type=str(candidate.get("question_type")),
                     ),
                 }
             )
-        except Exception as error:  # retain per-question checkpoint rather than losing a run
-            new.append(
+        except StructuredOutputError as error:
+            await persist(
                 {
                     "question_id": candidate_id,
-                    "candidate_fingerprint": candidate_fingerprint,
+                    "provenance_fingerprint": provenance_fingerprint,
+                    "provenance": provenance,
+                    "semantic_status": "invalid_response",
+                    "error_type": type(error).__name__,
+                    "validation_status": "pending_review",
+                }
+            )
+        except Exception as error:  # retain per-question checkpoint rather than losing a run
+            await persist(
+                {
+                    "question_id": candidate_id,
+                    "provenance_fingerprint": provenance_fingerprint,
+                    "provenance": provenance,
                     "semantic_status": "failed",
                     "error_type": type(error).__name__,
                     "validation_status": "pending_review",
@@ -516,9 +642,7 @@ async def semantic_validate(
             )
 
     await asyncio.gather(*(one(c) for c in candidates))
-    combined = existing + new
-    _atomic_write(results_path, combined, jsonl=True)
-    return combined
+    return load_jsonl(results_path) if results_path.is_file() else existing
 
 
 def build_summary(
@@ -529,7 +653,15 @@ def build_summary(
     pdf_reviews: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
     status = {str(x["question_id"]): str(x["structural_status"]) for x in structural}
-    semantic = {str(x["question_id"]): x for x in results}
+    current_fingerprints = {
+        str(candidate["question_id"]): _fingerprint_value(candidate) for candidate in candidates
+    }
+    semantic = {
+        str(item["question_id"]): item
+        for item in results
+        if item.get("provenance", {}).get("candidate_fingerprint")
+        == current_fingerprints.get(str(item.get("question_id")))
+    }
     final = Counter()
     types = Counter()
     difficulties = Counter()
@@ -551,9 +683,7 @@ def build_summary(
         if result and isinstance(result.get("semantic_validation"), Mapping):
             for item in result["semantic_validation"].get("claim_verdicts", []):
                 claims[str(item.get("verdict"))] += 1
-    events = (
-        load_jsonl(PRIVATE / OUTPUTS["events"]) if (PRIVATE / OUTPUTS["events"]).is_file() else []
-    )
+    accounting = _journal_accounting(PRIVATE / OUTPUTS["events"])
     answerable = [
         x for x in candidates if x.get("observed_answerability_status") == "candidate_answerable"
     ]
@@ -596,7 +726,8 @@ def build_summary(
         },
         "remaining_issues": len(issues),
         "api": {
-            "events": len(events),
+            **accounting,
+            "token_usage": accounting["prompt_tokens"] + accounting["completion_tokens"],
             "completed_records": sum(x.get("semantic_status") == "complete" for x in results),
         },
         "methodological_limitations": [
@@ -615,6 +746,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--question-id", action="append")
     parser.add_argument("--maximum-total-api-attempts", type=int, default=200)
     parser.add_argument("--max-concurrent-requests", type=int, default=2)
+    parser.add_argument("--pdf-review-decisions", type=Path)
     args = parser.parse_args(argv)
     if args.max_concurrent_requests < 1 or args.max_concurrent_requests > 4:
         parser.error("--max-concurrent-requests must be 1..4")
@@ -629,8 +761,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     }
     if any(not path.is_file() for path in paths.values()):
         raise FileNotFoundError("Required Phase 1.6 input artifact is missing")
+    reviewed_candidates_path = PRIVATE / OUTPUTS["candidates"]
     candidates, specs, documents = (
-        load_jsonl(paths["candidates"]),
+        load_jsonl(reviewed_candidates_path)
+        if reviewed_candidates_path.is_file()
+        else load_jsonl(paths["candidates"]),
         load_jsonl(paths["specifications"]),
         load_jsonl(paths["selected_documents"]),
     )
@@ -640,14 +775,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     issues.extend(validate_unanswerability(candidates, load_jsonl(paths["unanswerable_checks"])))
     structural_by_id = {str(item["question_id"]): item for item in structural}
-    pdf = [item for candidate in candidates for item in pdf_review_checklist(candidate)]
-    _atomic_write(PRIVATE / OUTPUTS["candidates"], candidates, jsonl=True)
-    _atomic_write(
-        PRIVATE / OUTPUTS["issues"],
-        issues
-        + [{"scope": "question", **item} for item in structural if item["structural_errors"]],
-        jsonl=True,
+    generated_pdf = [item for candidate in candidates for item in pdf_review_checklist(candidate)]
+    existing_pdf = (
+        load_jsonl(PRIVATE / OUTPUTS["pdf"]) if (PRIVATE / OUTPUTS["pdf"]).is_file() else []
     )
+    decisions = load_jsonl(args.pdf_review_decisions) if args.pdf_review_decisions else []
+    pdf = merge_pdf_reviews(generated_pdf, existing_pdf, decisions)
+    if not reviewed_candidates_path.is_file():
+        _atomic_write(reviewed_candidates_path, candidates, jsonl=True)
     _atomic_write(PRIVATE / OUTPUTS["pdf"], pdf, jsonl=True)
     config = {
         "phase": "1.7",
@@ -663,6 +798,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         "offline": args.offline,
         "maximum_total_api_attempts": args.maximum_total_api_attempts,
         "max_concurrent_requests": args.max_concurrent_requests,
+        "previously_journaled_request_starts": _journal_accounting(PRIVATE / OUTPUTS["events"])[
+            "request_attempts"
+        ],
+        "remaining_api_attempt_allowance": max(
+            0,
+            args.maximum_total_api_attempts
+            - _journal_accounting(PRIVATE / OUTPUTS["events"])["request_attempts"],
+        ),
     }
     _atomic_write(PRIVATE / OUTPUTS["config"], config)
     results: list[dict[str, Any]] = (
@@ -683,8 +826,33 @@ def main(argv: Sequence[str] | None = None) -> int:
                 concurrency=args.max_concurrent_requests,
                 resume=args.resume or args.pilot,
                 selected=selected,
+                response_schema=load_schema(SCHEMA_PATH),
+                numerical_reviewed_ids={
+                    str(item["question_id"])
+                    for item in pdf
+                    if item.get("review_status") == "original_pdf_reviewed"
+                    and not item.get("incomplete_numerical_metadata_claim_ids")
+                },
             )
         )
+    semantic_issues = [
+        {
+            "scope": "question",
+            "question_id": item.get("question_id"),
+            "code": "semantic_validation",
+            "status": item.get("semantic_status"),
+            "error_type": item.get("error_type"),
+        }
+        for item in results
+        if item.get("semantic_status") != "complete" or item.get("validation_status") != "validated"
+    ]
+    _atomic_write(
+        PRIVATE / OUTPUTS["issues"],
+        issues
+        + [{"scope": "question", **item} for item in structural if item["structural_errors"]]
+        + semantic_issues,
+        jsonl=True,
+    )
     _atomic_write(
         PRIVATE / OUTPUTS["summary"], build_summary(candidates, structural, issues, results, pdf)
     )
