@@ -60,6 +60,9 @@ OUTPUTS = {
     "events": "dataset_validation_http_events.jsonl",
     "config": "dataset_validation_config.json",
 }
+PHASE17_UNANSWERABILITY_REVIEWS = (
+    PRIVATE / "dataset_validation_unanswerability_reviews_phase1_7.jsonl"
+)
 
 
 def fingerprint(path: Path) -> str:
@@ -300,6 +303,19 @@ def validate_unanswerability(
             }
         )
     return findings
+
+
+def load_phase17_unanswerability_checks(
+    original_checks: Sequence[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Overlay Phase 1.7 investigations without mutating Phase 1.6 records."""
+    checks = {str(item.get("specification_id")): dict(item) for item in original_checks}
+    if PHASE17_UNANSWERABILITY_REVIEWS.is_file():
+        for item in load_jsonl(PHASE17_UNANSWERABILITY_REVIEWS):
+            specification_id = str(item.get("specification_id"))
+            if specification_id:
+                checks[specification_id] = item
+    return list(checks.values())
 
 
 def _bounded_context(
@@ -627,6 +643,13 @@ def replay_cached_pilot_responses(
         if cached is None:
             continue
         candidate = candidates[question_id]
+        # A cache entry is evidence for its original request only.  Never parse
+        # or replay it against a revised candidate, even if the request metadata
+        # otherwise happens to match.
+        if original.get("provenance", {}).get("candidate_fingerprint") != _fingerprint_value(
+            candidate
+        ):
+            continue
         try:
             semantic = parse_semantic_response(
                 str(cached.get("content", "")),
@@ -999,8 +1022,19 @@ def build_summary(
     }
     structural_issue_count = sum(bool(item.get("structural_errors")) for item in structural)
     semantic_issue_count = sum(
-        item.get("semantic_status") != "complete" or item.get("validation_status") != "validated"
-        for item in semantic.values()
+        effective_validation_status(
+            candidate,
+            next(
+                item["structural_errors"]
+                for item in structural
+                if item["question_id"] == candidate["question_id"]
+            ),
+            semantic.get(str(candidate["question_id"])),
+            pdf_reviews,
+            unanswerability_errors,
+        )
+        != "validated"
+        for candidate in candidates
     )
     historical_diagnostic_count = sum(
         item.get("semantic_status") == "invalid_response_diagnostic" for item in results
@@ -1061,7 +1095,13 @@ def build_summary(
         },
         "methodological_limitations": [
             "Offline checks establish structure and extracted-text quotation presence, not semantic entailment.",
-            "Numerical records remain pending until an explicit original-PDF visual review is recorded.",
+            *(
+                [
+                    "Numerical records remain pending until an explicit original-PDF visual review is recorded."
+                ]
+                if pending_numeric
+                else []
+            ),
             "Unanswerability absence cannot be proven by lexical search alone.",
         ],
     }
@@ -1106,7 +1146,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     structural, issues = structural_validate(
         candidates, specs, documents, PRIVATE / "extracted_text", schema
     )
-    issues.extend(validate_unanswerability(candidates, load_jsonl(paths["unanswerable_checks"])))
+    issues.extend(
+        validate_unanswerability(
+            candidates,
+            load_phase17_unanswerability_checks(load_jsonl(paths["unanswerable_checks"])),
+        )
+    )
     unanswerability_errors = {
         str(item["question_id"]): list(item.get("errors", []))
         for item in issues
