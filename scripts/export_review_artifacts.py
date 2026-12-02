@@ -1,0 +1,239 @@
+"""Export selected local evaluation artifacts for review in the PRIVATE working repository."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from dotenv import dotenv_values
+
+ROOT = Path(__file__).resolve().parents[1]
+PRIVATE = ROOT / "data/private"
+MAX_PART_BYTES = 256 * 1024
+SECRET_NAMES = ("RAG_BASE_URL", "RAG_API_KEY", "LEHMUS_BASE_URL", "LEHMUS_API_KEY")
+PHASE17_REQUIRED = (
+    "dataset_validation_candidates.jsonl",
+    "dataset_validation_results.jsonl",
+    "dataset_validation_summary.json",
+    "dataset_validation_issues.jsonl",
+    "dataset_validation_config.json",
+    "dataset_validation_http_events.jsonl",
+    "dataset_validation_pdf_review.jsonl",
+    "dataset_validation_revalidation_plan.json",
+    "dataset_validation_unanswerability_reviews_phase1_7.jsonl",
+)
+PHASE17_OPTIONAL = (
+    "dataset_validation_revision_proposals.jsonl",
+    "dataset_validation_phase1_7_changes.json",
+    "dataset_validation_pdf_review_decisions_phase1_7.jsonl",
+    "question_generation_candidates.jsonl",
+    "question_generation_summary.json",
+    "selected_documents.jsonl",
+    "validated_document_manifest.jsonl",
+    "document_sampling_summary.json",
+    "question_design_summary.json",
+)
+SENSITIVE_FIELDS = {"api_key", "authorization", "base_url", "access_token", "password"}
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def fingerprint(value: Any) -> str:
+    return digest(
+        json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    )
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
+def safe_source(path: Path) -> Path:
+    source = path if path.is_absolute() else ROOT / path
+    allowed = {PRIVATE.resolve(), (ROOT / "results/private").resolve()}
+    if source.is_symlink() or source.resolve().parent not in allowed:
+        raise ValueError(f"Only direct generated artifacts in private data/results are allowed: {path.name}")
+    if not source.is_file() or source.suffix not in {".json", ".jsonl", ".csv"}:
+        raise ValueError(f"Not a generated JSON/JSONL/CSV artifact: {path.name}")
+    if source.name.startswith("."):
+        raise ValueError("Hidden files cannot be exported")
+    return source
+
+
+def check_fields(value: Any) -> None:
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if key.casefold() in SENSITIVE_FIELDS and child:
+                raise ValueError("Nonempty sensitive field in review artifact")
+            check_fields(child)
+    elif isinstance(value, list):
+        for child in value:
+            check_fields(child)
+
+
+def check_content(data: bytes, suffix: str, secrets: list[bytes]) -> None:
+    if any(secret in data for secret in secrets):
+        raise ValueError("Configured credential or private endpoint detected; export refused")
+    if re.search(rb"(?i)authorization\s*[:=]\s*bearer\s+[^\s,}\"']+", data):
+        raise ValueError("Bearer authorization detected; export refused")
+    if suffix == ".json":
+        check_fields(json.loads(data))
+    elif suffix == ".jsonl":
+        for line in data.splitlines():
+            if line.strip():
+                check_fields(json.loads(line))
+    data.decode("utf-8")
+
+
+def split_parts(data: bytes) -> list[bytes]:
+    """Preserve exact bytes, prefer line boundaries, and keep each part valid UTF-8."""
+    if len(data) <= MAX_PART_BYTES:
+        return [data]
+    parts = []
+    remaining = data
+    while remaining:
+        end = min(MAX_PART_BYTES, len(remaining))
+        if end < len(remaining):
+            newline = remaining.rfind(b"\n", 0, end)
+            if newline >= 0:
+                end = newline + 1
+            else:
+                while remaining[end] & 0xC0 == 0x80:
+                    end -= 1
+        parts.append(remaining[:end])
+        remaining = remaining[end:]
+    return parts
+
+
+def invalid_response_cache() -> bytes:
+    """Export only original successful completions for current invalid semantic results."""
+    candidates = {
+        row["question_id"]: fingerprint(row)
+        for row in read_jsonl(PRIVATE / "dataset_validation_candidates.jsonl")
+    }
+    latest = {}
+    for row in read_jsonl(PRIVATE / "dataset_validation_results.jsonl"):
+        question_id = row.get("question_id")
+        if row.get("provenance", {}).get("candidate_fingerprint") == candidates.get(question_id):
+            latest[question_id] = row
+    wanted = {
+        fingerprint({**row["provenance"], "logical_request_id": question_id})
+        for question_id, row in latest.items()
+        if row.get("semantic_status") == "invalid_response"
+    }
+    records = []
+    cache = PRIVATE / ".dataset_validation_cache"
+    if cache.is_symlink():
+        raise ValueError("Refusing symlinked cache directory")
+    for path in sorted(cache.glob("*.json")):
+        if path.is_symlink() or not path.is_file():
+            continue
+        row = json.loads(path.read_text(encoding="utf-8"))
+        provenance = row.get("provenance", {})
+        if row.get("status") == "success" and fingerprint(provenance) in wanted:
+            records.append(
+                {
+                    "cache_key": path.stem,
+                    "provenance": provenance,
+                    "content": row.get("content"),
+                    "model": row.get("model"),
+                    "finish_reason": row.get("finish_reason"),
+                    "usage": row.get("usage"),
+                }
+            )
+    return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in records).encode()
+
+
+def export(phase: str, paths: list[Path], include_invalid_cache: bool) -> Path:
+    if not re.fullmatch(r"\d+(?:\.\d+)*", phase):
+        raise ValueError("Phase must be numeric, for example 1.7")
+    local_env = dotenv_values(ROOT / ".env") if (ROOT / ".env").is_file() else {}
+    secrets = [
+        value.encode()
+        for name in SECRET_NAMES
+        for value in (local_env.get(name), os.environ.get(name))
+        if value
+    ]
+    artifacts = {}
+    for requested in paths:
+        path = safe_source(requested)
+        if path.name in artifacts:
+            raise ValueError(f"Duplicate artifact name: {path.name}")
+        artifacts[path.name] = (str(path.relative_to(ROOT)), path.read_bytes())
+    if include_invalid_cache:
+        artifacts["dataset_validation_invalid_response_cache.jsonl"] = (
+            "derived: current invalid semantic response cache",
+            invalid_response_cache(),
+        )
+    for name, (_, data) in artifacts.items():
+        check_content(data, Path(name).suffix, secrets)
+
+    review = ROOT / "review"
+    target = review / f"phase{phase}"
+    if review.is_symlink() or target.is_symlink():
+        raise ValueError("Refusing symlinked review output")
+    if target.exists() and not (target / "manifest.json").is_file():
+        raise ValueError("Refusing to overwrite an existing non-export directory")
+    review.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".review-export-", dir=review) as temporary:
+        stage = Path(temporary) / "snapshot"
+        stage.mkdir()
+        entries = []
+        for name, (source, data) in sorted(artifacts.items()):
+            parts = split_parts(data)
+            chunks = []
+            for index, part in enumerate(parts, 1):
+                filename = name if len(parts) == 1 else (
+                    f"{Path(name).stem}.part{index:03d}{Path(name).suffix}"
+                )
+                (stage / filename).write_bytes(part)
+                chunks.append({"file": filename, "bytes": len(part), "sha256": digest(part)})
+            entries.append(
+                {
+                    "artifact": name,
+                    "source": source,
+                    "bytes": len(data),
+                    "sha256": digest(data),
+                    "parts": chunks,
+                }
+            )
+        manifest = {"phase": phase, "private_review_only": True, "artifacts": entries}
+        (stage / "manifest.json").write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        if target.exists():
+            shutil.rmtree(target)
+        stage.rename(target)
+    return target
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phase", default="1.7")
+    parser.add_argument("--file", type=Path, action="append", help="Explicit artifact path; repeat")
+    parser.add_argument("--no-invalid-cache", action="store_true")
+    args = parser.parse_args()
+    if args.file:
+        paths = args.file
+    elif args.phase == "1.7":
+        paths = [PRIVATE / name for name in PHASE17_REQUIRED]
+        paths += [PRIVATE / name for name in PHASE17_OPTIONAL if (PRIVATE / name).is_file()]
+    else:
+        parser.error("Use --file for each artifact in a new phase")
+    include_cache = args.phase == "1.7" and not args.file and not args.no_invalid_cache
+    output = export(args.phase, paths, include_cache)
+    print(f"Review snapshot created: {output.relative_to(ROOT)}")
+    print("Inspect the changes and commit/push only to the private working repository.")
+
+
+if __name__ == "__main__":
+    main()
