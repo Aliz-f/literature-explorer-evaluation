@@ -69,6 +69,22 @@ uv run ruff check --fix .
 uv run ruff format .
 ```
 
+## Phase 1.6 corrective repair
+
+Phase 1.6 repair is targeted: accepted historical candidates are preserved, while the offline screen
+records current failures separately before any repair request. New completions receive bounded local
+evidence passages with application-assigned IDs; the client resolves their exact text and provenance
+locally. Run a no-network audit first, then explicitly target unresolved IDs if credentials and the
+separate cumulative budget permit it:
+
+```bash
+uv run python -m literature_eval.question_generation --resume --dry-run --maximum-total-api-attempts 400
+uv run python -m literature_eval.question_generation --resume --question-id QSPEC-008 --maximum-total-api-attempts 400
+```
+
+`question_generation_http_events.jsonl` is an append-only private journal of actual HTTP attempts;
+cache hits are not events and never add cached token usage to consumption.
+
 ## Phase 1.1: document inventory
 
 Place the extracted source documents under `data/source_papers/`. The supplied original catalog is

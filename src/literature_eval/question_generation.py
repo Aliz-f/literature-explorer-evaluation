@@ -31,13 +31,13 @@ from literature_eval.evidence_preparation import (
     load_jsonl,
     normalize_quote,
     quote_present,
-    repair_to_exact_excerpt,
     revise_relationship_assignments,
 )
 from literature_eval.lehmus_client import (
     LehmusClient,
     LehmusError,
     RequestBudget,
+    RequestEventJournal,
     ResponseCache,
     RetryPolicy,
     StructuredOutputError,
@@ -79,7 +79,43 @@ OUTPUT_NAMES = {
     "unanswerable": "unanswerable_question_checks.jsonl",
     "summary": "question_generation_summary.json",
     "config": "question_generation_config.json",
+    "revalidation": "question_generation_revalidation.jsonl",
+    "http_events": "question_generation_http_events.jsonl",
 }
+
+
+def offline_revalidate(
+    candidates: Sequence[Mapping[str, Any]],
+    specifications: Sequence[Mapping[str, Any]],
+    documents_by_id: Mapping[str, Mapping[str, Any]],
+    extracted_text_dir: Path,
+    schema: Mapping[str, Any],
+) -> list[dict[str, Any]]:
+    """Non-mutating screening of every historical candidate; findings are separate evidence."""
+    specs = {str(item["question_id"]): item for item in specifications}
+    findings: list[dict[str, Any]] = []
+    for candidate in candidates:
+        spec = specs.get(str(candidate.get("specification_id")))
+        errors = validate_json_schema(candidate, schema)
+        if spec:
+            errors.extend(
+                semantic_validate_candidate(candidate, spec, documents_by_id, extracted_text_dir)
+            )
+        else:
+            errors.append("missing_original_specification")
+        concerns = _string_list(candidate.get("remaining_concerns"))
+        findings.append(
+            {
+                "specification_id": candidate.get("specification_id"),
+                "question_id": candidate.get("question_id"),
+                "offline_revalidation_status": "passes_current_screen"
+                if not errors
+                else "requires_repair_or_review",
+                "errors": sorted(set(errors)),
+                "historical_concerns": concerns,
+            }
+        )
+    return findings
 
 
 def fingerprint(path: Path) -> str:
@@ -336,6 +372,35 @@ def _attach_answerable_candidate(
         raise StructuredOutputError("essential_claims and evidence must be arrays")
     if not all(isinstance(item, dict) for item in [*raw_claims, *raw_evidence]):
         raise StructuredOutputError("Claims and evidence must contain only objects")
+    # New completions select application-assigned passages.  Resolve text and provenance locally;
+    # never repair an approximate model quotation with fuzzy matching.
+    package_passages = {
+        str(passage["passage_id"]): passage
+        for source in package["sources"]
+        for passage in source.get("passages", [])
+    }
+    resolved_evidence: list[dict[str, Any]] = []
+    for raw in raw_evidence:
+        item = dict(raw)
+        passage_ids = item.get("passage_ids") or (
+            [item["passage_id"]] if item.get("passage_id") else []
+        )
+        if passage_ids:
+            if len(passage_ids) != 1 or str(passage_ids[0]) not in package_passages:
+                raise StructuredOutputError(
+                    "Model cited an unknown or non-singular evidence passage ID"
+                )
+            passage = package_passages[str(passage_ids[0])]
+            item.update(
+                {
+                    "document_id": passage["document_id"],
+                    "pdf_page_index": passage["pdf_page_index"],
+                    "supporting_text_passage": passage["text"],
+                    "application_passage_id": passage["passage_id"],
+                }
+            )
+        resolved_evidence.append(item)
+    raw_evidence = resolved_evidence
     claim_keys = [
         str(claim.get("claim_id") or claim.get("id") or f"claim-{index}")
         for index, claim in enumerate(raw_claims, 1)
@@ -415,15 +480,8 @@ def _attach_answerable_candidate(
                 "Model cited a document or page outside its evidence package"
             )
         passage = str(raw.get("supporting_text_passage") or raw.get("text") or "").strip()
-        if not quote_present(passage, page["text"]):
-            repaired_passage = repair_to_exact_excerpt(passage, page["text"])
-            if repaired_passage is not None:
-                passage = repaired_passage
-                exact_excerpt_repairs += 1
-        if len(passage) > 1100:
-            shortened = repair_to_exact_excerpt(passage, page["text"], threshold=0.25)
-            passage = shortened if shortened is not None else passage[:1100].rstrip()
-            exact_excerpt_repairs += 1
+        if not quote_present(passage, page["text"]) or len(passage) > 1200:
+            raise StructuredOutputError("Evidence passage is not an exact bounded local passage")
         linked_claims = raw.get("supported_reference_claim_ids") or raw.get("claim_ids") or []
         if not linked_claims:
             linked_claims = [
@@ -446,6 +504,7 @@ def _attach_answerable_candidate(
                 "physical_pdf_page_number": page_index + 1,
                 "displayed_pdf_page_label": page["displayed_pdf_page_label"],
                 "supporting_text_passage": passage,
+                "evidence_passage_id": raw.get("application_passage_id"),
                 "supported_reference_claim_ids": [
                     claim_map[str(item)] for item in linked_claims if str(item) in claim_map
                 ],
@@ -499,9 +558,7 @@ def _attach_answerable_candidate(
         "question_type": specification["question_type"],
         "question_subtype": specification["question_subtype"],
         "difficulty": specification["difficulty"],
-        "question": (lambda value: value + "?" if value and not value.endswith("?") else value)(
-            str(model.get("question", "")).strip()
-        ),
+        "question": str(model.get("question", "")).strip(),
         "planned_answerable": specification["answerable"],
         "observed_answerability_status": "candidate_answerable",
         "reference_answer": str(model.get("reference_answer", "")).strip(),
@@ -883,16 +940,26 @@ async def run_generation(args: argparse.Namespace) -> dict[str, Any]:
         item["specification_id"]: item
         for item in (
             load_jsonl(outputs["candidates"])
-            if args.resume and outputs["candidates"].is_file()
+            if (args.resume or args.offline_revalidate) and outputs["candidates"].is_file()
             else []
         )
     }
+    if existing_candidates:
+        _atomic_write(
+            outputs["revalidation"],
+            offline_revalidate(
+                list(existing_candidates.values()), revised, documents_by_id, extracted, schema
+            ),
+            jsonl=True,
+        )
     attempts = load_jsonl(outputs["attempts"]) if outputs["attempts"].is_file() else []
     recorded_api_attempts = build_summary(revised, [], attempts, documents, revised)["api"][
         "actual_request_attempts"
     ]
     cached_request_floor = len(list((private / "question_generation_cache").glob("*.json")))
-    previous_api_attempts = max(recorded_api_attempts, cached_request_floor)
+    # Historical aggregation is known discrepant.  Preserve the reviewed 247-attempt floor until
+    # an event journal can establish a more exact historical value.
+    previous_api_attempts = max(247, recorded_api_attempts, cached_request_floor)
     remaining_budget = max(0, args.maximum_total_api_attempts - previous_api_attempts)
     config = {
         "schema_version": SCHEMA_VERSION,
@@ -945,6 +1012,29 @@ async def run_generation(args: argparse.Namespace) -> dict[str, Any]:
         item["question_id"]: build_evidence_package(item, documents_by_id, extracted)
         for item in work
     }
+    if args.offline_revalidate:
+        findings = offline_revalidate(
+            list(existing_candidates.values()), revised, documents_by_id, extracted, schema
+        )
+        _atomic_write(outputs["revalidation"], findings, jsonl=True)
+        return {
+            "generated_usable_candidates": sum(
+                item.get("validation_status") == "candidate_pending_independent_validation"
+                for item in existing_candidates.values()
+            ),
+            "unresolved_slots": [
+                item.get("specification_id")
+                for item in existing_candidates.values()
+                if item.get("validation_status") == "unresolved"
+            ],
+            "offline_revalidation": {
+                "records": len(findings),
+                "requires_repair_or_review": sum(
+                    item["offline_revalidation_status"] != "passes_current_screen"
+                    for item in findings
+                ),
+            },
+        }
     if args.dry_run:
         candidates = [
             existing_candidates.get(
@@ -998,6 +1088,7 @@ async def run_generation(args: argparse.Namespace) -> dict[str, Any]:
         RequestBudget(remaining_budget),
         timeout_seconds=args.request_timeout,
         retry_policy=RetryPolicy(maximum_retries=args.maximum_retries),
+        event_journal=RequestEventJournal(outputs["http_events"]),
     )
     semaphore = asyncio.Semaphore(args.max_concurrent_requests)
 
@@ -1110,6 +1201,7 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--pilot", action="store_true")
     mode.add_argument("--resume", action="store_true")
+    mode.add_argument("--offline-revalidate", action="store_true")
     parser.add_argument("--run-id")
     return parser
 

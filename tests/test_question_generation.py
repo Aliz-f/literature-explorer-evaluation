@@ -27,6 +27,7 @@ from literature_eval.lehmus_client import (
     LehmusClient,
     RequestBudget,
     RequestBudgetExceeded,
+    RequestEventJournal,
     ResponseCache,
     RetryPolicy,
     StructuredOutputError,
@@ -117,7 +118,12 @@ class QuestionGenerationTests(unittest.TestCase):
                     "numeric_details": {
                         "value": 95,
                         "unit": "% accuracy",
-                        "conditions": "Dataset X; fixed test condition",
+                        "experimental_conditions": "Dataset X; fixed test condition",
+                        "dataset_or_benchmark": "Dataset X",
+                        "metric": "accuracy",
+                        "reported_uncertainty_or_variability": None,
+                        "answer_tolerance": "±0.5 percentage points",
+                        "tolerance_justification": "Permits ordinary percentage rounding; not experimental variability.",
                     },
                 }
             ],
@@ -209,6 +215,27 @@ class QuestionGenerationTests(unittest.TestCase):
         self.assertEqual("office flow", normalize_quote("ofﬁce\nflow"))
         self.assertTrue(quote_present("achieved 95% accuracy", self.page_text))
         self.assertFalse(quote_present("achieved approximately 95% accuracy", self.page_text))
+
+    def test_application_passage_ids_are_resolved_and_unknown_ids_rejected(self) -> None:
+        passage = self.package["sources"][0]["passages"][0]
+        model = json.loads(json.dumps(self.model_output))
+        model["evidence"][0].pop("supporting_text_passage")
+        model["evidence"][0]["passage_id"] = passage["passage_id"]
+        candidate = _attach_answerable_candidate(
+            model, self.specification, self.package, {self.document_id: self.document}, metadata={}
+        )
+        self.assertEqual(
+            passage["passage_id"], candidate["source_evidence"][0]["evidence_passage_id"]
+        )
+        model["evidence"][0]["passage_id"] = "PASS-999"
+        with self.assertRaises(StructuredOutputError):
+            _attach_answerable_candidate(
+                model,
+                self.specification,
+                self.package,
+                {self.document_id: self.document},
+                metadata={},
+            )
 
     def test_invalid_page_source_and_hash_rejected(self) -> None:
         invalid = json.loads(json.dumps(self.candidate))
@@ -337,6 +364,14 @@ class QuestionGenerationTests(unittest.TestCase):
         self.assertEqual(2, budget.used)
         with self.assertRaises(RequestBudgetExceeded):
             budget.consume()
+
+    def test_http_attempt_journal_is_durable(self) -> None:
+        journal = RequestEventJournal(self.root / "events.jsonl")
+        journal.record({"status_code": 502, "authorization": "secret", "api_key": "secret"})
+        event = json.loads((self.root / "events.jsonl").read_text(encoding="utf-8"))
+        self.assertEqual(502, event["status_code"])
+        self.assertNotIn("authorization", event)
+        self.assertNotIn("api_key", event)
 
     def test_safe_paths_reject_protected_tree(self) -> None:
         source = self.root / "source"

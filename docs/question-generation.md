@@ -66,3 +66,26 @@ It is separate from the strengthened finalized-question schema, which requires v
 nonempty answer/reference/claims/evidence for answerable records, and consistent null references for
 unanswerable records. Phase 1.7 must independently inspect semantic claim support, scientific
 relationships, original-PDF visuals, answerability, identity corroboration, and remaining concerns.
+# Phase 1.6 corrective generation method
+
+The corrective workflow retains the original 100 specifications and all historical attempts. It first
+screens every historical candidate offline and writes `question_generation_revalidation.jsonl`; this
+does not overwrite the candidate evidence. Only unresolved or newly failed records are eligible for
+targeted repair.
+
+For repaired candidates, local extracted text is split into bounded sentence passages with stable
+`PASS-*` IDs, page offsets, section labels, source IDs, and a package fingerprint. Models return
+claim-to-passage-ID links only. The application rejects unknown IDs and resolves exact source text
+locally; fuzzy quotation substitution is not used for repairs. Numerical claims require structured
+value, unit, conditions, metric/dataset where applicable, reported variability, answer tolerance,
+and tolerance justification.
+
+The Lehmus client appends a credential-free HTTP event before response interpretation. The event
+journal distinguishes logical requests, actual attempts, retries, cache keys and cache hits. Failed
+and transport attempts are recorded; cache hits consume zero attempts and zero additional tokens.
+Historical counts retain a conservative 247-attempt baseline where prior aggregate rows cannot
+reconstruct individual HTTP events.
+
+Use `--resume --question-id QSPEC-NNN --maximum-total-api-attempts 400` for bounded repairs. The
+default concurrency remains two. `--dry-run` performs only the evidence rebuild and offline audit.
+

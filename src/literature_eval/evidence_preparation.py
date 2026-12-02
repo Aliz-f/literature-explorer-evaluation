@@ -305,6 +305,7 @@ def build_evidence_package(
                 break
             expanded.add(int(page["pdf_page_index"]))
         selected_pages = []
+        passages: list[dict[str, Any]] = []
         for index in sorted(expanded)[:maximum_pages_per_document]:
             page = by_index[index]
             text = str(page.get("text", ""))
@@ -318,6 +319,26 @@ def build_evidence_package(
                     "text_truncated": len(text) > maximum_characters_per_page,
                 }
             )
+            # Sentence-bounded local passages let the model select evidence without reproducing it.
+            # Offsets are into the untruncated extracted page text and therefore remain auditable.
+            for sentence_index, match in enumerate(re.finditer(r"[^\n.!?]+(?:[.!?]+|$)", text), 1):
+                passage_text = match.group(0).strip()
+                if len(passage_text) < 35:
+                    continue
+                start = match.start() + len(match.group(0)) - len(match.group(0).lstrip())
+                passages.append(
+                    {
+                        "passage_id": f"PASS-{len(passages) + 1:03d}",
+                        "document_id": document_id,
+                        "pdf_page_index": index,
+                        "physical_pdf_page_number": index + 1,
+                        "section": detect_section(text, index),
+                        "start_offset": start,
+                        "end_offset": start + len(passage_text),
+                        "sentence_index": sentence_index,
+                        "text": passage_text[:1200],
+                    }
+                )
         sources.append(
             {
                 "document_id": document_id,
@@ -331,8 +352,13 @@ def build_evidence_package(
                     "additional_source_verification_requirements", []
                 ),
                 "pages": selected_pages,
+                "passages": passages,
             }
         )
+    for passage_index, passage in enumerate(
+        (passage for source in sources for passage in source["passages"]), 1
+    ):
+        passage["passage_id"] = f"PASS-{passage_index:03d}"
     package = {
         "specification_id": specification["question_id"],
         "question_type": specification["question_type"],

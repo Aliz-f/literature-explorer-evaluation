@@ -163,8 +163,22 @@ def semantic_validate_candidate(
         if len(specification["source_document_ids"]) > 1 and len(used_documents) < 2:
             errors.append("multi_hop_missing_cross_document_contribution")
     if question_type == "numerical_technical":
-        if not any(claim.get("numeric_details") for claim in claims):
+        numeric = [claim.get("numeric_details") for claim in claims if claim.get("numeric_details")]
+        if not numeric:
             errors.append("numerical_claim_missing_value_unit_conditions")
+        for details in numeric:
+            if not isinstance(details, Mapping) or not {
+                "value",
+                "unit",
+                "experimental_conditions",
+                "answer_tolerance",
+                "tolerance_justification",
+            } <= set(details):
+                errors.append("invalid_numerical_metadata_schema")
+            elif details.get("reported_uncertainty_or_variability") == details.get(
+                "answer_tolerance"
+            ):
+                errors.append("experimental_variability_confused_with_answer_tolerance")
         if not re.search(r"\d", str(candidate.get("reference_answer", ""))):
             errors.append("numerical_reference_missing_number")
     if answerable:
@@ -188,6 +202,19 @@ def semantic_validate_candidate(
     if isinstance(question, str):
         if len(question.split()) < 7:
             errors.append("question_excessively_generic_or_short")
-        if not question.rstrip().endswith("?"):
+        imperative = re.match(
+            r"^(compare|contrast|explain|describe|identify|summarize)\b", question, re.I
+        )
+        if not question.rstrip().endswith("?") and not imperative:
             errors.append("question_not_interrogative")
+        lowered = question.casefold()
+        target = str(specification.get("information_target", "")).casefold()
+        if target and lexical_similarity(question, target) >= 0.9:
+            errors.append("question_copies_information_target_instruction")
+        if re.search(r"\b(the (two )?(studies|papers)|the paper)\b", lowered) and not re.search(
+            r"[\"“]|:|\b[A-Z][a-z]+", question
+        ):
+            errors.append("question_has_ambiguous_paper_reference")
+        if "[" in question or "placeholder" in lowered:
+            errors.append("question_has_unresolved_placeholder")
     return sorted(set(errors))

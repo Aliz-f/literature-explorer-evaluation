@@ -81,6 +81,25 @@ class RequestBudget:
             return self._used
 
 
+class RequestEventJournal:
+    """Append-only, credential-free HTTP-boundary accounting that survives restarts."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        self._lock = threading.Lock()
+
+    def record(self, event: Mapping[str, Any]) -> None:
+        safe = {
+            key: value
+            for key, value in event.items()
+            if key.casefold() not in {"authorization", "headers", "api_key"}
+        }
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self._lock, self.path.open("a", encoding="utf-8") as output:
+            output.write(json.dumps(safe, ensure_ascii=False, sort_keys=True) + "\n")
+            output.flush()
+
+
 @dataclass(frozen=True)
 class CompletionResult:
     content: str
@@ -175,6 +194,7 @@ class LehmusClient:
         retry_policy: RetryPolicy | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
         sleep: Callable[[float], Any] = asyncio.sleep,
+        event_journal: RequestEventJournal | None = None,
     ) -> None:
         if timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive")
@@ -185,6 +205,7 @@ class LehmusClient:
         self.retry_policy = retry_policy or RetryPolicy()
         self.transport = transport
         self.sleep = sleep
+        self.event_journal = event_journal
 
     async def complete(
         self,
@@ -232,8 +253,27 @@ class LehmusClient:
             for retry_index in range(self.retry_policy.maximum_retries + 1):
                 self.budget.consume()
                 attempts += 1
+                started_at = time.time()
                 try:
                     response = await client.post("chat/completions", headers=headers, json=payload)
+                    if self.event_journal is not None:
+                        self.event_journal.record(
+                            {
+                                "event_kind": "http_attempt",
+                                "timestamp_utc": time.strftime(
+                                    "%Y-%m-%dT%H:%M:%SZ", time.gmtime(started_at)
+                                ),
+                                "cache_key": cache_key,
+                                "logical_request_id": str(
+                                    provenance.get("logical_request_id", cache_key)
+                                ),
+                                "retry_index": retry_index,
+                                "model_requested": model,
+                                "request_id": response.headers.get("x-request-id")
+                                or response.headers.get("request-id"),
+                                "status_code": response.status_code,
+                            }
+                        )
                     if response.status_code in {401, 403}:
                         raise AuthenticationFailure("Lehmus authentication was rejected")
                     if response.status_code in {408, 425, 429, 500, 502, 503, 504}:
@@ -278,6 +318,23 @@ class LehmusClient:
                 except PermanentRequestFailure:
                     raise
                 except (httpx.TimeoutException, httpx.NetworkError) as error:
+                    if self.event_journal is not None:
+                        self.event_journal.record(
+                            {
+                                "event_kind": "http_attempt",
+                                "timestamp_utc": time.strftime(
+                                    "%Y-%m-%dT%H:%M:%SZ", time.gmtime(started_at)
+                                ),
+                                "cache_key": cache_key,
+                                "logical_request_id": str(
+                                    provenance.get("logical_request_id", cache_key)
+                                ),
+                                "retry_index": retry_index,
+                                "model_requested": model,
+                                "status": "transport_failure",
+                                "error_type": type(error).__name__,
+                            }
+                        )
                     last_error = TransientRequestFailure(
                         f"Lehmus transport failure: {type(error).__name__}"
                     )
