@@ -260,7 +260,7 @@ def export(phase: str, paths: list[Path], include_invalid_cache: bool) -> Path:
         if path.name in artifacts:
             raise ValueError(f"Duplicate artifact name: {path.name}")
         data = path.read_bytes()
-        if phase == "2.2":
+        if phase in {"2.2", "2.3", "2.4"}:
             data = sanitize_review_artifact(data, path.suffix, secrets)
         artifacts[path.name] = (str(path.relative_to(ROOT)), data)
     if include_invalid_cache:
@@ -325,7 +325,7 @@ def main() -> None:
         paths += [PRIVATE / name for name in PHASE17_OPTIONAL if (PRIVATE / name).is_file()]
     elif args.phase == "1.8":
         paths = [PRIVATE / name for name in PHASE18_REQUIRED]
-    elif args.phase == "2.2":
+    elif args.phase in {"2.2", "2.3", "2.4"}:
         paths = [PRIVATE / name for name in PHASE22_REQUIRED]
     else:
         parser.error("Use --file for each artifact in a new phase")
