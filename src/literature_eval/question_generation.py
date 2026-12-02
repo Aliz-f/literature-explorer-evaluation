@@ -44,7 +44,7 @@ from literature_eval.lehmus_client import (
     parse_structured_json,
 )
 
-ALGORITHM_VERSION = "question-generation-v1"
+ALGORITHM_VERSION = "question-generation-v2"
 SCHEMA_VERSION = "1.0.0-candidate"
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PRIVATE = ROOT / "data/private"
@@ -534,15 +534,6 @@ def _attach_answerable_candidate(
     reasoning = dict(specification["reasoning_requirements"])
     if isinstance(model.get("reasoning_requirements"), dict):
         reasoning.update(model["reasoning_requirements"])
-    if (
-        specification["question_type"] == "multi_hop"
-        and not reasoning.get("why_single_passage_insufficient")
-        and len(specification["source_document_ids"]) > 1
-    ):
-        reasoning["why_single_passage_insufficient"] = (
-            "No single passage establishes both source-specific claims and the relationship "
-            "that connects them."
-        )
     concerns = _string_list(model.get("concerns"))
     if exact_excerpt_repairs:
         concerns.append(
@@ -646,13 +637,20 @@ async def generate_one(
     *,
     run_id: str,
     maximum_repairs: int,
+    previous_candidate: Mapping[str, Any] | None = None,
+    previous_errors: Sequence[str] = (),
+    manifest: Sequence[Mapping[str, Any]] = (),
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     attempts: list[dict[str, Any]] = []
     model_name = route_model(specification, settings)
-    repair_context: dict[str, Any] | None = None
+    repair_context: dict[str, Any] | None = (
+        {"original_candidate": dict(previous_candidate), "failure_reasons": list(previous_errors)}
+        if previous_candidate and previous_candidate.get("question")
+        else None
+    )
     for repair_index in range(maximum_repairs + 1):
         kind = "generation" if repair_index == 0 else "repair"
-        prompt_name = specification["question_type"] if repair_index == 0 else "repair"
+        prompt_name = specification["question_type"]
         messages = build_messages(
             prompts[prompt_name],
             specification,
@@ -668,6 +666,7 @@ async def generate_one(
             "evidence_fingerprint": package["fingerprint"],
             "attempt_kind": kind,
             "repair_index": repair_index,
+            "repair_run_id": run_id,
         }
         started = time.monotonic()
         result = None
@@ -734,7 +733,7 @@ async def generate_one(
                 "check_scope": "schema, deterministic semantics, and exact extracted-text matching",
             }
             current_attempt["failure_reasons"] = failures
-            if not failures:
+            if not failures and candidate["validation_status"] == "candidate_pending_independent_validation":
                 return candidate, attempts
             repair_context = {"original_candidate": parsed, "failure_reasons": failures}
         except (LehmusError, StructuredOutputError, ValueError, TypeError, KeyError) as error:
@@ -869,7 +868,7 @@ def build_summary(
             "token_usage": dict(
                 Counter(
                     {
-                        key: sum(int(item.get("token_usage", {}).get(key, 0)) for item in attempts)
+                        key: sum(int(item.get("token_usage", {}).get(key, 0)) for item in attempts if not item.get("cache_hit"))
                         for key in {key for item in attempts for key in item.get("token_usage", {})}
                     }
                 )
@@ -928,38 +927,50 @@ async def run_generation(args: argparse.Namespace) -> dict[str, Any]:
         args.run_id
         or f"phase1.6-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
     )
-    investigations = {
-        item["question_id"]: investigate_unanswerable_corpus(item, manifest, extracted)
-        for item in revised
-        if item["question_type"] == "unanswerable"
-    }
     outputs = {key: private / name for key, name in OUTPUT_NAMES.items()}
     _atomic_write(outputs["revised"], revised, jsonl=True)
-    _atomic_write(outputs["unanswerable"], list(investigations.values()), jsonl=True)
     existing_candidates = {
         item["specification_id"]: item
         for item in (
             load_jsonl(outputs["candidates"])
-            if (args.resume or args.offline_revalidate) and outputs["candidates"].is_file()
+            if outputs["candidates"].is_file()
             else []
         )
     }
-    if existing_candidates:
-        _atomic_write(
-            outputs["revalidation"],
-            offline_revalidate(
-                list(existing_candidates.values()), revised, documents_by_id, extracted, schema
-            ),
-            jsonl=True,
-        )
+    findings = offline_revalidate(
+        list(existing_candidates.values()), revised, documents_by_id, extracted, schema
+    )
+    _atomic_write(outputs["revalidation"], findings, jsonl=True)
+    audit_errors = {
+        item["specification_id"]: item["errors"]
+        for item in findings
+        if item["offline_revalidation_status"] != "passes_current_screen"
+    }
+    for slot, candidate in existing_candidates.items():
+        if candidate["question_type"] == "unanswerable":
+            check = (candidate.get("answerability_evidence") or {}).get(
+                "full_corpus_investigation", {}
+            )
+            if check.get("question_searched") != candidate.get("question") or not check.get(
+                "assessment_cache_key"
+            ):
+                audit_errors.setdefault(slot, []).append("missing_question_specific_assessment")
+    needs_repair = {
+        item["question_id"]
+        for item in revised
+        if item["question_id"] in audit_errors
+        or existing_candidates.get(item["question_id"], {}).get("validation_status")
+        != "candidate_pending_independent_validation"
+    }
+    if existing_candidates and not (args.resume or args.offline_revalidate or args.dry_run):
+        raise ValueError("Existing candidates found; use --resume to preserve them")
     attempts = load_jsonl(outputs["attempts"]) if outputs["attempts"].is_file() else []
-    recorded_api_attempts = build_summary(revised, [], attempts, documents, revised)["api"][
-        "actual_request_attempts"
-    ]
-    cached_request_floor = len(list((private / "question_generation_cache").glob("*.json")))
-    # Historical aggregation is known discrepant.  Preserve the reviewed 247-attempt floor until
-    # an event journal can establish a more exact historical value.
-    previous_api_attempts = max(247, recorded_api_attempts, cached_request_floor)
+    events = load_jsonl(outputs["http_events"]) if outputs["http_events"].is_file() else []
+    # Historical usage is uncertain; new starts are journaled before HTTP transmission.
+    journal_attempts = sum(
+        item.get("event_kind") in {"http_attempt_started", "http_attempt"} for item in events
+    )
+    previous_api_attempts = 247 + journal_attempts
     remaining_budget = max(0, args.maximum_total_api_attempts - previous_api_attempts)
     config = {
         "schema_version": SCHEMA_VERSION,
@@ -1007,70 +1018,34 @@ async def run_generation(args: argparse.Namespace) -> dict[str, Any]:
         for item in revised
         if (not selected_ids or item["question_id"] in selected_ids)
         and (not selected_types or item["question_type"] in selected_types)
+        and item["question_id"] in needs_repair
     ]
     packages = {
         item["question_id"]: build_evidence_package(item, documents_by_id, extracted)
         for item in work
     }
-    if args.offline_revalidate:
-        findings = offline_revalidate(
-            list(existing_candidates.values()), revised, documents_by_id, extracted, schema
-        )
-        _atomic_write(outputs["revalidation"], findings, jsonl=True)
-        return {
-            "generated_usable_candidates": sum(
-                item.get("validation_status") == "candidate_pending_independent_validation"
-                for item in existing_candidates.values()
-            ),
-            "unresolved_slots": [
-                item.get("specification_id")
-                for item in existing_candidates.values()
-                if item.get("validation_status") == "unresolved"
-            ],
-            "offline_revalidation": {
-                "records": len(findings),
-                "requires_repair_or_review": sum(
-                    item["offline_revalidation_status"] != "passes_current_screen"
-                    for item in findings
-                ),
+    if args.offline_revalidate or args.dry_run:
+        plan = {
+            "generated_usable_candidates": len(revised) - len(needs_repair),
+            "unresolved_slots": sorted(needs_repair),
+            "selected_repair_slots": [item["question_id"] for item in work],
+            "request_budget": {
+                "configured": args.maximum_total_api_attempts,
+                "previously_consumed": previous_api_attempts,
+                "remaining_at_start": remaining_budget,
             },
         }
-    if args.dry_run:
-        candidates = [
-            existing_candidates.get(
-                item["question_id"],
-                _unresolved_candidate(item, "offline_dry_run_no_api_call", run_id=run_id),
-            )
-            for item in revised
-        ]
-        attach_identity_corroboration(candidates, identity_corroboration)
-        _atomic_write(outputs["candidates"], candidates, jsonl=True)
-        issues = [
-            {
-                "specification_id": item["specification_id"],
-                "status": "unresolved",
-                "reasons": item["remaining_concerns"],
+        _atomic_write(private / "question_generation_repair_plan.json", plan)
+        print(json.dumps(plan, indent=2))
+        return plan
+    for slot in needs_repair:
+        if slot in existing_candidates:
+            candidate = existing_candidates[slot]
+            candidate["validation_status"] = "unresolved"
+            candidate["preliminary_check_results"] = {
+                "passed": False,
+                "failure_reasons": audit_errors.get(slot, ["previously_unresolved"]),
             }
-            for item in candidates
-            if item["validation_status"] == "unresolved"
-        ]
-        _atomic_write(outputs["issues"], issues, jsonl=True)
-        summary = build_summary(revised, candidates, attempts, documents, revised)
-        summary["dry_run_planned_requests"] = [
-            {
-                "specification_id": item["question_id"],
-                "question_type": item["question_type"],
-                "difficulty": item["difficulty"],
-                "model_route": "secondary"
-                if item["difficulty"] == "hard"
-                or item["question_type"] in {"comparative", "multi_hop"}
-                else "primary",
-                "evidence_fingerprint": packages[item["question_id"]]["fingerprint"],
-            }
-            for item in work
-        ]
-        _atomic_write(outputs["summary"], summary)
-        return summary
     settings = LehmusSettings.from_env()
     if args.primary_model:
         settings = LehmusSettings(
@@ -1093,17 +1068,11 @@ async def run_generation(args: argparse.Namespace) -> dict[str, Any]:
     semaphore = asyncio.Semaphore(args.max_concurrent_requests)
 
     async def guarded(item: Mapping[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-        if (
-            args.resume
-            and existing_candidates.get(item["question_id"], {}).get("validation_status")
-            == "candidate_pending_independent_validation"
-        ):
-            return existing_candidates[item["question_id"]], []
         async with semaphore:
             return await generate_one(
                 item,
                 packages[item["question_id"]],
-                investigations.get(item["question_id"]),
+                None,
                 documents_by_id,
                 prompts,
                 prompt_fingerprints,
@@ -1113,12 +1082,37 @@ async def run_generation(args: argparse.Namespace) -> dict[str, Any]:
                 extracted,
                 run_id=run_id,
                 maximum_repairs=args.maximum_repair_attempts,
+                manifest=manifest,
+                previous_candidate=existing_candidates.get(item["question_id"]),
+                previous_errors=audit_errors.get(item["question_id"], []),
             )
 
-    results = await asyncio.gather(*(guarded(item) for item in work))
-    for candidate, new_attempts in results:
-        existing_candidates[candidate["specification_id"]] = candidate
+    # Each completed slot is checkpointed; retain older evidence on a failed repair.
+    for task in asyncio.as_completed([guarded(item) for item in work]):
+        candidate, new_attempts = await task
+        slot = candidate["specification_id"]
+        prior = existing_candidates.get(slot)
+        if candidate["validation_status"] == "unresolved" and prior and prior.get("question"):
+            prior["validation_status"] = "unresolved"
+            prior["preliminary_check_results"] = candidate["preliminary_check_results"]
+            prior["remaining_concerns"] = sorted(set(
+                _string_list(prior.get("remaining_concerns")) + candidate["remaining_concerns"]
+            ))
+        else:
+            existing_candidates[slot] = candidate
         attempts.extend(new_attempts)
+        _atomic_write(
+            outputs["candidates"],
+            [
+                existing_candidates.get(
+                    item["question_id"],
+                    _unresolved_candidate(item, "not_selected_in_this_run", run_id=run_id),
+                )
+                for item in revised
+            ],
+            jsonl=True,
+        )
+        _atomic_write(outputs["attempts"], attempts, jsonl=True)
     candidates = [
         existing_candidates.get(
             item["question_id"],
@@ -1153,7 +1147,33 @@ async def run_generation(args: argparse.Namespace) -> dict[str, Any]:
     _atomic_write(outputs["attempts"], attempts, jsonl=True)
     _atomic_write(outputs["issues"], issues, jsonl=True)
     summary = build_summary(revised, candidates, attempts, documents, revised)
-    summary["api"]["actual_request_attempts"] = previous_api_attempts + client.budget.used
+    events = load_jsonl(outputs["http_events"]) if outputs["http_events"].is_file() else []
+    journal_attempts = sum(
+        item.get("event_kind") in {"http_attempt_started", "http_attempt"} for item in events
+    )
+    summary["api"]["actual_request_attempts"] = 247 + journal_attempts
+    summary["api"]["historical_attempt_baseline"] = 247
+    summary["api"]["journaled_attempts"] = journal_attempts
+    summary["api"]["historical_usage_note"] = "Pre-journal totals are uncertain."
+    journal_tokens: Counter[str] = Counter()
+    for event in events:
+        if event.get("event_kind") == "http_usage":
+            journal_tokens.update(event.get("token_usage", {}))
+    summary["api"]["journaled_token_usage"] = dict(journal_tokens)
+    _atomic_write(
+        outputs["unanswerable"],
+        [
+            {
+                "specification_id": item["specification_id"],
+                "question": item.get("question"),
+                "status": item["validation_status"],
+                "answerability_evidence": item.get("answerability_evidence"),
+            }
+            for item in candidates
+            if item["question_type"] == "unanswerable"
+        ],
+        jsonl=True,
+    )
     summary["request_budget"] = {
         "configured": args.maximum_total_api_attempts,
         "previously_consumed": previous_api_attempts,
