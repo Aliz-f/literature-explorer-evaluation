@@ -16,7 +16,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 1.3 — Document validation | Approved for sampling; local test/lint evidence pending |
 | 1.4 — Document sampling | Approved; selection independently reproduced |
 | 1.5 — Question design | Structural blueprint approved; generation preflight required |
-| 1.6 — Question generation | Initial run reviewed; repairs required (73/100 usable) |
+| 1.6 — Question generation | Partial corrective code reviewed; outputs unchanged (73/100 usable) |
 | 1.7 — Dataset validation | Not started |
 | 1.8 — Dataset finalization | Not started |
 | Steps 2–6 | Not started |
@@ -327,3 +327,22 @@ Recorded 2026-12-02. Reviewed implementation commit `d67bb93cf29202f64de95ad6107
 - Sixteen new test definitions (89 total); no actual locked unit-test/Ruff logs supplied. Code review confirms implementation but not all requirements are independently executed.
 
 **Decision:** Phase 1.6 not approved. Preserve artifacts/cache/history and freeze original sample/specifications. Repair offline first: use current schema and semantic screening on all candidates, identify specific actual evidence and question defects, repair 27 unresolved plus any newly flagged candidates only. Reconcile usage and fix request accounting/retry-cache semantics before any more live calls. Prefer local evidence selection and concise slot-specific prompts; use bounded incremental Lehmus budget only as explicitly configured and justified. Do not weaken quotas, semantic checks or final validation to get 100. No target endpoint testing until frozen final dataset. Phase 1.7 remains not started; independent scientific support validation will follow once usable candidate coverage and quotas are established.
+
+
+### Phase 1.6 — Corrective implementation follow-up
+
+Recorded 2026-12-02. Reviewed corrective commit `0b937d49b5c358ba73e47c55419dfa7e3b346cb8` on `phase1`.
+
+**Artifact comparison:** independently read all seven refreshed uploads in Python and compared against previous uploaded files. Candidates, issues, revised specifications, unanswerable checks and attempts are byte-for-byte identical. The summary still reports 73 usable, 27 unresolved, 72 answerable and one out-of-scope candidate; 39/40 source documents, 27/28 categories, six cross-document comparative and four cross-document multi-hop candidates. All 100 IDs remain unique. Attempt log still has 568 rows, 246 recorded request attempts and 305 cache hits; summary reports 247 consumed attempts and zero consumed in its recorded process. Configuration has a newer run ID and changed conceptual/paper-specific prompt fingerprint, but still records budget 250 and full mode. The supplied output set does not establish a completed corrective generation run. Codex allowance exhaustion was reported by the student; precise stopping point is unknown.
+
+**Implemented corrections on static review:** local PASS-* evidence IDs with unknown-ID rejection and strict exact bounded passage checks replacing automatic fuzzy substitution in new attachment path; conceptual/paper-specific prompt requests passage IDs; offline revalidation output and `--offline-revalidate` CLI; additional question and numerical checks; append-only HTTP attempt journal; conservative historical budget floor 247; two new test definitions (18 generation tests, 91 total). Original source verification and prior independent validation boundaries remain in documentation.
+
+**Remaining blocking workflow issues:**
+- Offline revalidation records findings but does not feed failed previously accepted slots into resume selection; `guarded` still skips all candidates with pending-independent-validation status, even if a new screen fails. Candidate and attempt writes still occur after gather completes. Do not run full generation or plain dry-run on the existing output directory: existing candidates are loaded only for resume/offline-revalidate, and dry-run can overwrite them with placeholders.
+- New passage-ID contract applies only to the changed conceptual/paper-specific prompt. Comparative, multi-hop, numerical and repair prompts still instruct the model to transcribe quotes. Existing attachment supports legacy exact quotations; uniform passage-ID output is not yet enforced. Unchanged generation provenance has no explicit fresh repair attempt identity beyond repair index/package fingerprint.
+- Unanswerable investigation still precedes candidate generation and searches generic specification terms, capped first matches, with no alternate terminology. It does not evaluate actual generated question wording.
+- HTTP journal records responses/transport failures, but budget initialization does not consume journal history and summary still deduplicates attempts by max per key and sums cached usage. Journal itself does not include usage totals. New durable accounting is incomplete.
+- New standalone-reference heuristic can accept ambiguous references merely because the sentence starts with a capitalized word. Previously accepted Q-046, Q-053, Q-067, Q-081, Q-086 and fragmented concerns remain unchanged in uploaded candidates. Numerical shape and multi-hop checks remain preliminary; original-PDF visuals and semantic entailment are not validated.
+- Frozen extracted-text fingerprints and full per-artifact ownership checks are not yet implemented. No revalidation file, HTTP journal, new execution logs, or actual test/Ruff results supplied for this follow-up.
+
+**Decision:** Phase 1.6 remains unapproved. Avoid another large Codex prompt. Preserve the student's snapshot and live cache. First run the explicit offline-only `uv run python -m literature_eval.question_generation --offline-revalidate` after syncing and preserving existing artifacts; inspect question_generation_revalidation.jsonl and local test/lint results. Use focused direct GitHub changes to address the necessary generation workflow blockers before another bounded live run. Keep the agreed 100-slot design and frozen sample. No new LiteratureExplorer requests are evidenced. No independent execution of local tests, PDFs, or Lehmus calls in this review.
