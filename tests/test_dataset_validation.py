@@ -11,6 +11,7 @@ from literature_eval.dataset_validation import (
     decide_status,
     load_schema,
     merge_pdf_reviews,
+    numerical_review_ready,
     parse_semantic_response,
     pdf_review_checklist,
     validate_unanswerability,
@@ -136,14 +137,16 @@ class DatasetValidationTests(unittest.TestCase):
         schema = load_schema(Path(__file__).parents[1] / "schemas/dataset_validation.schema.json")
         self.assertEqual(
             "supported",
-            parse_semantic_response(valid, {"C1"}, {"E1"}, schema)["claim_verdicts"][0]["verdict"],
+            parse_semantic_response(valid, {"C1"}, {"C1": {"E1"}}, schema)["claim_verdicts"][0][
+                "verdict"
+            ],
         )
         with self.assertRaises(StructuredOutputError):
-            parse_semantic_response('{"claim_verdicts": []}', {"C1"}, {"E1"}, schema)
+            parse_semantic_response('{"claim_verdicts": []}', {"C1"}, {"C1": {"E1"}}, schema)
         duplicate = json.loads(valid)
         duplicate["claim_verdicts"].append(dict(duplicate["claim_verdicts"][0]))
         with self.assertRaises(StructuredOutputError):
-            parse_semantic_response(json.dumps(duplicate), {"C1"}, {"E1"}, schema)
+            parse_semantic_response(json.dumps(duplicate), {"C1"}, {"C1": {"E1"}}, schema)
 
     def test_decision_keeps_uncertain_and_unreviewed_numerical_pending(self) -> None:
         semantic = {
@@ -191,18 +194,33 @@ class DatasetValidationTests(unittest.TestCase):
                 )
             },
         }
-        self.assertEqual("pending_review", decide_status([], semantic, numerical_reviewed=False))
+        self.assertEqual("validated", decide_status([], semantic, numerical_reviewed=False))
         semantic["claim_verdicts"][0]["verdict"] = "insufficient_evidence"
         self.assertEqual("pending_review", decide_status([], semantic, numerical_reviewed=True))
         self.assertEqual(
             "requires_major_revision",
             decide_status(["bad_link"], semantic, numerical_reviewed=True),
         )
+        semantic["claim_verdicts"][0]["verdict"] = "partially_supported"
+        self.assertEqual(
+            "requires_major_revision", decide_status([], semantic, numerical_reviewed=True)
+        )
         semantic["claim_verdicts"][0]["verdict"] = "supported"
         semantic["relationship_assessment"]["shared_dimension_meaningful"]["status"] = "fail"
         self.assertEqual(
             "requires_major_revision",
             decide_status([], semantic, numerical_reviewed=True, question_type="comparative"),
+        )
+        semantic["relationship_assessment"]["shared_dimension_meaningful"]["status"] = "pass"
+        self.assertEqual(
+            "pending_review",
+            decide_status(
+                [],
+                semantic,
+                numerical_reviewed=True,
+                question_type="unanswerable",
+                unanswerability_investigation_ok=False,
+            ),
         )
 
     def test_pdf_checklist_is_not_visual_verification(self) -> None:
@@ -213,6 +231,31 @@ class DatasetValidationTests(unittest.TestCase):
         self.assertEqual(
             "pending_original_pdf_review", pdf_review_checklist(candidate)[0]["review_status"]
         )
+
+    def test_numerical_requires_all_evidence_reviews_and_complete_metadata(self) -> None:
+        candidate = dict(self.candidate, question_type="numerical_technical")
+        candidate["reference_claims"] = [
+            dict(
+                self.candidate["reference_claims"][0],
+                numeric_details={
+                    "value": 10,
+                    "unit": "ms",
+                    "experimental_conditions": "test",
+                    "answer_tolerance": "0",
+                },
+            )
+        ]
+        reviews = pdf_review_checklist(candidate)
+        reviews[0]["review_status"] = "original_pdf_reviewed"
+        self.assertTrue(numerical_review_ready(candidate, reviews))
+        reviews.append(
+            dict(
+                reviews[0],
+                evidence_fingerprint="second",
+                review_status="pending_original_pdf_review",
+            )
+        )
+        self.assertFalse(numerical_review_ready(candidate, reviews))
 
     def test_unanswerable_wording_mismatch_is_reported(self) -> None:
         candidate = {
