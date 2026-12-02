@@ -749,6 +749,11 @@ async def generate_one(
                     "An ordinary yes/no question with a negative answer is answerable. "
                     "A comparison may be answered by synthesizing separate studies. "
                     "Lexical absence is not proof of absence. "
+                    "Classify clearly unrelated subject matter as out_of_scope, not "
+                    "no_sufficient_evidence_found. Reserve the latter for questions within "
+                    "the collection subject matter that lack a specific required fact. "
+                    "For out_of_scope do not give an external factual answer; state the "
+                    "scope mismatch and decline to invent a corpus-grounded answer. "
                     "Return only JSON with observed_answerability_status, expected_behavior, "
                     "reasoning_requirements (object with a specific explanation), concerns "
                     "(array), and match_ids (array of supplied MATCH IDs). Allowed statuses: "
@@ -777,7 +782,7 @@ async def generate_one(
                     provenance={
                         **provenance,
                         "attempt_kind": "answerability_assessment",
-                        "assessment_version": "question-specific-v1",
+                        "assessment_version": "question-specific-v2",
                     },
                     max_tokens=2000,
                 )
