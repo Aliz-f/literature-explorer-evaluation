@@ -9,14 +9,14 @@ Assess retrieval quality, generated answers, and observable API behaviour, then 
 ## Status
 
 Phase 1.1 inventory, Phase 1.2 catalog analysis, Phase 1.3 document validation, Phase 1.4 document
-sampling, and Phase 1.5 question-design tooling are implemented. Phase 1.5 contains specifications
-only: no evaluation-question wording, reference answers, endpoint calls, or judge requests exist.
+sampling, Phase 1.5 question design, and Phase 1.6 candidate-generation tooling are implemented.
+Phase 1.6 candidates remain preliminary until independent Phase 1.7 validation.
 
 ## Evaluation roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
-| 1. Create a test dataset | Source-traceable questions and reference answers | Phases 1.1–1.5 |
+| 1. Create a test dataset | Source-traceable questions and reference answers | Phases 1.1–1.6 |
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Not started |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Not started |
 | 4. Test the overall system | Black-box test results | Not started |
@@ -417,9 +417,71 @@ Phases 1.6–1.7. PDFs 029, 172, and 179 retain their supported-but-not-fully-ve
 and an explicit corroboration gate. The frozen sample must not be changed based on anticipated or
 observed evaluation performance.
 
-Ruff is installed in the development dependency group. The configuration loader reads process
-environment variables; a future entry point will load `.env` using python-dotenv. No live evaluation
-command exists yet.
+Ruff is installed in the development dependency group. The Phase 1.6 entry point loads `.env` with
+python-dotenv for Lehmus-only generation; target-system credentials remain independent and unused.
+
+## Phase 1.6: question generation
+
+Phase 1.6 turns the frozen 100-slot blueprint into source-grounded candidate questions and reference
+answers. It does not query LiteratureExplorer, call embeddings, run Ragas, or claim independent
+validation. It requires the Phase 1.5 private artifacts, the validated 180-content manifest,
+page-level extracted text, and original PDFs under `data/source_papers/`.
+
+Configure only these Lehmus variables in `.env`: `LEHMUS_BASE_URL`, `LEHMUS_API_KEY`,
+`LEHMUS_SECONDARY_MODEL` (bulk Gemma route), and `LEHMUS_JUDGE_MODEL` (GPT OSS route).
+LiteratureExplorer credentials are not required. Lehmus normally requires the University of Oulu
+network or VPN. Never print or commit `.env`.
+
+Run the offline preflight before using the request budget:
+
+```bash
+uv run python -m literature_eval.question_generation --dry-run
+```
+
+Then run the six-type pilot and, after reviewing its artifacts, resume the complete run:
+
+```bash
+uv run python -m literature_eval.question_generation --pilot
+uv run python -m literature_eval.question_generation --resume
+```
+
+The default is two concurrent requests (maximum four), a 90-second timeout, two delayed exponential
+retries, one repair, and 250 total API attempts across resumed attempt records. Successful responses
+are cached by model, prompt fingerprint, request parameters, specification ID, and evidence-package
+fingerprint. Resume skips usable candidates and preserves failures. Use `--question-id`,
+`--question-type`, `--maximum-total-api-attempts`, and the other CLI flags for bounded inspection.
+Dry-run never loads credentials or contacts an API and lists planned model routes without revealing
+private endpoint information.
+
+Evidence packages expand candidate pages to neighbors and locally ranked methods, results,
+discussion, and limitation pages; they send manageable excerpts rather than whole papers. Model
+citations are accepted only when their normalized exact quotation occurs on the cited extracted
+page. Hashes, paths, titles, catalog references, and physical pages are attached by the application.
+Numerical/table/formula items retain an original-PDF visual-review concern until that check is
+recorded. PDFs 029, 172, and 179 retain their supported-only identity status and corroboration gate.
+
+Planned-unanswerable items receive no fabricated factual reference. The preflight searches all 180
+distinct extracted contents with recorded terms and candidate matches, distinguishes contradiction,
+out-of-scope, insufficient-evidence, and unresolved cases, and states that lexical absence cannot
+prove absence. Schema and semantic screens check IDs, quotas, answerability, exact evidence,
+bidirectional links, cross-document contributions, numerical metadata, and lexical duplicates.
+Model quality checks, when used, remain preliminary rather than independent validation.
+
+Ignored outputs under `data/private/` are:
+
+- `revised_question_specifications.jsonl`: original and revised assignments plus reasons.
+- `question_generation_candidates.jsonl`: one candidate or explicit unresolved record per slot.
+- `question_generation_attempts.jsonl`: generation/repair provenance and usage.
+- `question_generation_cache/`: persistent secret-free responses.
+- `question_generation_issues.jsonl`: unresolved and rejected slots.
+- `unanswerable_question_checks.jsonl`: full-corpus investigation records.
+- `question_generation_summary.json`: counts, coverage, evidence, duplicates, usage, and limitations.
+- `question_generation_config.json`: fingerprints, routing, request policy, and run metadata.
+
+See [question-generation methodology](docs/question-generation.md). Known limitations are that
+lexical search can miss synonyms, extracted text can misrepresent tables/formulas, model-generated
+claims can be semantically wrong despite exact quotation presence, and all candidates still require
+independent Phase 1.7 validation.
 
 ## Layout
 

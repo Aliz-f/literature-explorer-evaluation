@@ -371,6 +371,27 @@
     "validation_status",
     "validation_notes"
   ],
+  "allOf": [
+    {
+      "if": {"properties": {"answerable": {"const": true}}, "required": ["answerable"]},
+      "then": {
+        "properties": {
+          "answerability_status": {"const": "validated_answerable"},
+          "reference_answer": {"type": "string", "minLength": 1},
+          "reference_claims": {"minItems": 1},
+          "source_evidence": {"minItems": 1},
+          "validation_status": {"const": "validated"}
+        }
+      },
+      "else": {
+        "properties": {
+          "answerability_status": {"enum": ["validated_unanswerable", "confirmed_contradiction", "out_of_scope"]},
+          "reference_answer": {"type": "null"},
+          "reference_claims": {"maxItems": 0}
+        }
+      }
+    }
+  ],
   "title": "LiteratureExplorer finalized evaluation question",
   "type": "object"
 }
