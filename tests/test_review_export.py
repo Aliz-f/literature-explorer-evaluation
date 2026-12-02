@@ -1,0 +1,53 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import export_review_artifacts as exporter
+
+
+class ReviewExportTests(unittest.TestCase):
+    def test_round_trip_large_utf8_file(self) -> None:
+        data = ("αβγ " * 120000).encode("utf-8")
+        parts = exporter.split_parts(data)
+        self.assertEqual(b"".join(parts), data)
+        self.assertGreater(len(parts), 1)
+        for part in parts:
+            self.assertLessEqual(len(part), exporter.MAX_PART_BYTES)
+            part.decode("utf-8")
+
+    def test_refuses_sensitive_content(self) -> None:
+        with self.assertRaises(ValueError):
+            exporter.check_content(b'{"api_key":"example"}', ".json", [])
+        with self.assertRaises(ValueError):
+            exporter.check_content(b'{"note":"private-secret"}', ".json", [b"private-secret"])
+
+    def test_exports_manifest_and_preserves_input(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            private = root / "data/private"
+            private.mkdir(parents=True)
+            source = private / "results.jsonl"
+            data = (json.dumps({"result": "ok"}) + "\n").encode() * 30000
+            source.write_bytes(data)
+            with patch.object(exporter, "ROOT", root), patch.object(exporter, "PRIVATE", private):
+                target = exporter.export("1.7", [source], False)
+                manifest = json.loads((target / "manifest.json").read_text())
+                artifact = manifest["artifacts"][0]
+                rebuilt = b"".join(
+                    (target / part["file"]).read_bytes() for part in artifact["parts"]
+                )
+                self.assertEqual(rebuilt, data)
+                self.assertEqual(artifact["sha256"], exporter.digest(data))
+                self.assertEqual(source.read_bytes(), data)
+                with self.assertRaises(ValueError):
+                    exporter.safe_source(root / ".env")
+                with self.assertRaises(ValueError):
+                    exporter.export("../escape", [source], False)
+
+
+if __name__ == "__main__":
+    unittest.main()
