@@ -52,6 +52,47 @@ uv sync --locked
 
 Manage dependencies using `uv add PACKAGE`, `uv add --dev PACKAGE`, and `uv remove PACKAGE`. Use `uv run` instead of manually activating a virtual environment.
 
+
+## Publish evaluation artifacts for GitHub review
+
+The working repository is private. Keep it private: review snapshots may include source excerpts,
+reference answers, raw model responses, and research provenance. Do not make its history public.
+Use a separately sanitized submission repository or ZIP for public distribution.
+
+Run the following from the repository root after a validation or evaluation run:
+
+```bash
+uv run python scripts/export_review_artifacts.py --phase 1.7
+git add review/phase1.7/
+git diff --cached --stat
+git commit -m "Publish Phase 1.7 review snapshot"
+git push origin phase1
+```
+
+The exporter selects Phase 1.7 candidates, results, summary, issues, configuration, HTTP journal,
+numerical review, revalidation plan and unanswerability records, plus available supporting
+artifacts. It includes cached raw responses only for current invalid semantic results, matched
+by exact request provenance, unless `--no-invalid-cache` is specified. The manifest at
+`review/phase1.7/manifest.json` lists each original file, its SHA-256, size and ordered parts.
+Files larger than 256 KiB are split into UTF-8 parts, preferably at line boundaries; concatenate
+parts in manifest order to recover the exact original bytes. Review snapshots do not replace
+local inputs or outputs.
+
+For future phases specify the phase and the generated JSON, JSONL or CSV files explicitly:
+
+```bash
+uv run python scripts/export_review_artifacts.py --phase 1.8 \
+  --file data/private/FINAL_DATASET_FILENAME.jsonl \
+  --file data/private/FINAL_DATASET_SUMMARY_FILENAME.json
+```
+
+Replace the example filenames with actual artifacts. Commit the corresponding review directory
+on your working branch. Do not export the original PDF collection, catalog workbook, full extracted
+text, entire caches, or credentials. Existing ignore rules remain unchanged. The exporter checks
+for configured secret values, private API endpoints, and several sensitive field names; this
+is a safeguard, not a guarantee of complete secret detection. Inspect the exported content before
+committing. Do not use a public repository for these intermediate snapshots.
+
 ## Development checks
 
 Run the offline tests, linter and formatter from the repository root:
