@@ -232,8 +232,9 @@ class LehmusClient:
         cached = self.cache.load(cache_key)
         if cached is not None and cached.get("status") == "success":
             if self.event_journal is not None:
-                self.event_journal.record({"event_kind": "cache_hit", "cache_key": cache_key,
-                                           "model_requested": model})
+                self.event_journal.record(
+                    {"event_kind": "cache_hit", "cache_key": cache_key, "model_requested": model}
+                )
             return CompletionResult(
                 content=str(cached["content"]),
                 model=str(cached.get("model") or model),
@@ -266,9 +267,13 @@ class LehmusClient:
                         {
                             "event_kind": "http_attempt_started",
                             "event_id": event_id,
-                            "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started_at)),
+                            "timestamp_utc": time.strftime(
+                                "%Y-%m-%dT%H:%M:%SZ", time.gmtime(started_at)
+                            ),
                             "cache_key": cache_key,
-                            "logical_request_id": str(provenance.get("logical_request_id", cache_key)),
+                            "logical_request_id": str(
+                                provenance.get("logical_request_id", cache_key)
+                            ),
                             "retry_index": retry_index,
                             "model_requested": model,
                         }
@@ -316,8 +321,12 @@ class LehmusClient:
                     }
                     if self.event_journal is not None:
                         self.event_journal.record(
-                            {"event_kind": "http_usage", "event_id": event_id,
-                             "model_requested": model, "token_usage": usage}
+                            {
+                                "event_kind": "http_usage",
+                                "event_id": event_id,
+                                "model_requested": model,
+                                "token_usage": usage,
+                            }
                         )
                     stored = {
                         "status": "success",

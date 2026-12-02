@@ -733,7 +733,10 @@ async def generate_one(
                 "check_scope": "schema, deterministic semantics, and exact extracted-text matching",
             }
             current_attempt["failure_reasons"] = failures
-            if not failures and candidate["validation_status"] == "candidate_pending_independent_validation":
+            if (
+                not failures
+                and candidate["validation_status"] == "candidate_pending_independent_validation"
+            ):
                 return candidate, attempts
             repair_context = {"original_candidate": parsed, "failure_reasons": failures}
         except (LehmusError, StructuredOutputError, ValueError, TypeError, KeyError) as error:
@@ -868,7 +871,11 @@ def build_summary(
             "token_usage": dict(
                 Counter(
                     {
-                        key: sum(int(item.get("token_usage", {}).get(key, 0)) for item in attempts if not item.get("cache_hit"))
+                        key: sum(
+                            int(item.get("token_usage", {}).get(key, 0))
+                            for item in attempts
+                            if not item.get("cache_hit")
+                        )
                         for key in {key for item in attempts for key in item.get("token_usage", {})}
                     }
                 )
@@ -931,11 +938,7 @@ async def run_generation(args: argparse.Namespace) -> dict[str, Any]:
     _atomic_write(outputs["revised"], revised, jsonl=True)
     existing_candidates = {
         item["specification_id"]: item
-        for item in (
-            load_jsonl(outputs["candidates"])
-            if outputs["candidates"].is_file()
-            else []
-        )
+        for item in (load_jsonl(outputs["candidates"]) if outputs["candidates"].is_file() else [])
     }
     findings = offline_revalidate(
         list(existing_candidates.values()), revised, documents_by_id, extracted, schema
@@ -1095,9 +1098,9 @@ async def run_generation(args: argparse.Namespace) -> dict[str, Any]:
         if candidate["validation_status"] == "unresolved" and prior and prior.get("question"):
             prior["validation_status"] = "unresolved"
             prior["preliminary_check_results"] = candidate["preliminary_check_results"]
-            prior["remaining_concerns"] = sorted(set(
-                _string_list(prior.get("remaining_concerns")) + candidate["remaining_concerns"]
-            ))
+            prior["remaining_concerns"] = sorted(
+                set(_string_list(prior.get("remaining_concerns")) + candidate["remaining_concerns"])
+            )
         else:
             existing_candidates[slot] = candidate
         attempts.extend(new_attempts)

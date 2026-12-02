@@ -398,9 +398,30 @@ def investigate_unanswerable_corpus(
         if document["document_id"] in specification["source_document_ids"]
     ]
     text_query = question or " ".join(assigned_titles)
-    extra_stop = {"what", "which", "when", "where", "how", "does", "did", "was",
-                  "were", "are", "not", "can", "could", "would", "have", "available",
-                  "detail", "sources", "specific", "reported", "study", "studies"}
+    extra_stop = {
+        "what",
+        "which",
+        "when",
+        "where",
+        "how",
+        "does",
+        "did",
+        "was",
+        "were",
+        "are",
+        "not",
+        "can",
+        "could",
+        "would",
+        "have",
+        "available",
+        "detail",
+        "sources",
+        "specific",
+        "reported",
+        "study",
+        "studies",
+    }
     terms = _tokens(text_query + " " + " ".join(alternative_terms)) - extra_stop
     matches: list[dict[str, Any]] = []
     searched = 0
