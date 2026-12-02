@@ -321,8 +321,10 @@ def build_evidence_package(
             )
             # Sentence-bounded local passages let the model select evidence without reproducing it.
             # Offsets are into the untruncated extracted page text and therefore remain auditable.
-            for sentence_index, match in enumerate(re.finditer(r"[^\n.!?]+(?:[.!?]+|$)", text), 1):
-                passage_text = match.group(0).strip()
+            for sentence_index, match in enumerate(
+                re.finditer(r"[^\n.!?]+(?:[.!?]+|$)", text[:maximum_characters_per_page]), 1
+            ):
+                passage_text = match.group(0).strip()[:1200]
                 if len(passage_text) < 35:
                     continue
                 start = match.start() + len(match.group(0)) - len(match.group(0).lstrip())
@@ -336,7 +338,7 @@ def build_evidence_package(
                         "start_offset": start,
                         "end_offset": start + len(passage_text),
                         "sentence_index": sentence_index,
-                        "text": passage_text[:1200],
+                        "text": passage_text,
                     }
                 )
         sources.append(
@@ -384,17 +386,22 @@ def investigate_unanswerable_corpus(
     manifest: Sequence[Mapping[str, Any]],
     extracted_text_dir: Path,
     *,
-    maximum_matches: int = 25,
+    question: str | None = None,
+    alternative_terms: Sequence[str] = (),
+    maximum_matches: int = 12,
 ) -> dict[str, Any]:
+    """Rank actual-question matches across the local corpus; absence is never proof."""
     subtype = str(specification["question_subtype"])
     assigned_titles = [
         str(document.get("verified_or_supported_title", ""))
         for document in manifest
         if document["document_id"] in specification["source_document_ids"]
     ]
-    terms = sorted(
-        _tokens(str(specification["information_target"]) + " " + " ".join(assigned_titles))
-    )
+    text_query = question or " ".join(assigned_titles)
+    extra_stop = {"what", "which", "when", "where", "how", "does", "did", "was",
+                  "were", "are", "not", "can", "could", "would", "have", "available",
+                  "detail", "sources", "specific", "reported", "study", "studies"}
+    terms = _tokens(text_query + " " + " ".join(alternative_terms)) - extra_stop
     matches: list[dict[str, Any]] = []
     searched = 0
     for document in manifest:
@@ -403,33 +410,44 @@ def investigate_unanswerable_corpus(
             continue
         searched += 1
         for page in load_jsonl(path):
-            page_tokens = _tokens(str(page.get("text", "")))
-            overlap = sorted(set(terms) & page_tokens)
-            if len(overlap) >= max(2, min(4, len(terms) // 3)) and len(matches) < maximum_matches:
-                matches.append(
-                    {
-                        "document_id": document["document_id"],
-                        "title": document.get("verified_or_supported_title"),
-                        "pdf_page_index": page["pdf_page_index"],
-                        "matched_terms": overlap[:12],
-                    }
-                )
-    expected_classification = {
-        "false_premise": "requires_contradiction_review",
-        "out_of_scope": "clearly_out_of_scope_request",
-    }.get(subtype, "no_sufficient_evidence_found_after_documented_search")
+            text = str(page.get("text", ""))
+            overlap = sorted(terms & _tokens(text))
+            if not overlap:
+                continue
+            # Prefer passages with multiple specific query terms; do not stop at the first hits.
+            excerpts = re.split(r"\n\s*\n|(?<=[.!?])\s+", text)
+            excerpt = max(
+                excerpts, key=lambda value: len(terms & _tokens(value)), default=""
+            ).strip()[:1000]
+            matches.append(
+                {
+                    "document_id": document["document_id"],
+                    "title": document.get("verified_or_supported_title"),
+                    "pdf_page_index": page["pdf_page_index"],
+                    "matched_terms": overlap,
+                    "excerpt": excerpt,
+                    "score": len(overlap),
+                }
+            )
+    matches.sort(key=lambda item: (-item["score"], item["document_id"], item["pdf_page_index"]))
+    retained = matches[:maximum_matches]
+    for index, match in enumerate(retained, 1):
+        match["match_id"] = f"MATCH-{index:03d}"
     return {
         "specification_id": specification["question_id"],
         "subtype": subtype,
-        "search_terms": terms,
-        "alternative_terminology": [],
+        "question_searched": question,
+        "search_terms": sorted(terms),
+        "alternative_terminology": list(alternative_terms),
         "distinct_document_contents_available": len(manifest),
         "documents_searched": searched,
-        "candidate_matches": matches,
+        "matching_page_count": len(matches),
+        "candidate_matches": retained,
         "search_complete": searched == len(manifest),
-        "preliminary_classification": expected_classification,
+        "preliminary_classification": "unresolved",
         "limitations": [
             "Lexical absence is not definitive proof of absence.",
+            "Only ranked excerpts are supplied to the preliminary model check.",
             "Candidate matches require semantic inspection; Phase 1.7 remains independent.",
         ],
     }
