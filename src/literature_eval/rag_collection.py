@@ -423,6 +423,13 @@ def build_summary(
                 "minimum": min(latencies) if latencies else None,
                 "median": statistics.median(latencies) if latencies else None,
                 "p95": _percentile(latencies, 0.95),
+                "q1": _percentile(latencies, 0.25),
+                "q3": _percentile(latencies, 0.75),
+                "iqr": (
+                    _percentile(latencies, 0.75) - _percentile(latencies, 0.25)
+                    if latencies
+                    else None
+                ),
                 "maximum": max(latencies) if latencies else None,
             },
             "chunk_counts": {
@@ -509,7 +516,7 @@ async def collect(args: argparse.Namespace) -> int:
     budget = CumulativeRequestBudget(args.maximum_total_api_attempts, historical_attempts)
     settings = RAGSettings.from_env()
     config = {
-        "phase": "2.2",
+        "phase": "2.2" if args.pilot else "2.3",
         "mode": "pilot" if args.pilot else "full_collection",
         "selected_question_ids": selected_ids,
         "dataset_sha256": fingerprints["dataset"],
@@ -550,6 +557,7 @@ async def collect(args: argparse.Namespace) -> int:
         event_journal=RequestEventJournal(outputs["events"]),
         raw_recorder=raw_writer.append,
     )
+    stopped = False
     try:
         async with client:
             for request in selected:
@@ -578,8 +586,6 @@ async def collect(args: argparse.Namespace) -> int:
                     ),
                     None,
                 )
-                if fatal is not None:
-                    raise fatal
                 normalized: dict[str, dict[str, Any]] = {}
                 for endpoint, response in zip(ENDPOINTS, responses, strict=True):
                     if isinstance(response, Exception):
@@ -587,7 +593,7 @@ async def collect(args: argparse.Namespace) -> int:
                             "question_id": question_id,
                             "endpoint": endpoint,
                             "issue_type": type(response).__name__,
-                            "message": str(response),
+                            "message": type(response).__name__,
                         }
                         record_issue(issue)
                         normalized[endpoint] = {
@@ -595,7 +601,7 @@ async def collect(args: argparse.Namespace) -> int:
                             "http_success": False,
                             "status_code": None,
                             "parse_status": "not_attempted",
-                            "parse_error": str(response),
+                            "parse_error": type(response).__name__,
                             "error_type": type(response).__name__,
                         }
                     else:
@@ -635,7 +641,7 @@ async def collect(args: argparse.Namespace) -> int:
                 results_by_id[question_id] = result
                 ordered_results = [
                     results_by_id[item]
-                    for item in selected_ids
+                    for item in by_id
                     if item in results_by_id
                     and results_by_id[item].get("dataset_sha256") == fingerprints["dataset"]
                 ]
@@ -645,6 +651,8 @@ async def collect(args: argparse.Namespace) -> int:
                     f"retrieval={normalized['retrieval'].get('status_code')} "
                     f"(new attempts {budget.new_attempts})"
                 )
+                if fatal is not None:
+                    raise fatal
     except (AuthenticationFailure, ConnectivityFailure, RequestBudgetExceeded) as error:
         record_issue(
             {
@@ -656,15 +664,23 @@ async def collect(args: argparse.Namespace) -> int:
             }
         )
         print(f"Collection stopped: {error}")
-        return 2
+        stopped = True
 
-    ordered_results = [results_by_id[item] for item in selected_ids if item in results_by_id]
+    ordered_results = [
+        results_by_id[item]
+        for item in selected_ids
+        if item in results_by_id
+        and results_by_id[item].get("dataset_sha256") == fingerprints["dataset"]
+    ]
     raw_records = load_jsonl(outputs["raw"])
     events = load_jsonl(outputs["events"])
     observations = schema_observations(ordered_results, raw_records)
     summary = build_summary(
         ordered_results, events, args.maximum_total_api_attempts, len(selected_ids)
     )
+    summary["phase"] = config["phase"]
+    summary["collection_stopped"] = stopped
+    summary["summary_scope"] = "selected_questions"
     summary["dataset_verification"] = {
         "approved": True,
         "dataset_sha256": fingerprints["dataset"],
@@ -672,13 +688,32 @@ async def collect(args: argparse.Namespace) -> int:
         "request_record_count": len(requests),
     }
     summary["response_schema_observations"] = observations
+    paired_contexts = 0
+    identical_contexts = 0
+    for row in ordered_results:
+        generation = row.get("generation", {}).get("generation_contexts")
+        retrieval = row.get("retrieval", {}).get("retrieved_contexts")
+        if not isinstance(generation, list) or not isinstance(retrieval, list):
+            continue
+        normalized_generation = [
+            _normalize_chunk(chunk, i) for i, chunk in enumerate(generation)
+        ]
+        if any(chunk is None for chunk in normalized_generation):
+            continue
+        paired_contexts += 1
+        identical_contexts += normalized_generation == retrieval
+    summary["context_consistency"] = {
+        "comparable_pairs": paired_contexts,
+        "identical_normalized_context_arrays": identical_contexts,
+        "comparison_includes_order_text_source_score_and_metadata": True,
+    }
     atomic_write(outputs["schemas"], observations)
     atomic_write(outputs["summary"], summary)
     print(
         f"Collection complete: {len(ordered_results)} questions, "
         f"{budget.new_attempts} new HTTP attempts, {budget.used} cumulative attempts."
     )
-    return 0
+    return 2 if stopped else 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -690,7 +725,7 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument(
         "--full-collection",
         action="store_true",
-        help="Collect all 100 questions (implemented; do not use during Phase 2.2)",
+        help="Collect all 100 questions",
     )
     parser.add_argument(
         "--dry-run", action="store_true", help="Verify and plan without credentials or network"
