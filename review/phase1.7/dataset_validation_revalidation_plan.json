@@ -1,34 +1,16 @@
 {
-  "api_attempts_already_used": 232,
+  "api_attempts_already_used": 239,
   "api_requests_made_by_this_task": 0,
   "current_invalid_response_ids": [
-    "Q-096",
-    "Q-100"
+    "Q-092",
+    "Q-096"
   ],
   "instructions": {
-    "command": "PYTHONPATH=src .venv/bin/python -m literature_eval.dataset_validation --resume --maximum-total-api-attempts 240 --question-id Q-011 --question-id Q-077 --question-id Q-090 --question-id Q-092 --question-id Q-096 --question-id Q-097 --question-id Q-100",
+    "command": "PYTHONPATH=src .venv/bin/python -m literature_eval.dataset_validation --resume --maximum-total-api-attempts 240 --question-id Q-092 --question-id Q-096",
     "guardrail": "Run only after review. The command is bounded by the cumulative HTTP journal. Do not replay cached semantic responses for revised candidate fingerprints; preserve original request provenance and all validated candidates."
   },
   "maximum_total_api_attempts": 240,
   "modified_candidates": [
-    {
-      "original_candidate_fingerprint": "ea331d6b3273cd132739d33b4337d8c93e1493f20c3acd5a59f089695cb8474e",
-      "question_id": "Q-011",
-      "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "58e8fe609254eec19daca37bd691feb747e2ec047d882bc647c8648be5a1dc5d"
-    },
-    {
-      "original_candidate_fingerprint": "603a01f9927401eb4ece374db9331963045da26cc46ba75f41333da7fc4687f1",
-      "question_id": "Q-077",
-      "reason": "Applied the reviewed scientific evidence/content correction.",
-      "revised_candidate_fingerprint": "0e6c23a23043c34875dcc7f30ebd5cb64a9745aecd64b51fb8acd1f96a4b3688"
-    },
-    {
-      "original_candidate_fingerprint": "2eab2f4d3428ade9c6bed20fb6aa474f516db8dfee6a7144303f57f79ee70275",
-      "question_id": "Q-090",
-      "reason": "Completed numerical evidence, metadata, and rendered-PDF review correction.",
-      "revised_candidate_fingerprint": "15c99120fd1aaf074aac4cdfd7c4e63d95d3460a8531cce75b10de705196a6dc"
-    },
     {
       "original_candidate_fingerprint": "d1b5f961cd9bd69fa06de6aef4a5ccd44597bbf33c8cda8f2f501b4fdbfb1100",
       "question_id": "Q-092",
@@ -40,42 +22,20 @@
       "question_id": "Q-096",
       "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
       "revised_candidate_fingerprint": "94f841428b8ad6a5b5d42aaf2b76e6afef05822053336bdaee4158b5ba4be842"
-    },
-    {
-      "original_candidate_fingerprint": "c1e5df99c45ae150f21e19e879e1af459d14beecbc47d92590397179c6eef841",
-      "question_id": "Q-097",
-      "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-      "revised_candidate_fingerprint": "79e6b6b06f1843e8f6522a3b658278597d9897a5a10a1245c99d40907d0f5c9c"
-    },
-    {
-      "original_candidate_fingerprint": "07fc46f8e46320d5d235841459530799e8ddc24fa36195d03c860a78b0f5eed9",
-      "question_id": "Q-100",
-      "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
-      "revised_candidate_fingerprint": "8c3b2132e43e7756b26fd3e67875f886966a6a84889157c46cfcceacc932bba7"
     }
   ],
   "pending_numerical_reviews": [],
   "pending_unanswerability_reviews": [],
   "phase": "1.7",
-  "preserved_validated_candidates": 93,
-  "remaining_api_allowance": 8,
+  "preserved_validated_candidates": 98,
+  "remaining_api_allowance": 1,
   "request_accounting_source": "dataset_validation_http_events.jsonl http_attempt_started events",
   "revalidation_reasons": {
-    "Q-011": "Current candidate fingerprint has no compatible completed semantic assessment.",
-    "Q-077": "Current candidate fingerprint has no compatible completed semantic assessment.",
-    "Q-090": "Current candidate fingerprint has no compatible completed semantic assessment.",
-    "Q-092": "Current candidate fingerprint has no compatible completed semantic assessment.",
-    "Q-096": "Cached structured response rejected: Semantic response does not cover exactly the essential claim IDs",
-    "Q-097": "Current candidate fingerprint has no compatible completed semantic assessment.",
-    "Q-100": "Cached structured response rejected: Semantic response violates schema at reference_answer_assessment/internal_identifiers_absent/explanation: '' should be non-empty"
+    "Q-092": "Cached structured response was rejected by the strict parser.",
+    "Q-096": "Cached structured response was rejected by the strict parser."
   },
   "semantic_revalidation_required_ids": [
-    "Q-011",
-    "Q-077",
-    "Q-090",
     "Q-092",
-    "Q-096",
-    "Q-097",
-    "Q-100"
+    "Q-096"
   ]
 }

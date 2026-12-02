@@ -1,12 +1,12 @@
 {
   "api": {
     "cache_hits": 0,
-    "completed_records": 93,
-    "completion_tokens": 193142,
-    "prompt_tokens": 990095,
-    "request_attempts": 232,
+    "completed_records": 98,
+    "completion_tokens": 203817,
+    "prompt_tokens": 1029857,
+    "request_attempts": 239,
     "retries": 60,
-    "token_usage": 1183237
+    "token_usage": 1233674
   },
   "by_difficulty": {
     "easy": 30,
@@ -22,13 +22,13 @@
     "unanswerable": 10
   },
   "claim_level_support_distribution": {
-    "supported": 258
+    "supported": 270
   },
   "coverage": {
     "answerable_categories": 28,
     "answerable_documents": 40
   },
-  "evaluated_candidates": 93,
+  "evaluated_candidates": 98,
   "historical_parser_diagnostics": 14,
   "methodological_limitations": [
     "Offline checks establish structure and extracted-text quotation presence, not semantic entailment.",
@@ -40,14 +40,14 @@
   },
   "phase": "1.7",
   "reference_answer_findings": {
-    "semantic_results_available": 93
+    "semantic_results_available": 98
   },
   "remaining_issue_breakdown": {
     "offline_investigation_and_dataset": 10,
-    "semantic": 7,
+    "semantic": 2,
     "structural": 0
   },
-  "remaining_issues": 17,
+  "remaining_issues": 12,
   "structural_status_distribution": {
     "pass": 100
   },
@@ -63,12 +63,11 @@
       "validated": 29
     },
     "hard": {
-      "pending_review": 3,
-      "validated": 27
+      "validated": 30
     },
     "medium": {
-      "pending_review": 3,
-      "validated": 37
+      "pending_review": 1,
+      "validated": 39
     }
   },
   "validation_status_by_question_type": {
@@ -76,28 +75,25 @@
       "validated": 20
     },
     "conceptual": {
-      "pending_review": 1,
-      "validated": 19
+      "validated": 20
     },
     "multi_hop": {
-      "pending_review": 1,
-      "validated": 14
+      "validated": 15
     },
     "numerical_technical": {
-      "pending_review": 1,
-      "validated": 9
+      "validated": 10
     },
     "paper_specific": {
       "validated": 25
     },
     "unanswerable": {
-      "pending_review": 4,
-      "validated": 6
+      "pending_review": 2,
+      "validated": 8
     }
   },
   "validation_status_distribution": {
-    "pending_review": 7,
-    "validated": 93
+    "pending_review": 2,
+    "validated": 98
   },
   "version": "dataset-validation-v1"
 }
