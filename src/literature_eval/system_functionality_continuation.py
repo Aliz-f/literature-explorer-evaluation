@@ -83,7 +83,8 @@ def verify_prior(root: Path = ROOT) -> dict[str, int]:
         and summary["recorded_cases"] == 3
         and summary["unmatched_started_attempt_ids"] == []
         and summary["stop_reason"] == "unresolved_transient_or_server_failure"
-        and summary["unexecuted_cases"] == [
+        and summary["unexecuted_cases"]
+        == [
             {"case_id": case["case_id"], "endpoint": case["endpoint"]}
             for case in protocol()["cases"][3:]
         ],
@@ -141,7 +142,9 @@ def check_start(
     budget: CumulativeRequestBudget | PersistentRequestBudget,
     prior: dict[str, int],
 ) -> None:
-    require(budget.used == START and budget.maximum_attempts == STOP, "Expected ledger 204, cap 212")
+    require(
+        budget.used == START and budget.maximum_attempts == STOP, "Expected ledger 204, cap 212"
+    )
     require(
         len(prior) == 4 and set(prior.values()) == set(range(201, 205)),
         "Prior reservations are incomplete",
@@ -330,9 +333,7 @@ async def run(
                         reason = type(error).__name__
                         break
                     normalized = normalize_endpoint(response)
-                    known = known_blank_failure(
-                        case, response.status_code, response.raw_body_text
-                    )
+                    known = known_blank_failure(case, response.status_code, response.raw_body_text)
                     row = {
                         **case,
                         **normalized,
