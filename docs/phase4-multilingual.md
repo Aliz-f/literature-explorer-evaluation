@@ -1,0 +1,27 @@
+# Phase 4.6 — Multilingual robustness protocol
+
+Use the deterministic 20-question Phase 4.4 supplementary cohort: it was selected with fixed
+combined type/difficulty quotas and evenly spaced IDs without response outcomes. It covers all six
+question types and easy, medium and hard difficulty. The pinned case file contains one reviewed
+Finnish and one reviewed Persian translation per question. Translations preserve requested claims,
+ambiguity, named entities, numerical requirements and answerability; frozen English questions,
+references and responses remain unchanged.
+
+Dispatch Finnish then Persian, ascending question ID, generation then retrieval, sequentially.
+Experiment identity is `phase4.6-multilingual-v1`; trial identities are `finnish-01` and
+`persian-01`. Start at the verified ledger position 525, plan 80 fresh requests, permit at most one
+retry per case, and stop at 625. Cache reads and automatic resume are disabled. Phase 4.5's seven
+pinned artifacts and all request provenance are verified before dispatch.
+
+Compare each translated response with the frozen English baseline using paired contexts, source
+identifiers, expected-source hits/ranks and observed latency. Preserve lexical answer comparisons
+only as descriptive diagnostics: exact match and token Jaccard across languages are not semantic
+equivalence measures. Evaluate response language separately with a conservative local script/word
+marker diagnostic; undetermined Finnish is not counted as a failure. No judge or embedding calls.
+Twenty questions per language cannot establish corpus-wide multilingual performance.
+
+After execution, export all seven generated artifacts, inspect them, then run the archive inspector.
+Pin only the exact displayed manifest hash with `phase4_archive --approve`; Phase 4.7 refuses to run
+without that explicit local approval. A changed archive requires a new review identity, not an
+edited pin.
+

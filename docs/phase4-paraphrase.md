@@ -1,6 +1,6 @@
 # Phase 4.5 — Paraphrase robustness
 
-**Status: implemented; local checks, wording approval, live execution and review pending.**
+**Status: complete; live execution, archive verification and qualitative review complete.**
 
 ## Fixed design
 
@@ -62,7 +62,7 @@ the original references/evidence for completeness, numerical accuracy and
 appropriate abstention; use AI-assisted reference review, not human evaluation
 or automatic factuality scoring. Preserve differences and limitations.
 
-## Local verification and execution
+## Historical local verification and execution record
 
 From the repository root, after pulling the latest phase4 branch:
 
@@ -75,11 +75,9 @@ uv run --locked python scripts/analyze_phase3.py --verify-freeze \\
 uv run --locked python -m literature_eval.system_paraphrase --dry-run
 ```
 
-All checks must pass. Dry-run must report 30 cases, 60 requests, prior archives
-verified, ledger 465, cap 545, eligible true, zero new requests. The offline
-suite now includes seven additional tests (expected 276 total if no other
-tests changed); local and CI results are not yet verified. Review the exact
-paraphrases and approve the protocol before the live command:
+The pre-execution gate required all checks to pass and the dry-run to report 30 cases,
+60 requests, verified prior archives, ledger 465, cap 545, eligibility and zero new requests.
+The exact paraphrases were reviewed before the one live command:
 
 ```bash
 uv run --locked python -m literature_eval.system_paraphrase --execute
@@ -97,10 +95,17 @@ actual status before closing. Seven private artifacts under
 - paraphrase_summary.json
 - paraphrase_paired_summary.json
 
-The paired summary records semantic review as pending; it does not invent
+The generated paired summary records semantic review as pending; the completed qualitative review
+is preserved separately in [the verified review](phase4-paraphrase-review.md) and does not invent
 correctness scores. After local execution stage byte-identical direct copies
 in results/private, inspect and export a new private snapshot `review/phase4.5/`,
 then push the sanitized artifacts and independently review them before marking
 Phase 4.5 complete. No credentials, original PDF collection, or private caches
-may be exported. No new target/judge calls or independent Python execution
-were made during implementation.
+may be exported.
+
+## Closure
+
+All 60 calls returned HTTP 200 without retries and accounting reconciled at 525. The seven-artifact,
+13-part archive was independently verified, including protocol, payload, cache and raw-response
+identities. See [the verified review](phase4-paraphrase-review.md) for measured comparisons,
+reference-grounded qualitative observations and limitations. Do not repeat this experiment.

@@ -1190,3 +1190,32 @@ Paired lexical/context/expected-source/latency metrics, ordinary-repeat
 comparison, reference review pending. See [protocol](phase4-paraphrase.md).
 No independent Python/Ruff execution or target calls; local gates and wording
 review remain pending; remote CI unresolved.
+
+### Phase 4.5 — Execution, verification and closure
+
+Local execution completed all 60 planned requests with HTTP 200, no retries and reconciled
+cumulative accounting of 525. Commit `205b1fe` archives seven artifacts in 13 parts. Independent
+review verified the manifest, protocol, payloads, cache identities, raw/result references and
+request accounting. Paired source any-hit status was unchanged for all 27 answerable questions;
+lexical and ordered-context agreement was lower than ordinary same-wording repeats. A concise
+frozen-reference review recorded mixed changes, including improvements for Q-058/Q-084 and
+omissions or errors for Q-087/Q-090, without creating factuality scores. See
+[the closure review](phase4-paraphrase-review.md). Do not repeat the experiment.
+
+### Phases 4.6–4.8 — Remaining Phase 4 implementation
+
+Prepared a deterministic outcome-independent 20-question multilingual cohort by reusing the
+supplementary consistency selection (all six types and all three difficulties). Added reviewed
+Finnish and Persian variants, 80 planned calls across both endpoints, start 525 and stop 625.
+Response language is evaluated separately with a conservative offline diagnostic; cross-language
+answer lexical similarity is explicitly non-semantic. Added 20 source-explicit variants, including
+Q-053, Q-060, Q-063, Q-082, Q-083, Q-089 and Q-090; expected paper titles are named without
+answer content. Its start is derived from the approved Phase 4.6 archive, with 40 planned calls and
+a start+50 bound. Both retain sequential dispatch, distinct identities, one retry, no cache reads,
+no resume and no judge/embedding calls.
+
+Implemented fail-closed sequential archive verification and a two-step local inspect/approval pin
+procedure so future hashes are never invented. Implemented Phase 4.8 offline JSON/CSV synthesis
+with preserved denominators, missing responses, limitations and artifact provenance, without
+Phase 5/6 analysis. Added focused mock-only regressions. No tests, Ruff, live APIs, artifact exports,
+commits or pushes were run during this implementation turn.

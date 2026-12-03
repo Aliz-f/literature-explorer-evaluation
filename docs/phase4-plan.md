@@ -12,9 +12,12 @@ verified. [Phase 4.4 consistency](phase4-consistency.md) executed all 40 live ca
 [offline correction](phase4-consistency-correction.md) is complete and independently
 reviewed. [Combined consistency](phase4-consistency-review.md) is complete for 30 questions.
 [Supplementary functionality](phase4-functionality-expansion-review.md) is complete.
-[Supplementary retrievability](phase4-retrievability-expansion-review.md) is complete and independently reviewed. No further live
-experiments are authorized by this plan alone. Exact cases, trial identities, expected
-behavior and acceptance criteria must be approved before each live subphase. This plan
+[Supplementary retrievability](phase4-retrievability-expansion-review.md) is complete and independently reviewed.
+[Phase 4.5](phase4-paraphrase-review.md) is complete: 60/60 HTTP 200 without retries,
+archive verified, ledger 525. Phases [4.6](phase4-multilingual.md),
+[4.7](phase4-source-explicit.md) and [4.8](phase4-synthesis.md) are implemented with fixed
+protocols; live subphases still require local dry-run, content review and sequential archive
+approval. This plan
 extends [the evaluation plan](evaluation-plan.md) and follows
 [assignment constraints](assignment-constraints.md).
 
@@ -43,12 +46,10 @@ and actual command results.
 | 4.8 Synthesis | Offline comparisons and evidence preparation for Phase 5 | 0 | 0 |
 | Total | | 444 | 566 |
 
-The last archived target accounting shows 465/900 used, 435 remaining. Phase 4.2
-consumed 25 attempts, Phase 4.3 consumed 120, and Phase 4.4 consumed 120. Supplementary
-retrievability completed all 80 calls without retries. The next subphase starts at 465.
-The user approved expanded sample sizes for the upcoming experiments; 30 fixed
-paraphrases are implemented and pending local verification/wording approval. With no further retries the expected project total is 645;
-all remaining proposed maxima would bring it to 695. These are planning estimates,
+The last verified target accounting shows 525/900 used, 375 remaining. Phase 4.2
+consumed 25 attempts, Phase 4.3 consumed 120, Phase 4.4 consumed 120, and Phase 4.5
+consumed 60. Phase 4.6 starts at 525. With no retries the expected project total is 645;
+the remaining Phase 4.6/4.7 maxima would bring it to 675. These are planning estimates,
 not assignment quotas. The project 900 hard cap remains in force. Stop before any subphase would exceed its approved cumulative threshold; count
 all reservations including failures/interruption; never count cache hits as requests.
 Stop on authentication or repeated connectivity failures, or when continuing would be
@@ -160,22 +161,30 @@ execution and offline correction complete. See [supplementary protocol](phase4-c
 and [20 additional literal questions](phase4-consistency-expansion-cases.json).
 Complete, see [combined review](phase4-consistency-review.md); preserve initial cohorts separately.
 
-4.5: [fixed paraphrase protocol](phase4-paraphrase.md) implemented. Reuse 30 consistency
-questions, preserve meaning and original source targets, dispatch only the fixed variants
-on both routes. 60 nominal calls, start 465, stop 545. Compare against frozen baseline
-and same-wording variation; local checks, wording approval, live execution and review pending.
+4.5: [fixed paraphrase protocol](phase4-paraphrase.md) and
+[verified review](phase4-paraphrase-review.md) complete. All 60 requests returned HTTP 200
+without retries; cumulative ledger 525. The verified qualitative review uses frozen references
+without adding factuality scores. Do not repeat.
 
-4.6: twenty cases translated into Finnish and Persian, with English as baseline; verify
-translation equivalence and named entities/numbers before dispatch. The small selected
-sample does not establish multilingual performance for the entire corpus.
+4.6: [fixed multilingual protocol](phase4-multilingual.md) and 20 literal Finnish/Persian
+case pairs implemented. Reuse the deterministic supplementary consistency cohort, with
+English frozen responses as baseline. Start 525, 80 planned, stop 625. Report response
+language separately and do not interpret cross-language lexical scores semantically.
 
-4.7: twenty cases, including originally proposed Q-053, Q-060, Q-063, Q-082, Q-083,
-Q-089, Q-090. Select 13 additional eligible cases before dispatch. Create independent source-explicit
-variants that name the relevant papers/studies without revealing answers. Do not modify
-frozen question wording or scores. Compare paired observations and report wording as a
-possible contributing factor, not proof of the underlying cause.
+4.7: [fixed source-explicit protocol](phase4-source-explicit.md) and 20 literal variants
+implemented, including Q-053, Q-060, Q-063, Q-082, Q-083, Q-089 and Q-090. Derive start
+from the approved Phase 4.6 archive, plan 40 requests, and stop at start + 50. Variants name
+expected papers without answers. Wording is a possible contributor, not causal proof.
 
-4.8: produce analysis-ready records, paired summaries, documented limitations and
-evidence for the Phase 5 recommendations. Analyze duplicate-context sensitivity separately
-if an appropriate, predeclared offline comparison is possible; do not treat altered
-contexts as actual target responses. Preserve original metric scores.
+4.8: [offline synthesis](phase4-synthesis.md) verifies approved archives and emits
+analysis-ready JSON/CSV with denominators, missingness, limitations and provenance. It
+prepares Phase 5 evidence without implementing Phase 5 or 6 and preserves original scores.
+
+## Sequential archive approval gate
+
+Future archive hashes are not predeclared. After each live phase, stage direct byte-identical
+copies in `results/private`, export with the existing exporter, inspect the manifest and content,
+then run `python -m literature_eval.phase4_archive --phase 4.6 --inspect`. Approval requires
+rerunning with `--approve --expected-manifest-sha256` and the exact inspected hash. Repeat for
+4.7 (and optionally 4.8 for Phase 5 handoff). Downstream verification fails closed if the pin is
+missing, the manifest changes or any reconstructed artifact hash differs.

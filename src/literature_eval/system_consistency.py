@@ -471,6 +471,11 @@ async def _run_trials(
 ):
     cases, baseline, by_id, aliases = design
     start, stop = spec["required_ledger_at_start"], spec["cumulative_attempt_stop"]
+    query_fields = (
+        {trial: query_field for trial in trials}
+        if isinstance(query_field, str)
+        else dict(query_field)
+    )
     require(
         spec["cases"] == cases
         and spec["trials"] == list(trials)
@@ -478,8 +483,12 @@ async def _run_trials(
         and spec["planned_requests"] == len(cases) * len(trials) * len(ROUTES)
         and len(trials) == len(set(trials)) > 0
         and "baseline" not in trials
-        and query_field in {"question", "paraphrase"}
-        and all(isinstance(c.get(query_field), str) and c[query_field].strip() for c in cases),
+        and set(query_fields) == set(trials)
+        and all(
+            isinstance(field, str)
+            and all(isinstance(c.get(field), str) and c[field].strip() for c in cases)
+            for field in query_fields.values()
+        ),
         "Trial design mismatch",
     )
     if not isinstance(transport, httpx.MockTransport):
@@ -541,7 +550,7 @@ async def _run_trials(
                                 response = await client.request(
                                     endpoint=route,
                                     question_id=case["question_id"],
-                                    question=case[query_field],
+                                    question=case[query_fields[trial]],
                                     logical_test_case_id=case["question_id"],
                                     use_cache=False,
                                 )

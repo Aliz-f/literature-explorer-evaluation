@@ -1,0 +1,162 @@
+[
+  {
+    "question_id": "Q-006",
+    "question_type": "conceptual",
+    "difficulty": "easy",
+    "question": "Based on the description of the 'Agentic Self-Instruct' implementation, how does the system use 'weak' and 'strong' solvers to ensure the generated training data is of high quality and sufficiently challenging?",
+    "finnish": "Miten järjestelmä käyttää Agentic Self-Instruct -toteutuksen kuvauksen perusteella heikkoja ja vahvoja ratkaisijoita varmistaakseen, että tuotettu koulutusdata on laadukasta ja riittävän haastavaa?",
+    "persian": "بر اساس توصیف پیاده‌سازی «Agentic Self-Instruct»، سامانه چگونه از حل‌کننده‌های «ضعیف» و «قوی» استفاده می‌کند تا اطمینان یابد داده‌های آموزشی تولیدشده هم باکیفیت و هم به‌اندازهٔ کافی چالش‌برانگیز هستند؟"
+  },
+  {
+    "question_id": "Q-012",
+    "question_type": "conceptual",
+    "difficulty": "medium",
+    "question": "In the Surfer 2 architecture, how does the system's handling of the Orchestrator component change based on the perceived complexity of a task, and what are the specific operational differences between these two modes?",
+    "finnish": "Miten järjestelmän tapa käsitellä Orchestrator-komponenttia muuttuu Surfer 2 -arkkitehtuurissa tehtävän arvioidun monimutkaisuuden mukaan, ja mitkä ovat näiden kahden toimintatavan täsmälliset toiminnalliset erot?",
+    "persian": "در معماری Surfer 2، نحوهٔ به‌کارگیری مؤلفهٔ Orchestrator بر اساس پیچیدگی ادراک‌شدهٔ یک وظیفه چگونه تغییر می‌کند، و تفاوت‌های عملیاتی دقیق میان این دو حالت چیست؟"
+  },
+  {
+    "question_id": "Q-017",
+    "question_type": "conceptual",
+    "difficulty": "medium",
+    "question": "How does the OctoTools framework manage the complexity of task-specific tool selection when a large number of tools are available, and what is the computational complexity of the proposed optimization strategy?",
+    "finnish": "Miten OctoTools-kehys hallitsee tehtäväkohtaisen työkalujen valinnan monimutkaisuutta, kun työkaluja on käytettävissä suuri määrä, ja mikä on ehdotetun optimointistrategian laskennallinen vaativuus?",
+    "persian": "چارچوب OctoTools هنگامی که تعداد زیادی ابزار در دسترس است پیچیدگی انتخاب ابزار ویژهٔ هر وظیفه را چگونه مدیریت می‌کند، و پیچیدگی محاسباتی راهبرد بهینه‌سازی پیشنهادی چیست؟"
+  },
+  {
+    "question_id": "Q-020",
+    "question_type": "conceptual",
+    "difficulty": "hard",
+    "question": "The authors introduce a lightweight, model‑agnostic framework to assess how faithfully large language model (LLM) embeddings represent scalar numbers. Describe the three core metrics that constitute this framework and summarize the main empirical findings regarding (a) how linear reconstruction R² behaves as decimal precision and sign complexity increase, and (b) how the first principal component’s explained variance changes across providers. What overall trade‑off do the authors identify between numeric fidelity and introduced noise?",
+    "finnish": "Kirjoittajat esittelevät kevyen ja mallista riippumattoman kehyksen sen arvioimiseksi, kuinka uskollisesti suurten kielimallien (LLM) upotukset esittävät skalaarilukuja. Kuvaile kehyksen kolme keskeistä mittaria ja tiivistä tärkeimmät empiiriset havainnot siitä, (a) miten lineaarisen rekonstruktion R² käyttäytyy desimaalitarkkuuden ja etumerkkien monimutkaisuuden kasvaessa ja (b) miten ensimmäisen pääkomponentin selitysosuus vaihtelee palveluntarjoajien välillä. Minkä yleisen kompromissin kirjoittajat tunnistavat numeerisen uskollisuuden ja syntyvän kohinan välillä?",
+    "persian": "نویسندگان چارچوبی سبک و مستقل از مدل برای سنجش میزان بازنمایی وفادارانهٔ اعداد اسکالر در تعبیه‌های مدل‌های زبانی بزرگ (LLM) معرفی می‌کنند. سه معیار اصلی این چارچوب را شرح دهید و یافته‌های تجربی عمده را دربارهٔ (الف) رفتار R² بازسازی خطی با افزایش دقت اعشاری و پیچیدگی علامت، و (ب) تغییر واریانس توضیح‌داده‌شدهٔ مؤلفهٔ اصلی اول میان ارائه‌دهندگان خلاصه کنید. نویسندگان در مجموع چه مصالحه‌ای میان وفاداری عددی و نویز ایجادشده شناسایی می‌کنند؟"
+  },
+  {
+    "question_id": "Q-022",
+    "question_type": "paper_specific",
+    "difficulty": "easy",
+    "question": "According to the paper, what were the findings regarding Guideline 11 ('Make clear why the system did what it did') during the evaluation process?",
+    "finnish": "Mitä tutkimuksessa havaittiin arviointiprosessin aikana ohjeesta 11 (\"Tee selväksi, miksi järjestelmä teki niin kuin teki\")?",
+    "persian": "طبق مقاله، در فرایند ارزیابی دربارهٔ راهنمای ۱۱ («روشن کنید که چرا سامانه آنچه را انجام داد، انجام داد») چه یافته‌هایی به دست آمد؟"
+  },
+  {
+    "question_id": "Q-026",
+    "question_type": "paper_specific",
+    "difficulty": "easy",
+    "question": "According to the paper, what are the primary differences between existing agent benchmarks (such as SWE-bench or WebArena) and the proposed Harness-Bench regarding how they approach the 'harness' or execution layer?",
+    "finnish": "Mitkä ovat tutkimuksen mukaan tärkeimmät erot olemassa olevien agenttivertailujen (kuten SWE-bench tai WebArena) ja ehdotetun Harness-Benchin välillä siinä, miten ne käsittelevät valjasta eli suorituskerrosta?",
+    "persian": "طبق مقاله، تفاوت‌های اصلی میان معیارهای سنجش عامل موجود (مانند SWE-bench یا WebArena) و Harness-Bench پیشنهادی در نحوهٔ پرداختن آن‌ها به «harness» یا لایهٔ اجرا چیست؟"
+  },
+  {
+    "question_id": "Q-029",
+    "question_type": "paper_specific",
+    "difficulty": "easy",
+    "question": "In the ToolUniverse system, how does the Tool Finder's 'Keyword search' strategy differ from the 'Embedding search' strategy in terms of its underlying mechanism and how it evaluates relevance?",
+    "finnish": "Miten Tool Finderin avainsanahakustrategia eroaa ToolUniverse-järjestelmässä upotushakustrategiasta sekä taustalla olevan mekanismin että relevanssin arviointitavan osalta?",
+    "persian": "در سامانهٔ ToolUniverse، راهبرد «جست‌وجوی کلیدواژه‌ای» در Tool Finder از نظر سازوکار زیربنایی و شیوهٔ ارزیابی ارتباط چه تفاوتی با راهبرد «جست‌وجوی تعبیه‌ای» دارد؟"
+  },
+  {
+    "question_id": "Q-033",
+    "question_type": "paper_specific",
+    "difficulty": "medium",
+    "question": "In the development of Deliberate Lab's real-time human-LLM interaction capabilities, what specific challenge arose from the use of faster models, and how did the researchers modify the system to address it?",
+    "finnish": "Mikä erityinen haaste nopeampien mallien käytöstä syntyi Deliberate Labin reaaliaikaisten ihmisen ja LLM:n vuorovaikutusominaisuuksien kehittämisessä, ja miten tutkijat muuttivat järjestelmää ratkaistakseen sen?",
+    "persian": "در توسعهٔ قابلیت‌های تعامل بلادرنگ انسان و LLM در Deliberate Lab، استفاده از مدل‌های سریع‌تر چه چالش مشخصی ایجاد کرد و پژوهشگران برای رفع آن سامانه را چگونه تغییر دادند؟"
+  },
+  {
+    "question_id": "Q-038",
+    "question_type": "paper_specific",
+    "difficulty": "medium",
+    "question": "Based on the provided text, explain the 'autonomy paradox' identified in the study. In your explanation, clarify why unconstrained agents were found to have higher measured autonomy than governed agents and describe the relationship between agent-level autonomy and system-level integrity as established by the authors.?",
+    "finnish": "Selitä annetun tekstin perusteella tutkimuksessa tunnistettu autonomiaparadoksi. Selvennä, miksi rajoittamattomilla agenteilla mitattiin suurempi autonomia kuin hallituilla agenteilla, ja kuvaile kirjoittajien määrittämä suhde agenttitason autonomian ja järjestelmätason eheyden välillä.",
+    "persian": "بر پایهٔ متن ارائه‌شده، «پارادوکس خودمختاری» شناسایی‌شده در مطالعه را توضیح دهید. روشن کنید چرا خودمختاری اندازه‌گیری‌شدهٔ عامل‌های بدون محدودیت بیشتر از عامل‌های تحت حاکمیت بود و رابطه‌ای را که نویسندگان میان خودمختاری در سطح عامل و یکپارچگی در سطح سامانه برقرار کرده‌اند شرح دهید."
+  },
+  {
+    "question_id": "Q-048",
+    "question_type": "comparative",
+    "difficulty": "medium",
+    "question": "In what ways do Deliberate Lab and AgentSociety 2 adopt different methods for enabling human–AI social research, specifically regarding (i) the role of live human participants versus simulated agents, and (ii) how each system structures the experimental workflow?",
+    "finnish": "Millä tavoin Deliberate Lab ja AgentSociety 2 käyttävät erilaisia menetelmiä ihmisen ja tekoälyn sosiaalisen tutkimuksen mahdollistamiseen, erityisesti (i) elävien ihmisosallistujien ja simuloitujen agenttien roolien sekä (ii) kummankin järjestelmän kokeellisen työnkulun rakenteen osalta?",
+    "persian": "Deliberate Lab و AgentSociety 2 از چه جنبه‌هایی روش‌های متفاوتی برای ممکن‌ساختن پژوهش اجتماعی انسان–هوش مصنوعی به کار می‌گیرند، به‌ویژه از نظر (۱) نقش شرکت‌کنندگان انسانی زنده در برابر عامل‌های شبیه‌سازی‌شده و (۲) نحوهٔ ساختاربندی گردش‌کار آزمایشی در هر سامانه؟"
+  },
+  {
+    "question_id": "Q-053",
+    "question_type": "comparative",
+    "difficulty": "medium",
+    "question": "Compare the limitations identified in the two papers regarding multi‑agent systems, focusing on coordination/communication overhead and token inefficiency.?",
+    "finnish": "Vertaa kahdessa tutkimuksessa tunnistettuja moniagenttijärjestelmien rajoituksia keskittyen koordinoinnin ja viestinnän yleiskustannuksiin sekä tokenien tehottomaan käyttöön.",
+    "persian": "محدودیت‌های شناسایی‌شده در دو مقاله دربارهٔ سامانه‌های چندعاملی را با تمرکز بر سربار هماهنگی/ارتباط و ناکارآمدی توکن‌ها مقایسه کنید."
+  },
+  {
+    "question_id": "Q-058",
+    "question_type": "comparative",
+    "difficulty": "hard",
+    "question": "How do Copilot instruction files and AGENTS.md files differ in (i) their typical size (average number of lines) and (ii) the predominant style of instructions they contain?",
+    "finnish": "Miten Copilot-ohjetiedostot ja AGENTS.md-tiedostot eroavat toisistaan (i) tyypillisen koon eli keskimääräisen rivimäärän ja (ii) sisältämiensä ohjeiden vallitsevan tyylin suhteen?",
+    "persian": "فایل‌های دستورالعمل Copilot و فایل‌های AGENTS.md از نظر (۱) اندازهٔ معمولشان (میانگین تعداد خطوط) و (۲) سبک غالب دستورالعمل‌های موجود در آن‌ها چه تفاوتی دارند؟"
+  },
+  {
+    "question_id": "Q-063",
+    "question_type": "comparative",
+    "difficulty": "hard",
+    "question": "Compare the impact of prompting skills and social skills on hiring probability as reported in the paper.?",
+    "finnish": "Vertaa tutkimuksessa raportoituja promptaus- ja sosiaalisten taitojen vaikutuksia palkkaamisen todennäköisyyteen.",
+    "persian": "اثر مهارت‌های پرامپت‌نویسی و مهارت‌های اجتماعی بر احتمال استخدام را، آن‌گونه که در مقاله گزارش شده است، مقایسه کنید."
+  },
+  {
+    "question_id": "Q-070",
+    "question_type": "multi_hop",
+    "difficulty": "medium",
+    "question": "Both Autodata and EduAgentQG employ iterative agentic loops to improve synthetic data or question generation. Considering the evidence, how does the use of meta‑optimization (in Autodata) or multi‑agent iterative refinement (in EduAgentQG) affect (i) the quality of the generated artifacts (e.g., strong‑weak solver gap and RL performance for Autodata, win‑rate and diversity metrics for EduAgentQG) and (ii) the computational or iteration overhead required by each system?",
+    "finnish": "Sekä Autodata että EduAgentQG käyttävät iteratiivisia agenttisilmukoita synteettisen datan tai kysymysten tuottamisen parantamiseen. Miten metaoptimointi Autodatassa tai moniagenttinen iteratiivinen hienosäätö EduAgentQG:ssa vaikuttaa näytön perusteella (i) tuotettujen artefaktien laatuun (esimerkiksi Autodatan vahvan ja heikon ratkaisijan eroon ja RL-suorituskykyyn sekä EduAgentQG:n voittoprosentti- ja monimuotoisuusmittareihin) ja (ii) kummankin järjestelmän vaatimaan laskenta- tai iteraatioylikustannukseen?",
+    "persian": "Autodata و EduAgentQG هر دو از حلقه‌های عاملی تکرارشونده برای بهبود تولید دادهٔ مصنوعی یا سؤال استفاده می‌کنند. با توجه به شواهد، استفاده از فرا‌بهینه‌سازی در Autodata یا پالایش تکرارشوندهٔ چندعاملی در EduAgentQG چگونه بر (۱) کیفیت مصنوعات تولیدشده (برای نمونه شکاف حل‌کنندهٔ قوی–ضعیف و عملکرد RL در Autodata، و معیارهای نرخ برد و تنوع در EduAgentQG) و (۲) سربار محاسباتی یا تعداد تکرارهای لازم در هر سامانه اثر می‌گذارد؟"
+  },
+  {
+    "question_id": "Q-075",
+    "question_type": "multi_hop",
+    "difficulty": "hard",
+    "question": "According to the paper, why does the scaling equation systematically over‑estimate the performance of Hybrid multi‑agent architectures, and how does the use of the Intelligence Index both enable and limit these predictions when applied to different model families that share the same Index score?",
+    "finnish": "Miksi skaalausyhtälö yliarvioi tutkimuksen mukaan järjestelmällisesti hybridi-moniagenttiarkkitehtuurien suorituskyvyn, ja miten Intelligence Indexin käyttö sekä mahdollistaa että rajoittaa näitä ennusteita, kun sitä sovelletaan eri malliperheisiin, joilla on sama indeksipistemäärä?",
+    "persian": "طبق مقاله، چرا معادلهٔ مقیاس‌پذیری عملکرد معماری‌های چندعاملی Hybrid را به‌طور نظام‌مند بیش‌برآورد می‌کند، و استفاده از Intelligence Index هنگامی که برای خانواده‌های مدل متفاوت با امتیاز شاخص یکسان به کار می‌رود چگونه هم این پیش‌بینی‌ها را ممکن می‌سازد و هم محدودشان می‌کند؟"
+  },
+  {
+    "question_id": "Q-079",
+    "question_type": "multi_hop",
+    "difficulty": "hard",
+    "question": "How does employing a large‑language‑model (LLM)‑based planner to automate experimental steps (e.g., Suzuki and Sonogashira reactions) influence the scalability of scientific discovery, and what specific limitations arise from the model’s difficulty with domain‑specific data formats and its propensity for hallucinations?",
+    "finnish": "Miten suureen kielimalliin (LLM) perustuvan suunnittelijan käyttäminen kokeellisten vaiheiden (esimerkiksi Suzuki- ja Sonogashira-reaktioiden) automatisointiin vaikuttaa tieteellisen löytämisen skaalautuvuuteen, ja mitä erityisiä rajoituksia aiheutuu mallin vaikeuksista alakohtaisten dataformaattien kanssa sekä sen taipumuksesta hallusinaatioihin?",
+    "persian": "به‌کارگیری برنامه‌ریز مبتنی بر مدل زبانی بزرگ (LLM) برای خودکارسازی مراحل آزمایش (برای مثال واکنش‌های Suzuki و Sonogashira) چه اثری بر مقیاس‌پذیری کشف علمی دارد، و دشواری مدل در کار با قالب‌های دادهٔ تخصصی و گرایش آن به توهم چه محدودیت‌های مشخصی ایجاد می‌کند؟"
+  },
+  {
+    "question_id": "Q-084",
+    "question_type": "numerical_technical",
+    "difficulty": "easy",
+    "question": "According to the paper, what specific revenue-sharing model is cited as being currently used by companies like Beatoven.ai and its providers, and how is it described?",
+    "finnish": "Mikä täsmällinen tulonjakomalli tutkimuksen mukaan on tällä hetkellä Beatoven.ai:n kaltaisten yritysten ja niiden palveluntarjoajien käytössä, ja miten sitä kuvaillaan?",
+    "persian": "طبق مقاله، چه الگوی مشخصی برای تقسیم درآمد ذکر شده که در حال حاضر شرکت‌هایی مانند Beatoven.ai و ارائه‌دهندگان آن به کار می‌برند، و این الگو چگونه توصیف شده است؟"
+  },
+  {
+    "question_id": "Q-090",
+    "question_type": "numerical_technical",
+    "difficulty": "hard",
+    "question": "According to the study, how many articles were in the final corpus, what was the inter‑annotator agreement rate (including its reported standard deviation), how many dimensions, categories and codes does the final design space contain, how many systems were examined, and how many agents were coded?",
+    "finnish": "Kuinka monta artikkelia lopullisessa korpuksessa oli tutkimuksen mukaan, mikä oli annotoijien välinen yhtäpitävyys (mukaan lukien raportoitu keskihajonta), kuinka monta ulottuvuutta, luokkaa ja koodia lopullinen suunnitteluavaruus sisältää, kuinka monta järjestelmää tutkittiin ja kuinka monta agenttia koodattiin?",
+    "persian": "طبق مطالعه، پیکرهٔ نهایی شامل چند مقاله بود، نرخ توافق میان حاشیه‌نویسان (همراه با انحراف معیار گزارش‌شده) چقدر بود، فضای طراحی نهایی چند بُعد، دسته و کد دارد، چند سامانه بررسی شد و چند عامل کدگذاری شد؟"
+  },
+  {
+    "question_id": "Q-093",
+    "question_type": "unanswerable",
+    "difficulty": "easy",
+    "question": "What difference in average mathematics-question-quality score did EduAgentQG achieve over DataFactory on a shared evaluation dataset?",
+    "finnish": "Kuinka paljon korkeamman matematiikan kysymysten keskimääräisen laatupistemäärän EduAgentQG saavutti DataFactoryyn verrattuna yhteisellä arviointiaineistolla?",
+    "persian": "EduAgentQG در یک مجموعه‌دادهٔ ارزیابی مشترک چه مقدار امتیاز میانگین کیفیت سؤال‌های ریاضی بیشتری نسبت به DataFactory به دست آورد؟"
+  },
+  {
+    "question_id": "Q-097",
+    "question_type": "unanswerable",
+    "difficulty": "medium",
+    "question": "What difference in mean task-completion time did the ChoiceMates study report between ChoiceMates and its commercial MultiAgent baseline, and what was the exact p-value?",
+    "finnish": "Minkä eron keskimääräisessä tehtävän suoritusajassa ChoiceMates-tutkimus raportoi ChoiceMatesin ja sen kaupallisen MultiAgent-vertailutason välillä, ja mikä oli tarkka p-arvo?",
+    "persian": "مطالعهٔ ChoiceMates چه تفاوتی در میانگین زمان تکمیل وظیفه میان ChoiceMates و خط مبنای تجاری MultiAgent آن گزارش کرد، و مقدار دقیق p چه بود؟"
+  }
+]

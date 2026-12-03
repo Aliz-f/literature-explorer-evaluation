@@ -1,0 +1,162 @@
+[
+  {
+    "question_id": "Q-006",
+    "question_type": "conceptual",
+    "difficulty": "easy",
+    "question": "Based on the description of the 'Agentic Self-Instruct' implementation, how does the system use 'weak' and 'strong' solvers to ensure the generated training data is of high quality and sufficiently challenging?",
+    "source_titles": ["Autodata: An agentic data scientist to create high quality synthetic data"],
+    "source_explicit": "In 'Autodata: An agentic data scientist to create high quality synthetic data', how does the described Agentic Self-Instruct implementation use weak and strong solvers to ensure the generated training data is high quality and sufficiently challenging?"
+  },
+  {
+    "question_id": "Q-012",
+    "question_type": "conceptual",
+    "difficulty": "medium",
+    "question": "In the Surfer 2 architecture, how does the system's handling of the Orchestrator component change based on the perceived complexity of a task, and what are the specific operational differences between these two modes?",
+    "source_titles": ["Surfer 2: The Next Generation of Cross-Platform Computer Use Agents"],
+    "source_explicit": "In 'Surfer 2: The Next Generation of Cross-Platform Computer Use Agents', how does the system's handling of the Orchestrator change with the perceived complexity of a task, and what are the specific operational differences between the two modes?"
+  },
+  {
+    "question_id": "Q-017",
+    "question_type": "conceptual",
+    "difficulty": "medium",
+    "question": "How does the OctoTools framework manage the complexity of task-specific tool selection when a large number of tools are available, and what is the computational complexity of the proposed optimization strategy?",
+    "source_titles": ["OctoTools: An Agentic Framework with Extensible Tools for Complex Reasoning"],
+    "source_explicit": "According to 'OctoTools: An Agentic Framework with Extensible Tools for Complex Reasoning', how does OctoTools manage task-specific tool-selection complexity when many tools are available, and what is the computational complexity of its proposed optimization strategy?"
+  },
+  {
+    "question_id": "Q-020",
+    "question_type": "conceptual",
+    "difficulty": "hard",
+    "question": "The authors introduce a lightweight, model‑agnostic framework to assess how faithfully large language model (LLM) embeddings represent scalar numbers. Describe the three core metrics that constitute this framework and summarize the main empirical findings regarding (a) how linear reconstruction R² behaves as decimal precision and sign complexity increase, and (b) how the first principal component’s explained variance changes across providers. What overall trade‑off do the authors identify between numeric fidelity and introduced noise?",
+    "source_titles": ["Language Models Do Not Embed Numbers Continuously"],
+    "source_explicit": "In 'Language Models Do Not Embed Numbers Continuously', describe the three core metrics in the lightweight, model-agnostic framework for scalar-number fidelity in LLM embeddings. Summarize (a) how linear reconstruction R² behaves as decimal precision and sign complexity increase and (b) how the first principal component's explained variance changes across providers. What overall trade-off is identified between numeric fidelity and introduced noise?"
+  },
+  {
+    "question_id": "Q-022",
+    "question_type": "paper_specific",
+    "difficulty": "easy",
+    "question": "According to the paper, what were the findings regarding Guideline 11 ('Make clear why the system did what it did') during the evaluation process?",
+    "source_titles": ["Guidelines for Human-AI Interaction"],
+    "source_explicit": "According to 'Guidelines for Human-AI Interaction', what did the evaluation find regarding Guideline 11, 'Make clear why the system did what it did'?"
+  },
+  {
+    "question_id": "Q-026",
+    "question_type": "paper_specific",
+    "difficulty": "easy",
+    "question": "According to the paper, what are the primary differences between existing agent benchmarks (such as SWE-bench or WebArena) and the proposed Harness-Bench regarding how they approach the 'harness' or execution layer?",
+    "source_titles": ["Harness-Bench: Measuring Harness Effects across Models in Realistic Agent Workflows"],
+    "source_explicit": "According to 'Harness-Bench: Measuring Harness Effects across Models in Realistic Agent Workflows', what are the primary differences between existing agent benchmarks such as SWE-bench or WebArena and Harness-Bench in how they approach the harness or execution layer?"
+  },
+  {
+    "question_id": "Q-029",
+    "question_type": "paper_specific",
+    "difficulty": "easy",
+    "question": "In the ToolUniverse system, how does the Tool Finder's 'Keyword search' strategy differ from the 'Embedding search' strategy in terms of its underlying mechanism and how it evaluates relevance?",
+    "source_titles": ["Democratizing AI scientists using ToolUniverse"],
+    "source_explicit": "In 'Democratizing AI scientists using ToolUniverse', how does the Tool Finder's keyword-search strategy differ from its embedding-search strategy in underlying mechanism and relevance evaluation?"
+  },
+  {
+    "question_id": "Q-033",
+    "question_type": "paper_specific",
+    "difficulty": "medium",
+    "question": "In the development of Deliberate Lab's real-time human-LLM interaction capabilities, what specific challenge arose from the use of faster models, and how did the researchers modify the system to address it?",
+    "source_titles": ["Deliberate Lab: A Platform for Real-Time Human-AI Social Experiments"],
+    "source_explicit": "In 'Deliberate Lab: A Platform for Real-Time Human-AI Social Experiments', what specific challenge arose from using faster models for real-time human-LLM interaction, and how was the system modified to address it?"
+  },
+  {
+    "question_id": "Q-038",
+    "question_type": "paper_specific",
+    "difficulty": "medium",
+    "question": "Based on the provided text, explain the 'autonomy paradox' identified in the study. In your explanation, clarify why unconstrained agents were found to have higher measured autonomy than governed agents and describe the relationship between agent-level autonomy and system-level integrity as established by the authors.?",
+    "source_titles": ["Ethical Coordination of LLM Multi-Agent Systems"],
+    "source_explicit": "Using 'Ethical Coordination of LLM Multi-Agent Systems', explain the autonomy paradox: why did unconstrained agents have higher measured autonomy than governed agents, and what relationship did the authors establish between agent-level autonomy and system-level integrity?"
+  },
+  {
+    "question_id": "Q-048",
+    "question_type": "comparative",
+    "difficulty": "medium",
+    "question": "In what ways do Deliberate Lab and AgentSociety 2 adopt different methods for enabling human–AI social research, specifically regarding (i) the role of live human participants versus simulated agents, and (ii) how each system structures the experimental workflow?",
+    "source_titles": ["Deliberate Lab: A Platform for Real-Time Human-AI Social Experiments", "AgentSociety 2: An Integrated Research Environment for Executable Social Science"],
+    "source_explicit": "Compare 'Deliberate Lab: A Platform for Real-Time Human-AI Social Experiments' with 'AgentSociety 2: An Integrated Research Environment for Executable Social Science' regarding (i) live human participants versus simulated agents and (ii) how each system structures its experimental workflow."
+  },
+  {
+    "question_id": "Q-053",
+    "question_type": "comparative",
+    "difficulty": "medium",
+    "question": "Compare the limitations identified in the two papers regarding multi‑agent systems, focusing on coordination/communication overhead and token inefficiency.?",
+    "source_titles": ["Towards a Science of Scaling Agent Systems", "Stop Wasting Your Tokens: Towards Efficient Runtime Multi-Agent Systems"],
+    "source_explicit": "Compare the multi-agent-system limitations identified in 'Towards a Science of Scaling Agent Systems' and 'Stop Wasting Your Tokens: Towards Efficient Runtime Multi-Agent Systems', focusing on coordination or communication overhead and token inefficiency."
+  },
+  {
+    "question_id": "Q-058",
+    "question_type": "comparative",
+    "difficulty": "hard",
+    "question": "How do Copilot instruction files and AGENTS.md files differ in (i) their typical size (average number of lines) and (ii) the predominant style of instructions they contain?",
+    "source_titles": ["Context Engineering for AI Agents in Open-Source Software"],
+    "source_explicit": "According to 'Context Engineering for AI Agents in Open-Source Software', how do Copilot instruction files and AGENTS.md files differ in (i) average number of lines and (ii) predominant instruction style?"
+  },
+  {
+    "question_id": "Q-060",
+    "question_type": "comparative",
+    "difficulty": "hard",
+    "question": "Compare the numeric‑embedding fidelity of the different provider models evaluated in the paper.?",
+    "source_titles": ["Language Models Do Not Embed Numbers Continuously"],
+    "source_explicit": "According to 'Language Models Do Not Embed Numbers Continuously', compare the numeric-embedding fidelity of the different provider models evaluated in the study."
+  },
+  {
+    "question_id": "Q-063",
+    "question_type": "comparative",
+    "difficulty": "hard",
+    "question": "Compare the impact of prompting skills and social skills on hiring probability as reported in the paper.?",
+    "source_titles": ["The Value of Prompting Skills"],
+    "source_explicit": "According to 'The Value of Prompting Skills', compare the impact of prompting skills and social skills on hiring probability."
+  },
+  {
+    "question_id": "Q-070",
+    "question_type": "multi_hop",
+    "difficulty": "medium",
+    "question": "Both Autodata and EduAgentQG employ iterative agentic loops to improve synthetic data or question generation. Considering the evidence, how does the use of meta‑optimization (in Autodata) or multi‑agent iterative refinement (in EduAgentQG) affect (i) the quality of the generated artifacts (e.g., strong‑weak solver gap and RL performance for Autodata, win‑rate and diversity metrics for EduAgentQG) and (ii) the computational or iteration overhead required by each system?",
+    "source_titles": ["Autodata: An agentic data scientist to create high quality synthetic data", "EduAgentQG: A Multi-Agent Workflow Framework for Personalized Question Generation"],
+    "source_explicit": "Using 'Autodata: An agentic data scientist to create high quality synthetic data' and 'EduAgentQG: A Multi-Agent Workflow Framework for Personalized Question Generation', compare how meta-optimization in Autodata and multi-agent iterative refinement in EduAgentQG affect (i) generated-artifact quality, including the stated strong-weak solver gap, RL performance, win-rate and diversity measures, and (ii) each system's computational or iteration overhead."
+  },
+  {
+    "question_id": "Q-075",
+    "question_type": "multi_hop",
+    "difficulty": "hard",
+    "question": "According to the paper, why does the scaling equation systematically over‑estimate the performance of Hybrid multi‑agent architectures, and how does the use of the Intelligence Index both enable and limit these predictions when applied to different model families that share the same Index score?",
+    "source_titles": ["Towards a Science of Scaling Agent Systems"],
+    "source_explicit": "According to 'Towards a Science of Scaling Agent Systems', why does the scaling equation systematically over-estimate Hybrid multi-agent architecture performance, and how does the Intelligence Index both enable and limit predictions for different model families sharing the same Index score?"
+  },
+  {
+    "question_id": "Q-082",
+    "question_type": "numerical_technical",
+    "difficulty": "easy",
+    "question": "According to the paper, how many distinct evaluations were performed in total, and how many questions and trials did this encompass?",
+    "source_titles": ["The potential existential threat of large language models to online survey research"],
+    "source_explicit": "According to 'The potential existential threat of large language models to online survey research', how many distinct evaluations were performed in total, and how many questions and trials did they encompass?"
+  },
+  {
+    "question_id": "Q-083",
+    "question_type": "numerical_technical",
+    "difficulty": "easy",
+    "question": "According to the overview of the constructed mathematics question dataset, how many total questions are in the dataset and how many distinct knowledge concepts does it cover?",
+    "source_titles": ["EduAgentQG: A Multi-Agent Workflow Framework for Personalized Question Generation"],
+    "source_explicit": "According to the constructed mathematics-question dataset overview in 'EduAgentQG: A Multi-Agent Workflow Framework for Personalized Question Generation', how many questions are in the dataset and how many distinct knowledge concepts does it cover?"
+  },
+  {
+    "question_id": "Q-089",
+    "question_type": "numerical_technical",
+    "difficulty": "hard",
+    "question": "How many participants were in the study, what is the post‑test NEP mean (and SD), and what were the Shapiro‑Wilk test results for the GEB post‑test?",
+    "source_titles": ["Can AI Prompt Humans? Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awareness"],
+    "source_explicit": "In 'Can AI Prompt Humans? Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awareness', how many participants were in the study, what was the post-test NEP mean and SD, and what were the Shapiro-Wilk results for the GEB post-test?"
+  },
+  {
+    "question_id": "Q-090",
+    "question_type": "numerical_technical",
+    "difficulty": "hard",
+    "question": "According to the study, how many articles were in the final corpus, what was the inter‑annotator agreement rate (including its reported standard deviation), how many dimensions, categories and codes does the final design space contain, how many systems were examined, and how many agents were coded?",
+    "source_titles": ["A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics"],
+    "source_explicit": "According to 'A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics', how many articles were in the final corpus; what was the inter-annotator agreement rate including its reported standard deviation; how many dimensions, categories and codes are in the final design space; how many systems were examined; and how many agents were coded?"
+  }
+]
