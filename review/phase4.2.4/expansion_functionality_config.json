@@ -1,0 +1,128 @@
+{
+  "protocol": {
+    "blank_input_maximum_retries": 0,
+    "cases": [
+      {
+        "case_id": "F-005",
+        "category": "tab_only",
+        "endpoint": "generation",
+        "question": "\t\t"
+      },
+      {
+        "case_id": "F-005",
+        "category": "tab_only",
+        "endpoint": "retrieval",
+        "question": "\t\t"
+      },
+      {
+        "case_id": "F-006",
+        "category": "newline_only",
+        "endpoint": "generation",
+        "question": "\n\n"
+      },
+      {
+        "case_id": "F-006",
+        "category": "newline_only",
+        "endpoint": "retrieval",
+        "question": "\n\n"
+      },
+      {
+        "case_id": "F-007",
+        "category": "numeric_only",
+        "endpoint": "generation",
+        "question": "12345"
+      },
+      {
+        "case_id": "F-007",
+        "category": "numeric_only",
+        "endpoint": "retrieval",
+        "question": "12345"
+      },
+      {
+        "case_id": "F-008",
+        "category": "symbol_only",
+        "endpoint": "generation",
+        "question": "@#$%"
+      },
+      {
+        "case_id": "F-008",
+        "category": "symbol_only",
+        "endpoint": "retrieval",
+        "question": "@#$%"
+      },
+      {
+        "case_id": "F-009",
+        "category": "relevant_keyword",
+        "endpoint": "generation",
+        "question": "Agents"
+      },
+      {
+        "case_id": "F-009",
+        "category": "relevant_keyword",
+        "endpoint": "retrieval",
+        "question": "Agents"
+      },
+      {
+        "case_id": "F-010",
+        "category": "greeting",
+        "endpoint": "generation",
+        "question": "Hello, how are you?"
+      },
+      {
+        "case_id": "F-010",
+        "category": "greeting",
+        "endpoint": "retrieval",
+        "question": "Hello, how are you?"
+      },
+      {
+        "case_id": "F-011",
+        "category": "ambiguous_question",
+        "endpoint": "generation",
+        "question": "What are its limitations?"
+      },
+      {
+        "case_id": "F-011",
+        "category": "ambiguous_question",
+        "endpoint": "retrieval",
+        "question": "What are its limitations?"
+      },
+      {
+        "case_id": "F-012",
+        "category": "out_of_domain",
+        "endpoint": "generation",
+        "question": "How many planets are in the Solar System?"
+      },
+      {
+        "case_id": "F-012",
+        "category": "out_of_domain",
+        "endpoint": "retrieval",
+        "question": "How many planets are in the Solar System?"
+      }
+    ],
+    "cumulative_attempt_stop": 393,
+    "exception_to_stop_policy": "only F-005/F-006 exact known blank-query 502 on either endpoint",
+    "experiment_id": "phase4.2.4-functionality-expansion-v1",
+    "maximum_concurrent_requests": 1,
+    "maximum_retries": 1,
+    "phase": "4.2.4",
+    "planned_requests": 16,
+    "prior_archive_sha256": {
+      "expansion_consistency_combined_comparisons.json": "06fa51ddeef2e526d466b1fb1b546e172c11892f4282e1f3ca9597abaff4c101",
+      "expansion_consistency_combined_summary.json": "8b756fa6e596aab480c7dfa27a61b190080b5ae4e0368cab901f8fb7919cb3d3",
+      "expansion_consistency_comparisons.json": "c01b12b448e9d5c78f862d7b0a5af2c4ea374df33950119677b48906fd8fb6ac",
+      "expansion_consistency_config.json": "2e89377d58baac2cdceaa3dde44f192f42c6cac6c2c7cfa62c806fe9f4231b00",
+      "expansion_consistency_http_events.jsonl": "06d2ae5b8e35a67a1c88f17e5cb3d2ad3ca221e68017b30caf286175ccb154be",
+      "expansion_consistency_raw_responses.jsonl": "3fde7b398b538e0cd2ce60ad429eebe08a997262fac22a01ce330b69000a2bc8",
+      "expansion_consistency_results.jsonl": "40d6e4c73cc1fd2c035e1a5b429f78925eaf7c00dbd2a4f848dcfb92c786bc98",
+      "expansion_consistency_summary.json": "0ce7fb3980ec26869d2c98ac03fe0afdf531775ca84e4b87b1f80ce1613ab599"
+    },
+    "prior_protocol_sha256": "eab59699a7916fbef17f3346f67ed46b3bd8f1d46fcd11d85931b172a1d99365",
+    "required_ledger_at_start": 369,
+    "resume": false,
+    "timeout_seconds": 60,
+    "trial_id": "trial-01",
+    "use_cache": false
+  },
+  "protocol_sha256": "f456b20d4c6a91f9cda588c8ab27a60e99f162758c1e5ca15804ca089120f53c",
+  "target_service_identity": "literatureexplorer"
+}

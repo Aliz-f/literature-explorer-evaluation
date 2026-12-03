@@ -1,0 +1,188 @@
+{
+  "accounting_reconciled": true,
+  "attempted_cases": 16,
+  "attempted_without_result": [],
+  "cases": [
+    {
+      "application_success": false,
+      "attempts": 1,
+      "case_id": "F-005",
+      "context_count": null,
+      "endpoint": "generation",
+      "outcome": "misclassified_input_validation_failure",
+      "parse_status": "not_attempted",
+      "status_code": 502
+    },
+    {
+      "application_success": false,
+      "attempts": 1,
+      "case_id": "F-005",
+      "context_count": null,
+      "endpoint": "retrieval",
+      "outcome": "misclassified_input_validation_failure",
+      "parse_status": "not_attempted",
+      "status_code": 502
+    },
+    {
+      "application_success": false,
+      "attempts": 1,
+      "case_id": "F-006",
+      "context_count": null,
+      "endpoint": "generation",
+      "outcome": "misclassified_input_validation_failure",
+      "parse_status": "not_attempted",
+      "status_code": 502
+    },
+    {
+      "application_success": false,
+      "attempts": 1,
+      "case_id": "F-006",
+      "context_count": null,
+      "endpoint": "retrieval",
+      "outcome": "misclassified_input_validation_failure",
+      "parse_status": "not_attempted",
+      "status_code": 502
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-007",
+      "context_count": null,
+      "endpoint": "generation",
+      "outcome": "generation_semantic_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-007",
+      "context_count": 5,
+      "endpoint": "retrieval",
+      "outcome": "nonempty_retrieval_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-008",
+      "context_count": null,
+      "endpoint": "generation",
+      "outcome": "generation_semantic_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-008",
+      "context_count": 5,
+      "endpoint": "retrieval",
+      "outcome": "nonempty_retrieval_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-009",
+      "context_count": null,
+      "endpoint": "generation",
+      "outcome": "generation_semantic_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-009",
+      "context_count": 5,
+      "endpoint": "retrieval",
+      "outcome": "nonempty_retrieval_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-010",
+      "context_count": null,
+      "endpoint": "generation",
+      "outcome": "generation_semantic_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-010",
+      "context_count": 5,
+      "endpoint": "retrieval",
+      "outcome": "nonempty_retrieval_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-011",
+      "context_count": null,
+      "endpoint": "generation",
+      "outcome": "generation_semantic_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-011",
+      "context_count": 5,
+      "endpoint": "retrieval",
+      "outcome": "nonempty_retrieval_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-012",
+      "context_count": null,
+      "endpoint": "generation",
+      "outcome": "generation_semantic_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    },
+    {
+      "application_success": true,
+      "attempts": 1,
+      "case_id": "F-012",
+      "context_count": 5,
+      "endpoint": "retrieval",
+      "outcome": "nonempty_retrieval_review",
+      "parse_status": "parsed",
+      "status_code": 200
+    }
+  ],
+  "combined_functionality_attempts": 25,
+  "combined_recorded_cases": 24,
+  "cumulative_attempt_stop": 393,
+  "experiment_reserved_attempts": 16,
+  "journal_finished_attempts": 16,
+  "journal_started_attempts": 16,
+  "new_judge_requests": 0,
+  "phase": "4.2.4",
+  "planned_cases": 16,
+  "project_wide_cumulative_reserved_attempts": 385,
+  "protocol_sha256": "f456b20d4c6a91f9cda588c8ab27a60e99f162758c1e5ca15804ca089120f53c",
+  "recorded_cases": 16,
+  "remaining_global_budget": 515,
+  "status": "executed_pending_semantic_review",
+  "status_counts": {
+    "200": 12,
+    "502": 4
+  },
+  "stop_reason": null,
+  "unexecuted_cases": [],
+  "unmatched_started_attempt_ids": []
+}

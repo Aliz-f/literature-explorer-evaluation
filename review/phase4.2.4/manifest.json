@@ -1,0 +1,71 @@
+{
+  "phase": "4.2.4",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "expansion_functionality_config.json",
+      "source": "results/private/expansion_functionality_config.json",
+      "bytes": 4157,
+      "sha256": "f4e69d2607000316484d7966ba6f51985d29c935b72713db57ac775f3ae6002c",
+      "parts": [
+        {
+          "file": "expansion_functionality_config.json",
+          "bytes": 4157,
+          "sha256": "f4e69d2607000316484d7966ba6f51985d29c935b72713db57ac775f3ae6002c"
+        }
+      ]
+    },
+    {
+      "artifact": "expansion_functionality_http_events.jsonl",
+      "source": "results/private/expansion_functionality_http_events.jsonl",
+      "bytes": 23620,
+      "sha256": "510be3ca0a9807f1e2c664a93723b137247351c2acf07d7625f8ced0a2aefd68",
+      "parts": [
+        {
+          "file": "expansion_functionality_http_events.jsonl",
+          "bytes": 23620,
+          "sha256": "510be3ca0a9807f1e2c664a93723b137247351c2acf07d7625f8ced0a2aefd68"
+        }
+      ]
+    },
+    {
+      "artifact": "expansion_functionality_raw_responses.jsonl",
+      "source": "results/private/expansion_functionality_raw_responses.jsonl",
+      "bytes": 213504,
+      "sha256": "75703f343f414f9ec582e21a382319249eab9126d064e1f8b51f84880be67c3e",
+      "parts": [
+        {
+          "file": "expansion_functionality_raw_responses.jsonl",
+          "bytes": 213504,
+          "sha256": "75703f343f414f9ec582e21a382319249eab9126d064e1f8b51f84880be67c3e"
+        }
+      ]
+    },
+    {
+      "artifact": "expansion_functionality_results.jsonl",
+      "source": "results/private/expansion_functionality_results.jsonl",
+      "bytes": 96543,
+      "sha256": "9454997f9db1aa879479d2dffb5d8eda95193492feab1d57d78e382ccb52ae92",
+      "parts": [
+        {
+          "file": "expansion_functionality_results.jsonl",
+          "bytes": 96543,
+          "sha256": "9454997f9db1aa879479d2dffb5d8eda95193492feab1d57d78e382ccb52ae92"
+        }
+      ]
+    },
+    {
+      "artifact": "expansion_functionality_summary.json",
+      "source": "results/private/expansion_functionality_summary.json",
+      "bytes": 4994,
+      "sha256": "d92b168ab80f4cae6bb6918f2c3d5805df6b8f1b40b8135e363d81e603be0f48",
+      "parts": [
+        {
+          "file": "expansion_functionality_summary.json",
+          "bytes": 4994,
+          "sha256": "d92b168ab80f4cae6bb6918f2c3d5805df6b8f1b40b8135e363d81e603be0f48"
+        }
+      ]
+    }
+  ]
+}

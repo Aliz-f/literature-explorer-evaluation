@@ -15,7 +15,6 @@ from literature_eval.config import RAGSettings
 from literature_eval.rag_client import (
     DEFAULT_ATTEMPT_LEDGER,
     GLOBAL_REQUEST_CAP,
-    CumulativeRequestBudget,
     LiteratureExplorerClient,
     PersistentRequestBudget,
     RequestEventJournal,
@@ -24,17 +23,28 @@ from literature_eval.rag_client import (
     load_jsonl,
     request_payload,
 )
-from literature_eval.rag_collection import AppendOnlyJsonl, atomic_write, experiment_output_lock, normalize_endpoint
+from literature_eval.rag_collection import (
+    AppendOnlyJsonl,
+    atomic_write,
+    experiment_output_lock,
+    normalize_endpoint,
+)
 from literature_eval.system_analysis import ROOT, ROUTES, require, rows, unique_index
 from literature_eval.system_consistency import check_start, observations
 from literature_eval.system_consistency_expansion import (
     combined_report,
     load_expansion,
-    plan as consistency_plan,
     verify_initial,
 )
+from literature_eval.system_consistency_expansion import (
+    plan as consistency_plan,
+)
 from literature_eval.system_functionality import FATAL, classify, fingerprint, verify_inputs
-from literature_eval.system_functionality_continuation import BLANK_ERROR, TARGET_ID, ledger_reservations
+from literature_eval.system_functionality_continuation import (
+    BLANK_ERROR,
+    TARGET_ID,
+    ledger_reservations,
+)
 
 START = 369
 STOP = 393
@@ -70,8 +80,10 @@ def verify_previous(root: Path = ROOT):
     require(set(artifacts) == set(PRIOR_PINS), "Unexpected supplementary consistency artifacts")
     for name, digest in PRIOR_PINS.items():
         require(artifacts[name].sha256 == digest, f"Prior archive mismatch: {name}")
+
     def obj(name):
         return json.loads(artifacts[f"expansion_consistency_{name}.json"].data)
+
     cases, baseline, by_id, aliases = load_expansion(root)
     cfg, summary = obj("config"), obj("summary")
     require(
@@ -89,16 +101,28 @@ def verify_previous(root: Path = ROOT):
     )
     ev = rows(artifacts["expansion_consistency_http_events.jsonl"])
     starts = [r for r in ev if r["event_kind"] == "http_attempt_started"]
-    finishes = unique_index([r for r in ev if r["event_kind"] == "http_attempt_finished"], lambda r: r["event_id"])
+    finishes = unique_index(
+        [r for r in ev if r["event_kind"] == "http_attempt_finished"], lambda r: r["event_id"]
+    )
     current = {r["event_id"]: r["cumulative_attempt_number"] for r in starts}
-    raw = unique_index(rows(artifacts["expansion_consistency_raw_responses.jsonl"]), lambda r: r["record_id"])
+    raw = unique_index(
+        rows(artifacts["expansion_consistency_raw_responses.jsonl"]), lambda r: r["record_id"]
+    )
     records = rows(artifacts["expansion_consistency_results.jsonl"])
+
     def identity(r):
         return r["trial_id"], r["question_id"], r["endpoint"]
+
     index = unique_index(records, identity)
-    planned = {(t, c["question_id"], route): c for t in cfg["protocol"]["trials"] for c in cases for route in ROUTES}
+    planned = {
+        (t, c["question_id"], route): c
+        for t in cfg["protocol"]["trials"]
+        for c in cases
+        for route in ROUTES
+    }
     require(
-        len(ev) == 160 and len(starts) == len(finishes) == len(current) == len(raw) == len(index) == 80
+        len(ev) == 160
+        and len(starts) == len(finishes) == len(current) == len(raw) == len(index) == 80
         and set(current.values()) == set(range(290, 370))
         and current.keys() == finishes.keys()
         and not (earlier.keys() & current.keys())
@@ -113,25 +137,32 @@ def verify_previous(root: Path = ROOT):
         row = index[key]
         payload = request_payload(key[2], planned[key]["question"])
         require(
-            key not in seen and identity(end) == key
-            and record["question_id"] == key[1] and record["endpoint"] == key[2]
+            key not in seen
+            and identity(end) == key
+            and record["question_id"] == key[1]
+            and record["endpoint"] == key[2]
             and record["provenance"]["trial_id"] == key[0]
             and start["retry_index"] == end["retry_index"] == record["retry_index"] == 0
-            and record["record_id"] == end["raw_response_record_id"] == row["raw_response_record_reference"]
+            and record["record_id"]
+            == end["raw_response_record_id"]
+            == row["raw_response_record_reference"]
             and start["cache_key"] == end["cache_key"] == record["cache_key"] == row["cache_key"]
             and start["request_payload_sha256"] == fingerprint(payload)
             and record["request"]["payload"] == payload
             and row["question"] == planned[key]["question"]
             and end["status_code"] == row["status_code"] == record["response"]["status_code"] == 200
-            and row["application_success"] is True and row["cache_hit"] is False,
+            and row["application_success"] is True
+            and row["cache_hit"] is False,
             f"Supplementary consistency provenance mismatch: {key}",
         )
         seen.add(key)
     recalculated = observations(cases, baseline, records, by_id, aliases)
     require(recalculated == obj("comparisons"), "Supplementary observations changed")
     combined, report = combined_report(initial, recalculated, summary)
-    require(combined == obj("combined_comparisons") and report == obj("combined_summary"),
-            "Combined consistency recalculation mismatch")
+    require(
+        combined == obj("combined_comparisons") and report == obj("combined_summary"),
+        "Combined consistency recalculation mismatch",
+    )
     return earlier | current
 
 
@@ -144,7 +175,8 @@ def plan():
         "prior_archive_sha256": PRIOR_PINS,
         "cases": [
             {"case_id": identifier, "category": category, "question": question, "endpoint": route}
-            for identifier, category, question in INPUTS for route in ROUTES
+            for identifier, category, question in INPUTS
+            for route in ROUTES
         ],
         "planned_requests": 16,
         "required_ledger_at_start": START,
@@ -160,8 +192,12 @@ def plan():
 
 
 def known_blank_failure(case, status, body):
-    if (case["case_id"] not in {"F-005", "F-006"} or case["question"] not in {"\t\t", "\n\n"}
-        or status != 502 or not isinstance(body, str)):
+    if (
+        case["case_id"] not in {"F-005", "F-006"}
+        or case["question"] not in {"\t\t", "\n\n"}
+        or status != 502
+        or not isinstance(body, str)
+    ):
         return False
     try:
         return json.loads(body) == {"error": {"message": BLANK_ERROR}}
@@ -178,7 +214,8 @@ def summarize(directory, config, budget, prior, results, reason):
     used = budget.used
     reconciled = (
         len(starts) == len(started) == budget.new_attempts == used - START
-        and len(finishes) == len(finished) and finished <= started.keys()
+        and len(finishes) == len(finished)
+        and finished <= started.keys()
         and not (prior.keys() & started.keys())
         and set(started.values()) == set(range(START + 1, used + 1))
     )
@@ -187,7 +224,13 @@ def summarize(directory, config, budget, prior, results, reason):
     attempted = {(r["question_id"], r["endpoint"]) for r in starts}
     recorded = {(r["case_id"], r["endpoint"]) for r in results}
     selected = {(r["case_id"], r["endpoint"]) for r in config["protocol"]["cases"]}
-    complete = reason is None and reconciled and finished == started.keys() and attempted == recorded == selected and len(results) == 16
+    complete = (
+        reason is None
+        and reconciled
+        and finished == started.keys()
+        and attempted == recorded == selected
+        and len(results) == 16
+    )
     return {
         "phase": "4.2.4",
         "status": "executed_pending_semantic_review" if complete else "stopped_or_incomplete",
@@ -211,10 +254,18 @@ def summarize(directory, config, budget, prior, results, reason):
         "new_judge_requests": 0,
         "status_counts": dict(sorted(Counter(str(r["status_code"]) for r in results).items())),
         "cases": [
-            {"case_id": r["case_id"], "endpoint": r["endpoint"], "status_code": r["status_code"],
-             "outcome": r["outcome"], "application_success": r["application_success"],
-             "parse_status": r["parse_status"], "attempts": r["request_attempts"],
-             "context_count": len(r["retrieved_contexts"]) if isinstance(r.get("retrieved_contexts"), list) else None}
+            {
+                "case_id": r["case_id"],
+                "endpoint": r["endpoint"],
+                "status_code": r["status_code"],
+                "outcome": r["outcome"],
+                "application_success": r["application_success"],
+                "parse_status": r["parse_status"],
+                "attempts": r["request_attempts"],
+                "context_count": len(r["retrieved_contexts"])
+                if isinstance(r.get("retrieved_contexts"), list)
+                else None,
+            }
             for r in results
         ],
     }
@@ -223,16 +274,27 @@ def summarize(directory, config, budget, prior, results, reason):
 async def run(directory, settings, budget, *, transport=None, sleep=asyncio.sleep):
     prior = verify_previous()
     if not isinstance(transport, httpx.MockTransport):
-        require(directory == DIRECTORY and isinstance(budget, PersistentRequestBudget)
-                and budget.path == DEFAULT_ATTEMPT_LEDGER.absolute(), "Live run requires authoritative workspace")
+        require(
+            directory == DIRECTORY
+            and isinstance(budget, PersistentRequestBudget)
+            and budget.path == DEFAULT_ATTEMPT_LEDGER.absolute(),
+            "Live run requires authoritative workspace",
+        )
     check_start(budget, prior, start=START, stop=STOP)
     require(settings.service_identity == TARGET_ID, "Target identity changed")
     require(not any(p.is_symlink() for p in (directory, *directory.parents)), "Unsafe directory")
     with experiment_output_lock(directory):
         check_start(budget, prior, start=START, stop=STOP)
-        require(not any(p.name != ".experiment.lock" for p in directory.iterdir()), "Functionality expansion output already exists")
+        require(
+            not any(p.name != ".experiment.lock" for p in directory.iterdir()),
+            "Functionality expansion output already exists",
+        )
         spec = plan()
-        config = {"protocol": spec, "protocol_sha256": fingerprint(spec), "target_service_identity": settings.service_identity}
+        config = {
+            "protocol": spec,
+            "protocol_sha256": fingerprint(spec),
+            "target_service_identity": settings.service_identity,
+        }
         atomic_write(directory / "functionality_config.json", config)
         events = directory / "functionality_http_events.jsonl"
         raw = directory / "functionality_raw_responses.jsonl"
@@ -243,11 +305,18 @@ async def run(directory, settings, budget, *, transport=None, sleep=asyncio.slee
         results = []
         reason = None
         client = LiteratureExplorerClient(
-            settings, ResponseCache(directory / ".rag_response_cache"), budget,
-            dataset_fingerprint=config["protocol_sha256"], maximum_concurrent_requests=1,
-            timeout_seconds=60, event_journal=RequestEventJournal(events),
-            raw_recorder=AppendOnlyJsonl(raw).append, experiment_id=EXPERIMENT, trial_id=TRIAL,
-            transport=transport, sleep=sleep,
+            settings,
+            ResponseCache(directory / ".rag_response_cache"),
+            budget,
+            dataset_fingerprint=config["protocol_sha256"],
+            maximum_concurrent_requests=1,
+            timeout_seconds=60,
+            event_journal=RequestEventJournal(events),
+            raw_recorder=AppendOnlyJsonl(raw).append,
+            experiment_id=EXPERIMENT,
+            trial_id=TRIAL,
+            transport=transport,
+            sleep=sleep,
         )
         try:
             async with client:
@@ -255,20 +324,38 @@ async def run(directory, settings, budget, *, transport=None, sleep=asyncio.slee
                     if budget.used != START + budget.new_attempts:
                         reason = "unexpected_concurrent_reservations"
                         break
-                    client.retry_policy = RetryPolicy(maximum_retries=0 if case["case_id"] in {"F-005", "F-006"} else 1)
+                    client.retry_policy = RetryPolicy(
+                        maximum_retries=0 if case["case_id"] in {"F-005", "F-006"} else 1
+                    )
                     try:
-                        response = await client.request(endpoint=case["endpoint"], question_id=case["case_id"],
-                            question=case["question"], logical_test_case_id=case["case_id"], use_cache=False)
+                        response = await client.request(
+                            endpoint=case["endpoint"],
+                            question_id=case["case_id"],
+                            question=case["question"],
+                            logical_test_case_id=case["case_id"],
+                            use_cache=False,
+                        )
                     except FATAL as error:
                         reason = type(error).__name__
                         break
                     normalized = normalize_endpoint(response)
                     known = known_blank_failure(case, response.status_code, response.raw_body_text)
-                    row = {**case, **normalized, "outcome": "misclassified_input_validation_failure" if known else classify(normalized)}
+                    row = {
+                        **case,
+                        **normalized,
+                        "outcome": "misclassified_input_validation_failure"
+                        if known
+                        else classify(normalized),
+                    }
                     writer.append(row)
                     results.append(row)
                     status = response.status_code
-                    if not known and (status is None or status in {408, 425, 429} or status >= 500 or response.error_type == "RetryDelayExceeded"):
+                    if not known and (
+                        status is None
+                        or status in {408, 425, 429}
+                        or status >= 500
+                        or response.error_type == "RetryDelayExceeded"
+                    ):
                         reason = "unresolved_transient_or_server_failure"
                         break
         except asyncio.CancelledError:
@@ -299,10 +386,21 @@ def main():
             require(not DIRECTORY.exists(), "Functionality expansion output already exists")
         except ValueError as error:
             blocker = str(error)
-        print(json.dumps({"protocol": plan(), "protocol_sha256": fingerprint(plan()),
-                          "ledger_used": budget.used, "prior_archives_verified": True,
-                          "eligible_for_live_run": blocker is None, "blocker": blocker,
-                          "new_requests": 0}, indent=2, ensure_ascii=False))
+        print(
+            json.dumps(
+                {
+                    "protocol": plan(),
+                    "protocol_sha256": fingerprint(plan()),
+                    "ledger_used": budget.used,
+                    "prior_archives_verified": True,
+                    "eligible_for_live_run": blocker is None,
+                    "blocker": blocker,
+                    "new_requests": 0,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
         return
     check_start(budget, prior, start=START, stop=STOP)
     require(not DIRECTORY.exists(), "Functionality expansion output already exists")
