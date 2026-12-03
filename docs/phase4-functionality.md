@@ -1,8 +1,11 @@
 # Phase 4.2 — Functionality and error handling protocol
 
-Status: implementation prepared; offline checks and live execution pending. The user
-approved moving to this subphase. Review the literal cases and dry-run output before
-explicitly starting the single live execution.
+**Historical initial-run protocol.** Phase 4.2.1 executed four requests and stopped
+safely after the whitespace-generation HTTP 502 retry. Its immutable archive is
+review/phase4.2.1 at 409bae4. Do not rerun this command or reset the ledger.
+For current commands and the remaining five cases see
+[Phase 4.2.2 continuation](phase4-functionality-continuation.md). The original protocol
+and instructions below are retained for provenance, not for repeat execution.
 
 ## Fixed design
 

@@ -28,12 +28,14 @@ locally verified (213 tests passed; the formatting commit is `292c071`). Both ro
 100/100 HTTP 200 and parsed responses; median historical latencies were 1.025 s (generation)
 and 0.334 s (retrieval). Each route observed 37/40 selected documents, and 98/100 paired
 context arrays were identical. The Phase 4.1 archive was independently hash-verified.
-Phase 4.2 functionality and error-handling implementation is prepared; local tests and
-explicit live execution remain pending. See [the fixed protocol](docs/phase4-functionality.md).
-No Phase 4 live requests have been made.
+Phase 4.2.1 stopped safely after four reconciled live attempts: two controlled empty-input
+rejections (HTTP 400) and a repeated upstream blank-query validation error (HTTP 502).
+The five archived artifacts have been independently hash-verified. Phase 4.2.2 continuation
+is implemented; local checks and explicit execution remain pending. See [the original protocol](docs/phase4-functionality.md)
+and [the bounded continuation](docs/phase4-functionality-continuation.md).
 See the [Phase 4 experiment plan](docs/phase4-plan.md) for the proposed sequence, offline
 commands, acceptance criteria and budget. The last verified LiteratureExplorer ledger has 200
-cumulative attempts out of the 900-attempt project cap, leaving 700. The mocked 202-attempt
+cumulative baseline attempts plus four Phase 4.2.1 attempts (204/900), leaving 696. The mocked 202-attempt
 test output does not represent live requests. No additional target or judge calls were made
 during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 [the evaluation log](docs/evaluation-log.md) for verification evidence and limitations.
@@ -46,7 +48,7 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Complete (Phase 2.4) |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
-| 4. Test the overall system | Black-box test results | 4.1 complete and archived; 4.2 implementation prepared, verification pending |
+| 4. Test the overall system | Black-box test results | 4.1 complete; 4.2.1 partial run verified; 4.2.2 implementation prepared |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
 | 6. Write a report | Report and reproducible submission | Not started |
 
@@ -156,7 +158,7 @@ uv run --locked python scripts/run_offline_tests.py -q
 ```
 
 Before any later target-system experiment, inspect the existing ignored, project-wide ledger.
-The last local verification reported 200 used and 700 remaining. The initialization command below
+The last local verification reported 204 used and 696 remaining. The initialization command below
 verifies an existing ledger or initializes a genuinely unused workspace from the approved journal.
 Do not recreate a missing ledger or initialize an independent clone after live attempts without
 explicit accounting reconciliation; the historical 200-attempt journal is not a record of later

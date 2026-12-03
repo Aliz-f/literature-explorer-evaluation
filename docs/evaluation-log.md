@@ -22,7 +22,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | 4.1 complete and archived; 4.2 implementation prepared, local verification pending |
+| 4 — Overall system tests | 4.1 complete; 4.2.1 partial run verified; 4.2.2 continuation prepared |
 | 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
 | 6 — Report and submission | Planned |
 
@@ -934,3 +934,39 @@ schema and manual semantic findings. The code uses the existing persistent ledge
 client, raw journal, and experiment lock. Local tests, pinned freeze verification,
 dry-run and explicit live execution are required; no new API calls made during
 implementation. The exact protocol and expected behavior are recorded before dispatch.
+
+### Phase 4.2.1 — Partial live execution and independent review
+
+Local user output: 222/222 offline tests passed; 79 Python files formatted; one
+Ruff import-order finding remained. Full freeze verification confirmed 79 artifacts
+across 16 snapshots. The local ledger advanced from 200 to 204 during the initial
+functionality experiment, not during the mocked tests. The four reservation IDs
+match the archived HTTP journal exactly. At commit `409bae4` the five artifacts
+in review/phase4.2.1 were independently SHA-256 verified; the original protocol
+fingerprint, exact payloads, and four start/finish/raw-record pairs were reconciled.
+The eight planned endpoint cases yielded three normalized results and five untested
+cases. No judge requests. Ledger 204/900; remaining 696.
+
+Both empty-input cases returned HTTP 400 with intelligible missing-message/query
+errors (expectation met). The whitespace-generation case returned HTTP 502
+on both attempts with the same explicit upstream blank-query ValidationException
+(expectation not met). The original stopping policy correctly stopped the run.
+The error supports an input-validation/error-mapping concern, but does not
+establish internal architecture. Preserve all original responses and failures.
+
+### Phase 4.2.2 — Bounded continuation implementation
+
+The user approved implementation of the five remaining endpoint cases. Added
+[the continuation protocol](phase4-functionality-continuation.md), separate runner
+and ten offline tests. The user's concurrent formatting/import-order commit
+`e782a48` is preserved without modification.
+The runner independently pins the five Phase 4.2.1 artifacts, checks all four
+prior reservation IDs, requires starting ledger 204 and the same target identity,
+and refuses existing continuation outputs. No cache reads or automatic resume.
+The original cumulative stop remains 212. The whitespace retrieval probe uses
+zero retries; only the exact archived structured blank-query HTTP 502 for this
+case permits continuing, recorded as a validation failure. All other unresolved
+transient failures retain the original stopping policy and bounded retries.
+This prospective amendment does not alter the original experiment. No new live
+requests or local test execution during implementation; local verification and
+explicit execution remain pending.
