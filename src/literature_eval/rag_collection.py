@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
+import fcntl
 import hashlib
 import json
 import math
@@ -12,12 +14,15 @@ import statistics
 import tempfile
 import threading
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
 from literature_eval.config import RAGSettings
 from literature_eval.rag_client import (
+    CONTEXT_TEXT_FIELDS,
+    DEFAULT_ATTEMPT_LEDGER,
+    GENERATION_CONTEXT_FIELDS,
     GLOBAL_REQUEST_CAP,
     AttemptLedgerError,
     AuthenticationFailure,
@@ -30,6 +35,8 @@ from literature_eval.rag_client import (
     ResponseCache,
     RetryPolicy,
     load_jsonl,
+    valid_context_chunk,
+    valid_generation_contexts,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,7 +46,7 @@ REQUESTS = PRIVATE / "final_rag_requests.jsonl"
 MANIFEST = PRIVATE / "final_dataset_manifest.json"
 EXPECTED_DATASET_SHA256 = "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0"
 EXPECTED_REQUESTS_SHA256 = "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060"
-ATTEMPT_LEDGER = PRIVATE / "literatureexplorer_attempt_ledger.jsonl"
+ATTEMPT_LEDGER = DEFAULT_ATTEMPT_LEDGER
 PILOT_IDS = ("Q-001", "Q-021", "Q-046", "Q-066", "Q-081", "Q-091")
 ENDPOINTS = ("generation", "retrieval")
 OUTPUT_NAMES = {
@@ -150,6 +157,14 @@ def parse_generation_response(body: str | None) -> dict[str, Any]:
     if not isinstance(message, dict) or not isinstance(message.get("content"), str):
         base["parse_error"] = "Missing choices[0].message.content string"
         return base
+    if not message["content"].strip():
+        base["parse_error"] = "Generation content is empty"
+        return base
+    for location in (message, choice, value):
+        for name in GENERATION_CONTEXT_FIELDS:
+            if name in location and not valid_generation_contexts(location[name]):
+                base["parse_error"] = "Invalid generation context structure"
+                return base
     base["generated_answer"] = message["content"]
     base["usage"] = value.get("usage")
     base["finish_reason"] = choice.get("finish_reason")
@@ -161,17 +176,17 @@ def parse_generation_response(body: str | None) -> dict[str, Any]:
     base["citations"] = citations
     base["sources"] = value.get("sources")
     context_field, contexts = _first_present(
-        message, ("contexts", "context", "retrieved_contexts", "retrieval_context")
+        message, GENERATION_CONTEXT_FIELDS
     )
     context_location = "choices[0].message"
     if context_field is None:
         context_field, contexts = _first_present(
-            choice, ("contexts", "context", "retrieved_contexts", "retrieval_context")
+            choice, GENERATION_CONTEXT_FIELDS
         )
         context_location = "choices[0]"
     if context_field is None:
         context_field, contexts = _first_present(
-            value, ("contexts", "context", "retrieved_contexts", "retrieval_context")
+            value, GENERATION_CONTEXT_FIELDS
         )
         context_location = "root"
     if context_field is not None:
@@ -196,11 +211,9 @@ def _normalize_chunk(chunk: Any, position: int) -> dict[str, Any] | None:
             "metadata": None,
             "additional_metadata": {},
         }
-    if not isinstance(chunk, dict):
+    if not valid_context_chunk(chunk):
         return None
-    text_field, text = _first_present(chunk, ("text", "content", "page_content", "snippet"))
-    if not isinstance(text, str):
-        return None
+    text_field, text = _first_present(chunk, CONTEXT_TEXT_FIELDS)
     source_field, source = _first_present(
         chunk, ("source_id", "document_id", "id", "source", "url", "title")
     )
@@ -394,6 +407,8 @@ def build_summary(
     events: Sequence[Mapping[str, Any]],
     maximum_attempts: int,
     selected_count: int,
+    *,
+    budget: PersistentRequestBudget | None = None,
 ) -> dict[str, Any]:
     endpoint_stats: dict[str, Any] = {}
     for endpoint in ENDPOINTS:
@@ -457,13 +472,31 @@ def build_summary(
             },
         }
     attempts = sum(row.get("event_kind") == "http_attempt_started" for row in events)
+    finished = sum(row.get("event_kind") == "http_attempt_finished" for row in events)
+    global_used = budget.used if budget is not None else None
     return {
         "phase": "2.2",
         "selected_question_count": selected_count,
         "completed_question_results": len(results),
         "request_accounting": {
-            "maximum_total_api_attempts": maximum_attempts,
-            "actual_cumulative_http_attempts": attempts,
+            "run_cumulative_attempt_limit": maximum_attempts,
+            "experiment_http_attempts_started": attempts,
+            "project_wide_cumulative_reserved_attempts": global_used,
+            "global_historical_baseline": (
+                budget.historical_attempts if budget is not None else None
+            ),
+            "remaining_global_budget": (
+                GLOBAL_REQUEST_CAP - global_used if global_used is not None else None
+            ),
+            "experiment_unmatched_started_attempts": max(0, attempts - finished),
+            "experiment_interrupted_attempts": sum(
+                row.get("event_kind") == "http_attempt_finished"
+                and row.get("status") == "interrupted"
+                for row in events
+            ),
+            "experiment_cache_hits": sum(
+                row.get("event_kind") == "cache_hit" for row in events
+            ),
             "retries": sum(
                 row.get("event_kind") == "http_attempt_started"
                 and int(row.get("retry_index", 0)) > 0
@@ -483,6 +516,62 @@ def _issue_id(value: Mapping[str, Any]) -> str:
     return hashlib.sha256(
         json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
+
+
+@contextlib.contextmanager
+def experiment_output_lock(directory: Path) -> Iterator[None]:
+    """Hold an exclusive writer lock for the entire collection, including awaits."""
+    directory.mkdir(parents=True, exist_ok=True)
+    lock_path = directory / ".experiment.lock"
+    if lock_path.is_symlink():
+        raise ValueError("Experiment lock must not be a symlink")
+    with lock_path.open("a+", encoding="utf-8") as lock:
+        try:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ValueError("Experiment directory already has an active writer") from error
+        try:
+            yield
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
+
+EXPERIMENT_IDENTITY_FIELDS = (
+    "phase",
+    "mode",
+    "experiment_id",
+    "trial_id",
+    "target_service_identity",
+    "selected_question_ids",
+    "dataset_sha256",
+    "request_dataset_sha256",
+    "endpoints",
+    "maximum_concurrent_requests",
+    "timeout_seconds",
+    "maximum_retries",
+)
+
+
+def bind_experiment(
+    outputs: Mapping[str, Path], config: Mapping[str, Any], *, resume: bool
+) -> None:
+    """Reject mixed trial data before writing any collection output."""
+    if any(path.is_symlink() for path in outputs.values()):
+        raise ValueError("Experiment output paths must not be symlinks")
+    config_path = outputs["config"]
+    cache_path = config_path.parent / ".rag_response_cache"
+    if cache_path.is_symlink():
+        raise ValueError("Experiment cache must not be a symlink")
+    if config_path.exists():
+        previous = read_json(config_path)
+        if any(previous.get(key) != config[key] for key in EXPERIMENT_IDENTITY_FIELDS):
+            raise ValueError("Experiment directory belongs to an incompatible configuration")
+        if not resume:
+            raise ValueError("Existing experiment requires --resume or a new directory")
+        return
+    if any(path.exists() for path in outputs.values()) or cache_path.exists():
+        raise ValueError("Unbound experiment outputs exist; choose a fresh directory")
+    atomic_write(config_path, config)
 
 
 async def collect(args: argparse.Namespace) -> int:
@@ -517,13 +606,27 @@ async def collect(args: argparse.Namespace) -> int:
         )
         return 0
 
-    outputs = {key: args.private_dir / name for key, name in OUTPUT_NAMES.items()}
-    if args.private_dir.resolve() == PRIVATE.resolve():
+    directory = args.private_dir.resolve()
+    if directory == PRIVATE.resolve():
         raise ValueError(
             "Frozen Phase 2 output directory is read-only; select a new experiment directory"
         )
     if not args.experiment_id or not args.trial_id:
         raise ValueError("Non-dry collection requires --experiment-id and --trial-id")
+    if directory.is_relative_to((ROOT / "review").resolve()):
+        raise ValueError("Review snapshots are read-only")
+    with experiment_output_lock(directory):
+        return await _collect_experiment(args, selected_ids, selected, by_id, fingerprints)
+
+
+async def _collect_experiment(
+    args: argparse.Namespace,
+    selected_ids: list[str],
+    selected: list[dict[str, Any]],
+    by_id: dict[str, dict[str, Any]],
+    fingerprints: dict[str, str],
+) -> int:
+    outputs = {key: args.private_dir / name for key, name in OUTPUT_NAMES.items()}
     budget = PersistentRequestBudget(ATTEMPT_LEDGER, args.maximum_total_api_attempts)
     settings = RAGSettings.from_env()
     config = {
@@ -544,8 +647,9 @@ async def collect(args: argparse.Namespace) -> int:
         "private_base_url_recorded": False,
         "experiment_id": args.experiment_id,
         "trial_id": args.trial_id,
+        "target_service_identity": settings.service_identity,
     }
-    atomic_write(outputs["config"], config)
+    bind_experiment(outputs, config, resume=args.resume)
     outputs["issues"].parent.mkdir(parents=True, exist_ok=True)
     outputs["issues"].touch(mode=0o600, exist_ok=True)
     raw_writer = AppendOnlyJsonl(outputs["raw"])
@@ -701,7 +805,7 @@ async def collect(args: argparse.Namespace) -> int:
     events = load_jsonl(outputs["events"])
     observations = schema_observations(ordered_results, raw_records)
     summary = build_summary(
-        ordered_results, events, args.maximum_total_api_attempts, len(selected_ids)
+        ordered_results, events, args.maximum_total_api_attempts, len(selected_ids), budget=budget
     )
     summary["phase"] = config["phase"]
     summary["collection_stopped"] = stopped
