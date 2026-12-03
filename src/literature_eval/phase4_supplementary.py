@@ -153,7 +153,7 @@ def paired_source_metrics(comparisons, variants):
                     )
                 ] += 1
 
-            def metrics(position):
+            def metrics(position, pairs):
                 selected = [pair[position] for pair in pairs]
                 denominator = len(selected)
                 return {
@@ -172,8 +172,8 @@ def paired_source_metrics(comparisons, variants):
                 }
 
             result[endpoint][label] = {
-                "baseline": metrics(0),
-                "variant": metrics(1),
+                "baseline": metrics(0, pairs),
+                "variant": metrics(1, pairs),
                 "any_source_transitions": {
                     key: any_transitions[key]
                     for key in ("both_hit", "baseline_only", "variant_only", "neither_hit")
