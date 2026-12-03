@@ -1,0 +1,94 @@
+{
+  "accounting_reconciled": true,
+  "application_success_by_route": {
+    "generation": 20,
+    "retrieval": 20
+  },
+  "attempted_cases": 40,
+  "attempted_without_result": [],
+  "comparisons": {
+    "generation": {
+      "baseline__source-explicit-01": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 4,
+          "mean": 0.2
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.5565343196065047
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.5246031746031746
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 1,
+          "mean": 0.05
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.8321428571428571
+        }
+      }
+    },
+    "retrieval": {
+      "baseline__source-explicit-01": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.5246031746031746
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 1,
+          "mean": 0.05
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.8321428571428571
+        }
+      }
+    }
+  },
+  "cumulative_attempt_stop": 655,
+  "experiment_reserved_attempts": 40,
+  "http_status_counts": {
+    "200": 40
+  },
+  "journal_finished_attempts": 40,
+  "journal_started_attempts": 40,
+  "new_judge_requests": 0,
+  "new_latency_seconds_by_route": {
+    "generation": {
+      "count": 20,
+      "maximum": 1.7342628100013826,
+      "mean": 0.9187643851502798,
+      "median": 0.9095438900003501,
+      "minimum": 0.5318593439988035,
+      "p95": 1.2835517031993735,
+      "q1": 0.6350719907495659,
+      "q3": 1.0911461865007368
+    },
+    "retrieval": {
+      "count": 20,
+      "maximum": 0.401672473999497,
+      "mean": 0.3230569176501376,
+      "median": 0.31914032549866533,
+      "minimum": 0.24904186200001277,
+      "p95": 0.3657335398525902,
+      "q1": 0.2937321109993718,
+      "q3": 0.3542036820008434
+    }
+  },
+  "phase": "4.7",
+  "planned_cases": 40,
+  "project_wide_cumulative_reserved_attempts": 645,
+  "protocol_sha256": "7e7c9d9d558e7f2abf9e69ae5a5a76bec8c4e424143620597443fc89d9b86c0a",
+  "recorded_cases": 40,
+  "remaining_global_budget": 255,
+  "status": "executed_pending_review",
+  "stop_reason": null,
+  "unexecuted_cases": [],
+  "unmatched_started_attempt_ids": []
+}

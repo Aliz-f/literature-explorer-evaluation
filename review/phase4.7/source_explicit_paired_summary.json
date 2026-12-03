@@ -1,0 +1,96 @@
+{
+  "baseline_comparisons": {
+    "generation": {
+      "baseline__source-explicit-01": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 4,
+          "mean": 0.2
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.5565343196065047
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.5246031746031746
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 1,
+          "mean": 0.05
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.8321428571428571
+        }
+      }
+    },
+    "retrieval": {
+      "baseline__source-explicit-01": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.5246031746031746
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 1,
+          "mean": 0.05
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.8321428571428571
+        }
+      }
+    }
+  },
+  "causal_limitation": "Source naming is a wording intervention; observed differences do not prove why retrieval or answers changed.",
+  "execution_status": "executed_pending_review",
+  "experiment_denominator": {
+    "endpoints": 2,
+    "planned_requests": 40,
+    "questions": 20
+  },
+  "missing_responses": [],
+  "new_judge_requests": 0,
+  "paired_metrics": {
+    "generation": {
+      "baseline_all_source_hit_rate": 0.75,
+      "baseline_any_source_hit_rate": 0.9,
+      "comparable_expected_source_pairs": 20,
+      "paired_observed_latency_delta_seconds": {
+        "count": 20,
+        "maximum": 0.3943452930005833,
+        "mean": -0.17022082664972232,
+        "median": -0.10842626600077665,
+        "minimum": -1.140810186997669,
+        "p95": 0.14613690725003625,
+        "q1": -0.2944621364971738,
+        "q3": 0.030673604249500386
+      },
+      "planned_pairs": 20,
+      "source_explicit_all_source_hit_rate": 0.8,
+      "source_explicit_any_source_hit_rate": 0.95
+    },
+    "retrieval": {
+      "baseline_all_source_hit_rate": 0.75,
+      "baseline_any_source_hit_rate": 0.9,
+      "comparable_expected_source_pairs": 20,
+      "paired_observed_latency_delta_seconds": {
+        "count": 20,
+        "maximum": 0.11599453199880827,
+        "mean": -0.07746461239985933,
+        "median": -0.007115160001148979,
+        "minimum": -1.6423201719974259,
+        "p95": 0.11057354035251024,
+        "q1": -0.03461453050027785,
+        "q3": 0.03743068274874872
+      },
+      "planned_pairs": 20,
+      "source_explicit_all_source_hit_rate": 0.8,
+      "source_explicit_any_source_hit_rate": 0.95
+    }
+  },
+  "phase": "4.7",
+  "protocol_sha256": "7e7c9d9d558e7f2abf9e69ae5a5a76bec8c4e424143620597443fc89d9b86c0a"
+}
