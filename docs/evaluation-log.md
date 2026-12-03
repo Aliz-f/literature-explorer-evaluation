@@ -22,7 +22,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | 4.1 complete and locally verified; 4.2 protocol approval next; no live experiments |
+| 4 — Overall system tests | 4.1 complete and archived; 4.2 implementation prepared, local verification pending |
 | 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
 | 6 — Report and submission | Planned |
 
@@ -908,3 +908,29 @@ Archive it under a new private review identity after inspecting its contents, wi
 changing any frozen Phase 1–3 snapshot. No live Phase 4 tests are approved yet.
 Phase 4.2 requires exact literal inputs, per-route expectations, and a bounded
 execution protocol before dispatch.
+
+### Phase 4.1 — Independent snapshot verification (2026-12-03)
+
+At commit `f160229`, review/phase4.1 contains the manifest and two UTF-8 parts.
+Independently reconstructed all 264,077 bytes and verified both part hashes and the
+artifact SHA-256 `579ecf610a43c65773f8d210dd4bc92fb66d99188ff2f752f3dae9bff240022a`.
+The four input hashes match the approved baseline; 200 endpoint observations and
+12 cached normalized results are retained. Independently recomputed source coverage,
+any/all expected source hits and duplicate excess from the per-case observations;
+all agree with the reported summary. Q-015 and Q-058 are the two unequal normalized
+context pairs. No independent rerun of the Python suite was performed. Phase 4.1
+archival is complete.
+
+### Phase 4.2 — Fixed functionality protocol implementation (2026-12-03)
+
+At the user's request to implement the next subphase, prepared the
+[fixed protocol](phase4-functionality.md), runner and offline tests. The eight
+literal cases are empty, three spaces, punctuation-only `?!?`, and a deliberately
+out-of-domain capital-city question, each sent to both authorized routes.
+One fresh sequential trial, starting ledger 200, cumulative stop 212, at most
+one bounded retry per case and no cache reads or automatic resume. Existing output
+or a changed ledger requires reconciliation, not repetition. Separate transport,
+schema and manual semantic findings. The code uses the existing persistent ledger,
+client, raw journal, and experiment lock. Local tests, pinned freeze verification,
+dry-run and explicit live execution are required; no new API calls made during
+implementation. The exact protocol and expected behavior are recorded before dispatch.

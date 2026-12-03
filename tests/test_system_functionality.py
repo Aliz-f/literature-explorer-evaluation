@@ -105,6 +105,7 @@ class FunctionalityRunTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["stop_reason"], "AuthenticationFailure")
         self.assertEqual(result["experiment_reserved_attempts"], 1)
         self.assertEqual(result["journal_finished_attempts"], 1)
+        self.assertEqual(result["cases"][0]["status_code"], 401)
         self.assertEqual(len(result["unexecuted_cases"]), 7)
         self.assertEqual(result["status"], "stopped_or_incomplete")
 
@@ -113,6 +114,25 @@ class FunctionalityRunTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["experiment_reserved_attempts"], 2)
         self.assertEqual(result["stop_reason"], "unresolved_transient_or_server_failure")
         self.assertTrue(result["accounting_reconciled"])
+
+    async def test_cumulative_cap_stops_even_when_retries_succeed(self):
+        calls = 0
+
+        def handler(request):
+            nonlocal calls
+            calls += 1
+            if calls % 2:
+                return httpx.Response(503)
+            if request.url.path.endswith("completions"):
+                return httpx.Response(200, json={"choices": [{"message": {"content": "Unknown"}}]})
+            return httpx.Response(200, json={"contexts": []})
+
+        result = await self.execute(handler)
+        self.assertEqual(calls, 12)
+        self.assertEqual(result["stop_reason"], "RequestBudgetExceeded")
+        self.assertEqual(result["project_wide_cumulative_reserved_attempts"], STOP)
+        self.assertTrue(result["accounting_reconciled"])
+        self.assertEqual(result["status"], "stopped_or_incomplete")
 
     async def test_wrong_start_refuses_without_requests(self):
         self.budget.consume()

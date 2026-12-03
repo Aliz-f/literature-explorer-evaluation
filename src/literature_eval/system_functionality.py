@@ -198,6 +198,8 @@ async def run(
     if any(path.is_symlink() for path in (directory, *directory.parents)):
         raise ValueError("Unsafe experiment directory ancestry")
     with experiment_output_lock(directory):
+        if budget.used != START:
+            raise ValueError("Starting ledger changed while acquiring the experiment lock")
         if any(path.name != ".experiment.lock" for path in directory.iterdir()):
             raise ValueError("Phase 4.2 output already exists; inspect it, do not rerun or delete")
         plan = protocol()
@@ -243,7 +245,23 @@ async def run(
                         )
                     except FATAL as error:
                         reason = type(error).__name__
-                        row = {**case, "outcome": "stopped_before_case_result", "error_type": reason}
+                        # Keep fatal status evidence, including authentication errors, in the
+                        # journal/raw files; no fabricated normalized response is created.
+                        finished = [
+                            item for item in load_jsonl(events)
+                            if item.get("event_kind") == "http_attempt_finished"
+                            and item.get("question_id") == case["case_id"]
+                            and item.get("endpoint") == case["endpoint"]
+                        ]
+                        row = {
+                            **case,
+                            "outcome": "stopped_before_case_result",
+                            "error_type": reason,
+                            "status_code": finished[-1].get("status_code") if finished else None,
+                            "raw_response_record_reference": (
+                                finished[-1].get("raw_response_record_id") if finished else None
+                            ),
+                        }
                         writer.append(row)
                         results.append(row)
                         break

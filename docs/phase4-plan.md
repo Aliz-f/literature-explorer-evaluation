@@ -5,7 +5,8 @@
 Approved for incremental development after the frozen Phases 1–3 and pre-Phase-4 hardening.
 Phase 4.1 is complete based on locally reported checks and reviewed aggregate results.
 See [the evaluation log](evaluation-log.md) for measurements and verification provenance.
-The next step is Phase 4.2 protocol approval. No Phase 4
+The archive is independently verified; [Phase 4.2 implementation](phase4-functionality.md)
+is prepared, pending offline verification and explicit live execution. No Phase 4
 live experiments are authorized by this plan alone. Exact cases, trial identities, expected
 behavior and acceptance criteria must be approved before each live subphase. This plan
 extends [the evaluation plan](evaluation-plan.md) and follows
@@ -96,7 +97,8 @@ Review the derived output and confirm ledger unchanged before closing 4.1.
 Full freeze verification passed (79 artifacts, 16 snapshots). The analyzer completed with
 zero target/judge requests, 100 responses per route, 98/100 identical context pairs and the
 expected source denominators. Ledger remained 200/900. The reported aggregate output
-satisfies the Phase 4.1 acceptance gate; the full generated private JSON is pending archival.
+satisfies the Phase 4.1 acceptance gate. The full report has since been archived in
+review/phase4.1 at f160229, reconstructed and independently hash-verified.
 The GitHub formatting-only commit was inspected; the test suite was not independently
 executed by the reviewer. Remote CI remains unresolved.
 
@@ -118,7 +120,8 @@ Do not export credentials, original PDFs, or private caches.
 
 ## Later subphases (proposed; not executed)
 
-4.2: empty, whitespace-only, punctuation-only and an out-of-domain question. Predeclare
+4.2: see [fixed functionality protocol](phase4-functionality.md) for the implemented runner,
+exact inputs, outcome interpretation and commands. Predeclare
 controlled rejection/appropriate abstention as acceptable outcomes; an HTTP 200 alone is
 not semantic success. Keep malformed payloads, transport failures, timeouts and retry
 simulations in offline mocks; do not intentionally trigger rate limiting or authentication

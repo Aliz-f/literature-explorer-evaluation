@@ -27,8 +27,10 @@ the approval is based on successful locally reported checks, not a passing CI ru
 locally verified (213 tests passed; the formatting commit is `292c071`). Both routes returned
 100/100 HTTP 200 and parsed responses; median historical latencies were 1.025 s (generation)
 and 0.334 s (retrieval). Each route observed 37/40 selected documents, and 98/100 paired
-context arrays were identical. The next step is Phase 4.2 functionality and error-handling
-protocol approval. No Phase 4 live experiments have been implemented or executed.
+context arrays were identical. The Phase 4.1 archive was independently hash-verified.
+Phase 4.2 functionality and error-handling implementation is prepared; local tests and
+explicit live execution remain pending. See [the fixed protocol](docs/phase4-functionality.md).
+No Phase 4 live requests have been made.
 See the [Phase 4 experiment plan](docs/phase4-plan.md) for the proposed sequence, offline
 commands, acceptance criteria and budget. The last verified LiteratureExplorer ledger has 200
 cumulative attempts out of the 900-attempt project cap, leaving 700. The mocked 202-attempt
@@ -44,7 +46,7 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Complete (Phase 2.4) |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
-| 4. Test the overall system | Black-box test results | 4.1 complete; 4.2 protocol approval next; no live experiments |
+| 4. Test the overall system | Black-box test results | 4.1 complete and archived; 4.2 implementation prepared, verification pending |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
 | 6. Write a report | Report and reproducible submission | Not started |
 
