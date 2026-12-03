@@ -1,6 +1,6 @@
 # Evaluation plan — baseline phases 1–3 executed
 
-The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. The corrected sampling sensitivity and complementary secondary calibration are complete; Phase 3 is approved and pinned in docs/phase3-freeze.json. Phase 4 onward is planned, not executed. See the Phase 3 review for measured results.
+The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. The corrected sampling sensitivity and complementary secondary calibration are complete; Phase 3 is approved and pinned in docs/phase3-freeze.json. Pre-Phase-4 hardening is complete for the agreed scope and locally verified (205 tests at `ad92b09`); H4 and H7 remain deferred and remote CI is unresolved. Phase 4 is ready for planning/development, not executed. Phases 5–6 remain planned. See the Phase 3 review for measured results.
 
 ## 1. Create a test dataset
 
@@ -49,7 +49,9 @@ Aggregate scores by question type and difficulty with sample sizes and missing-s
 
 Use the supplied template with Evaluation approach, Findings, Final verdict and areas to improve, plus AI-use declaration. Target two pages excluding optional appendix. Include complete reproducible code, README, test set and shareable raw responses. Audit secrets and publication rights before making the repository public or packaging a ZIP.
 
-## Provisional endpoint request budget
+## Original provisional endpoint request budget (historical estimate)
+
+The following was the initial planning estimate, not the approved allocation for Phase 4.
 
 | Purpose | Requests reserved |
 | --- | ---: |
@@ -63,4 +65,9 @@ All actual endpoint attempts count, including errors, retries and interrupted di
 approved baseline consumed exactly 200 LiteratureExplorer attempts. A single ignored ledger,
 initialized from the frozen Phase 2 journal, enforces a project-wide hard cap of 900 independently
 of experiment output directories; individual runs may choose a lower cumulative stop. Cache hits
-do not count. Judge and embedding requests are separate. Phase 4 has not started.
+do not count. Judge and embedding requests are separate. The last verified ledger reported 200
+cumulative attempts and 700 remaining. No Phase 4 live tests have run. Before any new live
+experiment, define its selected cases, endpoint routes, independent trial identities, expected
+behavior, evidence/metrics, per-experiment allowance, retry reserve, and stopping rules in a
+separate Phase 4 execution plan. The remaining 700 is a ceiling, not a spending target. Reuse
+frozen baseline evidence where possible. Do not overwrite or rerun approved Phases 1–3.

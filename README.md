@@ -4,7 +4,7 @@ A reproducible, black-box evaluation of LiteratureExplorer, a scientific-paper R
 
 ## Objective
 
-Assess retrieval quality, generated answers, and observable API behaviour, then provide evidence-based recommendations about readiness for a user interface. The system uses Titan Text Embeddings v2 for retrieval and Amazon Nova Lite v1:0 for generation. Evaluation will use Ragas and separate Lehmus AI judge models.
+Assess retrieval quality, generated answers, and observable API behaviour, then provide evidence-based recommendations about readiness for a user interface. The system uses Titan Text Embeddings v2 for retrieval and Amazon Nova Lite v1:0 for generation. The completed baseline uses Ragas and separate Lehmus AI judge models.
 
 ## Status
 
@@ -15,9 +15,20 @@ the primary judge additionally completed 93 direct-relevancy assessments. The ba
 and integrity audit are complete. The corrected reverse-generation sampling sensitivity check is complete (186/186). The complementary
 secondary calibration completed 22/22 assessments, meeting 15/16 fixed expectations.
 Phase 3 results are approved and pinned in [the freeze manifest](docs/phase3-freeze.json). See [Phase 3 review](docs/phase3-review.md).
-The pre-Phase-4 offline audit and hardening workflow is complete; it does not implement or execute
-Phase 4. Canonical reporting inputs, restoration, request-budget initialization, and verification
-commands are documented in [the audit report](docs/pre-phase4-audit.md).
+The pre-Phase-4 audit and hardening are complete for the agreed scope. Final local verification on
+implementation commit `ad92b09` passed 205/205 offline tests, Ruff lint, and formatting for all
+73 Python files checked. The follow-up verified 79 frozen artifacts across 16 snapshots,
+38 restorable artifacts, and 1,113 canonical evaluation rows; approved scores and frozen
+inputs are unchanged. H1, H2, H3, H5, and H6 were implemented and tested; H4 and H7 remain
+intentionally deferred. GitHub Actions reported failures without accessible job details;
+the approval is based on successful locally reported checks, not a passing CI run.
+
+**Current stage:** Phase 4 is ready for planning and development. No Phase 4 live experiments
+have been implemented or executed. The last verified LiteratureExplorer ledger has 200
+cumulative attempts out of the 900-attempt project cap, leaving 700. The mocked 202-attempt
+test output does not represent live requests. No additional target or judge calls were made
+during hardening. See [the audit report](docs/pre-phase4-audit.md) and
+[the evaluation log](docs/evaluation-log.md) for verification evidence and limitations.
 
 ## Evaluation roadmap
 
@@ -26,7 +37,8 @@ commands are documented in [the audit report](docs/pre-phase4-audit.md).
 | 1. Create a test dataset | Source-traceable questions and reference answers | Complete (Phase 1.8) |
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Complete (Phase 2.4) |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
-| 4. Test the overall system | Black-box test results | Not started |
+| Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
+| 4. Test the overall system | Black-box test results | Ready for planning/development; not executed |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
 | 6. Write a report | Report and reproducible submission | Not started |
 
@@ -40,26 +52,22 @@ From the repository root:
 
 ```bash
 uv python install 3.11
-uv sync
-cp .env.example .env
+uv sync --locked
+# Create .env only if it does not already exist:
+[ -e .env ] || cp .env.example .env
 ```
 
-On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
+On Windows PowerShell, use `if (-not (Test-Path .env)) { Copy-Item .env.example .env }`.
 
 Fill in `.env` locally from the private assignment instructions. Never commit credentials or either API base URL. Access to Lehmus AI requires the University of Oulu network or VPN.
 
 Dependencies and Ruff configuration are declared in `pyproject.toml`; `uv.lock` pins the approved
 Python 3.11 evaluation environment. `instructor` and `tiktoken` are explicit direct dependencies at
-their already-approved locked versions. Do not upgrade Ragas or regenerate the lock casually.
-
-```bash
-uv lock
-git add uv.lock
-git commit -m "Lock Python dependencies"
-uv sync --locked
-```
-
-Manage dependencies using `uv add PACKAGE`, `uv add --dev PACKAGE`, and `uv remove PACKAGE`. Use `uv run` instead of manually activating a virtual environment.
+their already-approved locked versions. Use `uv sync --locked` and `uv run --locked` for current
+verification and evaluation work. Commands such as `uv lock`, `uv add`, and `uv remove`
+change or may change the approved environment; they are development operations, not current
+setup steps. Do not run them against the approved baseline without a separately reviewed
+dependency change. No dependency changes are needed for Phase 4 planning.
 
 
 ## Publish evaluation artifacts for GitHub review
@@ -68,7 +76,9 @@ The working repository is private. Keep it private: review snapshots may include
 reference answers, raw model responses, and research provenance. Do not make its history public.
 Use a separately sanitized submission repository or ZIP for public distribution.
 
-Run the following from the repository root after a validation or evaluation run:
+The commands below are historical examples of how approved snapshots were exported, not current
+instructions to repeat those runs or commits. Existing snapshot identities are immutable.
+For new Phase 4 evidence, use a separately approved new review identity after inspecting it.
 
 ```bash
 uv run python scripts/export_review_artifacts.py --phase 1.7
@@ -116,14 +126,17 @@ pilot/resume commands, request accounting, cache identity, response parsing and 
 Run the offline tests, linter and formatter from the repository root:
 
 ```bash
-uv run python -m unittest discover -s tests -v
-uv run ruff check .
-uv run ruff format --check .
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python scripts/run_offline_tests.py -q
 ```
 
-Run the complete offline integrity workflow with no API credentials:
+Run the complete offline integrity workflow with no API credentials. Verify the pinned freeze
+first (H4 is deferred):
 
 ```bash
+uv run --locked python scripts/analyze_phase3.py --verify-freeze \
+  --output results/private/pre_phase4_freeze_verification.json
 uv run --locked python scripts/verify_pre_phase4.py \
   --output results/private/pre_phase4_consistency.json
 uv run --locked python scripts/build_canonical_results.py \
@@ -134,20 +147,31 @@ uv run --locked python scripts/verify_historical_provenance.py
 uv run --locked python scripts/run_offline_tests.py -q
 ```
 
-Before any later target-system experiment, explicitly initialize the ignored, project-wide ledger
-from the approved 200-attempt journal. Initialization is idempotent and verifies the historical
-journal bytes; collection fails closed if the ledger is absent or corrupt.
+Before any later target-system experiment, inspect the existing ignored, project-wide ledger.
+The last local verification reported 200 used and 700 remaining. The initialization command below
+verifies an existing ledger or initializes a genuinely unused workspace from the approved journal.
+Do not recreate a missing ledger or initialize an independent clone after live attempts without
+explicit accounting reconciliation; the historical 200-attempt journal is not a record of later
+reservations. Collection fails closed on absent, empty, or inconsistent ledger state.
 
 ```bash
 uv run --locked python scripts/initialize_target_budget.py
 ```
 
-To apply automatic fixes and formatting:
+Development-only commands (modify source files; not required for baseline verification):
 
 ```bash
-uv run ruff check --fix .
-uv run ruff format .
+uv run --locked ruff check --fix .
+uv run --locked ruff format .
 ```
+
+## Historical Phases 1–3 procedures
+
+The sections below preserve the original implementation and experimental workflow for provenance.
+Phases 1–3 are already approved. Do not rerun live generation, validation, target collection,
+calibration, or Ragas evaluation commands; do not overwrite frozen artifacts. Offline procedures
+are retained for reproducibility, not a requirement to repeat completed work. Use the current
+verification commands above. Any new experiment requires a separate approved scope and outputs.
 
 ## Phase 1.6 corrective repair
 
@@ -159,7 +183,8 @@ separate cumulative budget permit it:
 
 ```bash
 uv run python -m literature_eval.question_generation --resume --dry-run --maximum-total-api-attempts 400
-uv run python -m literature_eval.question_generation --resume --question-id QSPEC-008 --maximum-total-api-attempts 400
+# Historical live repair command — do not rerun:
+# uv run python -m literature_eval.question_generation --resume --question-id QSPEC-008 --maximum-total-api-attempts 400
 ```
 
 `question_generation_http_events.jsonl` is an append-only private journal of actual HTTP attempts;
@@ -534,11 +559,12 @@ Run the offline preflight before using the request budget:
 uv run python -m literature_eval.question_generation --dry-run
 ```
 
-Then run the six-type pilot and, after reviewing its artifacts, resume the complete run:
+The six-type pilot and full generation were previously executed. Historical live commands
+(retained for provenance only; do not rerun):
 
 ```bash
-uv run python -m literature_eval.question_generation --pilot
-uv run python -m literature_eval.question_generation --resume
+# uv run python -m literature_eval.question_generation --pilot
+# uv run python -m literature_eval.question_generation --resume
 ```
 
 The default is two concurrent requests (maximum four), a 90-second timeout, two delayed exponential
@@ -605,13 +631,12 @@ private inputs without contacting either service:
 uv run python -m literature_eval.ragas_evaluation --prepare-only
 ```
 
-Live evaluation always requires an explicit scope and judge. Use `--dry-run` first; it verifies and
-plans without loading credentials or making Lehmus calls. Do not run these live commands until the
-pilot is approved:
+Live evaluation always requires an explicit scope and judge. The original pilot and full evaluations
+are complete. The dry-run remains offline; the commented historical live commands must not be rerun:
 
 ```bash
 uv run python -m literature_eval.ragas_evaluation --pilot --judge primary --dry-run
-# Later, when explicitly approved:
+# Historical live commands — do not rerun:
 # uv run python -m literature_eval.ragas_evaluation --pilot --judge primary --resume
 # uv run python -m literature_eval.ragas_evaluation --full-evaluation --judge primary --resume
 ```

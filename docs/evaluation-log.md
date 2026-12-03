@@ -19,7 +19,12 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 1.6 — Question generation | Approved — 100/100 preliminary candidates |
 | 1.7 — Dataset validation | Approved with documented exceptions (98 automated passes, 2 source-reviewed false-premise items) |
 | 1.8 — Dataset finalization | Approved — 100 frozen questions, 98 automated passes and 2 documented exceptions |
-| Steps 2–6 | Not started |
+| 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
+| 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
+| Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
+| 4 — Overall system tests | Ready for planning/development; no Phase 4 experiments executed |
+| 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
+| 6 — Report and submission | Planned |
 
 ## Phase 0 — Project initialization
 
@@ -802,3 +807,39 @@ canonical results, supplementary Phase 1.7/2.2 provenance, immutable review iden
 secret screening, and offline CI. Frozen questions, references, responses, scores, historical
 failures, calibration mismatch and approved freeze manifest were not modified. Phase 4 remains
 unimplemented and unexecuted.
+
+### Pre-Phase-4 hardening — final local verification and approval (2026-12-03)
+
+The initial hardening audit at `afc51f9` reported 195 tests. The targeted follow-up fixed
+H1 (cancellation accounting), H2 (experiment isolation), H3 (ledger validation),
+H5 (accounting labels), and H6 (application response validation). H4 (artifact trust boundary)
+and H7 (verification reporting) remain intentionally deferred. The follow-up added ten
+regression tests. Formatting was committed at `f9bf024`; the final B023 loop-variable bindings
+in regression tests were corrected at `ad92b09840f1d57403def3fc4e6c6f4022372b82`.
+The main, pre-phase4-hardening and phase4 branches were synchronized to that implementation
+commit without force pushes.
+
+The user supplied final local terminal output on the phase4 branch: `uv run --locked ruff check .`
+passed, `uv run --locked ruff format --check .` reported 73 files already formatted, and
+`uv run --locked python scripts/run_offline_tests.py -q` passed all 205 tests (2.104 s).
+Earlier follow-up verification confirmed the pinned 16 snapshots/79 artifacts, 38 restorable
+artifacts, supplementary historical provenance, dataset and response fingerprints, and
+1,113 canonical rows (88 explicit N/A). The final lint-only commit modified just three lines
+in tests; it did not change production code, approved manifests, review artifacts, or dependencies.
+The five answerable metric means for each judge remain unchanged. The local ledger inspection
+reported 200 cumulative target attempts out of 900, leaving 700; the 202 shown by the mocked
+regression test is not a live reservation. No live LiteratureExplorer or Lehmus requests were
+made during these corrections.
+
+Approval relies on user-reported local execution and independent inspection of the GitHub
+diffs, not an independently executed test suite. GitHub Actions still reported failed workflows
+and returned no job details, so CI is unresolved. The separate pinned freeze verifier remains
+required before canonical loading/restoration when verifying the baseline (H4); use actual
+command results rather than the historical summary builder (H7). See the final verification
+addendum in [pre-phase4-audit.md](pre-phase4-audit.md).
+
+Phase 4 is approved for development, not executed. The next step is to define and approve
+its specific cases, expected behavior, trial identities, request allocations and stopping
+rules before making any live requests. The provisional original budget is historical;
+700 target attempts remain available as of the last verified ledger, not a mandate to spend them.
+Phase 5 and Phase 6 remain planned. Preserve all frozen artifacts and historical findings.

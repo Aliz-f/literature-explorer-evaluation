@@ -193,3 +193,63 @@ Use the separate experiment identity for each target, with a different non-secre
 binding change are not automatically adopted: use a fresh directory or reconcile them manually.
 A completed trial can be resumed with no new requests. Changing the selected cases, service,
 retry policy, timeout, concurrency, dataset or trial requires a new output directory.
+
+## Final verification and readiness addendum (2026-12-03)
+
+**Decision:** pre-Phase-4 hardening is complete for the agreed scope and approved for Phase 4
+development. This addendum supersedes the pending-verification status in the targeted follow-up
+above; the original 177- and 195-test results remain historical records.
+
+The verified implementation commit is
+`ad92b09840f1d57403def3fc4e6c6f4022372b82` (final test-only B023 corrections).
+At verification, main, pre-phase4-hardening and phase4 pointed to that commit.
+
+| Check | Evidence/result |
+| --- | --- |
+| Locked environment | Existing locked dependencies retained; no dependency changes in the follow-up |
+| Ruff lint | All checks passed (user-reported final local output) |
+| Ruff formatting | 73 files already formatted (user-reported final local output) |
+| Network-blocked offline tests | 205/205 passed in 2.104 s at the final implementation commit |
+| Pinned Phase 3 freeze | 16 snapshots, 79 artifacts verified in the earlier follow-up run |
+| Historical provenance | Verified: Phase 1.7 (19 artifacts, 35 parts), Phase 2.2 (7 artifacts, 7 parts) |
+| Restoration verification | 38 artifacts verified across eight snapshots |
+| Dataset and response consistency | Verified; approved hashes unchanged |
+| Canonical results | 1,113 rows, including 88 explicit N/A; 559/466 applicable primary/secondary baseline assessments |
+| Target request ledger | 200 historical and cumulative, 900 cap, 700 remaining at last local inspection |
+| GitHub Actions | Failed workflow status; job details unavailable; CI is not approved |
+
+The 202 cumulative attempts in the offline test output are from a mocked regression test.
+They did not consume the real target budget. No new live target or judge calls were made
+during the hardening follow-up. The final implementation commit only changed three regression
+test lines to bind loop variables; earlier successful integrity evidence therefore remains
+applicable to the unchanged production implementation and frozen artifacts.
+
+The five targeted corrections H1/H2/H3/H5/H6 are implemented and covered by the passing
+regression suite. H4 and H7 remain explicitly deferred. Continue to run the pinned freeze
+verifier before using canonical data or restoration as verification evidence, and record
+actual command outputs rather than relying on unconditional historical summary fields.
+The local ledger does not provide cross-machine guarantees.
+
+For clarity, the final check commands were:
+
+```bash
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python scripts/run_offline_tests.py -q
+```
+
+The canonical answerable means remain:
+
+| Metric | Primary | Secondary |
+| --- | ---: | ---: |
+| Context precision | 0.647515 | 0.531404 |
+| Context recall | 0.651941 | 0.670455 |
+| Faithfulness | 0.729215 | 0.815506 |
+| Corrected Answer Relevancy | 0.748739 | 0.723575 |
+| Factual Correctness | 0.416667 | 0.512000 |
+
+These results are based on the user's supplied local verification output and independent
+repository diff inspection, not on independent reruns in the review environment. No claim is
+made that remote CI passed or that deferred improvements were implemented. Phase 4 experiments
+have not been executed. A detailed Phase 4 protocol and budget allocation must be approved
+before live execution.
