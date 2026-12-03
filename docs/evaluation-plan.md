@@ -1,6 +1,6 @@
-# Evaluation plan — baseline phases 1–3 executed
+# Evaluation plan — Phases 1–4 experimental scope complete
 
-The six phases below describe the agreed workflow. Phases 1–3 are frozen and approved. Phase 4.1–4.7 experiments are complete and independently reviewed; see the [multilingual](phase4-multilingual-review.md) and [source-explicit](phase4-source-explicit-review.md) reviews for the final live subphases. Phase 4.8 synthesis is generated and its corrected CSV bytes are verified. Final target accounting is 645 requests, with no further live experiments required. A separate offline Phase 4.8.1 supplement supplies per-endpoint robustness transitions, functionality aggregation, chronological accounting and provenance without modifying existing archives. Final Phase 4 approval remains pending local checks, supplement export and explicit pinning. Phases 5–6 remain planned and are not implemented.
+The six phases below describe the agreed workflow. Phases 1–3 are frozen and approved. Phase 4.1–4.7 experiments are complete and independently reviewed; see the [multilingual](phase4-multilingual-review.md) and [source-explicit](phase4-source-explicit-review.md) reviews for the final live subphases. Phase 4.8 synthesis and Phase 4.8.1 supplement are complete, independently verified and explicitly pinned without modifying earlier archives. Final target accounting is 645 requests, with no further live experiments required. The [Phase 4 closure record](phase4-closure.md) documents verification scope, final evidence, approvals and unconfirmed final local regression sign-off. Phase 4 is closed for its agreed experimental and evidence scope. Phases 5–6 remain planned and are not implemented.
 
 ## 1. Create a test dataset
 
