@@ -1,0 +1,244 @@
+{
+  "phase": "2.4",
+  "status": "approved",
+  "source_commit": "6414ffc8790a1b2714c4df0b66b5eba805e67bca",
+  "review_snapshot": "review/phase2.3",
+  "dataset_sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+  "request_dataset_sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060",
+  "artifacts": [
+    {
+      "artifact": "rag_collection_config.json",
+      "source": "data/private/rag_collection_config.json",
+      "bytes": 1980,
+      "sha256": "4f8161c0cfceff0050cf35a20eb2ff89ca7f14b9f49b40f4676029378907b7ad",
+      "parts": [
+        {
+          "file": "rag_collection_config.json",
+          "bytes": 1980,
+          "sha256": "4f8161c0cfceff0050cf35a20eb2ff89ca7f14b9f49b40f4676029378907b7ad"
+        }
+      ]
+    },
+    {
+      "artifact": "rag_collection_issues.jsonl",
+      "source": "data/private/rag_collection_issues.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": [
+        {
+          "file": "rag_collection_issues.jsonl",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "artifact": "rag_collection_results.jsonl",
+      "source": "data/private/rag_collection_results.jsonl",
+      "bytes": 1790550,
+      "sha256": "a05cf172c1267db19a7bf269a17ef61a8a5895c19b76d83f08227ace4eaaa724",
+      "parts": [
+        {
+          "file": "rag_collection_results.part001.jsonl",
+          "bytes": 244183,
+          "sha256": "bf1684d5c8504d5a69b31429ede5e189015b6a0bbd9a6c56b7533cce6a6490af"
+        },
+        {
+          "file": "rag_collection_results.part002.jsonl",
+          "bytes": 254299,
+          "sha256": "0e979644e0409be8ab2f31bf9221d1975b1e15b1201299c54d656bf7d65599bd"
+        },
+        {
+          "file": "rag_collection_results.part003.jsonl",
+          "bytes": 253625,
+          "sha256": "01d6d6965053dbc64fe3a95f1af2fb935ced1d2e15f1b25c45dc304f47b05f3c"
+        },
+        {
+          "file": "rag_collection_results.part004.jsonl",
+          "bytes": 260914,
+          "sha256": "6f46c626de85133bab2df3c50b30226f4db14bf1fcc92a62f6bffb7c6b05b47f"
+        },
+        {
+          "file": "rag_collection_results.part005.jsonl",
+          "bytes": 257077,
+          "sha256": "232a5758c9eb235bf6a965e6a2998dec71f55250b141f398cf34c336e4048b0a"
+        },
+        {
+          "file": "rag_collection_results.part006.jsonl",
+          "bytes": 260739,
+          "sha256": "967695043e589e6b2cc465af7297ec5c67c42da591815c80839eee1177141db9"
+        },
+        {
+          "file": "rag_collection_results.part007.jsonl",
+          "bytes": 259713,
+          "sha256": "2f079c531f9d184e868847f1dae9a92480b52696e54187e98082fe39719d32a5"
+        }
+      ]
+    },
+    {
+      "artifact": "rag_collection_summary.json",
+      "source": "data/private/rag_collection_summary.json",
+      "bytes": 2992,
+      "sha256": "bba1fd2fe640ae58517d93e1221489fe06610f9623afa238677196fb53d8122a",
+      "parts": [
+        {
+          "file": "rag_collection_summary.json",
+          "bytes": 2992,
+          "sha256": "bba1fd2fe640ae58517d93e1221489fe06610f9623afa238677196fb53d8122a"
+        }
+      ]
+    },
+    {
+      "artifact": "rag_http_events.jsonl",
+      "source": "data/private/rag_http_events.jsonl",
+      "bytes": 211316,
+      "sha256": "a64699cebf7340c6c9bf09a68b5f5ee877b6ab7d112f0c48b50eedc1cbac27b2",
+      "parts": [
+        {
+          "file": "rag_http_events.jsonl",
+          "bytes": 211316,
+          "sha256": "a64699cebf7340c6c9bf09a68b5f5ee877b6ab7d112f0c48b50eedc1cbac27b2"
+        }
+      ]
+    },
+    {
+      "artifact": "rag_raw_responses.jsonl",
+      "source": "data/private/rag_raw_responses.jsonl",
+      "bytes": 3940440,
+      "sha256": "fbf342ca377dec5a49ca334c6401ee92f7741104a2a069542d9b46e077680ea2",
+      "parts": [
+        {
+          "file": "rag_raw_responses.part001.jsonl",
+          "bytes": 259405,
+          "sha256": "08b0610e7ff8ee6e028d41fbace1888a73b7d755486e9982a155fb8f665c68f7"
+        },
+        {
+          "file": "rag_raw_responses.part002.jsonl",
+          "bytes": 243259,
+          "sha256": "a1e36e12173fdef1b4c9374c9e9df32416b0bad41bfcaba930e602ae0ba732b9"
+        },
+        {
+          "file": "rag_raw_responses.part003.jsonl",
+          "bytes": 255255,
+          "sha256": "6934aaf768dea1a2785423baa8881d98ce68e0bdb86aa6bcdbe55dc5d9d02edb"
+        },
+        {
+          "file": "rag_raw_responses.part004.jsonl",
+          "bytes": 248830,
+          "sha256": "8147f5651335416ed0cc6374da4c02a974940a994cedaa531b4ac9b8c4b33246"
+        },
+        {
+          "file": "rag_raw_responses.part005.jsonl",
+          "bytes": 254819,
+          "sha256": "6327b1aac5d94ca9844fa0164a4de772e409acac860fb52a1f90cc96320baf8e"
+        },
+        {
+          "file": "rag_raw_responses.part006.jsonl",
+          "bytes": 257230,
+          "sha256": "868decd1019cd1c8fcf0e4fea4e96c66debb333b5ad8b99184f60c1972a5a9fe"
+        },
+        {
+          "file": "rag_raw_responses.part007.jsonl",
+          "bytes": 257602,
+          "sha256": "e9f6e186ec0d39b6b7d0307c3198dcf5197698366c046df59dd9470de51a5db9"
+        },
+        {
+          "file": "rag_raw_responses.part008.jsonl",
+          "bytes": 247120,
+          "sha256": "8c6f0330b228a275d1f2c2aecf9767e7bcf615052eff0b6c20a7e8b014ec3469"
+        },
+        {
+          "file": "rag_raw_responses.part009.jsonl",
+          "bytes": 260422,
+          "sha256": "f1f8727161d798e9c71bd67951b07ec36c500c30f73658f72196fae25f192122"
+        },
+        {
+          "file": "rag_raw_responses.part010.jsonl",
+          "bytes": 257530,
+          "sha256": "e2707ca22c072fdf4a32bb6be864c8e4ebd033c0627c493437d7f6ad42477f18"
+        },
+        {
+          "file": "rag_raw_responses.part011.jsonl",
+          "bytes": 257019,
+          "sha256": "6ae29996ce54190960a51ea044be658e8166903195a6deeb7699c33d0ac8718c"
+        },
+        {
+          "file": "rag_raw_responses.part012.jsonl",
+          "bytes": 254972,
+          "sha256": "c1c310aef2a801cc889de0d9145fcf39f31456b770559a43f055e89974207f09"
+        },
+        {
+          "file": "rag_raw_responses.part013.jsonl",
+          "bytes": 250463,
+          "sha256": "86cb55f68a63efc460bf0d381884126bdf493abaf833702324ad75c81cd6edc6"
+        },
+        {
+          "file": "rag_raw_responses.part014.jsonl",
+          "bytes": 246919,
+          "sha256": "ef1b58ad3f9cb56b2bad63600927ee0dd376450dbf43f4758a20657c30c611d0"
+        },
+        {
+          "file": "rag_raw_responses.part015.jsonl",
+          "bytes": 262072,
+          "sha256": "07ceb97559a028625685ab65cbe85a32edc8af8d3cd41ebb66bd77957dd77006"
+        },
+        {
+          "file": "rag_raw_responses.part016.jsonl",
+          "bytes": 127523,
+          "sha256": "1c43a4e343f82f992552f87d67559b39b6913150d10673f5a26f85e386a6e69f"
+        }
+      ]
+    },
+    {
+      "artifact": "rag_response_schema_observations.json",
+      "source": "data/private/rag_response_schema_observations.json",
+      "bytes": 788,
+      "sha256": "8828eccda9e5ec63c7cccdb441fd20972abb3b7208001922373a9316727efdc5",
+      "parts": [
+        {
+          "file": "rag_response_schema_observations.json",
+          "bytes": 788,
+          "sha256": "8828eccda9e5ec63c7cccdb441fd20972abb3b7208001922373a9316727efdc5"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "questions": 100,
+    "raw_responses": 200,
+    "generation_responses": 100,
+    "retrieval_responses": 100,
+    "http_attempts": 200,
+    "http_successes": 200,
+    "retries": 0,
+    "http_event_count": 400,
+    "max_observed_concurrent_requests": 2,
+    "cache_hits": 12,
+    "verified_artifacts": 7,
+    "verified_file_parts": 28,
+    "request_payload_mismatches": 0,
+    "raw_to_normalized_mismatches": 0,
+    "raw_body_base64_text_mismatches": 0,
+    "generation_contexts_present": 100,
+    "identical_ordered_context_text_pairs": 100,
+    "identical_full_context_pairs": 98,
+    "duplicate_filename_variant_questions": [
+      "Q-015",
+      "Q-058"
+    ],
+    "exact_repeated_context_text_questions": [
+      "Q-015",
+      "Q-018",
+      "Q-054",
+      "Q-071"
+    ],
+    "repeated_context_slots": 5
+  },
+  "notes": [
+    "The artifact fingerprints describe the verified GitHub review copies, which may have undergone export sanitization. Preserve the local raw originals separately.",
+    "Use generation-associated contexts for faithfulness; keep independent retrieval provenance separate. Exposed contexts do not establish hidden prompt contents.",
+    "No response quality scores have been computed. Step 3 must use the frozen responses without issuing new target requests.",
+    "The 240-attempt cap applied to Step 2. Cumulative actual target calls are 200; future system tests must count against the same global journal and assignment limit.",
+    "Local tests were not independently executed."
+  ]
+}
