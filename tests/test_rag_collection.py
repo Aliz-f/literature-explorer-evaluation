@@ -7,8 +7,15 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+import httpx
+
 from literature_eval import rag_collection
-from literature_eval.rag_client import EndpointResponse
+from literature_eval.config import RAGSettings
+from literature_eval.rag_client import (
+    CumulativeRequestBudget,
+    EndpointResponse,
+    LiteratureExplorerClient,
+)
 
 
 class FrozenInputTests(unittest.TestCase):
@@ -103,7 +110,9 @@ class ParsingTests(unittest.TestCase):
             )
             self.assertEqual(retrieval["parse_status"], "unknown_shape")
             self.assertEqual(generation["parse_status"], "unknown_shape")
-        self.assertEqual(rag_collection.parse_retrieval_response("[]")["parse_status"], "parsed_empty")
+        self.assertEqual(
+            rag_collection.parse_retrieval_response("[]")["parse_status"], "parsed_empty"
+        )
 
     def test_http_success_and_parse_success_are_distinct(self) -> None:
         response = EndpointResponse(
@@ -212,6 +221,57 @@ class ExperimentIsolationTests(unittest.TestCase):
                 rag_collection.bind_experiment(outputs, {}, resume=True)
             self.assertFalse(outputs["config"].exists())
             self.assertEqual(outputs["results"].read_text(encoding="utf-8"), "{}\n")
+
+
+class MockCollectionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_complete_resume_and_incompatible_trial_make_no_additional_requests(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            budget = CumulativeRequestBudget(900, historical_attempts=200)
+            settings = RAGSettings("https://offline.invalid", "offline-test-key")
+            calls = []
+
+            def handler(request):
+                calls.append(request.url.path)
+                if request.url.path.endswith("/chat/completions"):
+                    return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+                return httpx.Response(200, json={"contexts": []})
+
+            def make_client(*args, **kwargs):
+                return LiteratureExplorerClient(
+                    *args, **kwargs, transport=httpx.MockTransport(handler)
+                )
+
+            parser = rag_collection.build_parser()
+            arguments = [
+                "--pilot",
+                "--question-id",
+                "Q-001",
+                "--private-dir",
+                str(directory),
+                "--experiment-id",
+                "offline-test",
+                "--trial-id",
+                "trial-1",
+            ]
+            with (
+                patch.object(rag_collection.RAGSettings, "from_env", return_value=settings),
+                patch.object(rag_collection, "PersistentRequestBudget", return_value=budget),
+                patch.object(rag_collection, "LiteratureExplorerClient", side_effect=make_client),
+            ):
+                self.assertEqual(await rag_collection.collect(parser.parse_args(arguments)), 0)
+                self.assertEqual(len(calls), 2)
+                results = directory / rag_collection.OUTPUT_NAMES["results"]
+                original = results.read_bytes()
+                resumed = parser.parse_args([*arguments, "--resume"])
+                self.assertEqual(await rag_collection.collect(resumed), 0)
+                self.assertEqual(results.read_bytes(), original)
+                resumed.trial_id = "trial-2"
+                with self.assertRaises(ValueError):
+                    await rag_collection.collect(resumed)
+                self.assertEqual(len(calls), 2)
+                self.assertEqual(budget.used, 202)
+                self.assertEqual(results.read_bytes(), original)
 
 
 class DryRunTests(unittest.IsolatedAsyncioTestCase):
