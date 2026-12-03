@@ -258,6 +258,7 @@ def sampling_sensitivity(snapshot, baseline, answerable, unanswerable):
         and not row.get("truncated")
     }
     output = {}
+    corrected = {}
     applicable = answerable | CONDITIONAL
     for role in ("primary", "secondary"):
         name = f"ragas_relevancy_sensitivity_{role}"
@@ -292,6 +293,7 @@ def sampling_sensitivity(snapshot, baseline, answerable, unanswerable):
                 ),
                 "Missing matching successful reverse requests",
             )
+        corrected[role] = records
         comparison = paired_statistics(
             [
                 {
@@ -320,11 +322,106 @@ def sampling_sensitivity(snapshot, baseline, answerable, unanswerable):
                 )
             ),
         }
+    output["corrected_interjudge_answerable_comparison"] = paired_statistics(
+        [
+            {
+                "question_id": q,
+                "primary": corrected["primary"][(q,)]["score"],
+                "secondary": corrected["secondary"][(q,)]["score"],
+            }
+            for q in sorted(answerable)
+        ]
+    )
     output["cumulative_runner_attempts"] = sum(
         row["event_kind"] == "http_attempt_started" for row in journal
     )
     output["scope"] = "separate_reverse_requests_not_guaranteed_statistical_independence"
     return output
+
+
+def secondary_calibration_audit(snapshot):
+    summary = json.loads(snapshot["ragas_secondary_calibration_summary.json"])
+    fp = summary["config_fingerprint"]
+    require(
+        digest(
+            json.dumps(
+                summary["configuration"], ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")
+        ) == fp,
+        "Secondary calibration configuration mismatch",
+    )
+    plan = keyed(summary["case_plan"], ("case_id",))
+    records = keyed(rows(snapshot["ragas_secondary_calibration_results.jsonl"]), ("case_id",))
+    require(len(plan) == 22 and plan.keys() == records.keys(), "Calibration coverage mismatch")
+    require(
+        len(records) == summary["successful"] == 22 and summary["failed"] == summary["pending"] == 0,
+        "Incomplete secondary calibration",
+    )
+    journal = rows(snapshot["ragas_secondary_calibration_http_events.jsonl"])
+    starts = keyed([r for r in journal if r["event_kind"] == "http_attempt_started"], ("event_id",))
+    finishes = keyed(
+        [r for r in journal if r["event_kind"] == "http_attempt_finished"], ("event_id",)
+    )
+    require(set(finishes) <= set(starts), "Calibration finish without start")
+    require(len(starts) == summary["cumulative_attempts"], "Calibration attempt count mismatch")
+    numbers = {row["cumulative_attempt_number"] for row in starts.values()}
+    require(numbers == set(range(1, len(starts) + 1)), "Calibration attempt numbering mismatch")
+    successful_keys = {
+        row["cache_key"]: row
+        for row in finishes.values()
+        if row.get("status_code") == 200 and not row.get("truncated")
+    }
+    diagnostics = []
+    for key, case in plan.items():
+        row = records[key]
+        require(
+            row["config_fingerprint"] == fp
+            and row["status"] == "success"
+            and row["metric"] == case["metric"]
+            and row["expected"] == case["expected"],
+            "Secondary calibration record mismatch",
+        )
+        expected = case["expected"]
+        value = row["score"]
+        require(type(value) in (float, int) and math.isfinite(value), "Invalid calibration score")
+        if expected.get("observational"):
+            verdict = None
+            keys = set(row["distinct_successful_reverse_request_keys"])
+            require(
+                len(keys) >= 3
+                and all(
+                    k in successful_keys and successful_keys[k]["question_id"] == key[0]
+                    and successful_keys[k]["judge_role"] == "secondary"
+                    for k in keys
+                ),
+                "Missing calibration reverse-generation evidence",
+            )
+        elif "behavior_met" in expected:
+            verdict = row["behavior_met"] is expected["behavior_met"]
+        else:
+            lo, hi = expected["range"]
+            verdict = lo <= value <= hi
+        require(row["expectation_met"] is verdict, "Calibration expectation mismatch")
+        diagnostics.append({
+            "case_id": key[0], "metric": row["metric"], "score": value,
+            "expected": expected, "expectation_met": verdict,
+        })
+    fixed = [row for row in diagnostics if row["expectation_met"] is not None]
+    require(
+        len(fixed) == summary["fixed_expectations_evaluated"] == 16
+        and sum(row["expectation_met"] for row in fixed) == summary["fixed_expectations_met"],
+        "Calibration summary expectation mismatch",
+    )
+    return {
+        "execution_successful": len(records),
+        "fixed_expectations_evaluated": len(fixed),
+        "fixed_expectations_met": sum(row["expectation_met"] for row in fixed),
+        "observational_cases": 6,
+        "http_attempts": len(starts),
+        "finished_attempts": len(finishes),
+        "cases": diagnostics,
+        "scope": "synthetic_calibration_not_independent_benchmark_validation",
+    }
 
 
 def analyze(review):
@@ -493,8 +590,12 @@ def analyze(review):
         sensitivity = sampling_sensitivity(
             snapshots["phase3.7.3.1"], active, answerable, unanswerable
         )
+    calibration = None
+    if "phase3.7.3.3" in snapshots:
+        calibration = secondary_calibration_audit(snapshots["phase3.7.3.3"])
     return {
         "status": "verified",
+        "secondary_calibration": calibration,
         "input_fingerprint": INPUT_HASH,
         "answer_relevancy_sampling_sensitivity": sensitivity,
         "verified_snapshots": verified,

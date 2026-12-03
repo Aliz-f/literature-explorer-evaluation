@@ -174,3 +174,29 @@ reviewed rather than silently accepting completion counts as methodological vali
 The enhanced offline analyzer checks score ranges (cosine-derived Answer Relevancy may be negative),
 reports case-specific numerical matches and response groups, and compares the new sensitivity
 snapshot when present at review/phase3.7.3.1. The original baseline analysis is preserved.
+
+## Completed corrected Answer Relevancy evaluation
+
+The full sensitivity snapshot (commit b6e0b4de96f702573cf5ec086ce1c308956f02a7) contains
+93 successful scores per judge, exactly three distinct successful reverse requests per score,
+zero missing results, and preserves the four pilot records. The entire corrective run added
+925 HTTP attempts (558 LLM, 367 embedding), all HTTP 200; all 558 LLM finish reasons were stop
+and temperatures 0.01. No new unfinished attempts. Runner attempts total 3,697; adding 68
+prior calibration/compatibility attempts yields 3,765 before complementary calibration.
+The main analysis should use the corrected Answer Relevancy scores and retain the original
+scores as a sensitivity comparison, rather than averaging configurations. For 90 answerable
+questions, primary mean moves .737775 to .748739 (within-judge MAE .019410), secondary
+.732098 to .723575 (MAE .013199). The corrected cross-judge MAE is .058491 and Pearson
+correlation .882574; four differences >=.3, compared with two in the original comparison.
+The updated analyzer recomputes corrected paired statistics.
+Q-070 is a non-answer (missing comparative evidence); primary rises from 0 to .953764.
+Q-064 is blocked text according to the direct-relevancy audit; secondary drops .794220 to 0.
+Q-097 is an appropriate explanatory abstention on a conditional unanswerable item; primary
+rises 0 to .970424, secondary remains 0. The direct rubric assigns all three zero requested
+content coverage; Q-097's successful abstention must not be interpreted as a failure simply
+because the numerical answer was unavailable. Separate requests correct caching, not the
+metric's inherent limitations. The low temperature and identical prompt mean no guarantee
+of diverse or statistically independent outputs. Preserve original scores and report these cases.
+The final complementary synthetic secondary calibration has been implemented with a fixed
+22-case plan (16 expected outcomes, six observational), separate checkpoint and request journal,
+and a 120-attempt cumulative calibration cap. Local tests and live results are pending.

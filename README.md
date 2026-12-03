@@ -12,8 +12,8 @@ Phases 1.1–1.8 and 2.1–2.4 are complete: 100 generation and 100 independent-
 frozen and approved. Phase 3.1 compatibility checks passed 6/6 with 14 Lehmus LLM and two embedding
 requests, all HTTP 200. Both judges have completed all 456 applicable standard Ragas scores and ten abstention assessments;
 the primary judge additionally completed 93 direct-relevancy assessments. The baseline evaluation
-and integrity audit are complete. A final separate reverse-generation sampling sensitivity check is
-pending before Phase 3 is frozen. See [Phase 3 review](docs/phase3-review.md).
+and integrity audit are complete. The corrected reverse-generation sampling sensitivity check is complete (186/186). A final
+complementary synthetic secondary-judge calibration remains before the Phase 3 freeze. See [Phase 3 review](docs/phase3-review.md).
 
 ## Evaluation roadmap
 
@@ -21,7 +21,7 @@ pending before Phase 3 is frozen. See [Phase 3 review](docs/phase3-review.md).
 | --- | --- | --- |
 | 1. Create a test dataset | Source-traceable questions and reference answers | Complete (Phase 1.8) |
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Complete (Phase 2.4) |
-| 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Baseline complete; final corrective sensitivity pending |
+| 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Baseline and corrective sensitivity complete; final calibration pending |
 | 4. Test the overall system | Black-box test results | Not started |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
 | 6. Write a report | Report and reproducible submission | Not started |

@@ -761,3 +761,19 @@ literal abstention action reporting, range checks, a role-neutral future abstent
 and updated status documentation. The known source ambiguity and judge disagreement are not
 silently removed. Local regression checks and the sensitivity run are pending; no live requests
 or frozen dataset/response changes were made by the patch.
+
+
+### Phase 3.7.3 — Corrected sampling completed; complementary calibration prepared
+
+The corrected pilot and full sensitivity results were committed at 700a920 and b6e0b4d.
+Review verified 186/186 successful assessments, exactly three separate successful reverse
+requests per assessment, 925 additional HTTP 200 attempts (558 LLM, 367 embedding), no new
+unfinished or truncated responses, unchanged input fingerprint and preserved pilot rows.
+Runner total 3,697, Phase 3 Lehmus total before complementary calibration 3,765; target 200.
+Use corrected Answer Relevancy in main analysis while preserving baseline sensitivity results.
+Added a fixed secondary calibration plan of 22 synthetic assessments and regression tests;
+expectations are predeclared and discrepancies will be reported, not tuned away. Separate
+calibration cap 120, no target calls. Offline analyzer verifies calibration coverage, recorded
+expectations, journal and reverse-generation keys, and computes corrected cross-judge statistics.
+No live requests, frozen artifacts or dependencies changed by this patch. Local tests and
+calibration execution are required before final freeze.

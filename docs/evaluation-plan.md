@@ -1,6 +1,6 @@
 # Evaluation plan — baseline phases 1–3 executed
 
-The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. A final sampling sensitivity is pending before the Phase 3 freeze. Phase 4 onward is planned, not executed. See the Phase 3 review for measured results.
+The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. The corrected sampling sensitivity is complete; complementary secondary calibration and final freeze remain. Phase 4 onward is planned, not executed. See the Phase 3 review for measured results.
 
 ## 1. Create a test dataset
 

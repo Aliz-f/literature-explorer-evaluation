@@ -290,3 +290,16 @@ concurrently in separate processes, because the journal/budget is not cross-proc
 
 The secondary abstention summary now uses the role-neutral all_unanswerable key. Older frozen
 summaries retain the historical primary_all_unanswerable label; the counts remain correct.
+
+## Complementary secondary calibration
+
+Run `uv run --locked python scripts/calibrate_secondary_judge.py` to view the offline fixed plan,
+then explicitly use `--live --maximum-total-api-attempts 120` to run it. The script reuses the
+frozen secondary model configuration and corrected reverse sampling with separate, resumable
+calibration artifacts. The 22 synthetic assessments cover precision (3), recall (3), faithfulness
+(2), factual correctness (2), relevancy (6 observational), and structured abstention (6). The
+16 fixed expectations are declared before execution. A successful assessment that violates its
+expectation is a diagnostic finding, not grounds to rerun until it passes. Record actual results,
+including any mismatches; these are synthetic calibration checks, not independent validation.
+The 120-attempt calibration cap is separate from the baseline/sensitivity runner's 4,000 cap;
+include actual calibration attempts in the Phase 3 total. No LiteratureExplorer requests.
