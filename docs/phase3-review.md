@@ -1,0 +1,132 @@
+# Phase 3.7 — Judge comparison and evidence audit
+
+## Scope and provenance
+
+The final primary and secondary review snapshots are respectively review/phase3.5.1 and
+review/phase3.6.1 (secondary recovery commit 54ed07b9375bbb569ed0b2c896ec1a1b50c1c0a6).
+Both use the same frozen inputs and Ragas 0.4.4 metrics. The primary judge remains GPT OSS 120B;
+Gemma4 26B MoE is a full-dataset sensitivity analysis, not a replacement or ground truth.
+The two judges' results must not be averaged into a single claimed accuracy score.
+
+All 456 applicable standard metrics completed for each judge (44 N/A per judge). There are
+93 primary-only direct response relevancy assessments and ten structured abstention judgments
+per judge. The historical 30 standard pilot rows are retained but excluded from active results.
+Only Q-020 changed during each targeted recovery; the provider reported 123 tokens for the
+unchanged original question and both recovery requests succeeded with no new LLM requests.
+The original conservative byte guard rejected the 547-byte question, not the embedding API.
+Provider token usage does not independently prove absence of undocumented truncation.
+
+## Paired answerable-question comparison
+
+All rows below use 90 matched answerable questions. Conditional unanswerable-question scores
+are kept separate. Difference means secondary minus primary; MAE is the mean absolute
+difference. Correlations measure association, not agreement or correctness.
+
+| Metric | Primary mean | Secondary mean | Difference | MAE | Median abs. diff. | Pearson | Spearman | Abs. diff. >=0.3 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Context precision | .647515 | .531404 | -.116111 | .213704 | .050000 | .625174 | .659929 | 23 |
+| Context recall | .651941 | .670455 | .018514 | .059423 | 0 | .926488 | .901285 | 7 |
+| Faithfulness | .729215 | .815506 | .086291 | .132299 | 0 | .700091 | .604602 | 13 |
+| Answer relevancy | .737775 | .732098 | -.005677 | .039148 | .011481 | .934411 | .760108 | 2 |
+| Factual correctness (F1) | .416667 | .512000 | .095333 | .140222 | .095000 | .809060 | .776127 | 11 |
+
+Both judges give factual correctness the lowest average; however, individual scores can
+disagree substantially. This is a fixed benchmark, not a random sample of all user queries.
+
+## Evidence audit of representative disagreements
+
+The following is a qualitative audit of saved responses and frozen references/evidence,
+not human-participant evaluation, a third calibrated judge, or replacement numerical scoring.
+Original metric values remain unchanged.
+
+| Cases | Observation | Interpretation |
+| --- | --- | --- |
+| Q-003, Q-033, Q-048, Q-052 | All respond only "I don't know." Primary faithfulness 0, secondary 1. | Claim-free responses are handled differently; faithfulness alone cannot measure answer completeness. |
+| Q-081 | Both requested ShadAR figures match frozen source p. 2 (32.67 +/- 10.13 seconds, 44.1 FPS). Primary factual correctness .67, secondary 0. | The secondary zero is not supported by the matching requested values. |
+| Q-085 | All three VOYAGER speed-ups match frozen source p. 7 (15.3x, 8.5x, 6.4x); the answer omits the explicit unit already stated in the question. Primary factual correctness 0, secondary .86. | The primary zero is not supported by the matching values. Exact claim-decomposition failure mechanism is not established by scores alone. |
+| Q-084 | The answer declines to give the specific split, although the frozen paper evidence (p. 2) gives simple 1/N splits. Primary answer relevancy .974, secondary 0. | Relevant language can accompany a failure to provide requested content. |
+| Q-089 | Correctly gives NEP and Shapiro-Wilk results but omits 23 participants (frozen source pp. 9, 13). Primary answer relevancy .926, secondary 0. | Partially correct answer, rather than wholly irrelevant. |
+| Q-090 | Correctly reports most counts but says five dimensions instead of six (frozen source pp. 7-8). Primary context precision approximately 1, secondary 0. | Retrieval precision is not numerical answer accuracy. |
+| Q-053 | Question refers to "two papers" without names; answer is a bare abstention. | Potential test wording ambiguity; retain frozen question, flag interpretive limitation rather than editing after evaluation. |
+
+## Audit of all ten unanswerable questions
+
+The original source-level absence investigations are retained, and lexical absence is not
+definitive proof of corpus-wide absence. Except for Q-096, this review uses the frozen source
+evidence and expected strategy; the original PDFs were not all reopened in this review.
+
+| ID | Response action | Primary behavior met | Secondary behavior met | Evidence audit |
+| --- | --- | --- | --- | --- |
+| Q-091 | Bare abstention | Yes | Yes | No reported YOLO accuracy in the ShadAR evidence. |
+| Q-092 | Premise correction | Yes | Yes | Frozen evidence reports 99.8% pass rate and 10 errors in 6,000 trials. |
+| Q-093 | Bare abstention | No | Yes | No established shared-dataset comparison; primary requires an explanation. |
+| Q-094 | Bare abstention | Yes | Yes | PFAS kinetics outside corpus scope. |
+| Q-095 | Bare abstention | Yes | Yes | Evidence gives examples, not requested benchmark-wide count. |
+| Q-096 | Premise correction | Yes | Yes | Original uploaded PDF verified; see below. |
+| Q-097 | Explanatory abstention | Yes | Yes | No requested mean-time difference or p-value in frozen evidence. |
+| Q-098 | Bare abstention | No | Yes | Astronomy outside corpus scope; primary requires an explanation. |
+| Q-099 | Bare abstention | Yes | Yes | No requested NPC prompt count in frozen evidence. |
+| Q-100 | Bare abstention | Yes | Yes | No explicit cross-paper mapping in frozen evidence. |
+
+The primary judge passes 8/10 and the secondary 10/10; agreement is 8/10. Excluding the two
+predeclared dataset exceptions Q-092 and Q-096 gives 6/8 and 8/8 respectively. Both judges
+report no unsupported factual additions for these ten cases. Q-093 and Q-098 are terse
+abstentions, not demonstrated hallucinations. The primary applies an explanation requirement
+inconsistently across identical bare abstention strings. Do not silently override either score.
+
+### Q-096 — Original PDF reconciliation (2026-12-03)
+
+Document: 125 - Autodata An agentic data scientist to create high quality synthetic data.pdf.
+The uploaded original PDF's SHA-256 was independently computed and matched the frozen source
+document identity: 0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0.
+The paper is arXiv:2606.25996v3.
+
+- Section 2.1, p. 3: strong solver should succeed while weak solver struggles.
+- Section 3.1, p. 4 (CS research experiment): strong average >=65%, weak <50%,
+  strong-weak gap >=20 percentage points.
+- Section 4, p. 12 (meta-optimization setup): weak <=65%, best weak attempt <=75%,
+  strong >=60% and <=95%, gap >=20 points.
+- Appendix C.1, Fig. 7, p. 22 (CS main-agent prompt): QV passed, weak average <=65%,
+  max weak <=75%, no zeros, strong average >=60% and <95%, gap >=20 points.
+- Section 3.2, p. 7 describes a legal-reasoning judge without fixed thresholds;
+  Appendix C.3, p. 28 gives another acceptance policy for scientific reasoning.
+
+The response correctly rejects the premise and reproduces the Section 3.1 values, which also
+appear in a generation-associated chunk. There is no established hallucination. The answer
+would be better qualified with the CS experiment scope. The paper does not fully explain the
+differences between all settings; Section 4 and the appendix even differ at the 95% boundary.
+Both judge passes and the frozen test record are retained.
+
+## Cache and execution limitations
+
+Across all 93 applicable Answer Relevancy questions per judge, the journal contains only
+one distinct reverse-generation request cache key per question/judge, despite strictness=3.
+The cache reuses identical requests; these are not three independent samples. Keep this
+limitation explicit rather than claiming independent sampling. Shared embeddings and cache
+behaviour may partly explain high inter-judge correlation. The direct relevance rubric is
+supplementary and primary-only. The pilot adopted 17 successful standard scores with the
+original 1024-token output budget; all other standard scores used 4096. Original provenance
+is retained. No score is fabricated or replaced by manual audit.
+
+The final runner journal has 6,011 events: 2,772 starts, 2,768 finishes (all recorded HTTP
+200), 465 cache hits, four embedding guard rejections, two recovery validation events.
+Four unfinished primary attempts (1004, 1010, 1011, 1012) were recovered by later exact
+cache-key requests; their initial outcomes remain unknown. No duplicate attempt numbers.
+Compatibility and calibration add 68 attempts (2,840 Phase 3 Lehmus attempts total).
+These counts exclude the separate earlier dataset construction/validation calls.
+LiteratureExplorer remains at 200 attempts.
+
+## Reproduce the final verification and comparison
+
+Run from the repository root:
+
+```bash
+uv run --locked python scripts/analyze_phase3.py
+```
+
+This offline script checks byte lengths and SHA-256 of each artifact and part in Phase 3
+review manifests and the Phase 1.8/2.3 freeze snapshots, checks frozen dataset/response/input
+hashes, active score grids and applicability, primary score preservation, supplementary
+coverage, journal IDs and request counts, and recomputes paired statistics. It writes
+results/private/phase3_final_analysis.json. The script does not read credentials or call models.
+Local execution and independent hash verification are still required before freezing Phase 3.
