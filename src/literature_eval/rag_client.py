@@ -189,6 +189,11 @@ class PersistentRequestBudget:
         if attempts != expected_historical_attempts:
             raise AttemptLedgerError("Approved historical attempt count mismatch")
         path = path.absolute()
+        if path.resolve() == DEFAULT_ATTEMPT_LEDGER.resolve() and (
+            expected_historical_attempts != APPROVED_HISTORICAL_ATTEMPTS
+            or expected_journal_sha256 != APPROVED_HISTORICAL_SHA256
+        ):
+            raise AttemptLedgerError("Production initialization requires the approved journal")
         if path.is_symlink() or path.parent.is_symlink():
             raise AttemptLedgerError("Attempt ledger path is symlinked")
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -268,7 +273,11 @@ class PersistentRequestBudget:
         return historical, expected - 1
 
     def _read_state(self) -> tuple[int, int]:
-        if self.path.is_symlink() or not self.path.is_file():
+        if (
+            self.path.is_symlink()
+            or self.path.parent.is_symlink()
+            or not self.path.is_file()
+        ):
             raise AttemptLedgerError("Authoritative attempt ledger is missing or unsafe")
         try:
             with self.path.open(encoding="utf-8") as ledger:
@@ -277,7 +286,7 @@ class PersistentRequestBudget:
                 state = self._validate_text(text)
                 fcntl.flock(ledger.fileno(), fcntl.LOCK_UN)
                 return state
-        except OSError as error:
+        except (OSError, UnicodeDecodeError) as error:
             raise AttemptLedgerError(
                 "Authoritative attempt ledger cannot be read safely"
             ) from error
@@ -333,7 +342,7 @@ class PersistentRequestBudget:
                 fcntl.flock(ledger.fileno(), fcntl.LOCK_UN)
         except RequestBudgetExceeded:
             raise
-        except (OSError, AttemptLedgerError) as error:
+        except (OSError, UnicodeDecodeError, AttemptLedgerError) as error:
             raise AttemptLedgerError("Authoritative attempt ledger update failed closed") from error
         with self._lock:
             self._new_attempts += 1
@@ -437,10 +446,17 @@ class ResponseCache:
             return None
         if isinstance(value, dict):
             # Revalidate cached application success, including legacy checkpoints.
-            if value.get("application_success") in (True, None) and value.get("http_success") is True:
+            if (
+                value.get("application_success") in (True, None)
+                and value.get("http_success") is True
+            ):
                 endpoint = value.get("endpoint")
                 body = value.get("raw_body_text")
-                if endpoint in ENDPOINT_PATHS and isinstance(body, str):
+                if (
+                    isinstance(endpoint, str)
+                    and endpoint in ENDPOINT_PATHS
+                    and isinstance(body, str)
+                ):
                     validation = _application_validation(endpoint, body)
                     if validation["application_success"] is True:
                         return {**value, **validation}
