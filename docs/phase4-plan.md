@@ -49,7 +49,7 @@ functionality has 16 nominal calls, 24 maximum (cumulative stop 393). Supplement
 retrievability has 80 proposed calls, 100 proposed maximum, conditional on exact design
 verification. The revised planning allocation is 625 cumulative, not a course quota.
 The project 900 hard cap remains in force. With no further retries the expected project
-total is 535; all remaining proposed maxima would bring it to 583. Stop before any subphase would exceed its approved cumulative threshold; count
+total is 535; all remaining proposed maxima would bring it to 581. Stop before any subphase would exceed its approved cumulative threshold; count
 all reservations including failures/interruption; never count cache hits as requests.
 Stop on authentication or repeated connectivity failures, or when continuing would be
 inconsistent with assignment constraints. Do not make additional attempts merely to turn
