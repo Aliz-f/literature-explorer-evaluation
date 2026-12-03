@@ -1,0 +1,172 @@
+{
+  "accounting_reconciled": true,
+  "application_success_by_route": {
+    "generation": 40,
+    "retrieval": 40
+  },
+  "attempted_cases": 80,
+  "attempted_without_result": [],
+  "comparisons": {
+    "generation": {
+      "baseline__finnish-01": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.06306016907846557
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2259920634920635
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.4885714285714286
+        }
+      },
+      "baseline__persian-01": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.06498269593279338
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2448412698412698
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.6004761904761904
+        }
+      },
+      "finnish-01__persian-01": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.06129852475275864
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2117063492063492
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.4729166666666667
+        }
+      }
+    },
+    "retrieval": {
+      "baseline__finnish-01": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2259920634920635
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.4885714285714286
+        }
+      },
+      "baseline__persian-01": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2448412698412698
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.6004761904761904
+        }
+      },
+      "finnish-01__persian-01": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2117063492063492
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.4729166666666667
+        }
+      }
+    }
+  },
+  "cumulative_attempt_stop": 625,
+  "experiment_reserved_attempts": 80,
+  "http_status_counts": {
+    "200": 80
+  },
+  "journal_finished_attempts": 80,
+  "journal_started_attempts": 80,
+  "new_judge_requests": 0,
+  "new_latency_seconds_by_route": {
+    "generation": {
+      "count": 40,
+      "maximum": 4.592253801001789,
+      "mean": 1.9959628310247353,
+      "median": 1.6279306779997569,
+      "minimum": 0.5695283729983203,
+      "p95": 4.193157962502482,
+      "q1": 0.6881686734986943,
+      "q3": 3.2875494535001053
+    },
+    "retrieval": {
+      "count": 40,
+      "maximum": 0.4420350590007729,
+      "mean": 0.33255852150050486,
+      "median": 0.33048988050177286,
+      "minimum": 0.2709665629990923,
+      "p95": 0.40255196154885187,
+      "q1": 0.3089300125029695,
+      "q3": 0.3509768717503903
+    }
+  },
+  "phase": "4.6",
+  "planned_cases": 80,
+  "project_wide_cumulative_reserved_attempts": 605,
+  "protocol_sha256": "8f21e8b800ef040c1ce80f04d74132f261915e51818f43f20178dd12bd33698a",
+  "recorded_cases": 80,
+  "remaining_global_budget": 295,
+  "status": "executed_pending_review",
+  "stop_reason": null,
+  "unexecuted_cases": [],
+  "unmatched_started_attempt_ids": []
+}

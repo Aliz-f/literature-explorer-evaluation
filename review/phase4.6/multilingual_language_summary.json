@@ -1,0 +1,193 @@
+{
+  "by_language": {
+    "fa": {
+      "baseline_any_source_hit_rate": 1.0,
+      "comparable_expected_source_pairs": 36,
+      "generation_response_language": {
+        "classifications": {
+          "other": 6,
+          "persian_script": 14
+        },
+        "expected_language_matches": 14,
+        "explicit_mismatches": 6,
+        "method_limitation": "conservative script/marker heuristic; undetermined is not counted as a language failure",
+        "not_established": 0,
+        "observed": 20
+      },
+      "paired_observed_latency_delta_seconds": {
+        "count": 40,
+        "maximum": 2.8978471200006197,
+        "mean": 0.4710511647750167,
+        "median": 0.022829805999379005,
+        "minimum": -1.5848029329993096,
+        "p95": 2.4855870475472033,
+        "q1": -0.0640824805010709,
+        "q3": 0.9069315312498247
+      },
+      "question_count": 20,
+      "translated_any_source_hit_rate": 0.7222222222222222
+    },
+    "fi": {
+      "baseline_any_source_hit_rate": 1.0,
+      "comparable_expected_source_pairs": 36,
+      "generation_response_language": {
+        "classifications": {
+          "likely_finnish": 12,
+          "other_or_undetermined": 8
+        },
+        "expected_language_matches": 12,
+        "explicit_mismatches": 0,
+        "method_limitation": "conservative script/marker heuristic; undetermined is not counted as a language failure",
+        "not_established": 8,
+        "observed": 20
+      },
+      "paired_observed_latency_delta_seconds": {
+        "count": 40,
+        "maximum": 2.9034741109990136,
+        "mean": 0.3404066401002268,
+        "median": 0.018495068501408696,
+        "minimum": -1.564949341997135,
+        "p95": 2.7665504342023266,
+        "q1": -0.028879946000216705,
+        "q3": 0.17833444200101667
+      },
+      "question_count": 20,
+      "translated_any_source_hit_rate": 0.6666666666666666
+    }
+  },
+  "execution_status": "executed_pending_review",
+  "experiment_denominator": {
+    "endpoints": 2,
+    "languages": 2,
+    "planned_requests": 80,
+    "questions": 20
+  },
+  "lexical_comparisons": {
+    "generation": {
+      "baseline__finnish-01": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.06306016907846557
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2259920634920635
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.4885714285714286
+        }
+      },
+      "baseline__persian-01": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.06498269593279338
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2448412698412698
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.6004761904761904
+        }
+      },
+      "finnish-01__persian-01": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.06129852475275864
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2117063492063492
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.4729166666666667
+        }
+      }
+    },
+    "retrieval": {
+      "baseline__finnish-01": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2259920634920635
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.4885714285714286
+        }
+      },
+      "baseline__persian-01": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2448412698412698
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.6004761904761904
+        }
+      },
+      "finnish-01__persian-01": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 0.2117063492063492
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 0,
+          "mean": 0.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.4729166666666667
+        }
+      }
+    }
+  },
+  "lexical_interpretation": "Cross-language answer exact match and token Jaccard are descriptive diagnostics only; they do not measure semantic answer equivalence. Context/source comparisons remain separate.",
+  "missing_responses": [],
+  "new_judge_requests": 0,
+  "phase": "4.6",
+  "protocol_sha256": "8f21e8b800ef040c1ce80f04d74132f261915e51818f43f20178dd12bd33698a"
+}
