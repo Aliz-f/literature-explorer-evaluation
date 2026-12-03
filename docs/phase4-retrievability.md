@@ -1,6 +1,8 @@
 # Phase 4.3 — Document retrievability protocol
 
-Status: implementation prepared; offline checks and explicit live execution pending.
+**Historical completed protocol.** All 40 requests ran without retries and the
+archive was independently verified at 1d2781f. See [verified results](phase4-retrievability-review.md).
+Commands below are retained for provenance; do not rerun this experiment.
 
 ## Fixed design
 

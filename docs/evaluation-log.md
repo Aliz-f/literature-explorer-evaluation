@@ -22,7 +22,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | 4.1–4.2 complete; 4.3 implementation prepared, local verification pending |
+| 4 — Overall system tests | 4.1–4.3 complete; 4.4 implementation prepared, local verification pending |
 | 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
 | 6 — Report and submission | Planned |
 
@@ -1008,4 +1008,38 @@ all nine ledger IDs. Exact document-source match/rank diagnostics compare the
 previous 37/40 baseline coverage with title-assisted observations without
 inferring index membership or claim relevance. Implementation and documentation
 only; no new API requests or independent local Python execution. Local checks and
+explicit execution remain pending.
+
+### Phase 4.3 — Execution and independent archive review
+
+Local Ruff lint and formatting passed (86 files), 240/240 offline tests passed,
+79 frozen artifacts across 16 snapshots verified. All 40 planned retrieval probes
+completed with HTTP 200, no retries, 40 start/finish pairs, 40 raw and normalized
+records, cumulative 249/900 and 651 remaining. At commit `1d2781f`, the five
+archived artifacts in eight parts were independently hash-verified and every
+request's identity, exact payload, protocol fingerprint, raw reference and
+diagnostic recomputed from normalized results. No discrepancy. The verified hit
+rate is 37/40 (92.5%), all at rank one; MRR 0.925, 200 chunks, 2 duplicate excess,
+29 unmatched selected-document labels, zero missing/ambiguous labels. Median
+observed latency 0.350542 s, p95 0.464104 s. The same three selected documents
+remained unobserved: AgentSociety 2 (R-012), The Anatomy of a Personal Health
+Agent (R-014), EduAgentQG (R-018). See [review](phase4-retrievability-review.md)
+for alternative returned sources, pins and limitations. No proof of index
+absence. Phase 4.3 complete; no repeated live requests required.
+
+### Phase 4.4 — Fixed consistency implementation
+
+Prepared [protocol](phase4-consistency.md), exact ten-question case file,
+runner and nine mock-only tests. Selected lower median question ID in each
+of ten predefined type/difficulty strata (all six question types, 3 easy,
+4 medium, 3 hard); selection independent of baseline scores/outcomes. Two fresh
+trials with distinct cache/request identity, exact original wording and both
+routes, sequential; 40 planned calls, 10 retry allowance, ledger start 249,
+cumulative stop 299. Pin the retrievability archive and verify all 49
+post-baseline reservation IDs. Compare original and fresh trials, preserving
+explicit pair denominators, missing vs empty contexts, exact normalized answer
+and ordered context agreement, token/context/source overlap, source diagnostics
+and observed latency. Lexical consistency is not factual equivalence; examine
+changed claims and abstention offline after execution. No new target/judge calls
+or independent Python test execution during implementation. Local checks and
 explicit execution remain pending.
