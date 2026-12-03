@@ -1237,3 +1237,21 @@ provenance. Existing archives and pins remain unchanged. No target, judge, embed
 Phase 6 work was added. Final Phase 4 approval remains pending local checks, supplement generation,
 export and explicit pinning. No tests, Ruff, synthesis, exports, approval commands, commits or
 pushes were run during this implementation turn.
+
+### 2026-12-04 — Phase 4 final evidence closure
+
+Reviewed evidence commit `cbcb103`, including the supplementary synthesis and corrected
+accounting. Across cumulative independent reviews and fresh final checks, all 14 Phase 4
+snapshot manifests, 69 reconstructed artifacts and 112 physical parts were verified. Git
+comparison confirmed the frozen Phase 1–3 review data is unchanged; 79 frozen artifacts
+across 16 snapshots remain pinned. Both final synthesis archives and all eleven supplementary
+input fingerprints matched; recalculated robustness transitions and functionality aggregates
+matched their archived results. Eleven chronological segments reconcile to 645 target attempts
+(445 Phase 4; 200 baseline). All five initially unexecuted functionality endpoint cases were
+covered by the continuation. No further target, judge or embedding requests are required.
+The repository connector committed exact approval pins for 4.8 and 4.8.1 on the owner's instruction.
+See [Phase 4 closure and verification record](phase4-closure.md) for the full audit, findings,
+provenance and offline checks. The latest CI run reported failure without accessible job details;
+final local Python/Ruff execution and authoritative local ledger were not independently inspected.
+Phase 4 experimental/evidence scope is complete; final local regression sign-off remains
+unconfirmed. No Phase 5/6 implementation or new live calls during closure.
