@@ -34,16 +34,17 @@ out of 120 probes are not 120 independent documents; per-strategy rates and
 unique-document coverage are primary. A source hit does not prove relevant
 passage retrieval and a miss does not prove index absence.
 
-## Execution
+## Historical execution (completed — do not rerun)
 
 Run Ruff and offline tests before dry-run. Verify 80 distinct probes, both
 strategies, ledger 385, cap 485, prior archives verified and eligible true.
 ```bash
 uv run --locked python -m literature_eval.system_retrievability_expansion --dry-run
-uv run --locked python -m literature_eval.system_retrievability_expansion --execute
+# Historical live command — do not rerun:
+# uv run --locked python -m literature_eval.system_retrievability_expansion --execute
 ```
 Only execute after all checks pass and the exact queries are reviewed.
 No repeat on interruption. Output data/private/experiments/phase4.3/retrievability-expansion-v1:
 five usual retrievability artifacts plus retrievability_combined_summary.json.
 Export sanitized direct staged copies to review/phase4.3.2. Preserve initial
-artifacts unchanged. Independent review pending.
+artifacts unchanged. Independent review complete; see [combined review](phase4-retrievability-expansion-review.md). All 80 supplementary probes returned HTTP 200 without retries; ledger 465/900. Phase 4.3 is closed.
