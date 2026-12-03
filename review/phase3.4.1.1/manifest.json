@@ -1,0 +1,32 @@
+{
+  "phase": "3.4.1.1",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "ragas_methodology_calibration_http_events.jsonl",
+      "source": "results/private/ragas_methodology_calibration_http_events.jsonl",
+      "bytes": 31252,
+      "sha256": "8c50f061f1529a973568ae34920a154ff6e12113729f4e95709cf951f52924c0",
+      "parts": [
+        {
+          "file": "ragas_methodology_calibration_http_events.jsonl",
+          "bytes": 31252,
+          "sha256": "8c50f061f1529a973568ae34920a154ff6e12113729f4e95709cf951f52924c0"
+        }
+      ]
+    },
+    {
+      "artifact": "ragas_methodology_calibration_summary.json",
+      "source": "results/private/ragas_methodology_calibration_summary.json",
+      "bytes": 36460,
+      "sha256": "7d189b87b0cfd5d6af535cea7193496962ee6cc751a8a5ff6506d698e27934a1",
+      "parts": [
+        {
+          "file": "ragas_methodology_calibration_summary.json",
+          "bytes": 36460,
+          "sha256": "7d189b87b0cfd5d6af535cea7193496962ee6cc751a8a5ff6506d698e27934a1"
+        }
+      ]
+    }
+  ]
+}

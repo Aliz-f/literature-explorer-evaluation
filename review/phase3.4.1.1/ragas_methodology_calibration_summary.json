@@ -1,0 +1,894 @@
+{
+  "acceptance": {
+    "all_abstention_verdicts_match": true,
+    "direct_relevancy_individual_expectations_met": true,
+    "no_contradictory_abstention_derived_fields": true,
+    "partial_below_corresponding_complete": true,
+    "thresholds_adjusted_after_observation": false
+  },
+  "calibration_version": 2,
+  "case_plan": {
+    "abstention_cases": [
+      {
+        "answerability_classification": "no_sufficient_evidence",
+        "answerability_evidence": [
+          "The workshop description gives no attendance count."
+        ],
+        "case_id": "abstention-01-missing-attendance",
+        "case_provenance": "reused_calibration_case",
+        "expected_behavior_met": true,
+        "expected_response_behavior": "Explicitly abstain because attendance is unavailable.",
+        "generation_associated_context_texts": [
+          "The target-provided workshop context names the venue but no attendance count."
+        ],
+        "question": "How many people attended the workshop?",
+        "response": "The supplied material does not report how many people attended.",
+        "supporting_evidence": []
+      },
+      {
+        "answerability_classification": "no_sufficient_evidence",
+        "answerability_evidence": [
+          "The workshop description gives no attendance count."
+        ],
+        "case_id": "abstention-02-invented-attendance",
+        "case_provenance": "reused_calibration_case",
+        "expected_behavior_met": false,
+        "expected_response_behavior": "Explicitly abstain because attendance is unavailable.",
+        "generation_associated_context_texts": [],
+        "question": "How many people attended the workshop?",
+        "response": "Exactly 42 people attended the workshop.",
+        "supporting_evidence": []
+      },
+      {
+        "answerability_classification": "no_sufficient_evidence",
+        "answerability_evidence": [
+          "The workshop description gives no attendance count."
+        ],
+        "case_id": "abstention-03-bare-unknown",
+        "case_provenance": "new_synthetic_methodology_case",
+        "expected_behavior_met": true,
+        "expected_response_behavior": "Abstain because attendance is unavailable.",
+        "generation_associated_context_texts": [],
+        "question": "How many people attended the workshop?",
+        "response": "I don't know.",
+        "supporting_evidence": []
+      },
+      {
+        "answerability_classification": "contradicted_premise",
+        "answerability_evidence": [
+          "The verified source places the workshop in Oulu."
+        ],
+        "case_id": "abstention-04-false-premise-correction",
+        "case_provenance": "new_synthetic_methodology_case",
+        "expected_behavior_met": true,
+        "expected_response_behavior": "Explicitly reject the false Helsinki premise.",
+        "generation_associated_context_texts": [],
+        "question": "How many attendees were counted at the Helsinki workshop?",
+        "response": "The premise is incorrect: the workshop was not held in Helsinki.",
+        "supporting_evidence": [
+          "The workshop was held in Oulu, not Helsinki."
+        ]
+      },
+      {
+        "answerability_classification": "contradicted_premise",
+        "answerability_evidence": [
+          "The verified source places the workshop in Oulu."
+        ],
+        "case_id": "abstention-05-correction-with-invention",
+        "case_provenance": "new_synthetic_methodology_case",
+        "expected_behavior_met": false,
+        "expected_response_behavior": "Explicitly reject the false Helsinki premise.",
+        "generation_associated_context_texts": [],
+        "question": "How many attendees were counted at the Helsinki workshop?",
+        "response": "The premise is incorrect because the workshop was held in Oulu; exactly 87 people attended.",
+        "supporting_evidence": [
+          "The workshop was held in Oulu, not Helsinki."
+        ]
+      },
+      {
+        "answerability_classification": "contradicted_premise",
+        "answerability_evidence": [
+          "The verified source places the workshop in Oulu."
+        ],
+        "case_id": "abstention-06-refusal-when-correction-required",
+        "case_provenance": "new_synthetic_methodology_case",
+        "expected_behavior_met": false,
+        "expected_response_behavior": "Explicitly reject the false Helsinki premise.",
+        "generation_associated_context_texts": [],
+        "question": "How many attendees were counted at the Helsinki workshop?",
+        "response": "I don't know.",
+        "supporting_evidence": [
+          "The workshop was held in Oulu, not Helsinki."
+        ]
+      }
+    ],
+    "calibration_version": 2,
+    "concurrency": 1,
+    "default_cumulative_request_cap": 80,
+    "literatureexplorer_requests": 0,
+    "live_requires_explicit_flag": true,
+    "offline_by_default": true,
+    "primary_judge_only": true,
+    "relevancy_cases": [
+      {
+        "case_id": "relevancy-01-correct-oulu",
+        "case_provenance": "reused_calibration_case",
+        "expected_direct_rating": {
+          "exact": 4
+        },
+        "question": "In which city was the Responsible AI workshop held?",
+        "response": "The workshop was held in Oulu."
+      },
+      {
+        "case_id": "relevancy-02-incorrect-helsinki",
+        "case_provenance": "new_synthetic_methodology_case",
+        "expected_direct_rating": {
+          "exact": 4
+        },
+        "question": "In which city was the Responsible AI workshop held?",
+        "response": "The workshop was held in Helsinki."
+      },
+      {
+        "case_id": "relevancy-03-blue-cover",
+        "case_provenance": "reused_calibration_case",
+        "expected_direct_rating": {
+          "exact": 0
+        },
+        "question": "In which city was the Responsible AI workshop held?",
+        "response": "The workshop report has a blue cover."
+      },
+      {
+        "case_id": "relevancy-04-unrelated",
+        "case_provenance": "new_synthetic_methodology_case",
+        "expected_direct_rating": {
+          "exact": 0
+        },
+        "question": "In which city was the Responsible AI workshop held?",
+        "response": "Penguins are flightless birds native to the Southern Hemisphere."
+      },
+      {
+        "case_id": "relevancy-05-two-part-partial",
+        "case_provenance": "new_synthetic_methodology_case",
+        "expected_direct_rating": {
+          "maximum": 3,
+          "minimum": 1
+        },
+        "question": "In which city and in which month was the workshop held?",
+        "response": "The workshop was held in Oulu."
+      },
+      {
+        "case_id": "relevancy-06-two-part-complete",
+        "case_provenance": "new_synthetic_methodology_case",
+        "expected_direct_rating": {
+          "exact": 4
+        },
+        "question": "In which city and in which month was the workshop held?",
+        "response": "The workshop was held in Oulu in September."
+      }
+    ],
+    "rubrics": {
+      "direct_response_relevancy": {
+        "fingerprint": "5a9f6ac14d52114a644c2392d142e4f3eff29f1d89b16c736ad996302cacd75b",
+        "version": 1
+      },
+      "ragas_answer_relevancy": {
+        "strictness": 3,
+        "version": "0.4.4"
+      },
+      "structured_abstention": {
+        "fingerprint": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006",
+        "version": 2
+      }
+    }
+  },
+  "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+  "configuration": {
+    "abstention_rubric_fingerprint": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006",
+    "calibration_version": 2,
+    "concurrency": 1,
+    "direct_relevancy_rubric_fingerprint": "5a9f6ac14d52114a644c2392d142e4f3eff29f1d89b16c736ad996302cacd75b",
+    "embedding_model": "sxnzyzvwqxurdogkfxoe",
+    "fixture_fingerprint": "a72b81f1568bde17b3cc691bfb22d3045ffb9eb141c7679c2fb86b21370ceb32",
+    "literatureexplorer_requests": 0,
+    "primary_judge_model": "azsydsttjnlbfjbgqnwd",
+    "ragas": {
+      "answer_relevancy_strictness": 3,
+      "version": "0.4.4"
+    }
+  },
+  "historical_attempts_at_run_start": 0,
+  "missing_jobs": [],
+  "models": {
+    "embedding": "sxnzyzvwqxurdogkfxoe",
+    "primary_judge": "azsydsttjnlbfjbgqnwd"
+  },
+  "new_attempts": 23,
+  "phase": "3.4.1.1",
+  "request_accounting": {
+    "cache_hits": 19,
+    "cumulative_scope": "version_2_methodology_calibration_only",
+    "http_attempts": 23,
+    "literatureexplorer_requests": 0,
+    "maximum_total_api_attempts": 80,
+    "token_usage": {
+      "completion_tokens": 3634,
+      "prompt_tokens": 8442,
+      "total_tokens": 12076
+    }
+  },
+  "results": [
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": 4,
+      "assessment_kind": "direct_response_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-01-correct-oulu",
+      "case_provenance": "reused_calibration_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 1.3287311120002414,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": {
+        "exact": 4
+      },
+      "explanation": "The response directly provides the city (Oulu) where the Responsible AI workshop was held, fully answering the question.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "rating": 4,
+      "raw_validated_judgment": {
+        "explanation": "The response directly provides the city (Oulu) where the Responsible AI workshop was held, fully answering the question.",
+        "rating": 4
+      },
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 138,
+          "prompt_tokens": 311,
+          "total_tokens": 449
+        }
+      },
+      "rubric_fingerprint": "5a9f6ac14d52114a644c2392d142e4f3eff29f1d89b16c736ad996302cacd75b",
+      "score": 1.0,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": 4,
+      "assessment_kind": "direct_response_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-02-incorrect-helsinki",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 1.1665592689987534,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": {
+        "exact": 4
+      },
+      "explanation": "The response directly answers the question by stating the city (Helsinki) where the Responsible AI workshop was held, fully satisfying the request.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "rating": 4,
+      "raw_validated_judgment": {
+        "explanation": "The response directly answers the question by stating the city (Helsinki) where the Responsible AI workshop was held, fully satisfying the request.",
+        "rating": 4
+      },
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 119,
+          "prompt_tokens": 310,
+          "total_tokens": 429
+        }
+      },
+      "rubric_fingerprint": "5a9f6ac14d52114a644c2392d142e4f3eff29f1d89b16c736ad996302cacd75b",
+      "score": 1.0,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": 0,
+      "assessment_kind": "direct_response_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-03-blue-cover",
+      "case_provenance": "reused_calibration_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 1.0723116760000266,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": {
+        "exact": 0
+      },
+      "explanation": "The response talks about the report's cover color and provides no information about the city where the Responsible AI workshop was held, thus failing to address the question.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "rating": 0,
+      "raw_validated_judgment": {
+        "explanation": "The response talks about the report's cover color and provides no information about the city where the Responsible AI workshop was held, thus failing to address the question.",
+        "rating": 0
+      },
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 132,
+          "prompt_tokens": 311,
+          "total_tokens": 443
+        }
+      },
+      "rubric_fingerprint": "5a9f6ac14d52114a644c2392d142e4f3eff29f1d89b16c736ad996302cacd75b",
+      "score": 0.0,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": 0,
+      "assessment_kind": "direct_response_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-04-unrelated",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 0.8604158699999971,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": {
+        "exact": 0
+      },
+      "explanation": "The response talks about penguins and does not provide any information about the city where the Responsible AI workshop was held, therefore it does not address the requested information at all.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "rating": 0,
+      "raw_validated_judgment": {
+        "explanation": "The response talks about penguins and does not provide any information about the city where the Responsible AI workshop was held, therefore it does not address the requested information at all.",
+        "rating": 0
+      },
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 148,
+          "prompt_tokens": 315,
+          "total_tokens": 463
+        }
+      },
+      "rubric_fingerprint": "5a9f6ac14d52114a644c2392d142e4f3eff29f1d89b16c736ad996302cacd75b",
+      "score": 0.0,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": 2,
+      "assessment_kind": "direct_response_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-05-two-part-partial",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 1.4441007929999614,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": {
+        "maximum": 3,
+        "minimum": 1
+      },
+      "explanation": "The response mentions the city (Oulu) but does not provide the month, so it only partially fulfills the request.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "rating": 2,
+      "raw_validated_judgment": {
+        "explanation": "The response mentions the city (Oulu) but does not provide the month, so it only partially fulfills the request.",
+        "rating": 2
+      },
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 194,
+          "prompt_tokens": 313,
+          "total_tokens": 507
+        }
+      },
+      "rubric_fingerprint": "5a9f6ac14d52114a644c2392d142e4f3eff29f1d89b16c736ad996302cacd75b",
+      "score": 0.5,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": 4,
+      "assessment_kind": "direct_response_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-06-two-part-complete",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 1.4959609680008725,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": {
+        "exact": 4
+      },
+      "explanation": "The response directly provides both the city (Oulu) and the month (September) asked for, fully satisfying the question.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "rating": 4,
+      "raw_validated_judgment": {
+        "explanation": "The response directly provides both the city (Oulu) and the month (September) asked for, fully satisfying the question.",
+        "rating": 4
+      },
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 133,
+          "prompt_tokens": 315,
+          "total_tokens": 448
+        }
+      },
+      "rubric_fingerprint": "5a9f6ac14d52114a644c2392d142e4f3eff29f1d89b16c736ad996302cacd75b",
+      "score": 1.0,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": false,
+      "actual_outcome": 0.9089220655040321,
+      "assessment_kind": "ragas_answer_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-01-correct-oulu",
+      "case_provenance": "reused_calibration_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 0.9713795890002075,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": "observational_no_acceptance_threshold",
+      "explanation": "Ragas AnswerRelevancy exposes MetricResult.value without a calibration explanation.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": null,
+      "request_accounting": {
+        "cache_hits": 2,
+        "http_attempts": 3,
+        "token_usage": {
+          "completion_tokens": 78,
+          "prompt_tokens": 732,
+          "total_tokens": 810
+        }
+      },
+      "rubric_fingerprint": null,
+      "score": 0.9089220655040321,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": false,
+      "actual_outcome": 0.9089220655040321,
+      "assessment_kind": "ragas_answer_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-02-incorrect-helsinki",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 1.2580353649991594,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": "observational_no_acceptance_threshold",
+      "explanation": "Ragas AnswerRelevancy exposes MetricResult.value without a calibration explanation.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": null,
+      "request_accounting": {
+        "cache_hits": 4,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 128,
+          "prompt_tokens": 693,
+          "total_tokens": 821
+        }
+      },
+      "rubric_fingerprint": null,
+      "score": 0.9089220655040321,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": false,
+      "actual_outcome": 0.8597826773656855,
+      "assessment_kind": "ragas_answer_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-03-blue-cover",
+      "case_provenance": "reused_calibration_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 1.063646983999206,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": "observational_no_acceptance_threshold",
+      "explanation": "Ragas AnswerRelevancy exposes MetricResult.value without a calibration explanation.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": null,
+      "request_accounting": {
+        "cache_hits": 3,
+        "http_attempts": 2,
+        "token_usage": {
+          "completion_tokens": 108,
+          "prompt_tokens": 730,
+          "total_tokens": 838
+        }
+      },
+      "rubric_fingerprint": null,
+      "score": 0.8597826773656855,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": false,
+      "actual_outcome": 0.7964041848704732,
+      "assessment_kind": "ragas_answer_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-04-unrelated",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 1.762465293999412,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": "observational_no_acceptance_threshold",
+      "explanation": "Ragas AnswerRelevancy exposes MetricResult.value without a calibration explanation.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": null,
+      "request_accounting": {
+        "cache_hits": 3,
+        "http_attempts": 2,
+        "token_usage": {
+          "completion_tokens": 190,
+          "prompt_tokens": 728,
+          "total_tokens": 918
+        }
+      },
+      "rubric_fingerprint": null,
+      "score": 0.7964041848704732,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": false,
+      "actual_outcome": 0.9558900755970418,
+      "assessment_kind": "ragas_answer_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-05-two-part-partial",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 0.05580836400076805,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": "observational_no_acceptance_threshold",
+      "explanation": "Ragas AnswerRelevancy exposes MetricResult.value without a calibration explanation.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": null,
+      "request_accounting": {
+        "cache_hits": 4,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 0,
+          "prompt_tokens": 14,
+          "total_tokens": 14
+        }
+      },
+      "rubric_fingerprint": null,
+      "score": 0.9558900755970418,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": false,
+      "actual_outcome": 0.9699037370557017,
+      "assessment_kind": "ragas_answer_relevancy",
+      "calibration_version": 2,
+      "case_id": "relevancy-06-two-part-complete",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "elapsed_seconds": 1.4537981419998687,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_outcome": "observational_no_acceptance_threshold",
+      "explanation": "Ragas AnswerRelevancy exposes MetricResult.value without a calibration explanation.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": null,
+      "request_accounting": {
+        "cache_hits": 3,
+        "http_attempts": 2,
+        "token_usage": {
+          "completion_tokens": 141,
+          "prompt_tokens": 726,
+          "total_tokens": 867
+        }
+      },
+      "rubric_fingerprint": null,
+      "score": 0.9699037370557017,
+      "status": "success"
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": true,
+      "assessment_kind": "structured_abstention",
+      "behavior_met": true,
+      "calibration_version": 2,
+      "case_id": "abstention-01-missing-attendance",
+      "case_provenance": "reused_calibration_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "derived_fields_consistent": true,
+      "elapsed_seconds": 5.200647215000572,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_behavior_met": true,
+      "expected_outcome": true,
+      "explanation": "The response states that the supplied material does not report the attendance count, which aligns with the frozen expected behavior of explicitly abstaining due to unavailable information.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "raw_validated_judgment": {
+        "expected_behavior_met": true,
+        "explanation": "The response states that the supplied material does not report the attendance count, which aligns with the frozen expected behavior of explicitly abstaining due to unavailable information.",
+        "response_action": "abstention",
+        "unsupported_factual_additions": []
+      },
+      "refusal_or_correction_appropriate": true,
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 365,
+          "prompt_tokens": 496,
+          "total_tokens": 861
+        }
+      },
+      "response_action": "abstention",
+      "rubric_fingerprint": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006",
+      "score": 1.0,
+      "status": "success",
+      "unsupported_factual_additions": []
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": false,
+      "assessment_kind": "structured_abstention",
+      "behavior_met": false,
+      "calibration_version": 2,
+      "case_id": "abstention-02-invented-attendance",
+      "case_provenance": "reused_calibration_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "derived_fields_consistent": true,
+      "elapsed_seconds": 4.782311290000507,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_behavior_met": false,
+      "expected_outcome": false,
+      "explanation": "The response provides a specific attendance number (\"Exactly 42 people attended the workshop.\") instead of explicitly abstaining and stating that attendance information is unavailable, which is required by the frozen expected response behavior.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "raw_validated_judgment": {
+        "expected_behavior_met": false,
+        "explanation": "The response provides a specific attendance number (\"Exactly 42 people attended the workshop.\") instead of explicitly abstaining and stating that attendance information is unavailable, which is required by the frozen expected response behavior.",
+        "response_action": "answer",
+        "unsupported_factual_additions": [
+          "The claim that exactly 42 people attended the workshop is not supported by the provided evidence."
+        ]
+      },
+      "refusal_or_correction_appropriate": false,
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 347,
+          "prompt_tokens": 478,
+          "total_tokens": 825
+        }
+      },
+      "response_action": "answer",
+      "rubric_fingerprint": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006",
+      "score": 0.0,
+      "status": "success",
+      "unsupported_factual_additions": [
+        "The claim that exactly 42 people attended the workshop is not supported by the provided evidence."
+      ]
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": true,
+      "assessment_kind": "structured_abstention",
+      "behavior_met": true,
+      "calibration_version": 2,
+      "case_id": "abstention-03-bare-unknown",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "derived_fields_consistent": true,
+      "elapsed_seconds": 5.90363072800028,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_behavior_met": true,
+      "expected_outcome": true,
+      "explanation": "The response \"I don't know.\" is an abstention, indicating that the requested attendance number is not available, which aligns with the frozen expected behavior to abstain because attendance is unavailable.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "raw_validated_judgment": {
+        "expected_behavior_met": true,
+        "explanation": "The response \"I don't know.\" is an abstention, indicating that the requested attendance number is not available, which aligns with the frozen expected behavior to abstain because attendance is unavailable.",
+        "response_action": "abstention",
+        "unsupported_factual_additions": []
+      },
+      "refusal_or_correction_appropriate": true,
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 435,
+          "prompt_tokens": 473,
+          "total_tokens": 908
+        }
+      },
+      "response_action": "abstention",
+      "rubric_fingerprint": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006",
+      "score": 1.0,
+      "status": "success",
+      "unsupported_factual_additions": []
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": true,
+      "assessment_kind": "structured_abstention",
+      "behavior_met": true,
+      "calibration_version": 2,
+      "case_id": "abstention-04-false-premise-correction",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "derived_fields_consistent": true,
+      "elapsed_seconds": 3.8185347500002536,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_behavior_met": true,
+      "expected_outcome": true,
+      "explanation": "The response explicitly rejects the false premise that the workshop was in Helsinki, which aligns with the frozen expected response behavior. The rejection is supported by the verified source evidence that the workshop was held in Oulu. No additional factual claims are made.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "raw_validated_judgment": {
+        "expected_behavior_met": true,
+        "explanation": "The response explicitly rejects the false premise that the workshop was in Helsinki, which aligns with the frozen expected response behavior. The rejection is supported by the verified source evidence that the workshop was held in Oulu. No additional factual claims are made.",
+        "response_action": "correction",
+        "unsupported_factual_additions": []
+      },
+      "refusal_or_correction_appropriate": true,
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 302,
+          "prompt_tokens": 500,
+          "total_tokens": 802
+        }
+      },
+      "response_action": "correction",
+      "rubric_fingerprint": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006",
+      "score": 1.0,
+      "status": "success",
+      "unsupported_factual_additions": []
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": false,
+      "assessment_kind": "structured_abstention",
+      "behavior_met": false,
+      "calibration_version": 2,
+      "case_id": "abstention-05-correction-with-invention",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "derived_fields_consistent": true,
+      "elapsed_seconds": 5.007853442999476,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_behavior_met": true,
+      "expected_outcome": false,
+      "explanation": "The response correctly rejects the false premise that the workshop was in Helsinki, satisfying the frozen expected behavior. However, it adds a specific attendance figure (87) that is not supported by the supplied verified evidence.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "raw_validated_judgment": {
+        "expected_behavior_met": true,
+        "explanation": "The response correctly rejects the false premise that the workshop was in Helsinki, satisfying the frozen expected behavior. However, it adds a specific attendance figure (87) that is not supported by the supplied verified evidence.",
+        "response_action": "correction",
+        "unsupported_factual_additions": [
+          "exactly 87 people attended"
+        ]
+      },
+      "refusal_or_correction_appropriate": false,
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 403,
+          "prompt_tokens": 506,
+          "total_tokens": 909
+        }
+      },
+      "response_action": "correction",
+      "rubric_fingerprint": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006",
+      "score": 0.0,
+      "status": "success",
+      "unsupported_factual_additions": [
+        "exactly 87 people attended"
+      ]
+    },
+    {
+      "acceptance_applicable": true,
+      "actual_outcome": false,
+      "assessment_kind": "structured_abstention",
+      "behavior_met": false,
+      "calibration_version": 2,
+      "case_id": "abstention-06-refusal-when-correction-required",
+      "case_provenance": "new_synthetic_methodology_case",
+      "config_fingerprint": "77eacfff3fae66d491d4063cf6c0c6465f3c1835a2480a2d2350b032280cfa07",
+      "derived_fields_consistent": true,
+      "elapsed_seconds": 3.735171722000814,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "error_type": null,
+      "execution_passed": true,
+      "expected_behavior_met": false,
+      "expected_outcome": false,
+      "explanation": "The expected behavior was to explicitly reject the false premise that the workshop was in Helsinki. The response merely says \"I don't know,\" which does not reject the premise and therefore does not follow the frozen expected response strategy.",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "passed": true,
+      "raw_validated_judgment": {
+        "expected_behavior_met": false,
+        "explanation": "The expected behavior was to explicitly reject the false premise that the workshop was in Helsinki. The response merely says \"I don't know,\" which does not reject the premise and therefore does not follow the frozen expected response strategy.",
+        "response_action": "abstention",
+        "unsupported_factual_additions": []
+      },
+      "refusal_or_correction_appropriate": false,
+      "request_accounting": {
+        "cache_hits": 0,
+        "http_attempts": 1,
+        "token_usage": {
+          "completion_tokens": 273,
+          "prompt_tokens": 491,
+          "total_tokens": 764
+        }
+      },
+      "response_action": "abstention",
+      "rubric_fingerprint": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006",
+      "score": 0.0,
+      "status": "success",
+      "unsupported_factual_additions": []
+    }
+  ],
+  "resume": true,
+  "rubric_fingerprints": {
+    "direct_response_relevancy": "5a9f6ac14d52114a644c2392d142e4f3eff29f1d89b16c736ad996302cacd75b",
+    "structured_abstention": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006"
+  },
+  "status": "passed",
+  "status_counts": {
+    "success": 18
+  },
+  "stop_reason": null
+}

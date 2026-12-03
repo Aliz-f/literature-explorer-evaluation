@@ -3,12 +3,16 @@ from __future__ import annotations
 import asyncio
 import gzip
 import hashlib
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 import httpx
+from scripts import calibrate_ragas_methodology as calibration
 
 from literature_eval import ragas_evaluation as evaluation
 from literature_eval.rag_client import load_jsonl
@@ -185,6 +189,154 @@ class PreparationTests(unittest.TestCase):
             key = ("c", "primary", "Q-001", "faithfulness")
             self.assertEqual(resumed.get(key)["score"], 0.75)
             self.assertEqual(len(resumed.records()), 2)
+
+
+class MethodologyCorrectionTests(unittest.TestCase):
+    def test_abstention_schema_validation_is_strict(self) -> None:
+        valid = {
+            "response_action": "abstention",
+            "expected_behavior_met": True,
+            "unsupported_factual_additions": [],
+            "explanation": "The requested value is explicitly unavailable.",
+        }
+        self.assertEqual(evaluation._validate_abstention_judgment(valid), valid)
+        invalid_values = (
+            {**valid, "behavior_met": True},
+            {**valid, "expected_behavior_met": 1},
+            {**valid, "response_action": "refusal"},
+            {**valid, "unsupported_factual_additions": [""]},
+            {**valid, "explanation": "   "},
+        )
+        for value in invalid_values:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                evaluation._validate_abstention_judgment(value)
+
+    def test_abstention_final_fields_are_derived_deterministically(self) -> None:
+        raw = {
+            "response_action": "correction",
+            "expected_behavior_met": True,
+            "unsupported_factual_additions": [],
+            "explanation": "The response rejects the frozen false premise.",
+        }
+        result = evaluation._derive_abstention_assessment(raw)
+        self.assertTrue(result["behavior_met"])
+        self.assertTrue(result["refusal_or_correction_appropriate"])
+        self.assertEqual(result["raw_validated_judgment"], raw)
+        answer = evaluation._derive_abstention_assessment({**raw, "response_action": "answer"})
+        self.assertFalse(answer["behavior_met"])
+        self.assertFalse(answer["refusal_or_correction_appropriate"])
+
+    def test_unsupported_additions_prevent_abstention_success(self) -> None:
+        result = evaluation._derive_abstention_assessment(
+            {
+                "response_action": "correction",
+                "expected_behavior_met": True,
+                "unsupported_factual_additions": ["Exactly 87 people attended."],
+                "explanation": "The correction also invents an attendance figure.",
+            }
+        )
+        self.assertFalse(result["behavior_met"])
+        self.assertFalse(result["refusal_or_correction_appropriate"])
+
+    def test_direct_relevancy_validation_and_normalization(self) -> None:
+        result = evaluation._validate_direct_relevancy_judgment(
+            {"rating": 3, "explanation": "It answers most of the two-part request."}
+        )
+        self.assertEqual(result["rating"], 3)
+        self.assertEqual(result["score"], 0.75)
+        for rating in (True, 2.0, -1, 5, "4"):
+            with self.subTest(rating=rating), self.assertRaises(ValueError):
+                evaluation._validate_direct_relevancy_judgment(
+                    {"rating": rating, "explanation": "Explanation"}
+                )
+        with self.assertRaises(ValueError):
+            evaluation._validate_direct_relevancy_judgment(
+                {"rating": 4, "explanation": "", "score": 1.0}
+            )
+
+    def test_direct_relevancy_matches_answer_relevancy_applicability(self) -> None:
+        records = [
+            prepared_record(),
+            prepared_record(unanswerable=True),
+            prepared_record(unanswerable=True, substantive=True),
+        ]
+        for record in records:
+            standard = next(
+                row for row in evaluation.metric_plan(record) if row["metric"] == "answer_relevancy"
+            )
+            supplementary = evaluation.direct_relevancy_plan(record)
+            self.assertEqual(supplementary["applicable"], standard["applicable"])
+            self.assertEqual(supplementary["analysis_group"], standard["analysis_group"])
+        frozen_shape = (
+            [prepared_record() for _ in range(90)]
+            + [prepared_record(unanswerable=True) for _ in range(7)]
+            + [prepared_record(unanswerable=True, substantive=True) for _ in range(3)]
+        )
+        self.assertEqual(
+            sum(evaluation.direct_relevancy_plan(row)["applicable"] for row in frozen_shape),
+            93,
+        )
+
+    def test_checkpoint_separation_and_configuration_versioning(self) -> None:
+        standard = evaluation.evaluation_semantic_configuration(
+            judge_role="primary",
+            judge_model="judge",
+            embedding_model="embedding",
+            input_fingerprint="input",
+        )
+        direct = evaluation.direct_relevancy_configuration(
+            judge_model="judge", input_fingerprint="input"
+        )
+        self.assertEqual(standard["abstention_schema_version"], "2")
+        self.assertEqual(
+            standard["abstention_rubric_fingerprint"],
+            evaluation.fingerprint(evaluation.ABSTENTION_PROMPT_SPECIFICATION),
+        )
+        self.assertNotIn("direct_response_relevancy", standard["metrics"])
+        self.assertEqual(
+            direct["rubric_fingerprint"],
+            evaluation.fingerprint(evaluation.DIRECT_RELEVANCY_PROMPT_SPECIFICATION),
+        )
+        self.assertNotEqual(evaluation.SCORES, evaluation.DIRECT_RELEVANCY_RESULTS)
+        self.assertNotEqual(calibration.HTTP_EVENTS, evaluation.HTTP_EVENTS)
+        self.assertIn("v2", calibration.CACHE.name)
+        self.assertIn("v2", calibration.CHECKPOINT.name)
+
+    def test_offline_calibration_prints_fixed_plan_without_loading_settings(self) -> None:
+        output = io.StringIO()
+        with (
+            patch.object(
+                evaluation.EvaluationSettings,
+                "from_env",
+                side_effect=AssertionError("offline planning read settings"),
+            ),
+            redirect_stdout(output),
+        ):
+            self.assertEqual(calibration.main([]), 0)
+        plan = json.loads(output.getvalue())
+        self.assertEqual(plan["calibration_version"], 2)
+        self.assertEqual(len(plan["relevancy_cases"]), 6)
+        self.assertEqual(len(plan["abstention_cases"]), 6)
+        self.assertEqual(plan["literatureexplorer_requests"], 0)
+        self.assertEqual(plan["concurrency"], 1)
+        self.assertEqual(
+            [row["expected_direct_rating"] for row in plan["relevancy_cases"]],
+            [
+                {"exact": 4},
+                {"exact": 4},
+                {"exact": 0},
+                {"exact": 0},
+                {"minimum": 1, "maximum": 3},
+                {"exact": 4},
+            ],
+        )
+        self.assertEqual(
+            [row["expected_behavior_met"] for row in plan["abstention_cases"]],
+            [True, False, True, True, False, False],
+        )
+        self.assertIn(
+            "reused_calibration_case", {row["case_provenance"] for row in plan["relevancy_cases"]}
+        )
 
 
 class TransportTests(unittest.IsolatedAsyncioTestCase):

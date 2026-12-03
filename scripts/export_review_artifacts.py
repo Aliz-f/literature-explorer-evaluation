@@ -70,6 +70,12 @@ PHASE34_REQUIRED = (
     "ragas_http_events.jsonl",
     "ragas_evaluation_issues.jsonl",
 )
+PHASE3411_OPTIONAL = (
+    "ragas_direct_relevancy_results.jsonl",
+    "ragas_methodology_calibration_summary.json",
+    "ragas_methodology_calibration_http_events.jsonl",
+    "ragas_methodology_calibration_results_v2.jsonl",
+)
 SENSITIVE_FIELDS = {"api_key", "authorization", "base_url", "access_token", "password"}
 
 
@@ -344,9 +350,15 @@ def main() -> None:
         paths = [PRIVATE / name for name in PHASE22_REQUIRED]
     elif args.phase == "3.2":
         paths = [ROOT / "results/private" / name for name in PHASE32_REQUIRED]
-    elif args.phase == "3.4":
+    elif args.phase in {"3.4", "3.4.1.1"}:
         results_private = ROOT / "results/private"
         paths = [results_private / name for name in (*PHASE32_REQUIRED, *PHASE34_REQUIRED)]
+        if args.phase == "3.4.1.1":
+            paths += [
+                results_private / name
+                for name in PHASE3411_OPTIONAL
+                if (results_private / name).is_file()
+            ]
     else:
         parser.error("Use --file for each artifact in a new phase")
     include_cache = args.phase == "1.7" and not args.file and not args.no_invalid_cache

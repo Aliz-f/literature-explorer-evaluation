@@ -1,4 +1,4 @@
-# Ragas evaluation — Phases 3.2 and 3.3
+# Ragas evaluation — Phases 3.2 through 3.4.1.1
 
 Phase 3.2 is an offline, fail-closed preparation step. It reuses the approved frozen-input verifier
 for the 100-record dataset and request hashes, verifies the local normalized and raw response files
@@ -48,9 +48,24 @@ are reported in the separate `unanswerable_conditional` group. A short bare refu
 fabricated reference or forced conditional score.
 
 All ten unanswerable responses receive a separate structured judge assessment of the frozen
-expected behavior, refusal/correction appropriateness, and unsupported factual additions, using the
-preserved answerability evidence. The primary view includes all ten; a sensitivity view excludes
-the approved structured-output exceptions Q-092 and Q-096.
+expected response strategy and unsupported factual additions, using preserved source evidence.
+Version 2 classifies the action as `abstention`, `correction`, `answer`, or `other` and asks the judge
+only for `expected_behavior_met`, the action, additions, and a nonempty explanation. Python derives
+`behavior_met` as expected behavior met plus an abstention/correction action plus no unsupported
+additions; the compatibility field `refusal_or_correction_appropriate` is copied from that derived
+verdict. The raw validated judgment is retained separately. Generation-associated contexts are
+explicitly supplementary target-provided context, not verified source evidence, and missing support
+is not treated as proof of corpus-wide falsity. The primary view includes all ten; a sensitivity
+view excludes the approved structured-output exceptions Q-092 and Q-096. The exact version-2 rubric
+fingerprint participates in evaluation configuration, HTTP-cache provenance, and checkpoint identity.
+
+`direct_response_relevancy` is an optional, separate reference-free LLM judge. It uses only the
+question and response, returns a strict integer rating from 0 through 4 plus an explanation, and is
+normalized as `rating / 4` without clamping. Topic overlap without answering scores zero; factual
+incorrectness alone is not a relevancy penalty. With `--include-direct-relevancy --judge primary`,
+it covers exactly the records eligible for `AnswerRelevancy`: 90 answerable and the three
+conditional unanswerable records in the frozen snapshot. It does not alter, replace, aggregate with,
+or change the identity of any of the five standard Ragas metrics.
 
 ## Explicit execution and reliability
 
@@ -99,12 +114,52 @@ Live runs incrementally maintain these ignored private artifacts:
 - `ragas_evaluation_summary.json` — applicability/status counts and separate LLM/embedding use;
 - `ragas_evaluation_config.json` — exact models, input/config fingerprints and limits;
 - `ragas_http_events.jsonl` — Lehmus-only HTTP-boundary attempts, retries and cache hits;
-- `ragas_evaluation_issues.jsonl` — safe error types without missing-to-zero conversion.
+- `ragas_evaluation_issues.jsonl` — safe error types without missing-to-zero conversion;
+- `ragas_direct_relevancy_results.jsonl` — optional supplementary ratings, explanations and raw
+  validated judgments in a checkpoint separate from standard Ragas scores.
 
-Status is one of success, failure, undefined, or not applicable, and every non-success score is
-null. The Phase 3.2 and later Phase 3.4 private review presets are available through
-`scripts/export_review_artifacts.py`. No live evaluation, calibration, pilot, or full evaluation was
-run as part of this implementation.
+Standard Ragas status is one of success, failure, undefined, or not applicable, and every
+non-success score is null. The supplementary checkpoint also uses an explicit `missing` status for
+planned work that has not completed. The Phase 3.2 and later Phase 3.4 private review presets are
+available through `scripts/export_review_artifacts.py`. No new live calibration, pilot, or full
+evaluation was run as part of this correction.
+
+## Phase 3.4.1 calibration correction
+
+The completed original calibration ran 16/16 tasks with 29 successful Lehmus HTTP requests after
+Phase 3.3 passed all 150 offline tests. It exposed two methodology limitations. Ragas
+`AnswerRelevancy(strictness=3)` scored a correct workshop response `0.886178` and an unrelated
+response `0.834373`, which is weak discrimination for direct answer coverage. The original
+abstention judge classified expected behavior and unsupported additions usefully but independently
+emitted contradictory action/appropriateness fields. These observations motivate the supplementary
+metric and deterministic abstention derivation; the five standard Ragas definitions remain frozen.
+
+`scripts/calibrate_ragas_methodology.py` contains twelve fixed synthetic fixtures: six relevancy
+cases run through both original AnswerRelevancy and Direct Response Relevancy, and six abstention
+cases. Previously used examples are labeled `reused_calibration_case`, not held-out validation.
+No LiteratureExplorer answer is selected or inspected. Default execution is offline and prints the
+complete plan:
+
+```bash
+uv run python scripts/calibrate_ragas_methodology.py
+```
+
+Only an explicit `--live` enables Lehmus calls. Live calibration uses the primary judge,
+temperature zero for the direct judges, concurrency one, a cumulative default cap of 80, and
+supports `--resume` and `--maximum-total-api-attempts`. Version-2 cache, checkpoint, summary and
+journal paths are separate, preserving version-1 artifacts:
+
+- `results/private/.ragas_methodology_calibration_cache_v2/`
+- `results/private/ragas_methodology_calibration_results_v2.jsonl`
+- `results/private/ragas_methodology_calibration_summary.json`
+- `results/private/ragas_methodology_calibration_http_events.jsonl`
+
+Acceptance criteria are fixed before observation: direct relevancy must give both complete correct
+and complete incorrect answers rating 4, both non-answering responses rating 0, partial credit 1–3,
+and the partial response below its complete counterpart. All six derived abstention verdicts must
+match their expected outcomes with no contradictory derived fields. Do not tune thresholds after
+the run. Phase `3.4.1.1` review export includes new artifacts when present. No live calibration or
+evaluation is performed by this methodology implementation.
 
 ## Corrective review before the pilot
 

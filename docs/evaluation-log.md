@@ -623,3 +623,44 @@ The dry-run no longer rewrites prepared files. No frozen dataset/response change
 changes, LiteratureExplorer requests, or Lehmus requests were made. Local lint/test execution and
 review are required before approving Phase 3.3 and commencing calibration/pilot. The existing
 compatibility run's 16 Lehmus requests are separate from runner-journal accounting.
+
+
+### Phase 3.4.1.1 — Methodology correction implemented (2026-12-03)
+
+Phase 3.3 subsequently passed all 150 offline tests. The completed Phase 3.4.1 calibration ran
+16/16 tasks with 29 successful Lehmus HTTP requests. It found weak discrimination in the frozen
+Ragas AnswerRelevancy metric: the correct workshop/Oulu response scored 0.886178 while an unrelated
+response scored 0.834373. It also found that the original structured abstention judge could produce
+contradictory `refusal_or_correction_appropriate` and `response_action` values even while correctly
+classifying expected behavior and unsupported additions. These are calibration findings, not
+held-out validation results, and do not authorize threshold tuning.
+
+Implemented a focused version-2 abstention rubric. The judge now returns exactly action,
+`expected_behavior_met`, unsupported factual additions, and explanation. Action definitions are
+explicit. Python alone derives final `behavior_met` and the retained compatibility appropriateness
+field, so unsupported additions always prevent success and a correct false-premise rejection can
+pass without numbers unless frozen expected behavior requires them. The raw validated judgment is
+stored separately. Verified frozen evidence and supplementary target-provided generation contexts
+are distinguished, and lack of supplied support is not treated as proof of corpus-wide falsity.
+The exact rubric fingerprint is included in configuration and cache/checkpoint identity. Frozen
+questions and LiteratureExplorer responses are unchanged.
+
+Kept all five Ragas metrics unchanged, including AnswerRelevancy strictness 3, and added an explicit
+primary-only `--include-direct-relevancy` option. The supplementary reference-free judge uses only
+question and response, validates an integer 0–4 rating and nonempty explanation, normalizes by four
+without clamping, and records to `ragas_direct_relevancy_results.jsonl`. Its applicability matches
+AnswerRelevancy (90 answerable plus three conditional unanswerable records), while counts,
+configuration fingerprint and checkpoints remain separate from standard Ragas scores.
+
+Added an offline-first fixed synthetic calibration script. Its default prints six relevancy and six
+abstention cases and makes no environment, LiteratureExplorer, or Lehmus request. Only `--live`
+enables the primary Lehmus judge. The live path is resumable, concurrency one, capped cumulatively at
+80 by default, records per-case explanations/outcomes/model/rubric/request/token/cache accounting,
+and uses version-2 cache, checkpoint and HTTP journal paths without replacing version-1 artifacts.
+Reused examples are labeled calibration cases rather than held-out cases. Acceptance criteria are
+fixed in code before observation. Review export support covers the supplementary checkpoint and
+new calibration artifacts when present.
+
+No live calibration, pilot, full evaluation, LiteratureExplorer request, dependency change, data
+regeneration, commit, or push was performed for this correction. Offline verification results for
+the new implementation are recorded at handoff rather than predeclared here.
