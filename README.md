@@ -45,10 +45,11 @@ selected documents observed; the same three documents remained unobserved.
 [Phase 4.5 paraphrase robustness](docs/phase4-paraphrase-review.md),
 [Phase 4.6 multilingual robustness](docs/phase4-multilingual-review.md), and
 [Phase 4.7 source-explicit evaluation](docs/phase4-source-explicit-review.md) are complete and
-independently reviewed. Phase 4.8 synthesis is generated with corrected CSV bytes verified.
-All target experiments are complete at 645 cumulative LiteratureExplorer requests. A separate
-offline Phase 4.8.1 supplement adds robustness transitions and the missing functionality aggregate;
-final Phase 4 approval remains pending local checks, export and explicit archive pinning.
+independently reviewed. Both Phase 4.8 and 4.8.1 offline syntheses are complete, verified and
+explicitly pinned. All target experiments are complete at 645 cumulative LiteratureExplorer
+requests. Phase 4 is closed for the agreed experimental and evidence scope; see the
+[closure and verification record](docs/phase4-closure.md) for all 14 snapshots, results, approvals
+and remaining local software regression sign-off. The latest remote CI run is unresolved.
 See the [Phase 4 experiment plan](docs/phase4-plan.md) for the proposed sequence, offline
 commands, acceptance criteria and accounting. The final verified LiteratureExplorer accounting is
 645 requests: 200 baseline plus 25 Phase 4.2, 120 Phase 4.3, 120 Phase 4.4, 60 Phase 4.5,
@@ -65,7 +66,7 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Complete (Phase 2.4) |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
-| 4. Test the overall system | Black-box test results | Experiments complete; final approval pending local offline gates |
+| 4. Test the overall system | Black-box test results | Experiments, evidence and approvals complete; final local regression sign-off unconfirmed |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
 | 6. Write a report | Report and reproducible submission | Not started |
 
