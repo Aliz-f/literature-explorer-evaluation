@@ -12,7 +12,7 @@ expected-source denominators.
 | All-source hits | 15 | 9 | 11 |
 | MRR | 1.0000 | 0.6296 | 0.6852 |
 
-Manual response-language inspection found Finnish in 13/20 Finnish-query answers and Persian in
+AI-assisted response-language inspection found Finnish in 13/20 Finnish-query answers and Persian in
 14/20 Persian-query answers; the remaining answers were English. The archived conservative Finnish
 heuristic counted 12 because it missed the valid Finnish abstention “En tiedä”.
 

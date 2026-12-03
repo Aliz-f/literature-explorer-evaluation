@@ -51,11 +51,12 @@ class SupplementarySynthesisTests(unittest.TestCase):
         self.assertEqual(functionality["continuation_stage"]["remaining_initial_missing_cases"], [])
         self.assertEqual(functionality["combined"]["endpoint_cases"], 24)
         self.assertEqual(functionality["combined"]["reserved_attempts"], 25)
-        self.assertEqual(functionality["combined"]["status_counts"], {"200": 16, "400": 2, "502": 6})
+        self.assertEqual(
+            functionality["combined"]["status_counts"], {"200": 16, "400": 2, "502": 6}
+        )
         accounting = self.report["chronological_request_accounting"]
         self.assertEqual(accounting[0]["cumulative_start"], 0)
         self.assertEqual(accounting[-1]["cumulative_end"], 645)
         self.assertEqual(len(source_metric_rows(self.report)), 12)
         self.assertEqual(len(functionality_rows(self.report)), 3)
         self.assertEqual(self.report["network_requests"], {"target": 0, "judge": 0, "embedding": 0})
-

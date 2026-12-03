@@ -95,8 +95,7 @@ def load_inputs(root: Path = ROOT):
     )
     archives = {
         phase: {
-            name: _read_artifact(root, phase, name, digest)
-            for name, digest in artifacts.items()
+            name: _read_artifact(root, phase, name, digest) for name, digest in artifacts.items()
         }
         for phase, artifacts in pins.items()
     }
@@ -133,8 +132,7 @@ def paired_source_metrics(comparisons, variants):
                     and baseline["expected_document_count"] > 0
                 ):
                     require(
-                        baseline["expected_document_count"]
-                        == variant["expected_document_count"],
+                        baseline["expected_document_count"] == variant["expected_document_count"],
                         "Expected-source denominator changed",
                     )
                     pairs.append((baseline, variant))
@@ -150,10 +148,8 @@ def paired_source_metrics(comparisons, variants):
                 ] += 1
                 all_transitions[
                     _transition(
-                        baseline["expected_document_hits"]
-                        == baseline["expected_document_count"],
-                        variant["expected_document_hits"]
-                        == variant["expected_document_count"],
+                        baseline["expected_document_hits"] == baseline["expected_document_count"],
+                        variant["expected_document_hits"] == variant["expected_document_count"],
                     )
                 ] += 1
 
@@ -218,9 +214,7 @@ def functionality_aggregate(initial, continuation, expansion):
                 for case_id, endpoint in sorted(initially_missing)
             ],
             "reserved_attempts": initial["experiment_reserved_attempts"],
-            "cumulative_attempts_after_stage": initial[
-                "project_wide_cumulative_reserved_attempts"
-            ],
+            "cumulative_attempts_after_stage": initial["project_wide_cumulative_reserved_attempts"],
         },
         "continuation_stage": {
             "planned_endpoint_cases": continuation["planned_cases"],
@@ -239,15 +233,11 @@ def functionality_aggregate(initial, continuation, expansion):
             "endpoint_cases": len(all_cases),
             "original_endpoint_cases": len(original_cases),
             "supplementary_endpoint_cases": len(expansion["cases"]),
-            "application_successes": sum(
-                row["application_success"] is True for row in all_cases
-            ),
+            "application_successes": sum(row["application_success"] is True for row in all_cases),
             "status_counts": dict(
                 sorted(Counter(str(row["status_code"]) for row in all_cases).items())
             ),
-            "outcome_counts": dict(
-                sorted(Counter(row["outcome"] for row in all_cases).items())
-            ),
+            "outcome_counts": dict(sorted(Counter(row["outcome"] for row in all_cases).items())),
             "reserved_attempts": continuation["combined_reserved_attempts"]
             + expansion["experiment_reserved_attempts"],
             "missing_endpoint_cases_after_continuation": [],
@@ -257,12 +247,8 @@ def functionality_aggregate(initial, continuation, expansion):
 
 def _accounting(archives, final_summary):
     r1 = _json(archives, "phase4.3", "retrievability_summary.json")
-    rx = _json(
-        archives, "phase4.3.2", "expansion_retrievability_summary.json"
-    )
-    consistency = _json(
-        archives, "phase4.4.4", "expansion_consistency_combined_summary.json"
-    )
+    rx = _json(archives, "phase4.3.2", "expansion_retrievability_summary.json")
+    consistency = _json(archives, "phase4.4.4", "expansion_consistency_combined_summary.json")
     paraphrase = _json(archives, "phase4.5", "paraphrase_summary.json")
     multilingual = _json(archives, "phase4.6", "multilingual_summary.json")
     source = _json(archives, "phase4.7", "source_explicit_summary.json")
@@ -315,7 +301,10 @@ def _accounting(archives, final_summary):
         ),
     ]
     require(
-        all(left["cumulative_end"] == right["cumulative_start"] for left, right in zip(segments, segments[1:], strict=True))
+        all(
+            left["cumulative_end"] == right["cumulative_start"]
+            for left, right in zip(segments[:-1], segments[1:], strict=True)
+        )
         and segments[-1]["cumulative_end"]
         == final_summary["project_wide_cumulative_reserved_attempts"]
         == 645,
@@ -326,17 +315,11 @@ def _accounting(archives, final_summary):
 
 def build_supplementary(root: Path = ROOT):
     archives = load_inputs(root)
-    multilingual_comparisons = _json(
-        archives, "phase4.6", "multilingual_comparisons.json"
-    )
-    source_comparisons = _json(
-        archives, "phase4.7", "source_explicit_comparisons.json"
-    )
+    multilingual_comparisons = _json(archives, "phase4.6", "multilingual_comparisons.json")
+    source_comparisons = _json(archives, "phase4.7", "source_explicit_comparisons.json")
     initial = _json(archives, "phase4.2.1", "functionality_summary.json")
     continuation = _json(archives, "phase4.2.2", "functionality_summary.json")
-    expansion = _json(
-        archives, "phase4.2.4", "expansion_functionality_summary.json"
-    )
+    expansion = _json(archives, "phase4.2.4", "expansion_functionality_summary.json")
     final_summary = _json(archives, "phase4.7", "source_explicit_summary.json")
     multilingual = paired_source_metrics(
         multilingual_comparisons,
@@ -463,9 +446,7 @@ def main():
             json.dumps(
                 {
                     "status": report["status"],
-                    "final_cumulative_target_attempts": report[
-                        "final_cumulative_target_attempts"
-                    ],
+                    "final_cumulative_target_attempts": report["final_cumulative_target_attempts"],
                     "new_requests": 0,
                 },
                 indent=2,

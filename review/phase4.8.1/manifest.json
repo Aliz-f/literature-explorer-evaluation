@@ -1,0 +1,45 @@
+{
+  "phase": "4.8.1",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "phase4_functionality_aggregate.csv",
+      "source": "results/private/phase4_functionality_aggregate.csv",
+      "bytes": 758,
+      "sha256": "6074975bf148511df6cad77b100482aafc0d18d90ae257dd7f793648fd7ee87a",
+      "parts": [
+        {
+          "file": "phase4_functionality_aggregate.csv",
+          "bytes": 758,
+          "sha256": "6074975bf148511df6cad77b100482aafc0d18d90ae257dd7f793648fd7ee87a"
+        }
+      ]
+    },
+    {
+      "artifact": "phase4_robustness_source_metrics.csv",
+      "source": "results/private/phase4_robustness_source_metrics.csv",
+      "bytes": 2891,
+      "sha256": "db77e2687d8ebb2373360ff2b9ce8a5bc893f810a81ec7e785d4058c0bf29aef",
+      "parts": [
+        {
+          "file": "phase4_robustness_source_metrics.csv",
+          "bytes": 2891,
+          "sha256": "db77e2687d8ebb2373360ff2b9ce8a5bc893f810a81ec7e785d4058c0bf29aef"
+        }
+      ]
+    },
+    {
+      "artifact": "phase4_supplementary_synthesis.json",
+      "source": "results/private/phase4_supplementary_synthesis.json",
+      "bytes": 10952,
+      "sha256": "d5b15793a3373b7cbc959abe10013eacff7affb3b2f4fa25a4a3b27af118b782",
+      "parts": [
+        {
+          "file": "phase4_supplementary_synthesis.json",
+          "bytes": 10952,
+          "sha256": "d5b15793a3373b7cbc959abe10013eacff7affb3b2f4fa25a4a3b27af118b782"
+        }
+      ]
+    }
+  ]
+}

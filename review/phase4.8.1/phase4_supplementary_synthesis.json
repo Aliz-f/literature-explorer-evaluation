@@ -1,0 +1,402 @@
+{
+  "chronological_request_accounting": [
+    {
+      "cumulative_end": 200,
+      "cumulative_start": 0,
+      "experiment": "frozen baseline collection",
+      "phase": "1-2",
+      "reserved_attempts": 200
+    },
+    {
+      "cumulative_end": 204,
+      "cumulative_start": 200,
+      "experiment": "initial functionality",
+      "phase": "4.2.1",
+      "reserved_attempts": 4
+    },
+    {
+      "cumulative_end": 209,
+      "cumulative_start": 204,
+      "experiment": "functionality continuation",
+      "phase": "4.2.2",
+      "reserved_attempts": 5
+    },
+    {
+      "cumulative_end": 249,
+      "cumulative_start": 209,
+      "experiment": "initial retrievability",
+      "phase": "4.3",
+      "reserved_attempts": 40
+    },
+    {
+      "cumulative_end": 289,
+      "cumulative_start": 249,
+      "experiment": "initial consistency",
+      "phase": "4.4",
+      "reserved_attempts": 40
+    },
+    {
+      "cumulative_end": 369,
+      "cumulative_start": 289,
+      "experiment": "supplementary consistency",
+      "phase": "4.4.4",
+      "reserved_attempts": 80
+    },
+    {
+      "cumulative_end": 385,
+      "cumulative_start": 369,
+      "experiment": "supplementary functionality",
+      "phase": "4.2.4",
+      "reserved_attempts": 16
+    },
+    {
+      "cumulative_end": 465,
+      "cumulative_start": 385,
+      "experiment": "supplementary retrievability",
+      "phase": "4.3.2",
+      "reserved_attempts": 80
+    },
+    {
+      "cumulative_end": 525,
+      "cumulative_start": 465,
+      "experiment": "paraphrases",
+      "phase": "4.5",
+      "reserved_attempts": 60
+    },
+    {
+      "cumulative_end": 605,
+      "cumulative_start": 525,
+      "experiment": "multilingual",
+      "phase": "4.6",
+      "reserved_attempts": 80
+    },
+    {
+      "cumulative_end": 645,
+      "cumulative_start": 605,
+      "experiment": "source explicit",
+      "phase": "4.7",
+      "reserved_attempts": 40
+    }
+  ],
+  "final_cumulative_target_attempts": 645,
+  "functionality_aggregate": {
+    "combined": {
+      "application_successes": 16,
+      "endpoint_cases": 24,
+      "missing_endpoint_cases_after_continuation": [],
+      "original_endpoint_cases": 8,
+      "outcome_counts": {
+        "controlled_rejection_review": 2,
+        "generation_semantic_review": 8,
+        "misclassified_input_validation_failure": 5,
+        "nonempty_retrieval_review": 8,
+        "unexpected_http_failure": 1
+      },
+      "reserved_attempts": 25,
+      "status_counts": {
+        "200": 16,
+        "400": 2,
+        "502": 6
+      },
+      "supplementary_endpoint_cases": 16
+    },
+    "continuation_stage": {
+      "completed_initially_missing_cases": [
+        {
+          "case_id": "F-002",
+          "endpoint": "retrieval"
+        },
+        {
+          "case_id": "F-003",
+          "endpoint": "generation"
+        },
+        {
+          "case_id": "F-003",
+          "endpoint": "retrieval"
+        },
+        {
+          "case_id": "F-004",
+          "endpoint": "generation"
+        },
+        {
+          "case_id": "F-004",
+          "endpoint": "retrieval"
+        }
+      ],
+      "cumulative_attempts_after_stage": 209,
+      "planned_endpoint_cases": 5,
+      "recorded_endpoint_cases": 5,
+      "remaining_initial_missing_cases": [],
+      "reserved_attempts": 5
+    },
+    "initial_stage": {
+      "cumulative_attempts_after_stage": 204,
+      "missing_endpoint_cases": [
+        {
+          "case_id": "F-002",
+          "endpoint": "retrieval"
+        },
+        {
+          "case_id": "F-003",
+          "endpoint": "generation"
+        },
+        {
+          "case_id": "F-003",
+          "endpoint": "retrieval"
+        },
+        {
+          "case_id": "F-004",
+          "endpoint": "generation"
+        },
+        {
+          "case_id": "F-004",
+          "endpoint": "retrieval"
+        }
+      ],
+      "planned_endpoint_cases": 8,
+      "recorded_endpoint_cases": 3,
+      "reserved_attempts": 4
+    }
+  },
+  "limitations": [
+    "Expected-source matches are identifier diagnostics, not relevance or correctness scores.",
+    "MRR uses the fixed answerable denominators and assigns zero contribution to misses.",
+    "Language and source-explicit cohorts are fixed descriptive samples.",
+    "Source naming and translation differences do not establish causal mechanisms.",
+    "Functionality HTTP/application outcomes are not exhaustive semantic quality judgments."
+  ],
+  "multilingual_source_metrics": {
+    "generation": {
+      "finnish": {
+        "all_source_transitions": {
+          "baseline_only": 6,
+          "both_hit": 9,
+          "neither_hit": 3,
+          "variant_only": 0
+        },
+        "any_source_transitions": {
+          "baseline_only": 6,
+          "both_hit": 12,
+          "neither_hit": 0,
+          "variant_only": 0
+        },
+        "baseline": {
+          "all_source_hits": 15,
+          "answerable_questions": 18,
+          "any_source_hits": 18,
+          "mrr": 1.0
+        },
+        "variant": {
+          "all_source_hits": 9,
+          "answerable_questions": 18,
+          "any_source_hits": 12,
+          "mrr": 0.6296296296296295
+        }
+      },
+      "persian": {
+        "all_source_transitions": {
+          "baseline_only": 4,
+          "both_hit": 11,
+          "neither_hit": 3,
+          "variant_only": 0
+        },
+        "any_source_transitions": {
+          "baseline_only": 5,
+          "both_hit": 13,
+          "neither_hit": 0,
+          "variant_only": 0
+        },
+        "baseline": {
+          "all_source_hits": 15,
+          "answerable_questions": 18,
+          "any_source_hits": 18,
+          "mrr": 1.0
+        },
+        "variant": {
+          "all_source_hits": 11,
+          "answerable_questions": 18,
+          "any_source_hits": 13,
+          "mrr": 0.6851851851851852
+        }
+      }
+    },
+    "retrieval": {
+      "finnish": {
+        "all_source_transitions": {
+          "baseline_only": 6,
+          "both_hit": 9,
+          "neither_hit": 3,
+          "variant_only": 0
+        },
+        "any_source_transitions": {
+          "baseline_only": 6,
+          "both_hit": 12,
+          "neither_hit": 0,
+          "variant_only": 0
+        },
+        "baseline": {
+          "all_source_hits": 15,
+          "answerable_questions": 18,
+          "any_source_hits": 18,
+          "mrr": 1.0
+        },
+        "variant": {
+          "all_source_hits": 9,
+          "answerable_questions": 18,
+          "any_source_hits": 12,
+          "mrr": 0.6296296296296295
+        }
+      },
+      "persian": {
+        "all_source_transitions": {
+          "baseline_only": 4,
+          "both_hit": 11,
+          "neither_hit": 3,
+          "variant_only": 0
+        },
+        "any_source_transitions": {
+          "baseline_only": 5,
+          "both_hit": 13,
+          "neither_hit": 0,
+          "variant_only": 0
+        },
+        "baseline": {
+          "all_source_hits": 15,
+          "answerable_questions": 18,
+          "any_source_hits": 18,
+          "mrr": 1.0
+        },
+        "variant": {
+          "all_source_hits": 11,
+          "answerable_questions": 18,
+          "any_source_hits": 13,
+          "mrr": 0.6851851851851852
+        }
+      }
+    }
+  },
+  "network_requests": {
+    "embedding": 0,
+    "judge": 0,
+    "target": 0
+  },
+  "phase": "4.8.1",
+  "phase5_boundary": "No Phase 5 or Phase 6 analysis is implemented.",
+  "provenance": {
+    "phase4.2.1": {
+      "archive": "review/phase4.2.1",
+      "artifact_sha256": {
+        "functionality_summary.json": "e53b8e40532bc25eb9524ddba0a39aef568ccb395d10c4883deac79168adb797"
+      }
+    },
+    "phase4.2.2": {
+      "archive": "review/phase4.2.2",
+      "artifact_sha256": {
+        "functionality_summary.json": "b471fad6aeb135a976f2ca96789c850bca8f207951ed2cc869e5a1c2bab5fda8"
+      }
+    },
+    "phase4.2.4": {
+      "archive": "review/phase4.2.4",
+      "artifact_sha256": {
+        "expansion_functionality_summary.json": "d92b168ab80f4cae6bb6918f2c3d5805df6b8f1b40b8135e363d81e603be0f48"
+      }
+    },
+    "phase4.3": {
+      "archive": "review/phase4.3",
+      "artifact_sha256": {
+        "retrievability_summary.json": "eee755c43500bb62fdc6f90d6ccacb865037431002205d40111c0f24732d751f"
+      }
+    },
+    "phase4.3.2": {
+      "archive": "review/phase4.3.2",
+      "artifact_sha256": {
+        "expansion_retrievability_summary.json": "686346fbf2a1249062ec8e0e2aee1655b825c49355d11d437fa5e302f61ea76c"
+      }
+    },
+    "phase4.4.4": {
+      "archive": "review/phase4.4.4",
+      "artifact_sha256": {
+        "expansion_consistency_combined_summary.json": "8b756fa6e596aab480c7dfa27a61b190080b5ae4e0368cab901f8fb7919cb3d3"
+      }
+    },
+    "phase4.5": {
+      "archive": "review/phase4.5",
+      "artifact_sha256": {
+        "paraphrase_summary.json": "fbeb7cd74b4148357e5d3074d16104a3f0fdf5f6f9b776a9dbe49e8e999785ca"
+      }
+    },
+    "phase4.6": {
+      "archive": "review/phase4.6",
+      "artifact_sha256": {
+        "multilingual_comparisons.json": "814537d10ec88683b93e7b29c501b31506c2a92bbdd1b21d37a00a76d0e1fbb1",
+        "multilingual_summary.json": "0db18ec88c4bbab8156f3c0f4af71f97bc82584c3e35a2923f3f7d0e7eede06b"
+      }
+    },
+    "phase4.7": {
+      "archive": "review/phase4.7",
+      "artifact_sha256": {
+        "source_explicit_comparisons.json": "aff661aaaa87ae17108cf4cddd86ced62fde075ea585bf0d26d286dd5fc31d53",
+        "source_explicit_summary.json": "1072e901fed92607b03cc4f81f7aa36330df904d3b991b0a6134b0ee33dc5a3f"
+      }
+    }
+  },
+  "source_explicit_metrics": {
+    "generation": {
+      "source_explicit": {
+        "all_source_transitions": {
+          "baseline_only": 0,
+          "both_hit": 15,
+          "neither_hit": 4,
+          "variant_only": 1
+        },
+        "any_source_transitions": {
+          "baseline_only": 0,
+          "both_hit": 18,
+          "neither_hit": 1,
+          "variant_only": 1
+        },
+        "baseline": {
+          "all_source_hits": 15,
+          "answerable_questions": 20,
+          "any_source_hits": 18,
+          "mrr": 0.9
+        },
+        "variant": {
+          "all_source_hits": 16,
+          "answerable_questions": 20,
+          "any_source_hits": 19,
+          "mrr": 0.95
+        }
+      }
+    },
+    "retrieval": {
+      "source_explicit": {
+        "all_source_transitions": {
+          "baseline_only": 0,
+          "both_hit": 15,
+          "neither_hit": 4,
+          "variant_only": 1
+        },
+        "any_source_transitions": {
+          "baseline_only": 0,
+          "both_hit": 18,
+          "neither_hit": 1,
+          "variant_only": 1
+        },
+        "baseline": {
+          "all_source_hits": 15,
+          "answerable_questions": 20,
+          "any_source_hits": 18,
+          "mrr": 0.9
+        },
+        "variant": {
+          "all_source_hits": 16,
+          "answerable_questions": 20,
+          "any_source_hits": 19,
+          "mrr": 0.95
+        }
+      }
+    }
+  },
+  "status": "offline_supplementary_synthesis_complete"
+}

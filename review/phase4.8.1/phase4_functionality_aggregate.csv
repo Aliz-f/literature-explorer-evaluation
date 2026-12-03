@@ -1,0 +1,4 @@
+stage,planned_endpoint_cases,recorded_endpoint_cases,endpoint_cases,application_successes,reserved_attempts,missing_or_remaining_cases,status_counts,outcome_counts
+initial_stage,8,3,,,4,"[{""case_id"": ""F-002"", ""endpoint"": ""retrieval""}, {""case_id"": ""F-003"", ""endpoint"": ""generation""}, {""case_id"": ""F-003"", ""endpoint"": ""retrieval""}, {""case_id"": ""F-004"", ""endpoint"": ""generation""}, {""case_id"": ""F-004"", ""endpoint"": ""retrieval""}]",{},{}
+continuation_stage,5,5,,,5,[],{},{}
+combined,,,24,16,25,[],"{""200"": 16, ""400"": 2, ""502"": 6}","{""controlled_rejection_review"": 2, ""generation_semantic_review"": 8, ""misclassified_input_validation_failure"": 5, ""nonempty_retrieval_review"": 8, ""unexpected_http_failure"": 1}"
