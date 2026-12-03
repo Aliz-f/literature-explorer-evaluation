@@ -601,3 +601,25 @@ embedded U+2028 characters.
 No live evaluation, calibration, pilot, full evaluation, LiteratureExplorer request, dependency
 change or dataset regeneration was performed. The next action, only after explicit approval, is the
 six-question primary-judge pilot with `--resume`; review its private outputs before any full run.
+
+
+### Phase 3.3 — Targeted reliability corrections (2026-12-03)
+
+Reviewed the committed implementation and all sixteen prepared-input snapshot parts. Observed 100
+unique records, 90 non-null and ten null references, 500 independent retrieval chunks and 500
+generation-associated chunks. Conditional unanswerable IDs are Q-092, Q-096 and Q-097. Phase 3.2
+is approved. The student reported 143 passing offline tests before the corrective patch; the
+reviewer did not independently rerun those tests or recompute every snapshot checksum.
+
+Applied targeted corrections directly on phase3 without Codex: preserve HTTPX request extensions
+and bound each metric/abstention execution; validate the full configured HTTPS origin and allowed
+paths; rebuild decoded responses without stale compression and length headers; add explicit
+--resume --refresh-failed recovery for failed/undefined checkpoints; stop new requests on HTTP
+401/403, excessive Retry-After or budget exhaustion; record question/metric/judge provenance, UTC
+timestamps, available token usage and cancellation events. Added seven offline regressions, made
+the frozen-input integration test skip if private files are unavailable, and prevented extra
+abstention judge fields from overwriting checkpoint metadata. Default concurrency is now two.
+The dry-run no longer rewrites prepared files. No frozen dataset/response changes, dependency
+changes, LiteratureExplorer requests, or Lehmus requests were made. Local lint/test execution and
+review are required before approving Phase 3.3 and commencing calibration/pilot. The existing
+compatibility run's 16 Lehmus requests are separate from runner-journal accounting.

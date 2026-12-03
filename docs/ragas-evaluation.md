@@ -64,7 +64,11 @@ uv run python -m literature_eval.ragas_evaluation --pilot --judge primary --dry-
 Live work requires `--pilot` or `--full-evaluation` plus `--judge primary|secondary`. The fixed pilot
 IDs are Q-001, Q-021, Q-046, Q-066, Q-081 and Q-091. `--question-id` is repeatable and may narrow the
 chosen scope. `--resume` preserves successful metric/abstention checkpoints and successful HTTP
-cache entries. `--max-concurrent-requests` is limited to 1–4, while
+cache entries. A successful HTTP status does not establish valid structured judge output. If a
+metric fails because of cached invalid output, inspect the issue and then use `--resume
+--refresh-failed` (optionally with `--question-id`) to bypass the HTTP cache for existing failed or
+undefined checkpoints only. Successful checkpoints remain untouched. This mode may repeat all
+subrequests for a failed metric; the cumulative request cap still applies. `--max-concurrent-requests` is limited to 1–4, while
 `--maximum-total-api-attempts` is cumulative over the Phase 3 HTTP journal and counts every actual
 attempt, including retries.
 
@@ -72,9 +76,17 @@ The primary judge is exactly `LEHMUS_JUDGE_MODEL`; the secondary is exactly
 `LEHMUS_SECONDARY_MODEL`; embeddings use `LEHMUS_EMBEDDING_MODEL`. Ragas receives an `AsyncOpenAI`
 client via `llm_factory(... provider="openai", mode=instructor.Mode.JSON)` and
 `embedding_factory(... provider="openai", interface="modern")`. OpenAI transport retries are
-disabled. The application transport allows only the configured chat-completions and embeddings
-paths, applies bounded timeouts and delayed retries, honors a reasonable `Retry-After`, stops safely
-instead of sleeping for an excessive server delay, and records no prompts or secrets in its journal.
+disabled. The application transport allows only the configured HTTPS origin (scheme, host and port) and
+chat-completions/embeddings paths, rejects query strings and URL credentials, and preserves HTTPX
+request extensions, including per-request timeouts, across retries. The default HTTP timeout is
+90 seconds and the overall metric/abstention timeout is 300 seconds (`--metric-timeout-seconds`).
+The transport defaults to two concurrent requests. It honors reasonable `Retry-After` delays and
+stops the run on authentication failure, an excessive server retry delay or request-cap exhaustion.
+The decoded HTTP response is rebuilt without obsolete compression/length headers, including on
+cache hits. HTTP journal entries include UTC timestamps, question ID, metric, judge role, and
+provider-reported token counts when present; cache hits do not add consumed tokens. The journal
+contains no prompts or credentials. Accounting in the summary is cumulative across both judges
+for the Phase 3 runner only; the earlier 16 compatibility requests are documented separately.
 
 Embedding inputs are never truncated. A model-specific tiktoken encoding is used when available;
 otherwise UTF-8 byte length is recorded as a conservative upper-bound guard. Inputs over 512 are
@@ -93,3 +105,13 @@ Status is one of success, failure, undefined, or not applicable, and every non-s
 null. The Phase 3.2 and later Phase 3.4 private review presets are available through
 `scripts/export_review_artifacts.py`. No live evaluation, calibration, pilot, or full evaluation was
 run as part of this implementation.
+
+## Corrective review before the pilot
+
+The targeted Phase 3.3 reliability patch adds offline regressions for origin restrictions, retry
+extensions and server delays, decoded gzip responses and cache hits, fatal authentication and
+Retry-After handling, failed-job cache refresh/provenance, and cancellation journaling. The frozen
+input integration test is skipped when the required private files are absent; run it locally with
+the actual frozen artifacts. No live calls are needed for these checks. Check local Ruff and the
+full unittest suite before authorizing a live pilot. The embedding UTF-8 guard remains a conservative
+fallback, not a verified tokenizer for the private embedding model.

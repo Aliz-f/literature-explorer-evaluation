@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import asyncio
+import gzip
 import hashlib
 import json
 import tempfile
@@ -45,6 +47,15 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(rows[0]["text"], "before\u2028after")
 
     def test_approved_frozen_inputs_and_responses_prepare_exactly_100(self) -> None:
+        required = (
+            evaluation.DATASET,
+            evaluation.REQUESTS,
+            evaluation.MANIFEST,
+            evaluation.NORMALIZED_RESPONSES,
+            evaluation.RAW_RESPONSES,
+        )
+        if not all(path.is_file() for path in required):
+            self.skipTest("Private frozen integration artifacts are unavailable")
         records, summary = evaluation.prepare_evaluation_inputs(write=False)
         self.assertEqual(len(records), 100)
         self.assertEqual(summary["answerable_records"], 90)
@@ -185,15 +196,19 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
     def tearDown(self) -> None:
         self.temporary.cleanup()
 
-    def transport(self, handler, *, maximum: int = 10) -> evaluation.RestrictedCachingTransport:
+    def transport(
+        self, handler, *, maximum: int = 10, retries: int = 0, sleep=asyncio.sleep
+    ) -> evaluation.RestrictedCachingTransport:
         return evaluation.RestrictedCachingTransport(
             httpx.MockTransport(handler),
             allowed_paths={"/v1/chat/completions", "/v1/embeddings"},
+            base_url="https://private.invalid/v1",
             cache=evaluation.HTTPResponseCache(self.root / "cache"),
             budget=evaluation.AttemptBudget(maximum),
             event_journal=evaluation.AppendOnlyJsonl(self.root / "events.jsonl"),
             cache_provenance={"input_fingerprint": "i", "config_fingerprint": "c"},
-            maximum_retries=0,
+            maximum_retries=retries,
+            sleep=sleep,
         )
 
     async def test_successful_request_cache_avoids_second_http_attempt(self) -> None:
@@ -247,6 +262,148 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
             await transport.handle_async_request(
                 httpx.Request("GET", "https://private.invalid/v1/embeddings")
             )
+
+    async def test_same_path_on_other_origin_is_rejected(self) -> None:
+        transport = self.transport(lambda request: self.fail("blocked origin reached network"))
+        for url in (
+            "https://other.invalid/v1/chat/completions",
+            "http://private.invalid/v1/chat/completions",
+            "https://private.invalid:444/v1/chat/completions",
+            "https://private.invalid/v1/chat/completions?unexpected=1",
+        ):
+            with self.subTest(url=url), self.assertRaises(evaluation.EndpointRestrictionError):
+                await transport.handle_async_request(
+                    httpx.Request("POST", url, json={"model": "judge"})
+                )
+        self.assertEqual(transport.budget.used, 0)
+
+    async def test_retry_preserves_request_extensions_and_retry_after(self) -> None:
+        seen = []
+        delays = []
+
+        async def sleep(delay: float) -> None:
+            delays.append(delay)
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen.append(dict(request.extensions))
+            if len(seen) == 1:
+                return httpx.Response(429, headers={"Retry-After": "25"})
+            return httpx.Response(200, json={"ok": True})
+
+        transport = self.transport(handler, retries=1, sleep=sleep)
+        extensions = {"timeout": {"connect": 1.0, "read": 2.0, "write": 3.0, "pool": 4.0}}
+        request = httpx.Request(
+            "POST",
+            "https://private.invalid/v1/chat/completions",
+            json={"model": "judge"},
+            extensions=extensions,
+        )
+        self.assertEqual((await transport.handle_async_request(request)).status_code, 200)
+        self.assertEqual(seen, [extensions, extensions])
+        self.assertEqual(len(delays), 1)
+        self.assertGreaterEqual(delays[0], 25)
+        self.assertEqual(transport.budget.used, 2)
+
+    async def test_gzip_response_decodes_once_in_live_and_cached_paths(self) -> None:
+        body = gzip.compress(b'{"ok":true}')
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.calls += 1
+            return httpx.Response(
+                200,
+                headers={"Content-Encoding": "gzip", "Content-Length": str(len(body))},
+                content=body,
+            )
+
+        transport = self.transport(handler)
+        request = httpx.Request(
+            "POST", "https://private.invalid/v1/chat/completions", json={"model": "judge"}
+        )
+        for _ in range(2):
+            result = await transport.handle_async_request(request)
+            self.assertEqual(result.json(), {"ok": True})
+            self.assertNotIn("content-encoding", result.headers)
+            self.assertEqual(int(result.headers["content-length"]), len(result.content))
+        self.assertEqual(self.calls, 1)
+
+    async def test_authentication_failure_stops_subsequent_requests(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.calls += 1
+            return httpx.Response(401)
+
+        transport = self.transport(handler, retries=2)
+        request = httpx.Request(
+            "POST", "https://private.invalid/v1/chat/completions", json={"model": "judge"}
+        )
+        for _ in range(2):
+            with self.assertRaises(evaluation.EvaluationStopped):
+                await transport.handle_async_request(request)
+        self.assertEqual(transport.stop_reason, "authentication_failure")
+        self.assertEqual(self.calls, 1)
+
+    async def test_excessive_retry_after_stops_subsequent_requests(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.calls += 1
+            return httpx.Response(429, headers={"Retry-After": "600"})
+
+        transport = self.transport(handler, retries=1)
+        request = httpx.Request(
+            "POST", "https://private.invalid/v1/chat/completions", json={"model": "judge"}
+        )
+        with self.assertRaises(evaluation.EvaluationStopped):
+            await transport.handle_async_request(request)
+        self.assertEqual(transport.stop_reason, "excessive_retry_after")
+        self.assertEqual(self.calls, 1)
+
+    async def test_failed_job_can_refresh_cache_and_record_provenance(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.calls += 1
+            return httpx.Response(
+                200, json={"attempt": self.calls, "usage": {"prompt_tokens": 7, "total_tokens": 9}}
+            )
+
+        transport = self.transport(handler)
+        request = httpx.Request(
+            "POST", "https://private.invalid/v1/chat/completions", json={"model": "judge"}
+        )
+        self.assertEqual((await transport.handle_async_request(request)).json()["attempt"], 1)
+        token = evaluation.REQUEST_JOB.set(
+            {
+                "question_id": "Q-001",
+                "metric": "faithfulness",
+                "judge_role": "primary",
+                "refresh_failed": True,
+            }
+        )
+        try:
+            self.assertEqual((await transport.handle_async_request(request)).json()["attempt"], 2)
+        finally:
+            evaluation.REQUEST_JOB.reset(token)
+        self.assertEqual((await transport.handle_async_request(request)).json()["attempt"], 2)
+        self.assertEqual(self.calls, 2)
+        events = load_jsonl(self.root / "events.jsonl")
+        finishes = [row for row in events if row["event_kind"] == "http_attempt_finished"]
+        self.assertEqual(finishes[-1]["question_id"], "Q-001")
+        self.assertEqual(finishes[-1]["metric"], "faithfulness")
+        self.assertEqual(finishes[-1]["judge_role"], "primary")
+        self.assertIn("timestamp_utc", finishes[-1])
+        self.assertEqual(finishes[-1]["token_usage"], {"prompt_tokens": 7, "total_tokens": 9})
+        self.assertNotIn("token_usage", events[-1])
+
+    async def test_cancelled_attempt_gets_finish_event(self) -> None:
+        async def handler(request: httpx.Request) -> httpx.Response:
+            raise asyncio.CancelledError
+
+        transport = self.transport(handler)
+        request = httpx.Request(
+            "POST", "https://private.invalid/v1/chat/completions", json={"model": "judge"}
+        )
+        with self.assertRaises(asyncio.CancelledError):
+            await transport.handle_async_request(request)
+        events = load_jsonl(self.root / "events.jsonl")
+        self.assertEqual(len(events), 2)
+        self.assertEqual(events[0]["event_id"], events[1]["event_id"])
+        self.assertEqual(events[1]["status"], "cancelled")
 
     async def test_embedding_limit_rejects_without_truncation_or_http_call(self) -> None:
         transport = self.transport(

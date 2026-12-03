@@ -17,7 +17,9 @@ import time
 import uuid
 from collections import Counter
 from collections.abc import Awaitable, Callable, Mapping, Sequence
+from contextvars import ContextVar
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
@@ -80,6 +82,14 @@ class EndpointRestrictionError(EvaluationError):
 
 class EmbeddingInputLimitError(EvaluationError):
     pass
+
+
+class EvaluationStopped(EvaluationError):
+    pass
+
+
+# Context-local metadata follows SDK calls, including concurrent metric subcalls.
+REQUEST_JOB: ContextVar[dict[str, Any] | None] = ContextVar("request_job", default=None)
 
 
 def canonical_bytes(value: Any) -> bytes:
@@ -526,7 +536,8 @@ class AppendOnlyJsonl:
     def append(self, value: Mapping[str, Any]) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self._lock, self.path.open("a", encoding="utf-8", newline="") as output:
-            output.write(json.dumps(value, ensure_ascii=False, sort_keys=True) + "\n")
+            entry = {"timestamp_utc": datetime.now(UTC).isoformat(), **value}
+            output.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
             output.flush()
             os.fsync(output.fileno())
 
@@ -685,6 +696,22 @@ def enforce_embedding_limit(payload: Mapping[str, Any], maximum_tokens: int = 51
     return "verified_tiktoken_model_encoding" if tokenizer is not None else "conservative_guard"
 
 
+def response_token_usage(body: bytes) -> dict[str, int]:
+    """Read only nonnegative integer usage counters; never journal response content."""
+    try:
+        value = json.loads(body)
+    except (ValueError, UnicodeError):
+        return {}
+    usage = value.get("usage") if isinstance(value, dict) else None
+    if not isinstance(usage, dict):
+        return {}
+    return {
+        key: usage[key]
+        for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+        if type(usage.get(key)) is int and usage[key] >= 0
+    }
+
+
 class RestrictedCachingTransport(httpx.AsyncBaseTransport):
     """The only Lehmus HTTP boundary: restricted, cached, retried and accounted."""
 
@@ -693,6 +720,7 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
         inner: httpx.AsyncBaseTransport,
         *,
         allowed_paths: set[str],
+        base_url: str,
         cache: HTTPResponseCache,
         budget: AttemptBudget,
         event_journal: AppendOnlyJsonl,
@@ -710,6 +738,11 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
             raise ValueError("maximum_retries must be non-negative")
         self.inner = inner
         self.allowed_paths = {path.rstrip("/") for path in allowed_paths}
+        origin = httpx.URL(base_url)
+        self.origin = (origin.scheme, origin.host, origin.port)
+        self.origin_fingerprint = fingerprint(self.origin)
+        self.stop_event = asyncio.Event()
+        self.stop_reason: str | None = None
         self.cache = cache
         self.budget = budget
         self.event_journal = event_journal
@@ -721,10 +754,35 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
         self.maximum_retry_after_seconds = maximum_retry_after_seconds
         self.sleep = sleep
 
+    def stop(self, reason: str) -> None:
+        if not self.stop_event.is_set():
+            self.stop_reason = reason
+            self.stop_event.set()
+
+    def ensure_running(self) -> None:
+        if self.stop_reason == "request_cap":
+            raise RequestCapExceeded("Lehmus request cap exhausted")
+        if self.stop_event.is_set():
+            raise EvaluationStopped("Lehmus evaluation stopped safely")
+
     async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
         path = request.url.path.rstrip("/")
-        if request.method != "POST" or path not in self.allowed_paths:
+        origin = (request.url.scheme, request.url.host, request.url.port)
+        if (
+            request.method != "POST"
+            or origin != self.origin
+            or path not in self.allowed_paths
+            or request.url.query
+            or request.url.userinfo
+        ):
             raise EndpointRestrictionError("Blocked non-authorized Lehmus route")
+        self.ensure_running()
+        job = REQUEST_JOB.get() or {}
+        provenance = {
+            key: job[key]
+            for key in ("question_id", "metric", "judge_role")
+            if key in job
+        }
         body = await request.aread()
         try:
             payload = json.loads(body)
@@ -740,6 +798,7 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
             except EmbeddingInputLimitError as error:
                 self.event_journal.append(
                     {
+                        **provenance,
                         "event_kind": "embedding_rejected",
                         "route_kind": route_kind,
                         "model_requested": str(payload.get("model")),
@@ -749,16 +808,18 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                 raise
         identity = {
             "method": request.method,
+            "origin_fingerprint": self.origin_fingerprint,
             "path": path,
             "body_sha256": hashlib.sha256(body).hexdigest(),
             "exact_body_base64": base64.b64encode(body).decode("ascii"),
             "provenance": self.cache_provenance,
         }
         cache_key = fingerprint(identity)
-        cached = self.cache.load(cache_key)
+        cached = None if job.get("refresh_failed") else self.cache.load(cache_key)
         if cached is not None:
             self.event_journal.append(
                 {
+                    **provenance,
                     "event_kind": "cache_hit",
                     "route_kind": route_kind,
                     "cache_key": cache_key,
@@ -774,9 +835,15 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
 
         for retry_index in range(self.maximum_retries + 1):
             async with self.semaphore:
-                cumulative = self.budget.consume()
+                self.ensure_running()
+                try:
+                    cumulative = self.budget.consume()
+                except RequestCapExceeded:
+                    self.stop("request_cap")
+                    raise
                 event_id = uuid.uuid4().hex
                 common = {
+                    **provenance,
                     "event_id": event_id,
                     "cache_key": cache_key,
                     "route_kind": route_kind,
@@ -789,19 +856,30 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                 self.event_journal.append({**common, "event_kind": "http_attempt_started"})
                 started = time.monotonic()
                 attempt_request = httpx.Request(
-                    request.method, request.url, headers=request.headers, content=body
+                    request.method,
+                    request.url,
+                    headers=request.headers,
+                    content=body,
+                    extensions=dict(request.extensions),
                 )
                 try:
                     response = await self.inner.handle_async_request(attempt_request)
-                    response_body = await response.aread()
-                    status = response.status_code
-                    response_headers = response.headers
-                    await response.aclose()
+                    try:
+                        response_body = await response.aread()
+                        status = response.status_code
+                        # aread() returns decoded bytes. Do not decode them a second time.
+                        response_headers = httpx.Headers(response.headers)
+                        for header in ("content-encoding", "content-length", "transfer-encoding"):
+                            response_headers.pop(header, None)
+                    finally:
+                        await response.aclose()
+                    usage = response_token_usage(response_body)
                     self.event_journal.append(
                         {
                             **common,
                             "event_kind": "http_attempt_finished",
                             "status_code": status,
+                            "token_usage": usage,
                             "elapsed_seconds": time.monotonic() - started,
                             "request_id": response_headers.get("x-request-id")
                             or response_headers.get("request-id"),
@@ -831,8 +909,9 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                             },
                         )
                         return rebuilt
-                    if status not in TRANSIENT_STATUS_CODES or retry_index >= self.maximum_retries:
-                        return rebuilt
+                    if status in {401, 403}:
+                        self.stop("authentication_failure")
+                        raise EvaluationStopped("Lehmus authentication was rejected")
                     retry_after = _retry_after_seconds(response_headers.get("retry-after"))
                     if retry_after is not None and retry_after > self.maximum_retry_after_seconds:
                         self.event_journal.append(
@@ -842,7 +921,20 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                                 "reason": "retry_after_exceeds_safe_wait",
                             }
                         )
+                        self.stop("excessive_retry_after")
+                        raise EvaluationStopped("Lehmus requested a long retry delay")
+                    if status not in TRANSIENT_STATUS_CODES or retry_index >= self.maximum_retries:
                         return rebuilt
+                except asyncio.CancelledError:
+                    self.event_journal.append(
+                        {
+                            **common,
+                            "event_kind": "http_attempt_finished",
+                            "status": "cancelled",
+                            "elapsed_seconds": time.monotonic() - started,
+                        }
+                    )
+                    raise
                 except (httpx.TimeoutException, httpx.NetworkError) as error:
                     self.event_journal.append(
                         {
@@ -856,6 +948,17 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                     if retry_index >= self.maximum_retries:
                         raise
                     retry_after = None
+                except httpx.HTTPError as error:
+                    self.event_journal.append(
+                        {
+                            **common,
+                            "event_kind": "http_attempt_finished",
+                            "status": "transport_failure",
+                            "elapsed_seconds": time.monotonic() - started,
+                            "error_type": type(error).__name__,
+                        }
+                    )
+                    raise
             delay = max(
                 min(
                     self.initial_delay_seconds * (2**retry_index),
@@ -896,7 +999,14 @@ class EvaluationSettings:
             raise ValueError("Missing environment variables: " + ", ".join(missing))
         base_url = str(values["LEHMUS_BASE_URL"]).strip().rstrip("/")
         parsed = urlsplit(base_url)
-        if parsed.scheme != "https" or not parsed.hostname or parsed.query or parsed.fragment:
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username is not None
+            or parsed.password is not None
+            or parsed.query
+            or parsed.fragment
+        ):
             raise ValueError("Invalid HTTPS base URL in LEHMUS_BASE_URL")
         return cls(
             base_url=base_url,
@@ -1048,7 +1158,17 @@ async def _assess_abstention(
         raise ValueError("Abstention unsupported additions are invalid")
     if not isinstance(value.get("explanation"), str):
         raise ValueError("Abstention explanation is not a string")
-    return value
+    # Never allow extra judge fields to overwrite checkpoint metadata.
+    return {
+        key: value[key]
+        for key in (
+            "behavior_met",
+            "response_action",
+            "refusal_or_correction_appropriate",
+            "unsupported_factual_additions",
+            "explanation",
+        )
+    }
 
 
 def _selected_records(
@@ -1121,6 +1241,11 @@ def _summary_counts(
         and 200 <= int(row["status_code"]) < 300
     ]
     cache_hits = [row for row in events if row.get("event_kind") == "cache_hit"]
+    token_usage: dict[str, Counter[str]] = {"llm": Counter(), "embedding": Counter()}
+    for row in success_events:
+        route = row.get("route_kind")
+        if route in token_usage:
+            token_usage[route].update(row.get("token_usage") or {})
     sensitivity = [
         row for row in abstention if row.get("question_id") not in SENSITIVITY_EXCEPTION_IDS
     ]
@@ -1162,12 +1287,15 @@ def _summary_counts(
             },
         },
         "lehmus_request_accounting": {
+            "scope": "cumulative_phase3_runner_journal_all_judges",
             "llm": {
+                "reported_token_usage": dict(token_usage["llm"]),
                 "attempts": sum(row.get("route_kind") == "llm" for row in attempt_events),
                 "successful_http": sum(row.get("route_kind") == "llm" for row in success_events),
                 "cache_hits": sum(row.get("route_kind") == "llm" for row in cache_hits),
             },
             "embedding": {
+                "reported_token_usage": dict(token_usage["embedding"]),
                 "attempts": sum(row.get("route_kind") == "embedding" for row in attempt_events),
                 "successful_http": sum(
                     row.get("route_kind") == "embedding" for row in success_events
@@ -1181,7 +1309,7 @@ def _summary_counts(
 
 
 async def evaluate(args: argparse.Namespace) -> int:
-    prepared, preparation = prepare_evaluation_inputs(write=True)
+    prepared, preparation = prepare_evaluation_inputs(write=not args.dry_run)
     selected = _selected_records(prepared, args)
     if args.dry_run:
         decisions = [decision for row in selected for decision in metric_plan(row)]
@@ -1228,6 +1356,8 @@ async def evaluate(args: argparse.Namespace) -> int:
         "maximum_total_api_attempts": args.maximum_total_api_attempts,
         "timeout_seconds": args.timeout_seconds,
         "maximum_retries": args.maximum_retries,
+        "metric_timeout_seconds": args.metric_timeout_seconds,
+        "refresh_failed": args.refresh_failed,
         "resume": args.resume,
         "transport_retries_disabled": True,
         "allowed_route_kinds": ["chat/completions", "embeddings"],
@@ -1271,6 +1401,7 @@ async def evaluate(args: argparse.Namespace) -> int:
     transport = RestrictedCachingTransport(
         httpx.AsyncHTTPTransport(retries=0),
         allowed_paths=_allowed_paths(settings.base_url),
+        base_url=settings.base_url,
         cache=HTTPResponseCache(RESULTS_PRIVATE / ".ragas_http_cache"),
         budget=budget,
         event_journal=journal,
@@ -1297,7 +1428,7 @@ async def evaluate(args: argparse.Namespace) -> int:
     )
     # Imports stay below the explicit live-mode gate so preparation and dry-run are offline.
     import instructor
-    from ragas.embeddings import embedding_factory
+    from ragas.embeddings.base import embedding_factory
     from ragas.llms import llm_factory
     from ragas.metrics.collections import (
         AnswerRelevancy,
@@ -1326,7 +1457,7 @@ async def evaluate(args: argparse.Namespace) -> int:
         "answer_relevancy": AnswerRelevancy(llm=llm, embeddings=embeddings, strictness=3),
         "factual_correctness": FactualCorrectness(llm=llm, mode="f1"),
     }
-    stop = asyncio.Event()
+    stop = transport.stop_event
     jobs: asyncio.Queue[tuple[str, dict[str, Any], dict[str, Any]]] = asyncio.Queue()
     for record in selected:
         for decision in metric_plan(record):
@@ -1341,6 +1472,7 @@ async def evaluate(args: argparse.Namespace) -> int:
                 kind, record, decision = jobs.get_nowait()
             except asyncio.QueueEmpty:
                 return
+            job_token = None
             try:
                 if kind == "metric":
                     key = (
@@ -1360,10 +1492,25 @@ async def evaluate(args: argparse.Namespace) -> int:
                         }
                     ):
                         continue
+                    job_token = REQUEST_JOB.set(
+                        {
+                            "question_id": record["question_id"],
+                            "metric": decision["metric"],
+                            "judge_role": args.judge,
+                            "refresh_failed": bool(
+                                args.refresh_failed
+                                and existing
+                                and existing.get("status") in {"failure", "undefined"}
+                            ),
+                        }
+                    )
                     started = time.monotonic()
                     try:
-                        result = await metrics[decision["metric"]].ascore(
-                            **_metric_kwargs(decision["metric"], record)
+                        result = await asyncio.wait_for(
+                            metrics[decision["metric"]].ascore(
+                                **_metric_kwargs(decision["metric"], record)
+                            ),
+                            timeout=args.metric_timeout_seconds,
                         )
                         value = result.value
                         if (
@@ -1387,7 +1534,7 @@ async def evaluate(args: argparse.Namespace) -> int:
                             }
                         )
                         if _has_request_cap(error):
-                            stop.set()
+                            transport.stop("request_cap")
                     scores.upsert(
                         _score_record(
                             record=record,
@@ -1407,6 +1554,18 @@ async def evaluate(args: argparse.Namespace) -> int:
                     existing = abstentions.get(key)
                     if args.resume and existing and existing.get("status") == "success":
                         continue
+                    job_token = REQUEST_JOB.set(
+                        {
+                            "question_id": record["question_id"],
+                            "metric": "structured_abstention",
+                            "judge_role": args.judge,
+                            "refresh_failed": bool(
+                                args.refresh_failed
+                                and existing
+                                and existing.get("status") in {"failure", "undefined"}
+                            ),
+                        }
+                    )
                     started = time.monotonic()
                     base = {
                         "record_id": fingerprint(
@@ -1429,7 +1588,10 @@ async def evaluate(args: argparse.Namespace) -> int:
                         ),
                     }
                     try:
-                        assessment = await _assess_abstention(client, record, judge_model)
+                        assessment = await asyncio.wait_for(
+                            _assess_abstention(client, record, judge_model),
+                            timeout=args.metric_timeout_seconds,
+                        )
                         row = {
                             **base,
                             "status": "success",
@@ -1460,9 +1622,11 @@ async def evaluate(args: argparse.Namespace) -> int:
                             }
                         )
                         if _has_request_cap(error):
-                            stop.set()
+                            transport.stop("request_cap")
                     abstentions.upsert(row)
             finally:
+                if job_token is not None:
+                    REQUEST_JOB.reset(job_token)
                 jobs.task_done()
 
     try:
@@ -1480,7 +1644,8 @@ async def evaluate(args: argparse.Namespace) -> int:
         events=load_jsonl(HTTP_EVENTS),
     )
     summary["input_fingerprint"] = preparation["input_fingerprint"]
-    summary["stopped_by_request_cap"] = stop.is_set()
+    summary["stopped_by_request_cap"] = transport.stop_reason == "request_cap"
+    summary["stop_reason"] = transport.stop_reason
     summary["maximum_total_api_attempts"] = args.maximum_total_api_attempts
     summary["historical_attempts_at_run_start"] = historical
     summary["new_attempts"] = budget.new
@@ -1496,11 +1661,17 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--full-evaluation", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="Verify and plan without live calls")
     parser.add_argument("--resume", action="store_true", help="Reuse successful checkpoints/cache")
+    parser.add_argument(
+        "--refresh-failed",
+        action="store_true",
+        help="With --resume, bypass HTTP cache only for failed/undefined checkpoints",
+    )
     parser.add_argument("--judge", choices=("primary", "secondary"))
     parser.add_argument("--question-id", action="append", help="Limit mode; repeatable")
-    parser.add_argument("--max-concurrent-requests", type=int, choices=(1, 2, 3, 4), default=4)
+    parser.add_argument("--max-concurrent-requests", type=int, choices=(1, 2, 3, 4), default=2)
     parser.add_argument("--maximum-total-api-attempts", type=int, default=2000)
     parser.add_argument("--timeout-seconds", type=float, default=90.0)
+    parser.add_argument("--metric-timeout-seconds", type=float, default=300.0)
     parser.add_argument("--maximum-retries", type=int, default=2)
     return parser
 
@@ -1513,6 +1684,10 @@ def main() -> None:
         raise SystemExit("--maximum-retries must be non-negative")
     if args.timeout_seconds <= 0:
         raise SystemExit("--timeout-seconds must be positive")
+    if args.metric_timeout_seconds <= 0 or not math.isfinite(args.metric_timeout_seconds):
+        raise SystemExit("--metric-timeout-seconds must be positive and finite")
+    if args.refresh_failed and not args.resume:
+        raise SystemExit("--refresh-failed requires --resume")
     if args.prepare_only:
         if args.question_id or args.judge or args.resume:
             raise SystemExit("Preparation does not accept --question-id, --judge, or --resume")
