@@ -34,7 +34,10 @@ class DesignTests(unittest.TestCase):
         cases, _, _, _ = load_design()
         self.assertEqual(len(cases), 10)
         self.assertEqual(len({q["question_type"] for q in cases}), 6)
-        self.assertEqual([sum(q["difficulty"] == d for q in cases) for d in ("easy", "medium", "hard")], [3, 4, 3])
+        self.assertEqual(
+            [sum(q["difficulty"] == d for q in cases) for d in ("easy", "medium", "hard")],
+            [3, 4, 3],
+        )
         self.assertEqual(len(verify_previous()), 49)
         self.assertEqual(plan(cases)["planned_requests"], 40)
 
@@ -62,11 +65,20 @@ class DesignTests(unittest.TestCase):
                     self.assertTrue(compare(row, row, route)["answer_exact_equal"])
 
     def test_legacy_http_success_does_not_override_invalid_body(self):
-        row = {"endpoint": "generation", "raw_response_record_reference": "raw",
-               "cache_key": "key", "status_code": 200, "http_success": True,
-               "parse_status": "parsed"}
-        raw = {"endpoint": "generation", "record_id": "raw", "cache_key": "key",
-               "response": {"status_code": 200, "body_text": '{"error":"invalid"}'}}
+        row = {
+            "endpoint": "generation",
+            "raw_response_record_reference": "raw",
+            "cache_key": "key",
+            "status_code": 200,
+            "http_success": True,
+            "parse_status": "parsed",
+        }
+        raw = {
+            "endpoint": "generation",
+            "record_id": "raw",
+            "cache_key": "key",
+            "response": {"status_code": 200, "body_text": '{"error":"invalid"}'},
+        }
         self.assertFalse(adapt_frozen_response(row, raw, "generation")["application_success"])
         self.assertNotIn("application_success", row)
 
@@ -85,7 +97,13 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
         self.cases, _, _, _ = load_design()
 
     async def execute(self, handler):
-        return await run(self.directory, self.settings, self.budget, transport=httpx.MockTransport(handler), sleep=no_wait)
+        return await run(
+            self.directory,
+            self.settings,
+            self.budget,
+            transport=httpx.MockTransport(handler),
+            sleep=no_wait,
+        )
 
     async def test_complete_run_and_distinct_trial_identities(self):
         seen = []
@@ -96,22 +114,38 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
             expected_route = ("generation", "retrieval")[len(seen) % 2]
             self.assertEqual(route, expected_route)
             payload = json.loads(request.content)
-            expected = {"messages": [{"role": "user", "content": c["question"]}]} if route == "generation" else {"query": c["question"]}
+            expected = (
+                {"messages": [{"role": "user", "content": c["question"]}]}
+                if route == "generation"
+                else {"query": c["question"]}
+            )
             self.assertEqual(payload, expected)
             seen.append(payload)
             if route == "generation":
-                return httpx.Response(200, json={"choices": [{"message": {"content": "I don't know."}}]})
+                return httpx.Response(
+                    200, json={"choices": [{"message": {"content": "I don't know."}}]}
+                )
             return httpx.Response(200, json={"contexts": []})
 
         result = await self.execute(handler)
         self.assertEqual(result["status"], "executed_pending_review")
         self.assertEqual(len(seen), 40)
         for pair in ("baseline__trial-01", "baseline__trial-02"):
-            self.assertEqual(result["comparisons"]["generation"][pair]["answer_exact_equal"]["comparable"], 10)
-            self.assertEqual(result["comparisons"]["retrieval"][pair]["ordered_text_source_equal"]["comparable"], 10)
+            self.assertEqual(
+                result["comparisons"]["generation"][pair]["answer_exact_equal"]["comparable"], 10
+            )
+            self.assertEqual(
+                result["comparisons"]["retrieval"][pair]["ordered_text_source_equal"]["comparable"],
+                10,
+            )
         self.assertEqual(result["project_wide_cumulative_reserved_attempts"], 289)
         self.assertTrue(result["accounting_reconciled"])
-        self.assertEqual(result["comparisons"]["generation"]["trial-01__trial-02"]["answer_exact_equal"]["equal_count"], 10)
+        self.assertEqual(
+            result["comparisons"]["generation"]["trial-01__trial-02"]["answer_exact_equal"][
+                "equal_count"
+            ],
+            10,
+        )
         events = load_jsonl(self.directory / "consistency_http_events.jsonl")
         starts = [r for r in events if r["event_kind"] == "http_attempt_started"]
         self.assertEqual({r["trial_id"] for r in starts}, set(TRIALS))

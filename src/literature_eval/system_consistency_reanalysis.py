@@ -7,7 +7,11 @@ import json
 from pathlib import Path
 
 from literature_eval.artifact_integrity import VerifiedArtifact, restore_artifact, verify_snapshot
-from literature_eval.rag_client import DEFAULT_ATTEMPT_LEDGER, PersistentRequestBudget, request_payload
+from literature_eval.rag_client import (
+    DEFAULT_ATTEMPT_LEDGER,
+    PersistentRequestBudget,
+    request_payload,
+)
 from literature_eval.rag_collection import parse_generation_response, parse_retrieval_response
 from literature_eval.system_analysis import ROOT, ROUTES, require, rows, unique_index
 from literature_eval.system_consistency import (
@@ -60,15 +64,20 @@ def verify_run(artifacts, cases, prior, ledger):
         "Original completion/accounting mismatch",
     )
     ev = rows(artifacts["consistency_http_events.jsonl"])
-    starts = unique_index([r for r in ev if r["event_kind"] == "http_attempt_started"], lambda r: r["event_id"])
-    finishes = unique_index([r for r in ev if r["event_kind"] == "http_attempt_finished"], lambda r: r["event_id"])
+    starts = unique_index(
+        [r for r in ev if r["event_kind"] == "http_attempt_started"], lambda r: r["event_id"]
+    )
+    finishes = unique_index(
+        [r for r in ev if r["event_kind"] == "http_attempt_finished"], lambda r: r["event_id"]
+    )
     raw = unique_index(rows(artifacts["consistency_raw_responses.jsonl"]), lambda r: r["record_id"])
     records = rows(artifacts["consistency_results.jsonl"])
     by_case = unique_index(records, identity)
     planned = {(t, c["question_id"], route): c for t in TRIALS for c in cases for route in ROUTES}
     reservations = {i: r["cumulative_attempt_number"] for i, r in starts.items()}
     require(
-        len(ev) == 80 and len(starts) == len(finishes) == len(raw) == len(records) == 40
+        len(ev) == 80
+        and len(starts) == len(finishes) == len(raw) == len(records) == 40
         and starts.keys() == finishes.keys()
         and set(reservations.values()) == set(range(250, 290))
         and not (prior.keys() & reservations.keys())
@@ -85,26 +94,46 @@ def verify_run(artifacts, cases, prior, ledger):
         response = raw[start["raw_response_record_id"]]
         payload = request_payload(key[2], case["question"])
         require(
-            identity(end) == key and key not in seen
+            identity(end) == key
+            and key not in seen
             and response["question_id"] == key[1]
             and response["endpoint"] == key[2]
             and response["provenance"]["trial_id"] == key[0]
-            and start["experiment_id"] == end["experiment_id"] == response["provenance"]["experiment_id"] == EXPERIMENT
-            and start["target_service_identity"] == end["target_service_identity"] == response["provenance"]["target_service_identity"] == TARGET_ID
+            and start["experiment_id"]
+            == end["experiment_id"]
+            == response["provenance"]["experiment_id"]
+            == EXPERIMENT
+            and start["target_service_identity"]
+            == end["target_service_identity"]
+            == response["provenance"]["target_service_identity"]
+            == TARGET_ID
             and start["retry_index"] == end["retry_index"] == response["retry_index"] == 0
-            and end["raw_response_record_id"] == row["raw_response_record_reference"] == response["record_id"]
+            and end["raw_response_record_id"]
+            == row["raw_response_record_reference"]
+            == response["record_id"]
             and start["cache_key"] == end["cache_key"] == response["cache_key"] == row["cache_key"]
             and row["question"] == case["question"]
             and response["request"]["payload"] == payload
             and start["request_payload_sha256"] == fingerprint(payload)
-            and end["status_code"] == row["status_code"] == response["response"]["status_code"] == 200
+            and end["status_code"]
+            == row["status_code"]
+            == response["response"]["status_code"]
+            == 200
             and row["application_success"] is True
             and row["cache_hit"] is False,
             f"Original response provenance mismatch: {key}",
         )
         body = response["response"]["body_text"]
-        parsed = parse_generation_response(body) if key[2] == "generation" else parse_retrieval_response(body)
-        fields = ("generated_answer", "generation_contexts", "actual_generation_contexts_exposed") if key[2] == "generation" else ("retrieved_contexts",)
+        parsed = (
+            parse_generation_response(body)
+            if key[2] == "generation"
+            else parse_retrieval_response(body)
+        )
+        fields = (
+            ("generated_answer", "generation_contexts", "actual_generation_contexts_exposed")
+            if key[2] == "generation"
+            else ("retrieved_contexts",)
+        )
         require(
             parsed["parse_status"] == row["parse_status"]
             and all(parsed.get(field) == row.get(field) for field in fields),
@@ -128,11 +157,16 @@ def correct(cases, baseline, records, by_id, aliases, original, summary):
         )
     metrics = comparison_metrics(updated)
     for route in ROUTES:
-        require(metrics[route]["trial-01__trial-02"] == summary["comparisons"][route]["trial-01__trial-02"],
-                "Fresh trial aggregate changed")
+        require(
+            metrics[route]["trial-01__trial-02"]
+            == summary["comparisons"][route]["trial-01__trial-02"],
+            "Fresh trial aggregate changed",
+        )
         for pair in ("baseline__trial-01", "baseline__trial-02"):
-            require(all(value["comparable"] == 10 for value in metrics[route][pair].values()),
-                    f"Incomplete corrected baseline comparisons: {route}/{pair}")
+            require(
+                all(value["comparable"] == 10 for value in metrics[route][pair].values()),
+                f"Incomplete corrected baseline comparisons: {route}/{pair}",
+            )
     result = {
         **summary,
         "comparisons": metrics,
@@ -147,8 +181,11 @@ def correct(cases, baseline, records, by_id, aliases, original, summary):
 def write_immutable(destination: Path, name: str, value):
     data = (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
     artifact = VerifiedArtifact(
-        name=name, data=data, sha256=hashlib.sha256(data).hexdigest(),
-        source="offline Phase 4.4 correction", snapshot="phase4.4.2",
+        name=name,
+        data=data,
+        sha256=hashlib.sha256(data).hexdigest(),
+        source="offline Phase 4.4 correction",
+        snapshot="phase4.4.2",
         sanitized_review_copy=False,
     )
     restore_artifact(artifact, destination)

@@ -1,0 +1,1574 @@
+[
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "generation",
+    "question": "In the VOYAGER architecture, why did the authors choose to use 'code as the action space' rather than utilizing low-level motor commands?",
+    "question_id": "Q-005",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.9065656899999794,
+        "raw_response_record_reference": "fb09b33362d34f1fb56addee7f6a0ed4",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The authors chose to use 'code as the action space' instead of low-level motor commands because programs can naturally represent temporally extended and compositional actions, which are essential for many long-horizon tasks in Minecraft. This approach allows for more interpretability, generalization, and systematic exploration compared to primitive actions.",
+        "application_success": true,
+        "latency_seconds": 0.9419881309986522,
+        "raw_response_record_reference": "9a1dce8089ce43b2a92aa069ad30bf81",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The authors chose to use 'code as the action space' instead of low-level motor commands because programs can naturally represent temporally extended and compositional actions, which are essential for many long-horizon tasks in Minecraft. This approach allows for more interpretability, generalization, and systematic exploration compared to primitive actions.",
+        "application_success": true,
+        "latency_seconds": 0.9267799689987442,
+        "raw_response_record_reference": "4b392ac90f414e828d2e22db3604dce3",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "retrieval",
+    "question": "In the VOYAGER architecture, why did the authors choose to use 'code as the action space' rather than utilizing low-level motor commands?",
+    "question_id": "Q-005",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.3961808489999612,
+        "raw_response_record_reference": "4b141b59be6f41edbe6ffd9a457769a4",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.4040183879988035,
+        "raw_response_record_reference": "ec0fa0f0dbad4af6a7aef90e5a8a7a53",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2639607520031859,
+        "raw_response_record_reference": "3e282300359b486ab8d1fd1b66f20c38",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "Based on the design principles proposed for the Personal Health Agent (PHA), how does the 'Query Reflection' step specifically contribute to addressing the principle of 'Low User Burden' (P3)?",
+    "question_id": "Q-014",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.6964665130000185,
+        "raw_response_record_reference": "52dba167ebf74e1fab082a29a48c916c",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.6004079839985934,
+        "raw_response_record_reference": "16ae7734b2aa4e67b64b1b21af518bd0",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 5
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5568096419992798,
+        "raw_response_record_reference": "78b65eb64e814cdcb84ae05fd280613a",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 5
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "Based on the design principles proposed for the Personal Health Agent (PHA), how does the 'Query Reflection' step specifically contribute to addressing the principle of 'Low User Burden' (P3)?",
+    "question_id": "Q-014",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.3807889290000048,
+        "raw_response_record_reference": "a4939745ce0a45b6a76956668c387d98",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.37009016499723657,
+        "raw_response_record_reference": "74536b9e279c42949c12820189d26aff",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 5
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.36949841500245384,
+        "raw_response_record_reference": "149d9f71613c406b80094108bf4b732f",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 5
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.8536585365853658,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "generation",
+    "question": "In the case study involving the reproduction of the public goods experiment, what specific discrepancy was observed between the LLM agents' behavior and the mechanism described in the original paper regarding contribution levels and preferences?",
+    "question_id": "Q-025",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.8994847850000269,
+        "raw_response_record_reference": "fe4bb5a2986341f0b35b50bdf15e706f",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The context does not provide specific details about discrepancies between LLM agents' behavior and the mechanism described in the original paper regarding contribution levels and preferences in the case study involving the reproduction of the public goods experiment. Therefore, I don't know the answer based on the provided context.",
+        "application_success": true,
+        "latency_seconds": 0.7750606289991993,
+        "raw_response_record_reference": "76962d4b57ff43e7b3db76112aba3d2b",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 5
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The context does not provide specific information about discrepancies between LLM agents' behavior and the mechanism described in the original paper regarding contribution levels and preferences in the case study involving the reproduction of the public goods experiment. Therefore, I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.6479663729987806,
+        "raw_response_record_reference": "e0a87b4d869b4b20a18f857e13359092",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 5
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "retrieval",
+    "question": "In the case study involving the reproduction of the public goods experiment, what specific discrepancy was observed between the LLM agents' behavior and the mechanism described in the original paper regarding contribution levels and preferences?",
+    "question_id": "Q-025",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.2847851649999029,
+        "raw_response_record_reference": "4f589ff3b3fc49179535727b9225cc18",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.33302474500305834,
+        "raw_response_record_reference": "1d133a603cec4cbeb17e75ff65ea9825",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 5
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3300954089972947,
+        "raw_response_record_reference": "3904d32f68494cd59d7ec7720e3ed7c4",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 5
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "generation",
+    "question": "Based on the EduAgentQG paper, what are (i) the overall objective of the proposed framework, (ii) the concrete structure of its multi‑agent workflow (list the agents and their roles), (iii) the main empirical advantages reported over previous multi‑agent or single‑agent baselines (e.g., diversity, objective consistency, win‑rate), and (iv) the principal limitation acknowledged by the authors?",
+    "question_id": "Q-043",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.7468548570000166,
+        "raw_response_record_reference": "bc0003015d424b3191332d74583254d3",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5862770890016691,
+        "raw_response_record_reference": "a561cdb135c440b895f3d9ec63791bfa",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 4
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5828785000012431,
+        "raw_response_record_reference": "233d635449a54f2e99e154e54ea0a6c2",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 4
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "retrieval",
+    "question": "Based on the EduAgentQG paper, what are (i) the overall objective of the proposed framework, (ii) the concrete structure of its multi‑agent workflow (list the agents and their roles), (iii) the main empirical advantages reported over previous multi‑agent or single‑agent baselines (e.g., diversity, objective consistency, win‑rate), and (iv) the principal limitation acknowledged by the authors?",
+    "question_id": "Q-043",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.3630888270000696,
+        "raw_response_record_reference": "9d491ae46aab49828f827de93b457132",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.32036232899918105,
+        "raw_response_record_reference": "e04c0f477b9e4ca684f5968d942c9c7a",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 4
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.33807001800232683,
+        "raw_response_record_reference": "04d17a436f754fd29c9e24e67ea09ac8",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 4
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.408,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "In what ways do the prototyping approaches described in *Re‑examining Whether, Why, and How Human‑AI Interaction Is Uniquely Difficult to Design* differ from the method used to develop and evaluate the design guidelines in *Guidelines for Human‑AI Interaction*?",
+    "question_id": "Q-050",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 1.1936488100000133,
+        "raw_response_record_reference": "7d259c0c3dcf4e12a4a85f4aaa898c43",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The prototyping approaches described in *Re-examining Whether, Why, and How Human-AI Interaction Is Uniquely Difficult to Design* focus on sketching and prototyping as central activities to understand AI-powered interactions and engage in creative thinking. They highlight the challenges in abstracting AI-powered interactions into sketches and prototypes, which may provide insights into other design challenges. In contrast, the method used to develop and evaluate the design guidelines in *Guidelines for Human-AI Interaction* involves synthesizing over 150 AI-related design recommendations into 18 generally applicable design guidelines. These guidelines were then systematically validated through multiple rounds of iteration and testing. The focus is on codifying and validating design guidelines rather than on sketching and prototyping specific AI interactions.",
+        "application_success": true,
+        "latency_seconds": 1.0805363830004353,
+        "raw_response_record_reference": "f76004e0ca734c8e9f41608791c08728",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 2,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The prototyping approaches described in *Re-examining Whether, Why, and How Human-AI Interaction Is Uniquely Difficult to Design* focus on understanding the unique challenges of sketching and prototyping AI-powered interactions, which are under-explored in the literature. This paper critiques existing design methods and tools, highlighting the lack of research through design (RtD) projects specifically for human-AI interaction. It suggests that sketching and prototyping may be a fruitful lens for understanding AI's design challenges. In contrast, the method used to develop and evaluate the design guidelines in *Guidelines for Human-AI Interaction* involves synthesizing over 20 years of learning in AI design into a set of 18 generally applicable design guidelines. This process includes codifying over 150 AI-related design recommendations, systematic validation through multiple rounds of iteration and testing, and expert evaluation to ensure the guidelines are distinguishable and meaningful. The focus here is on creating a resource for designers working with AI and facilitating future research into the refinement and development of principles for human-AI interaction.",
+        "application_success": true,
+        "latency_seconds": 1.3446939250025025,
+        "raw_response_record_reference": "6c75a77e86af4e1e86bd7fba736c6f72",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 2,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "In what ways do the prototyping approaches described in *Re‑examining Whether, Why, and How Human‑AI Interaction Is Uniquely Difficult to Design* differ from the method used to develop and evaluate the design guidelines in *Guidelines for Human‑AI Interaction*?",
+    "question_id": "Q-050",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.35050512599991634,
+        "raw_response_record_reference": "21970b531cd64db9a67ce501087ade70",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.31087356499847374,
+        "raw_response_record_reference": "2905a8dbb5da4ef7a8ac78997601e041",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 2,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2927604030010116,
+        "raw_response_record_reference": "cd24f63cea5041cabd36738483066013",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 2,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "generation",
+    "question": "Compare the numeric‑embedding fidelity of the different provider models evaluated in the paper.?",
+    "question_id": "Q-060",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.6914684340000576,
+        "raw_response_record_reference": "997f81f0cabb4c469f4877bd03a1ea23",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The context provided does not contain specific information comparing the numeric-embedding fidelity of different provider models evaluated in the paper. Therefore, I don't know the answer based on the given context.",
+        "application_success": true,
+        "latency_seconds": 0.7386301440019452,
+        "raw_response_record_reference": "ad47579a7bec42e89d290ec1208cdf73",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The context provided does not contain specific information comparing the numeric-embedding fidelity of different provider models evaluated in the paper. Therefore, I don't know the answer based on the given context.",
+        "application_success": true,
+        "latency_seconds": 0.730853286000638,
+        "raw_response_record_reference": "48a1acc2e2d14ac59e8e01f753ed1a16",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "retrieval",
+    "question": "Compare the numeric‑embedding fidelity of the different provider models evaluated in the paper.?",
+    "question_id": "Q-060",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.24715710099997068,
+        "raw_response_record_reference": "85b7261e2c604098bf968be92c306d76",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.35203789599836455,
+        "raw_response_record_reference": "c8cdf7f55fc04891914b6b2481d54ffa",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3527845829994476,
+        "raw_response_record_reference": "183cbecae87f4e0d9bffbe8690763718",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.8048780487804879,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "How do the verifiable checklist and evidence‑audit control mechanisms introduced in RhinoInsight address the problems of context rot and noisy information, and how could analogous mechanisms help mitigate the hallucination and reliability issues reported for large language models when they are used to generate scientific hypotheses and experimental plans?",
+    "question_id": "Q-069",
+    "question_type": "multi_hop",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 1.90144745900011,
+        "raw_response_record_reference": "eda9ad2c7e664e9abf84f681304f4fc2",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The verifiable checklist and evidence-audit control mechanisms in RhinoInsight address the problems of context rot and noisy information in the following ways: 1. **Verifiable Checklist Module**: This module transforms user requirements into traceable and verifiable sub-goals. It incorporates human or LLM critics for refinement, ensuring that each sub-goal is well-defined and preventing unclear plans from resulting in incorrect actions later on. This helps in maintaining the clarity and executability of the plan, reducing the likelihood of error accumulation. 2. **Evidence Audit Module**: This module dynamically organizes the context by iteratively updating the outlines, effectively structuring the content, and properly preserving useful information. It helps in filtering out noisy information and mitigating the context rot phenomenon by ensuring that the context remains organized and relevant. This structured context allows the model to fully utilize the information to provide high-quality answers. To mitigate the hallucination and reliability issues reported for large language models when they are used to generate scientific hypotheses and experimental plans, analogous mechanisms could be introduced as follows: 1. **Traceable and Verifiable Hypothesis Generation**: Similar to the verifiable checklist, a mechanism could be introduced to transform scientific inquiry into traceable and verifiable hypotheses. This would involve generating hypotheses that are clear, specific, and testable, and incorporating human or LLM critics for refinement. 2. **Evidence-Based Hypothesis Validation**: An evidence audit-like mechanism could be used to dynamically organize and validate the evidence supporting the hypotheses. This would involve iteratively updating the evidence base, effectively structuring the content, and properly preserving relevant scientific information. This would help in filtering out unreliable or irrelevant information and ensuring that the hypotheses are grounded in robust evidence. By incorporating these mechanisms, the reliability and accuracy of the scientific hypotheses and experimental plans generated by large language models could be significantly improved.",
+        "application_success": true,
+        "latency_seconds": 2.2621670799999265,
+        "raw_response_record_reference": "e6295fb330b2473ebd662e443ba16913",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The verifiable checklist and evidence audit control mechanisms in RhinoInsight address the problems of context rot and noisy information in the following ways: 1. **Verifiable Checklist Module**: This module transforms user requirements into traceable and verifiable sub-goals. It incorporates human or LLM critics for refinement, ensuring that each sub-goal is well-defined and preventing unclear plans from resulting in incorrect actions later on. This helps in maintaining the clarity and executability of the generated goals, thereby reducing the risk of error accumulation. 2. **Evidence Audit Module**: This module dynamically organizes the context by iteratively updating the outlines, effectively structuring the content, and properly preserving useful information. It helps in filtering out noisy information and mitigating the context rot phenomenon by ensuring that the context remains organized and relevant. This structured context allows the model to fully utilize the information to provide high-quality answers. To mitigate the hallucination and reliability issues reported for large language models when they are used to generate scientific hypotheses and experimental plans, analogous mechanisms could be introduced as follows: - **Traceable and Verifiable Hypotheses**: Similar to the verifiable checklist, a mechanism could be introduced to transform scientific inquiries into traceable and verifiable hypotheses. This would ensure that each hypothesis is well-defined and grounded in the available evidence, reducing the likelihood of generating unfounded or hallucinated hypotheses. - **Evidence-Based Contextual Organization**: An evidence audit-like mechanism could be used to organize the context around the hypotheses and experimental plans. This would involve iteratively updating the outlines and evidence, ensuring that the context remains structured and relevant. This would help in filtering out irrelevant or misleading information, thereby improving the reliability of the generated hypotheses and plans. By incorporating these mechanisms, the robustness, traceability, and overall quality of the model's performance in generating scientific hypotheses and experimental plans could be significantly enhanced, reducing the issues of hallucination and reliability.",
+        "application_success": true,
+        "latency_seconds": 2.134462887002883,
+        "raw_response_record_reference": "48fe8a29e0aa418ba17f304c01a83b10",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "How do the verifiable checklist and evidence‑audit control mechanisms introduced in RhinoInsight address the problems of context rot and noisy information, and how could analogous mechanisms help mitigate the hallucination and reliability issues reported for large language models when they are used to generate scientific hypotheses and experimental plans?",
+    "question_id": "Q-069",
+    "question_type": "multi_hop",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.3642714430000069,
+        "raw_response_record_reference": "737b80b78f4643878045a1a3e45b0ab4",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3346195749982144,
+        "raw_response_record_reference": "d1eaef70687c4a428bd59dc77d325918",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.25200059299822897,
+        "raw_response_record_reference": "0de47cceb5494fb6880c2222e59587be",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "generation",
+    "question": "According to the overview of the constructed mathematics question dataset, how many total questions are in the dataset and how many distinct knowledge concepts does it cover?",
+    "question_id": "Q-083",
+    "question_type": "numerical_technical",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.6387928850000435,
+        "raw_response_record_reference": "21b79ad5aa2c4524b937f4f24ade9c70",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.6179548319996684,
+        "raw_response_record_reference": "d19cf9e37cff40f3b7a2dc77799fd7ae",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 2
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.6481657149997773,
+        "raw_response_record_reference": "9aed5378540d40988f979fda8e9bee51",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 2
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "retrieval",
+    "question": "According to the overview of the constructed mathematics question dataset, how many total questions are in the dataset and how many distinct knowledge concepts does it cover?",
+    "question_id": "Q-083",
+    "question_type": "numerical_technical",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.331446102999962,
+        "raw_response_record_reference": "f9381b56d4c64214a171c9b1751a7baa",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.34230483300052583,
+        "raw_response_record_reference": "f73b4751db534efca27b0a78c01cf6e4",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 2
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.28834392899807426,
+        "raw_response_record_reference": "5d99acb9600d4c1d85fbe8c26e6abb82",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 2
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "Based on the hallucination analysis presented in the ChoiceMates study, how many total messages were examined, and what were the exact counts and percentages for (a) Factual Inaccuracy (Objective Information), (b) Irrelevant Response, and (c) Self‑Contradiction?",
+    "question_id": "Q-087",
+    "question_type": "numerical_technical",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 1.0836499439999443,
+        "raw_response_record_reference": "0169c80d34f94209a8ef7786ce31e4fc",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The total number of messages examined in the hallucination analysis was 439. The exact counts and percentages for each type of hallucination were as follows: (a) Factual Inaccuracy (Objective Information): - Count: 8 - Percentage: 1.82% (b) Irrelevant Response: - Count: 28 - Percentage: 2.85% (c) Self-Contradiction: - Count: 5 - Percentage: 1.14%",
+        "application_success": true,
+        "latency_seconds": 0.8617995739987236,
+        "raw_response_record_reference": "ffbf1e8ebc2e45b6a32dac053408aa51",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The total number of messages examined in the hallucination analysis was 439. The exact counts and percentages for each type of hallucination were as follows: (a) Factual Inaccuracy (Objective Information): - Count: 8 - Percentage: 1.82% (b) Irrelevant Response: - Count: 28 - Percentage: 2.85% (c) Self-Contradiction: - Count: 5 - Percentage: 1.14%",
+        "application_success": true,
+        "latency_seconds": 1.0678044649976073,
+        "raw_response_record_reference": "823e4918f0094ce4ba1247a65e69c77b",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "Based on the hallucination analysis presented in the ChoiceMates study, how many total messages were examined, and what were the exact counts and percentages for (a) Factual Inaccuracy (Objective Information), (b) Irrelevant Response, and (c) Self‑Contradiction?",
+    "question_id": "Q-087",
+    "question_type": "numerical_technical",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.3650007229999801,
+        "raw_response_record_reference": "ca30d8cd85a244b888f0645be4eb4698",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.32452738599749864,
+        "raw_response_record_reference": "f627b267ec724b56a02cc6feb5e3dff0",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.32299424500160967,
+        "raw_response_record_reference": "8f2f65e353d54794ae27ab656796a55f",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": null,
+        "answer_token_jaccard": null,
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "generation",
+    "question": "What exact number of distinct AI-generated Security Guard dialogue prompts does EcoEcho report for a 30-minute session?",
+    "question_id": "Q-099",
+    "question_type": "unanswerable",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.6107613830000673,
+        "raw_response_record_reference": "15ab945f3fc048358896406fdf3496d4",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5853653970007144,
+        "raw_response_record_reference": "444c3dca28f74f2fb71b32bb4f9d24b1",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5962259359985183,
+        "raw_response_record_reference": "44d63d8ad1b641268ecc5a1a60017ea8",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": null,
+        "ordered_text_source_equal": null,
+        "source_identifier_jaccard": null
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "retrieval",
+    "question": "What exact number of distinct AI-generated Security Guard dialogue prompts does EcoEcho report for a 30-minute session?",
+    "question_id": "Q-099",
+    "question_type": "unanswerable",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": null,
+        "latency_seconds": 0.301661637000052,
+        "raw_response_record_reference": "835f135ca2104e7ca326b69aeee3c70f",
+        "source_diagnostic": null,
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.40843913899880135,
+        "raw_response_record_reference": "04af7aec78494073a6fbaca42656c333",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.30069974700018065,
+        "raw_response_record_reference": "e4096e076a1b4d59a5db65444826e323",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  }
+]

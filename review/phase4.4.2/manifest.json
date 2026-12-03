@@ -1,0 +1,32 @@
+{
+  "phase": "4.4.2",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "consistency_comparisons_corrected.json",
+      "source": "results/private/consistency_comparisons_corrected.json",
+      "bytes": 80309,
+      "sha256": "5b133f0b242dda1112a1c43fad44d380b94f357ed2956bc03e01cf3fc6557f37",
+      "parts": [
+        {
+          "file": "consistency_comparisons_corrected.json",
+          "bytes": 80309,
+          "sha256": "5b133f0b242dda1112a1c43fad44d380b94f357ed2956bc03e01cf3fc6557f37"
+        }
+      ]
+    },
+    {
+      "artifact": "consistency_summary_corrected.json",
+      "source": "results/private/consistency_summary_corrected.json",
+      "bytes": 5075,
+      "sha256": "8548fe3170099aa4f6050e1004f5dea76e7d88dff43f835d166d9f28b0b04d7b",
+      "parts": [
+        {
+          "file": "consistency_summary_corrected.json",
+          "bytes": 5075,
+          "sha256": "8548fe3170099aa4f6050e1004f5dea76e7d88dff43f835d166d9f28b0b04d7b"
+        }
+      ]
+    }
+  ]
+}

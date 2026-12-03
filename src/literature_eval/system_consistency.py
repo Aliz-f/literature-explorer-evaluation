@@ -83,12 +83,18 @@ def build_cases(dataset):
     cases = []
     for question_type, difficulty in STRATA:
         candidates = sorted(
-            (q for q in dataset if q["question_type"] == question_type and q["difficulty"] == difficulty),
+            (
+                q
+                for q in dataset
+                if q["question_type"] == question_type and q["difficulty"] == difficulty
+            ),
             key=lambda q: q["question_id"],
         )
         require(bool(candidates), "Missing selected stratum")
         q = candidates[(len(candidates) - 1) // 2]
-        cases.append({key: q[key] for key in ("question_id", "question_type", "difficulty", "question")})
+        cases.append(
+            {key: q[key] for key in ("question_id", "question_type", "difficulty", "question")}
+        )
     return sorted(cases, key=lambda row: row["question_id"])
 
 
@@ -143,15 +149,21 @@ def adapt_frozen_response(row, raw, route):
         and _application_validation(route, body)["application_success"] is True
     )
     if valid:
-        parsed = parse_generation_response(body) if route == "generation" else parse_retrieval_response(body)
+        parsed = (
+            parse_generation_response(body)
+            if route == "generation"
+            else parse_retrieval_response(body)
+        )
         fields = (
             ("generated_answer", "generation_contexts", "actual_generation_contexts_exposed")
             if route == "generation"
             else ("retrieved_contexts",)
         )
-        require(parsed["parse_status"] == row["parse_status"]
-                and all(parsed.get(field) == row.get(field) for field in fields),
-                "Frozen response content differs from raw reparse")
+        require(
+            parsed["parse_status"] == row["parse_status"]
+            and all(parsed.get(field) == row.get(field) for field in fields),
+            "Frozen response content differs from raw reparse",
+        )
     return {**row, "application_success": bool(valid)}
 
 
@@ -159,9 +171,13 @@ def load_design(root: Path = ROOT):
     artifacts = read_pinned(root)
     dataset = rows(artifacts["final_evaluation_dataset.jsonl"])
     cases = build_cases(dataset)
-    require(json.loads((root / CASE_FILE).read_text(encoding="utf-8")) == cases,
-            "Frozen consistency case file mismatch")
-    baseline = unique_index(rows(artifacts["rag_collection_results.jsonl"]), lambda r: r["question_id"])
+    require(
+        json.loads((root / CASE_FILE).read_text(encoding="utf-8")) == cases,
+        "Frozen consistency case file mismatch",
+    )
+    baseline = unique_index(
+        rows(artifacts["rag_collection_results.jsonl"]), lambda r: r["question_id"]
+    )
     by_id = unique_index(dataset, lambda r: r["question_id"])
     raw_by_id = unique_index(rows(artifacts["rag_raw_responses.jsonl"]), lambda r: r["record_id"])
     for case in cases:
@@ -173,7 +189,9 @@ def load_design(root: Path = ROOT):
             raw = raw_by_id[part["raw_response_record_reference"]]
             require(raw["question_id"] == qid, "Frozen raw question mismatch")
             updated[route] = adapt_frozen_response(part, raw, route)
-            require(updated[route]["application_success"], f"Selected baseline invalid: {qid}/{route}")
+            require(
+                updated[route]["application_success"], f"Selected baseline invalid: {qid}/{route}"
+            )
         baseline[qid] = updated
     aliases, _ = source_index(dataset)
     return cases, baseline, by_id, aliases
@@ -203,10 +221,13 @@ def plan(cases):
 
 
 def check_start(budget, prior):
-    require(budget.used == START and budget.maximum_attempts == STOP,
-            "Expected ledger 249 and cap 299")
-    require(len(prior) == 49 and set(prior.values()) == set(range(201, 250)),
-            "Prior reservations incomplete")
+    require(
+        budget.used == START and budget.maximum_attempts == STOP, "Expected ledger 249 and cap 299"
+    )
+    require(
+        len(prior) == 49 and set(prior.values()) == set(range(201, 250)),
+        "Prior reservations incomplete",
+    )
     if isinstance(budget, PersistentRequestBudget):
         require(ledger_reservations(budget) == prior, "Ledger IDs differ from archived attempts")
 
@@ -249,13 +270,15 @@ def compare(left, right, route):
     }
     if route == "generation":
         x, y = answer_text(left), answer_text(right)
-        output.update({
-            "answer_exact_equal": x == y if x is not None and y is not None else None,
-            "answer_token_jaccard": jaccard(
-                set(re.findall(r"\w+", x.casefold())) if x is not None else None,
-                set(re.findall(r"\w+", y.casefold())) if y is not None else None,
-            ),
-        })
+        output.update(
+            {
+                "answer_exact_equal": x == y if x is not None and y is not None else None,
+                "answer_token_jaccard": jaccard(
+                    set(re.findall(r"\w+", x.casefold())) if x is not None else None,
+                    set(re.findall(r"\w+", y.casefold())) if y is not None else None,
+                ),
+            }
+        )
     return output
 
 
@@ -264,7 +287,11 @@ def observations(cases, baseline, records, by_id, aliases):
     result = []
     for case in cases:
         qid = case["question_id"]
-        expected = set(by_id[qid]["source_document_ids"]) if case["question_type"] != "unanswerable" else set()
+        expected = (
+            set(by_id[qid]["source_document_ids"])
+            if case["question_type"] != "unanswerable"
+            else set()
+        )
         for route in ROUTES:
             versions = {
                 "baseline": baseline[qid][route],
@@ -272,14 +299,24 @@ def observations(cases, baseline, records, by_id, aliases):
             }
             details = {}
             for trial, row in versions.items():
-                contexts = normalized_contexts(row, route) if row is not None and row.get("application_success") is True else None
+                contexts = (
+                    normalized_contexts(row, route)
+                    if row is not None and row.get("application_success") is True
+                    else None
+                )
                 details[trial] = {
                     "status_code": row.get("status_code") if row is not None else None,
-                    "application_success": row.get("application_success") if row is not None else None,
-                    "raw_response_record_reference": row.get("raw_response_record_reference") if row is not None else None,
+                    "application_success": row.get("application_success")
+                    if row is not None
+                    else None,
+                    "raw_response_record_reference": row.get("raw_response_record_reference")
+                    if row is not None
+                    else None,
                     "latency_seconds": row.get("latency_seconds") if row is not None else None,
                     "answer": answer_text(row) if route == "generation" else None,
-                    "source_diagnostic": context_details(contexts, aliases, expected) if contexts is not None else None,
+                    "source_diagnostic": context_details(contexts, aliases, expected)
+                    if contexts is not None
+                    else None,
                 }
             pairs = {}
             for left, right in (("baseline", TRIALS[0]), ("baseline", TRIALS[1]), TRIALS):
@@ -321,12 +358,22 @@ def summarize(directory, spec, budget, prior, records, reason, comparisons):
     )
     if isinstance(budget, PersistentRequestBudget):
         reconciled = reconciled and ledger_reservations(budget) == (prior | start_ids)
+
     def identity(r):
         return r["trial_id"], r["question_id"], r["endpoint"]
-    planned = {(t, c["question_id"], route) for t in TRIALS for c in spec["cases"] for route in ROUTES}
+
+    planned = {
+        (t, c["question_id"], route) for t in TRIALS for c in spec["cases"] for route in ROUTES
+    }
     attempted = {identity(r) for r in starts}
     recorded = {identity(r) for r in records}
-    complete = reason is None and reconciled and finish_ids == start_ids.keys() and attempted == recorded == planned and len(records) == 40
+    complete = (
+        reason is None
+        and reconciled
+        and finish_ids == start_ids.keys()
+        and attempted == recorded == planned
+        and len(records) == 40
+    )
     metrics = comparison_metrics(comparisons)
     return {
         "phase": "4.4",
@@ -338,9 +385,21 @@ def summarize(directory, spec, budget, prior, records, reason, comparisons):
         "unexecuted_cases": sorted(planned - attempted),
         "attempted_without_result": sorted(attempted - recorded),
         "http_status_counts": dict(sorted(Counter(str(r["status_code"]) for r in records).items())),
-        "application_success_by_route": {route: sum(r["application_success"] is True for r in records if r["endpoint"] == route) for route in ROUTES},
+        "application_success_by_route": {
+            route: sum(r["application_success"] is True for r in records if r["endpoint"] == route)
+            for route in ROUTES
+        },
         "comparisons": metrics,
-        "new_latency_seconds_by_route": {route: distribution([r["latency_seconds"] for r in records if r["endpoint"] == route and r["latency_seconds"] is not None]) for route in ROUTES},
+        "new_latency_seconds_by_route": {
+            route: distribution(
+                [
+                    r["latency_seconds"]
+                    for r in records
+                    if r["endpoint"] == route and r["latency_seconds"] is not None
+                ]
+            )
+            for route in ROUTES
+        },
         "experiment_reserved_attempts": budget.new_attempts,
         "journal_started_attempts": len(starts),
         "journal_finished_attempts": len(finishes),
@@ -355,23 +414,40 @@ def summarize(directory, spec, budget, prior, records, reason, comparisons):
 
 
 async def run(
-    directory: Path, settings: RAGSettings,
+    directory: Path,
+    settings: RAGSettings,
     budget: CumulativeRequestBudget | PersistentRequestBudget,
-    *, transport=None, sleep=asyncio.sleep,
+    *,
+    transport=None,
+    sleep=asyncio.sleep,
 ):
     prior = verify_previous()
     cases, baseline, by_id, aliases = load_design()
     if not isinstance(transport, httpx.MockTransport):
-        require(directory == DIRECTORY and isinstance(budget, PersistentRequestBudget)
-                and budget.path == DEFAULT_ATTEMPT_LEDGER.absolute(), "Live run requires authoritative workspace")
+        require(
+            directory == DIRECTORY
+            and isinstance(budget, PersistentRequestBudget)
+            and budget.path == DEFAULT_ATTEMPT_LEDGER.absolute(),
+            "Live run requires authoritative workspace",
+        )
     check_start(budget, prior)
     require(settings.service_identity == TARGET_ID, "Target identity changed")
     require(not any(p.is_symlink() for p in (directory, *directory.parents)), "Unsafe directory")
     with experiment_output_lock(directory):
         check_start(budget, prior)
-        require(not any(p.name != ".experiment.lock" for p in directory.iterdir()), "Consistency output already exists")
+        require(
+            not any(p.name != ".experiment.lock" for p in directory.iterdir()),
+            "Consistency output already exists",
+        )
         spec = plan(cases)
-        atomic_write(directory / "consistency_config.json", {"protocol": spec, "protocol_sha256": fingerprint(spec), "target_service_identity": settings.service_identity})
+        atomic_write(
+            directory / "consistency_config.json",
+            {
+                "protocol": spec,
+                "protocol_sha256": fingerprint(spec),
+                "target_service_identity": settings.service_identity,
+            },
+        )
         events = directory / "consistency_http_events.jsonl"
         raw = directory / "consistency_raw_responses.jsonl"
         path = directory / "consistency_results.jsonl"
@@ -383,12 +459,19 @@ async def run(
         try:
             for trial in TRIALS:
                 client = LiteratureExplorerClient(
-                    settings, ResponseCache(directory / ".rag_response_cache"), budget,
-                    dataset_fingerprint=fingerprint(spec), maximum_concurrent_requests=1,
-                    timeout_seconds=60, retry_policy=RetryPolicy(maximum_retries=1),
+                    settings,
+                    ResponseCache(directory / ".rag_response_cache"),
+                    budget,
+                    dataset_fingerprint=fingerprint(spec),
+                    maximum_concurrent_requests=1,
+                    timeout_seconds=60,
+                    retry_policy=RetryPolicy(maximum_retries=1),
                     event_journal=RequestEventJournal(events),
                     raw_recorder=AppendOnlyJsonl(raw).append,
-                    experiment_id=EXPERIMENT, trial_id=trial, transport=transport, sleep=sleep,
+                    experiment_id=EXPERIMENT,
+                    trial_id=trial,
+                    transport=transport,
+                    sleep=sleep,
                 )
                 async with client:
                     for case in cases:
@@ -397,8 +480,13 @@ async def run(
                                 reason = "unexpected_concurrent_reservations"
                                 break
                             try:
-                                response = await client.request(endpoint=route, question_id=case["question_id"],
-                                    question=case["question"], logical_test_case_id=case["question_id"], use_cache=False)
+                                response = await client.request(
+                                    endpoint=route,
+                                    question_id=case["question_id"],
+                                    question=case["question"],
+                                    logical_test_case_id=case["question_id"],
+                                    use_cache=False,
+                                )
                             except FATAL as error:
                                 reason = type(error).__name__
                                 break
@@ -406,7 +494,12 @@ async def run(
                             writer.append(row)
                             records.append(row)
                             status = response.status_code
-                            if status is None or status in {408, 425, 429} or status >= 500 or response.error_type == "RetryDelayExceeded":
+                            if (
+                                status is None
+                                or status in {408, 425, 429}
+                                or status >= 500
+                                or response.error_type == "RetryDelayExceeded"
+                            ):
                                 reason = "unresolved_transient_or_server_failure"
                                 break
                         if reason:
@@ -444,10 +537,21 @@ def main():
             require(not DIRECTORY.exists(), "Consistency output already exists")
         except ValueError as error:
             blocker = str(error)
-        print(json.dumps({"protocol": plan(cases), "protocol_sha256": fingerprint(plan(cases)),
-            "ledger_used": budget.used, "prior_archives_verified": True,
-            "eligible_for_live_run": blocker is None, "blocker": blocker, "new_requests": 0},
-            indent=2, ensure_ascii=False))
+        print(
+            json.dumps(
+                {
+                    "protocol": plan(cases),
+                    "protocol_sha256": fingerprint(plan(cases)),
+                    "ledger_used": budget.used,
+                    "prior_archives_verified": True,
+                    "eligible_for_live_run": blocker is None,
+                    "blocker": blocker,
+                    "new_requests": 0,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
         return
     check_start(budget, prior)
     require(not DIRECTORY.exists(), "Consistency output already exists")

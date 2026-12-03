@@ -1,0 +1,97 @@
+{
+  "protocol": {
+    "cases": [
+      {
+        "difficulty": "easy",
+        "question": "In the VOYAGER architecture, why did the authors choose to use 'code as the action space' rather than utilizing low-level motor commands?",
+        "question_id": "Q-005",
+        "question_type": "conceptual"
+      },
+      {
+        "difficulty": "medium",
+        "question": "Based on the design principles proposed for the Personal Health Agent (PHA), how does the 'Query Reflection' step specifically contribute to addressing the principle of 'Low User Burden' (P3)?",
+        "question_id": "Q-014",
+        "question_type": "conceptual"
+      },
+      {
+        "difficulty": "easy",
+        "question": "In the case study involving the reproduction of the public goods experiment, what specific discrepancy was observed between the LLM agents' behavior and the mechanism described in the original paper regarding contribution levels and preferences?",
+        "question_id": "Q-025",
+        "question_type": "paper_specific"
+      },
+      {
+        "difficulty": "hard",
+        "question": "Based on the EduAgentQG paper, what are (i) the overall objective of the proposed framework, (ii) the concrete structure of its multi‑agent workflow (list the agents and their roles), (iii) the main empirical advantages reported over previous multi‑agent or single‑agent baselines (e.g., diversity, objective consistency, win‑rate), and (iv) the principal limitation acknowledged by the authors?",
+        "question_id": "Q-043",
+        "question_type": "paper_specific"
+      },
+      {
+        "difficulty": "medium",
+        "question": "In what ways do the prototyping approaches described in *Re‑examining Whether, Why, and How Human‑AI Interaction Is Uniquely Difficult to Design* differ from the method used to develop and evaluate the design guidelines in *Guidelines for Human‑AI Interaction*?",
+        "question_id": "Q-050",
+        "question_type": "comparative"
+      },
+      {
+        "difficulty": "hard",
+        "question": "Compare the numeric‑embedding fidelity of the different provider models evaluated in the paper.?",
+        "question_id": "Q-060",
+        "question_type": "comparative"
+      },
+      {
+        "difficulty": "medium",
+        "question": "How do the verifiable checklist and evidence‑audit control mechanisms introduced in RhinoInsight address the problems of context rot and noisy information, and how could analogous mechanisms help mitigate the hallucination and reliability issues reported for large language models when they are used to generate scientific hypotheses and experimental plans?",
+        "question_id": "Q-069",
+        "question_type": "multi_hop"
+      },
+      {
+        "difficulty": "easy",
+        "question": "According to the overview of the constructed mathematics question dataset, how many total questions are in the dataset and how many distinct knowledge concepts does it cover?",
+        "question_id": "Q-083",
+        "question_type": "numerical_technical"
+      },
+      {
+        "difficulty": "medium",
+        "question": "Based on the hallucination analysis presented in the ChoiceMates study, how many total messages were examined, and what were the exact counts and percentages for (a) Factual Inaccuracy (Objective Information), (b) Irrelevant Response, and (c) Self‑Contradiction?",
+        "question_id": "Q-087",
+        "question_type": "numerical_technical"
+      },
+      {
+        "difficulty": "hard",
+        "question": "What exact number of distinct AI-generated Security Guard dialogue prompts does EcoEcho report for a 30-minute session?",
+        "question_id": "Q-099",
+        "question_type": "unanswerable"
+      }
+    ],
+    "cumulative_attempt_stop": 299,
+    "dispatch_order": "trial, ascending question ID, generation then retrieval",
+    "endpoints": [
+      "generation",
+      "retrieval"
+    ],
+    "experiment_id": "phase4.4-response-consistency-v1",
+    "maximum_concurrent_requests": 1,
+    "maximum_retries": 1,
+    "metrics": "answer exact whitespace-normalized equality, token-set Jaccard, ordered context text/source equality, context text/source Jaccard, expected source hits, observed latency; claim differences reviewed offline",
+    "phase": "4.4",
+    "planned_requests": 40,
+    "prior_archive_sha256": {
+      "retrievability_config.json": "da1b43bf0d3c816060293bf824e62e42b88dda541fa56f10c0fb7b9b4df70448",
+      "retrievability_http_events.jsonl": "2dfb315d2aacd07f7fe51377b965971021ce8610a2a4a0222401e57c4f91cf55",
+      "retrievability_raw_responses.jsonl": "8ff779092328b54392b2cbcf177780c5f39393b0223698042addace091e2983b",
+      "retrievability_results.jsonl": "8d32b3f865df15c2c5c34b0bec63ad6ff530fdcc7598cab4a42b9ca61f394e85",
+      "retrievability_summary.json": "eee755c43500bb62fdc6f90d6ccacb865037431002205d40111c0f24732d751f"
+    },
+    "prior_protocol_sha256": "8da55b986d68ed90c61854dfba650b94d5c36666caa694220f225ddd166c7283",
+    "required_ledger_at_start": 249,
+    "resume": false,
+    "selection_rule": "lower median question ID in each of ten fixed type/difficulty strata",
+    "timeout_seconds": 60,
+    "trials": [
+      "trial-01",
+      "trial-02"
+    ],
+    "use_cache": false
+  },
+  "protocol_sha256": "190d99844fb6576ecb25d688e2641402a3ac0b00ea5cb62d38902d0768c896d4",
+  "target_service_identity": "literatureexplorer"
+}
