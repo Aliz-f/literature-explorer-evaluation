@@ -175,19 +175,13 @@ def parse_generation_response(body: str | None) -> dict[str, Any]:
         _, citations = _first_present(value, ("citations", "references"))
     base["citations"] = citations
     base["sources"] = value.get("sources")
-    context_field, contexts = _first_present(
-        message, GENERATION_CONTEXT_FIELDS
-    )
+    context_field, contexts = _first_present(message, GENERATION_CONTEXT_FIELDS)
     context_location = "choices[0].message"
     if context_field is None:
-        context_field, contexts = _first_present(
-            choice, GENERATION_CONTEXT_FIELDS
-        )
+        context_field, contexts = _first_present(choice, GENERATION_CONTEXT_FIELDS)
         context_location = "choices[0]"
     if context_field is None:
-        context_field, contexts = _first_present(
-            value, GENERATION_CONTEXT_FIELDS
-        )
+        context_field, contexts = _first_present(value, GENERATION_CONTEXT_FIELDS)
         context_location = "root"
     if context_field is not None:
         base["generation_contexts"] = contexts
@@ -503,9 +497,7 @@ def build_summary(
                 and row.get("status") == "interrupted"
                 for row in events
             ),
-            "experiment_cache_hits": sum(
-                row.get("event_kind") == "cache_hit" for row in events
-            ),
+            "experiment_cache_hits": sum(row.get("event_kind") == "cache_hit" for row in events),
             "retries": sum(
                 row.get("event_kind") == "http_attempt_started"
                 and int(row.get("retry_index", 0)) > 0

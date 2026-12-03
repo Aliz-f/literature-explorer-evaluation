@@ -102,9 +102,7 @@ class ParsingTests(unittest.TestCase):
 
     def test_malformed_context_fields_rejected_consistently(self) -> None:
         for chunk in ({"text": 4, "content": "ok"}, {"text": "ok", "content": 4}):
-            retrieval = rag_collection.parse_retrieval_response(
-                json.dumps({"contexts": [chunk]})
-            )
+            retrieval = rag_collection.parse_retrieval_response(json.dumps({"contexts": [chunk]}))
             generation = rag_collection.parse_generation_response(
                 json.dumps({"choices": [{"message": {"content": "ok", "contexts": [chunk]}}]})
             )
@@ -163,9 +161,9 @@ class ParsingTests(unittest.TestCase):
         self.assertIsNone(accounting["project_wide_cumulative_reserved_attempts"])
         self.assertNotIn("actual_cumulative_http_attempts", accounting)
         budget = Mock(used=205, historical_attempts=200)
-        accounting = rag_collection.build_summary(
-            results, events, 900, 1, budget=budget
-        )["request_accounting"]
+        accounting = rag_collection.build_summary(results, events, 900, 1, budget=budget)[
+            "request_accounting"
+        ]
         self.assertEqual(accounting["project_wide_cumulative_reserved_attempts"], 205)
         self.assertEqual(accounting["global_historical_baseline"], 200)
         self.assertEqual(accounting["remaining_global_budget"], 695)
@@ -180,12 +178,9 @@ class ExperimentIsolationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             outputs = {
-                name: directory / filename
-                for name, filename in rag_collection.OUTPUT_NAMES.items()
+                name: directory / filename for name, filename in rag_collection.OUTPUT_NAMES.items()
             }
-            config = {
-                key: f"value-{key}" for key in rag_collection.EXPERIMENT_IDENTITY_FIELDS
-            }
+            config = {key: f"value-{key}" for key in rag_collection.EXPERIMENT_IDENTITY_FIELDS}
             with rag_collection.experiment_output_lock(directory):
                 rag_collection.bind_experiment(outputs, config, resume=False)
                 baseline = outputs["config"].read_bytes()
@@ -213,8 +208,7 @@ class ExperimentIsolationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             outputs = {
-                name: directory / filename
-                for name, filename in rag_collection.OUTPUT_NAMES.items()
+                name: directory / filename for name, filename in rag_collection.OUTPUT_NAMES.items()
             }
             outputs["results"].write_text("{}\n", encoding="utf-8")
             with self.assertRaises(ValueError):

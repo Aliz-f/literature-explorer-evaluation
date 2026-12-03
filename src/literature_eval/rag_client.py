@@ -273,11 +273,7 @@ class PersistentRequestBudget:
         return historical, expected - 1
 
     def _read_state(self) -> tuple[int, int]:
-        if (
-            self.path.is_symlink()
-            or self.path.parent.is_symlink()
-            or not self.path.is_file()
-        ):
+        if self.path.is_symlink() or self.path.parent.is_symlink() or not self.path.is_file():
             raise AttemptLedgerError("Authoritative attempt ledger is missing or unsafe")
         try:
             with self.path.open(encoding="utf-8") as ledger:
@@ -670,7 +666,9 @@ class LiteratureExplorerClient:
             or budget.expected_historical_attempts != APPROVED_HISTORICAL_ATTEMPTS
             or budget.expected_journal_sha256 != APPROVED_HISTORICAL_SHA256
         ):
-            raise AttemptLedgerError("Live requests require the pinned authoritative attempt ledger")
+            raise AttemptLedgerError(
+                "Live requests require the pinned authoritative attempt ledger"
+            )
         self.settings = settings
         self.cache = cache
         self.budget = budget
@@ -1024,9 +1022,7 @@ class LiteratureExplorerClient:
                 try:
                     await self.sleep(delay)
                 except asyncio.CancelledError:
-                    self._record_event(
-                        {**common, "event_kind": "request_cancelled_during_backoff"}
-                    )
+                    self._record_event({**common, "event_kind": "request_cancelled_during_backoff"})
                     raise
             except asyncio.CancelledError:
                 if not active_attempt or attempt_completed:
