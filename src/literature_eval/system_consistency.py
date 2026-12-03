@@ -430,16 +430,36 @@ async def run(
     prior = verify_previous()
     design = load_design()
     return await _run_trials(
-        directory, settings, budget, prior, design, plan(design[0]), DIRECTORY,
-        transport=transport, sleep=sleep,
+        directory,
+        settings,
+        budget,
+        prior,
+        design,
+        plan(design[0]),
+        DIRECTORY,
+        transport=transport,
+        sleep=sleep,
     )
 
 
-async def _run_trials(directory, settings, budget, prior, design, spec, expected_directory, *, transport=None, sleep=asyncio.sleep):
+async def _run_trials(
+    directory,
+    settings,
+    budget,
+    prior,
+    design,
+    spec,
+    expected_directory,
+    *,
+    transport=None,
+    sleep=asyncio.sleep,
+):
     cases, baseline, by_id, aliases = design
     start, stop = spec["required_ledger_at_start"], spec["cumulative_attempt_stop"]
-    require(spec["cases"] == cases and spec["planned_requests"] == len(cases) * 4,
-            "Trial design mismatch")
+    require(
+        spec["cases"] == cases and spec["planned_requests"] == len(cases) * 4,
+        "Trial design mismatch",
+    )
     if not isinstance(transport, httpx.MockTransport):
         require(
             directory == expected_directory

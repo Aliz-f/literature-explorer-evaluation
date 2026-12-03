@@ -68,18 +68,29 @@ def build_expansion(dataset):
     original_ids = {q["question_id"] for q in original}
     added = []
     for kind, difficulty, total in QUOTAS:
-        previous = sum(q["question_type"] == kind and q["difficulty"] == difficulty for q in original)
+        previous = sum(
+            q["question_type"] == kind and q["difficulty"] == difficulty for q in original
+        )
         available = sorted(
-            (q for q in dataset if q["question_type"] == kind and q["difficulty"] == difficulty
-             and q["question_id"] not in original_ids),
+            (
+                q
+                for q in dataset
+                if q["question_type"] == kind
+                and q["difficulty"] == difficulty
+                and q["question_id"] not in original_ids
+            ),
             key=lambda q: q["question_id"],
         )
         count = total - previous
         require(0 <= count <= len(available), "Invalid expansion quota")
         for i in range(count):
-            q = available[(2*i + 1)*len(available)//(2*count)]
-            added.append({key: q[key] for key in ("question_id", "question_type", "difficulty", "question")})
-    require(len(added) == len({q["question_id"] for q in added}) == 20, "Expansion coverage mismatch")
+            q = available[(2 * i + 1) * len(available) // (2 * count)]
+            added.append(
+                {key: q[key] for key in ("question_id", "question_type", "difficulty", "question")}
+            )
+    require(
+        len(added) == len({q["question_id"] for q in added}) == 20, "Expansion coverage mismatch"
+    )
     require(not (original_ids & {q["question_id"] for q in added}), "Repeated initial question")
     return sorted(added, key=lambda q: q["question_id"])
 
@@ -97,17 +108,22 @@ def verify_initial(root: Path = ROOT):
     original = verify_pins(root, "review/phase4.4.1", ORIGINAL_PINS)
     corrected = verify_pins(root, "review/phase4.4.2", CORRECTED_PINS)
     journal = rows(original["consistency_http_events.jsonl"])
-    current = {r["event_id"]: r["cumulative_attempt_number"] for r in journal
-               if r["event_kind"] == "http_attempt_started"}
+    current = {
+        r["event_id"]: r["cumulative_attempt_number"]
+        for r in journal
+        if r["event_kind"] == "http_attempt_started"
+    }
     require(len(current) == 40 and not (earlier.keys() & current.keys()), "Initial ledger mismatch")
     reservations = earlier | current
     cases, baseline, by_id, aliases = load_design(root)
     records, old, summary = verify_run(original, cases, earlier, reservations)
     comparison, expected = correct(cases, baseline, records, by_id, aliases, old, summary)
     expected["original_archive_sha256"] = ORIGINAL_PINS
-    require(comparison == json.loads(corrected["consistency_comparisons_corrected.json"].data)
-            and expected == json.loads(corrected["consistency_summary_corrected.json"].data),
-            "Corrected archive differs from recalculation")
+    require(
+        comparison == json.loads(corrected["consistency_comparisons_corrected.json"].data)
+        and expected == json.loads(corrected["consistency_summary_corrected.json"].data),
+        "Corrected archive differs from recalculation",
+    )
     return reservations, comparison
 
 
@@ -115,8 +131,10 @@ def load_expansion(root: Path = ROOT):
     artifacts = read_pinned(root)
     dataset = rows(artifacts["final_evaluation_dataset.jsonl"])
     cases = build_expansion(dataset)
-    require(json.loads((root / CASE_FILE).read_text(encoding="utf-8")) == cases,
-            "Frozen expansion queries mismatch")
+    require(
+        json.loads((root / CASE_FILE).read_text(encoding="utf-8")) == cases,
+        "Frozen expansion queries mismatch",
+    )
     return load_selected_baseline(artifacts, dataset, cases)
 
 
@@ -148,11 +166,15 @@ def plan(cases):
 def combined_report(initial, expansion, summary):
     initial_ids = {r["question_id"] for r in initial}
     expansion_ids = {r["question_id"] for r in expansion}
-    require(len(initial_ids) == 10 and len(expansion_ids) == 20 and not (initial_ids & expansion_ids),
-            "Combined question coverage mismatch")
+    require(
+        len(initial_ids) == 10 and len(expansion_ids) == 20 and not (initial_ids & expansion_ids),
+        "Combined question coverage mismatch",
+    )
     combined = sorted(initial + expansion, key=lambda r: (r["question_id"], r["endpoint"]))
-    require(len(combined) == len({(r["question_id"], r["endpoint"]) for r in combined}) == 60,
-            "Combined endpoint observations mismatch")
+    require(
+        len(combined) == len({(r["question_id"], r["endpoint"]) for r in combined}) == 60,
+        "Combined endpoint observations mismatch",
+    )
     gen = [r for r in combined if r["endpoint"] == "generation"]
     return combined, {
         "phase": "4.4.5",
@@ -168,7 +190,9 @@ def combined_report(initial, expansion, summary):
         "initial_live_attempts": 40,
         "supplementary_live_attempts": summary["experiment_reserved_attempts"],
         "combined_live_attempts": 40 + summary["experiment_reserved_attempts"],
-        "project_wide_cumulative_reserved_attempts": summary["project_wide_cumulative_reserved_attempts"],
+        "project_wide_cumulative_reserved_attempts": summary[
+            "project_wide_cumulative_reserved_attempts"
+        ],
         "remaining_global_budget": summary["remaining_global_budget"],
         "supplementary_protocol_sha256": summary["protocol_sha256"],
         "original_archive_sha256": ORIGINAL_PINS,
@@ -181,8 +205,15 @@ async def run(directory, settings, budget, *, transport=None, sleep=asyncio.slee
     prior, initial = verify_initial()
     design = load_expansion()
     summary = await _run_trials(
-        directory, settings, budget, prior, design, plan(design[0]), DIRECTORY,
-        transport=transport, sleep=sleep,
+        directory,
+        settings,
+        budget,
+        prior,
+        design,
+        plan(design[0]),
+        DIRECTORY,
+        transport=transport,
+        sleep=sleep,
     )
     if summary["status"] == "executed_pending_review":
         expansion = json.loads((directory / "consistency_comparisons.json").read_text())
@@ -209,10 +240,21 @@ def main():
             require(not DIRECTORY.exists(), "Expansion output already exists")
         except ValueError as error:
             blocker = str(error)
-        print(json.dumps({"protocol": plan(cases), "protocol_sha256": fingerprint(plan(cases)),
-                          "ledger_used": budget.used, "prior_archives_verified": True,
-                          "eligible_for_live_run": blocker is None, "blocker": blocker,
-                          "new_requests": 0}, indent=2, ensure_ascii=False))
+        print(
+            json.dumps(
+                {
+                    "protocol": plan(cases),
+                    "protocol_sha256": fingerprint(plan(cases)),
+                    "ledger_used": budget.used,
+                    "prior_archives_verified": True,
+                    "eligible_for_live_run": blocker is None,
+                    "blocker": blocker,
+                    "new_requests": 0,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
         return
     check_start(budget, prior, start=START, stop=STOP)
     require(not DIRECTORY.exists(), "Expansion output already exists")
@@ -220,8 +262,13 @@ def main():
     print(json.dumps(summary, indent=2, sort_keys=True))
     if summary["status"] != "executed_pending_review":
         raise SystemExit(2)
-    print(json.dumps(json.loads((DIRECTORY / "consistency_combined_summary.json").read_text()),
-                     indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            json.loads((DIRECTORY / "consistency_combined_summary.json").read_text()),
+            indent=2,
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":
