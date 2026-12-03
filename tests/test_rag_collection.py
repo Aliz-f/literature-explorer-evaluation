@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from literature_eval import rag_collection
 from literature_eval.rag_client import EndpointResponse
@@ -93,6 +93,18 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(malformed["parse_status"], "failed")
         self.assertIn("Malformed JSON", malformed["parse_error"])
 
+    def test_malformed_context_fields_rejected_consistently(self) -> None:
+        for chunk in ({"text": 4, "content": "ok"}, {"text": "ok", "content": 4}):
+            retrieval = rag_collection.parse_retrieval_response(
+                json.dumps({"contexts": [chunk]})
+            )
+            generation = rag_collection.parse_generation_response(
+                json.dumps({"choices": [{"message": {"content": "ok", "contexts": [chunk]}}]})
+            )
+            self.assertEqual(retrieval["parse_status"], "unknown_shape")
+            self.assertEqual(generation["parse_status"], "unknown_shape")
+        self.assertEqual(rag_collection.parse_retrieval_response("[]")["parse_status"], "parsed_empty")
+
     def test_http_success_and_parse_success_are_distinct(self) -> None:
         response = EndpointResponse(
             endpoint="retrieval",
@@ -137,11 +149,69 @@ class ParsingTests(unittest.TestCase):
             {"event_kind": "http_attempt_started", "retry_index": 1},
         ]
         summary = rag_collection.build_summary(results, events, 20, 1)
-        self.assertEqual(summary["request_accounting"]["actual_cumulative_http_attempts"], 2)
+        accounting = summary["request_accounting"]
+        self.assertEqual(accounting["experiment_http_attempts_started"], 2)
+        self.assertIsNone(accounting["project_wide_cumulative_reserved_attempts"])
+        self.assertNotIn("actual_cumulative_http_attempts", accounting)
+        budget = Mock(used=205, historical_attempts=200)
+        accounting = rag_collection.build_summary(
+            results, events, 900, 1, budget=budget
+        )["request_accounting"]
+        self.assertEqual(accounting["project_wide_cumulative_reserved_attempts"], 205)
+        self.assertEqual(accounting["global_historical_baseline"], 200)
+        self.assertEqual(accounting["remaining_global_budget"], 695)
         self.assertEqual(summary["request_accounting"]["retries"], 1)
         self.assertEqual(summary["endpoints"]["generation"]["latency_seconds"]["median"], 1.0)
         self.assertEqual(summary["endpoints"]["generation"]["chunk_counts"]["total"], 3)
         self.assertEqual(summary["endpoints"]["retrieval"]["chunk_counts"]["total"], 2)
+
+
+class ExperimentIsolationTests(unittest.TestCase):
+    def test_incompatible_trial_and_nonresume_reuse_fail_without_writes(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            outputs = {
+                name: directory / filename
+                for name, filename in rag_collection.OUTPUT_NAMES.items()
+            }
+            config = {
+                key: f"value-{key}" for key in rag_collection.EXPERIMENT_IDENTITY_FIELDS
+            }
+            with rag_collection.experiment_output_lock(directory):
+                rag_collection.bind_experiment(outputs, config, resume=False)
+                baseline = outputs["config"].read_bytes()
+                for key in rag_collection.EXPERIMENT_IDENTITY_FIELDS:
+                    with self.subTest(key=key), self.assertRaises(ValueError):
+                        rag_collection.bind_experiment(
+                            outputs, {**config, key: "different"}, resume=True
+                        )
+                with self.assertRaises(ValueError):
+                    rag_collection.bind_experiment(outputs, config, resume=False)
+                rag_collection.bind_experiment(outputs, config, resume=True)
+                self.assertEqual(outputs["config"].read_bytes(), baseline)
+
+    def test_lock_refuses_second_writer(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            with rag_collection.experiment_output_lock(directory):
+                with self.assertRaises(ValueError):
+                    with rag_collection.experiment_output_lock(directory):
+                        self.fail("Second writer acquired the lock")
+            with rag_collection.experiment_output_lock(directory):
+                pass
+
+    def test_unbound_results_are_never_adopted(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            outputs = {
+                name: directory / filename
+                for name, filename in rag_collection.OUTPUT_NAMES.items()
+            }
+            outputs["results"].write_text("{}\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                rag_collection.bind_experiment(outputs, {}, resume=True)
+            self.assertFalse(outputs["config"].exists())
+            self.assertEqual(outputs["results"].read_text(encoding="utf-8"), "{}\n")
 
 
 class DryRunTests(unittest.IsolatedAsyncioTestCase):
