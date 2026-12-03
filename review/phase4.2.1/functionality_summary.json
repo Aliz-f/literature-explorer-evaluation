@@ -1,0 +1,72 @@
+{
+  "accounting_reconciled": true,
+  "cases": [
+    {
+      "application_success": false,
+      "attempts": 1,
+      "case_id": "F-001",
+      "context_count": null,
+      "endpoint": "generation",
+      "outcome": "controlled_rejection_review",
+      "parse_status": "not_attempted",
+      "status_code": 400
+    },
+    {
+      "application_success": false,
+      "attempts": 1,
+      "case_id": "F-001",
+      "context_count": null,
+      "endpoint": "retrieval",
+      "outcome": "controlled_rejection_review",
+      "parse_status": "not_attempted",
+      "status_code": 400
+    },
+    {
+      "application_success": false,
+      "attempts": 2,
+      "case_id": "F-002",
+      "context_count": null,
+      "endpoint": "generation",
+      "outcome": "unexpected_http_failure",
+      "parse_status": "not_attempted",
+      "status_code": 502
+    }
+  ],
+  "cumulative_attempt_stop": 212,
+  "experiment_reserved_attempts": 4,
+  "journal_finished_attempts": 4,
+  "journal_started_attempts": 4,
+  "new_judge_requests": 0,
+  "phase": "4.2",
+  "planned_cases": 8,
+  "project_wide_cumulative_reserved_attempts": 204,
+  "protocol_sha256": "f29f34286ae251f7a01a36aa030fb7afc2a05f861fb09f1851fffe201617c645",
+  "recorded_cases": 3,
+  "remaining_global_budget": 696,
+  "status": "stopped_or_incomplete",
+  "stop_reason": "unresolved_transient_or_server_failure",
+  "target_service_identity": "literatureexplorer",
+  "unexecuted_cases": [
+    {
+      "case_id": "F-002",
+      "endpoint": "retrieval"
+    },
+    {
+      "case_id": "F-003",
+      "endpoint": "generation"
+    },
+    {
+      "case_id": "F-003",
+      "endpoint": "retrieval"
+    },
+    {
+      "case_id": "F-004",
+      "endpoint": "generation"
+    },
+    {
+      "case_id": "F-004",
+      "endpoint": "retrieval"
+    }
+  ],
+  "unmatched_started_attempt_ids": []
+}

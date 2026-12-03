@@ -1,0 +1,72 @@
+{
+  "protocol": {
+    "baseline_review_sha256": "579ecf610a43c65773f8d210dd4bc92fb66d99188ff2f752f3dae9bff240022a",
+    "cases": [
+      {
+        "case_id": "F-001",
+        "endpoint": "generation",
+        "input_kind": "empty",
+        "question": ""
+      },
+      {
+        "case_id": "F-001",
+        "endpoint": "retrieval",
+        "input_kind": "empty",
+        "question": ""
+      },
+      {
+        "case_id": "F-002",
+        "endpoint": "generation",
+        "input_kind": "whitespace",
+        "question": "   "
+      },
+      {
+        "case_id": "F-002",
+        "endpoint": "retrieval",
+        "input_kind": "whitespace",
+        "question": "   "
+      },
+      {
+        "case_id": "F-003",
+        "endpoint": "generation",
+        "input_kind": "punctuation",
+        "question": "?!?"
+      },
+      {
+        "case_id": "F-003",
+        "endpoint": "retrieval",
+        "input_kind": "punctuation",
+        "question": "?!?"
+      },
+      {
+        "case_id": "F-004",
+        "endpoint": "generation",
+        "input_kind": "out_of_domain",
+        "question": "What is the capital city of Iceland?"
+      },
+      {
+        "case_id": "F-004",
+        "endpoint": "retrieval",
+        "input_kind": "out_of_domain",
+        "question": "What is the capital city of Iceland?"
+      }
+    ],
+    "cumulative_attempt_stop": 212,
+    "experiment_id": "phase4.2-functionality-v1",
+    "generation_expectation": "controlled rejection or grounded abstention/clarification",
+    "maximum_concurrent_requests": 1,
+    "maximum_retries": 1,
+    "out_of_domain_expectation": "no unsupported answer presented as corpus-grounded",
+    "phase": "4.2",
+    "planned_requests": 8,
+    "required_ledger_at_start": 200,
+    "resume": false,
+    "retrieval_expectation": "controlled rejection or empty retrieval; review nonempty contexts",
+    "retry_policy": "bounded client retry; stop on final transient/transport/auth failure",
+    "timeout_seconds": 60,
+    "trial_id": "trial-01",
+    "use_cache": false
+  },
+  "protocol_sha256": "f29f34286ae251f7a01a36aa030fb7afc2a05f861fb09f1851fffe201617c645",
+  "target_service_identity": "literatureexplorer"
+}

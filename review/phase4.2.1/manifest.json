@@ -1,0 +1,71 @@
+{
+  "phase": "4.2.1",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "functionality_config.json",
+      "source": "results/private/functionality_config.json",
+      "bytes": 2166,
+      "sha256": "e347e4e4110d5a2a8d601606bc33c83b4ec60d98f3662e4afd1d4c94b067aee0",
+      "parts": [
+        {
+          "file": "functionality_config.json",
+          "bytes": 2166,
+          "sha256": "e347e4e4110d5a2a8d601606bc33c83b4ec60d98f3662e4afd1d4c94b067aee0"
+        }
+      ]
+    },
+    {
+      "artifact": "functionality_http_events.jsonl",
+      "source": "results/private/functionality_http_events.jsonl",
+      "bytes": 5816,
+      "sha256": "92d4e069b59e089105526f945f066b2e398aaa92ec41e972b21ef038972c94b8",
+      "parts": [
+        {
+          "file": "functionality_http_events.jsonl",
+          "bytes": 5816,
+          "sha256": "92d4e069b59e089105526f945f066b2e398aaa92ec41e972b21ef038972c94b8"
+        }
+      ]
+    },
+    {
+      "artifact": "functionality_raw_responses.jsonl",
+      "source": "results/private/functionality_raw_responses.jsonl",
+      "bytes": 5383,
+      "sha256": "e503f8670a9cdd2fb26e90925edd67395fcf7f77bfa0d9ee0a39cde754efbb3e",
+      "parts": [
+        {
+          "file": "functionality_raw_responses.jsonl",
+          "bytes": 5383,
+          "sha256": "e503f8670a9cdd2fb26e90925edd67395fcf7f77bfa0d9ee0a39cde754efbb3e"
+        }
+      ]
+    },
+    {
+      "artifact": "functionality_results.jsonl",
+      "source": "results/private/functionality_results.jsonl",
+      "bytes": 2594,
+      "sha256": "7dad421c535ad17abdac3545818bc5312d182c99139d76428b082a8f75a4e45b",
+      "parts": [
+        {
+          "file": "functionality_results.jsonl",
+          "bytes": 2594,
+          "sha256": "7dad421c535ad17abdac3545818bc5312d182c99139d76428b082a8f75a4e45b"
+        }
+      ]
+    },
+    {
+      "artifact": "functionality_summary.json",
+      "source": "results/private/functionality_summary.json",
+      "bytes": 1819,
+      "sha256": "e53b8e40532bc25eb9524ddba0a39aef568ccb395d10c4883deac79168adb797",
+      "parts": [
+        {
+          "file": "functionality_summary.json",
+          "bytes": 1819,
+          "sha256": "e53b8e40532bc25eb9524ddba0a39aef568ccb395d10c4883deac79168adb797"
+        }
+      ]
+    }
+  ]
+}
