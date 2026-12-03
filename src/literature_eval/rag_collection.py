@@ -472,7 +472,16 @@ def build_summary(
             },
         }
     attempts = sum(row.get("event_kind") == "http_attempt_started" for row in events)
-    finished = sum(row.get("event_kind") == "http_attempt_finished" for row in events)
+    started_ids = {
+        row["event_id"]
+        for row in events
+        if row.get("event_kind") == "http_attempt_started" and "event_id" in row
+    }
+    finished_ids = {
+        row["event_id"]
+        for row in events
+        if row.get("event_kind") == "http_attempt_finished" and "event_id" in row
+    }
     global_used = budget.used if budget is not None else None
     return {
         "phase": "2.2",
@@ -488,7 +497,7 @@ def build_summary(
             "remaining_global_budget": (
                 GLOBAL_REQUEST_CAP - global_used if global_used is not None else None
             ),
-            "experiment_unmatched_started_attempts": max(0, attempts - finished),
+            "experiment_unmatched_started_attempts": len(started_ids - finished_ids),
             "experiment_interrupted_attempts": sum(
                 row.get("event_kind") == "http_attempt_finished"
                 and row.get("status") == "interrupted"
@@ -616,7 +625,9 @@ async def collect(args: argparse.Namespace) -> int:
     if directory.is_relative_to((ROOT / "review").resolve()):
         raise ValueError("Review snapshots are read-only")
     with experiment_output_lock(directory):
-        return await _collect_experiment(args, selected_ids, selected, by_id, fingerprints)
+        return await _collect_experiment(
+            args, selected_ids, selected, by_id, record_by_id, fingerprints
+        )
 
 
 async def _collect_experiment(
@@ -624,6 +635,7 @@ async def _collect_experiment(
     selected_ids: list[str],
     selected: list[dict[str, Any]],
     by_id: dict[str, dict[str, Any]],
+    record_by_id: dict[str, dict[str, Any]],
     fingerprints: dict[str, str],
 ) -> int:
     outputs = {key: args.private_dir / name for key, name in OUTPUT_NAMES.items()}
@@ -655,7 +667,15 @@ async def _collect_experiment(
     raw_writer = AppendOnlyJsonl(outputs["raw"])
     issue_writer = AppendOnlyJsonl(outputs["issues"])
     existing_issues = {_issue_id(row) for row in load_jsonl(outputs["issues"])}
-    results_by_id = {str(row.get("question_id")): row for row in load_jsonl(outputs["results"])}
+    existing_results = load_jsonl(outputs["results"])
+    results_by_id = {str(row.get("question_id")): row for row in existing_results}
+    if len(results_by_id) != len(existing_results) or any(
+        item not in selected_ids
+        or row.get("dataset_sha256") != fingerprints["dataset"]
+        or row.get("question") != by_id[item]["question"]
+        for item, row in results_by_id.items()
+    ):
+        raise ValueError("Existing experiment results do not match the bound inputs")
 
     def record_issue(issue: Mapping[str, Any]) -> None:
         identifier = _issue_id(issue)
@@ -682,6 +702,13 @@ async def _collect_experiment(
             for request in selected:
                 question_id = str(request["question_id"])
                 question = str(request["question"])
+                previous = results_by_id.get(question_id, {})
+                if args.resume and all(
+                    previous.get(endpoint, {}).get("application_success") is True
+                    and previous.get(endpoint, {}).get("parse_status") in {"parsed", "parsed_empty"}
+                    for endpoint in ENDPOINTS
+                ):
+                    continue
                 responses = await asyncio.gather(
                     *(
                         client.request(
@@ -814,7 +841,7 @@ async def _collect_experiment(
         "approved": True,
         "dataset_sha256": fingerprints["dataset"],
         "request_dataset_sha256": fingerprints["requests"],
-        "request_record_count": len(requests),
+        "request_record_count": len(by_id),
     }
     summary["response_schema_observations"] = observations
     paired_contexts = 0
