@@ -19,7 +19,7 @@ reviewed. [Combined consistency](phase4-consistency-review.md) is complete for 3
 The Phase 4.8 primary synthesis and Phase 4.8.1 offline supplement are generated, verified and
 explicitly pinned. Total target accounting is 645; no further live experiments are required.
 Phase 4 is closed for its agreed experimental and evidence scope; the
-[closure record](phase4-closure.md) documents unconfirmed final local software regression sign-off. This plan
+[closure record](phase4-closure.md) documents successful final local software regression sign-off (remote CI unresolved). This plan
 extends [the evaluation plan](evaluation-plan.md) and follows
 [assignment constraints](assignment-constraints.md).
 
