@@ -1,0 +1,126 @@
+# Phase 4 — Overall black-box system evaluation
+
+## Status and scope
+
+Approved for incremental development after the frozen Phases 1–3 and pre-Phase-4 hardening.
+Phase 4.1 implementation is offline only; its execution and review are pending. No Phase 4
+live experiments are authorized by this plan alone. Exact cases, trial identities, expected
+behavior and acceptance criteria must be approved before each live subphase. This plan
+extends [the evaluation plan](evaluation-plan.md) and follows
+[assignment constraints](assignment-constraints.md).
+
+Use only the two authorized routes. Keep at most two concurrent requests across cooperating
+processes; no stress testing, invasive probes, human evaluation, or access to internal logs.
+Preserve all approved datasets, scores, prompts, manifests and review snapshots. Do not
+regenerate or rerun the original experiment. Record new outputs under distinct private
+experiment identities. Reconcile the existing persistent ledger before live work; never reset
+it. H4 and H7 remain deferred for the historical implementation; use pinned verification
+and actual command results.
+
+## Proposed experiment sequence and budget
+
+| Subphase | Design | Planned target attempts | Maximum including retries |
+| --- | --- | ---: | ---: |
+| 4.1 Baseline analysis | 100 paired frozen responses and original journal; offline | 0 | 0 |
+| 4.2 Functionality | Four benign unusual inputs on each endpoint | 8 | 12 |
+| 4.3 Retrievability | One targeted retrieval-only query for each selected document | 40 | 50 |
+| 4.4 Consistency | Ten frozen questions, two new trials, both endpoints | 40 | 50 |
+| 4.5 Paraphrases | Twelve meaning-preserving variants, both endpoints | 24 | 32 |
+| 4.6 Multilingual | Eight questions, Finnish and Persian variants, both endpoints | 32 | 40 |
+| 4.7 Source-explicit probes | Seven identified ambiguous questions, both endpoints | 14 | 16 |
+| 4.8 Synthesis | Offline comparisons and evidence preparation for Phase 5 | 0 | 0 |
+| Total | | 158 | 200 |
+
+The last verified target ledger shows 200/900 used, 700 remaining. The proposed Phase 4
+working ceiling is 200 additional attempts (400 cumulative if the ledger still shows 200).
+The 42-attempt retry allowance is a maximum, not a goal. 500 additional attempts remain
+unallocated. Stop before any subphase would exceed its approved cumulative threshold; count
+all reservations including failures/interruption; never count cache hits as requests.
+Stop on authentication or repeated connectivity failures, or when continuing would be
+inconsistent with assignment constraints. Do not make additional attempts merely to turn
+failed cases into successes. Judge/embedding requests have separate accounting; any new
+assessment requires a separately approved bounded scope and no repeated Phase 3 evaluation.
+
+## 4.1 — Offline baseline analysis
+
+Inputs: approved Phase 1.8 finalized dataset and Phase 2.3 normalized responses, sanitized raw
+review copies, and HTTP event journal. Read tracked snapshots without restoring into
+data/private. Verify all snapshot parts and independently pin the selected artifact hashes.
+Run the separate full freeze verifier as well. Join ordered question IDs/text, endpoint and
+raw record identities, original starts/completions, cache keys, HTTP statuses and historical
+latency. Fail closed on inconsistencies. No credentials, ledger mutations, or API requests.
+
+Measure per endpoint: HTTP, JSON and parsing success; HTTP status distribution; historical
+latency (count, mean, median, quartiles, p95 and range); context counts; repeated exact text
+within a response (whitespace-normalized, case-sensitive; blank excluded); selected document
+coverage; any/all expected source hits and first matching rank on hits; generation answer
+character and whitespace-word counts; citation and source field exposure. Compare ordered
+normalized generation-associated and independent retrieval context arrays. Keep per-question
+observations with type/difficulty for Phase 5. All 200 original dispatches are counted,
+including the 12 normalized cached results; cache reuse does not create new latency samples.
+Historical timing may include queue wait and must not be relabeled as pure server latency.
+
+Source matching uses unique case-folded NFC document IDs or PDF basenames from the frozen
+dataset. Distinguish missing, unmatched and ambiguous identifiers. Do not equate exact
+filename matches with evidence relevance, claim coverage or index membership. Expected-source
+denominators exclude unanswerable cases; missing contexts are not zero-length lists.
+The raw data is a sanitized review copy. Field presence is not citation accuracy.
+Exact duplicate text is a redundancy diagnostic, not semantic duplicate detection.
+
+Run from repository root:
+
+```bash
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python scripts/run_offline_tests.py -q
+uv run --locked python scripts/analyze_phase3.py --verify-freeze \
+  --output results/private/phase4/phase3_freeze_verification.json
+uv run --locked python -m literature_eval.system_analysis
+```
+
+Output: results/private/phase4/4.1/baseline_system_analysis.json (ignored; deterministic;
+identical output is idempotent and conflicting content is refused). The report contains
+aggregate results, selected-document coverage and per-question observations, not raw texts
+or credentials. Use --verify-only to compute without writing.
+
+Acceptance: 100 questions, 200 original starts and matched finishes/raw records, 100 responses
+per route, 12 cached normalized records, approved input fingerprints, 100 comparable context
+pairs (98 identical), 40 selected documents, 90 answerable expected-source denominators per
+route, no live calls, tests/lint/format pass and full freeze verification. Report actual
+computed results and limitations rather than requiring performance to meet arbitrary targets.
+Review the derived output and confirm ledger unchanged before closing 4.1.
+
+## Later subphases (proposed; not executed)
+
+4.2: empty, whitespace-only, punctuation-only and an out-of-domain question. Predeclare
+controlled rejection/appropriate abstention as acceptable outcomes; an HTTP 200 alone is
+not semantic success. Keep malformed payloads, transport failures, timeouts and retry
+simulations in offline mocks; do not intentionally trigger rate limiting or authentication
+failures on the target. Approve literal inputs and validation policy before execution.
+
+4.3: source-specific query per selected document; only the independent retrieval route.
+Record exact unique source matches, first rank, missing and ambiguous aliases, and observed
+coverage. Absence from the response does not prove absence from the index. Freeze query
+wording before dispatch; avoid using references to inject the answer.
+
+4.4: select ten frozen cases across type/difficulty without cherry-picking. Compare
+two fresh trials and the original baseline. Use distinct trial identities; resume does
+not count as a fresh trial. Measure answer/claim consistency, context overlap and timing;
+agreement alone does not establish correctness.
+
+4.5: twelve paraphrases with unchanged source target, meaning and required claims; approve
+the variants before live calls. Compare paired outcomes against the frozen baseline.
+
+4.6: eight cases translated into Finnish and Persian, with English as baseline; verify
+translation equivalence and named entities/numbers before dispatch. The small selected
+sample does not establish multilingual performance for the entire corpus.
+
+4.7: Q-053, Q-060, Q-063, Q-082, Q-083, Q-089, Q-090. Create independent source-explicit
+variants that name the relevant papers/studies without revealing answers. Do not modify
+frozen question wording or scores. Compare paired observations and report wording as a
+possible contributing factor, not proof of the underlying cause.
+
+4.8: produce analysis-ready records, paired summaries, documented limitations and
+evidence for the Phase 5 recommendations. Analyze duplicate-context sensitivity separately
+if an appropriate, predeclared offline comparison is possible; do not treat altered
+contexts as actual target responses. Preserve original metric scores.
