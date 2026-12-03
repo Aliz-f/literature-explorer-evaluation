@@ -184,6 +184,9 @@ def check_start(budget, prior: dict[str, int]) -> None:
 
 
 def summarize(directory, config, budget, prior, results, reason, baseline):
+    spec = config["protocol"]
+    start = spec["required_ledger_at_start"]
+    planned = spec["planned_requests"]
     events = load_jsonl(directory / "retrievability_http_events.jsonl")
     starts = [row for row in events if row["event_kind"] == "http_attempt_started"]
     finishes = [row for row in events if row["event_kind"] == "http_attempt_finished"]
@@ -191,11 +194,11 @@ def summarize(directory, config, budget, prior, results, reason, baseline):
     finish_ids = {row["event_id"] for row in finishes}
     used = budget.used
     reconciled = (
-        len(starts) == len(start_ids) == budget.new_attempts == used - START
+        len(starts) == len(start_ids) == budget.new_attempts == used - start
         and len(finishes) == len(finish_ids)
         and finish_ids <= start_ids.keys()
         and not (prior.keys() & start_ids.keys())
-        and set(start_ids.values()) == set(range(START + 1, used + 1))
+        and set(start_ids.values()) == set(range(start + 1, used + 1))
     )
     if isinstance(budget, PersistentRequestBudget):
         reconciled = reconciled and ledger_reservations(budget) == (prior | start_ids)
@@ -213,20 +216,20 @@ def summarize(directory, config, budget, prior, results, reason, baseline):
         and reconciled
         and finish_ids == start_ids.keys()
         and attempted == recorded == selected
-        and len(results) == 40
+        and len(results) == planned
     )
     return {
-        "phase": "4.3",
+        "phase": spec["phase"],
         "status": "executed_pending_review" if complete else "stopped_or_incomplete",
         "protocol_sha256": config["protocol_sha256"],
-        "planned_cases": 40,
+        "planned_cases": planned,
         "attempted_cases": len(attempted),
         "recorded_cases": len(recorded),
         "valid_retrieval_responses": len(valid),
         "target_source_hits": len(hits),
         "target_source_misses_among_valid": len(valid) - len(hits),
         "target_hit_rate_valid_responses": ratio(len(hits), len(valid)),
-        "target_hit_rate_all_planned": ratio(len(hits), 40),
+        "target_hit_rate_all_planned": ratio(len(hits), planned),
         "first_target_rank_counts": dict(
             sorted(
                 Counter(
@@ -273,7 +276,7 @@ def summarize(directory, config, budget, prior, results, reason, baseline):
         "accounting_reconciled": reconciled,
         "project_wide_cumulative_reserved_attempts": used,
         "remaining_global_budget": GLOBAL_REQUEST_CAP - used,
-        "cumulative_attempt_stop": STOP,
+        "cumulative_attempt_stop": spec["cumulative_attempt_stop"],
         "stop_reason": reason,
         "new_judge_requests": 0,
     }
@@ -288,27 +291,36 @@ async def run(
     sleep=asyncio.sleep,
 ):
     prior = verify_previous()
-    cases, aliases, baseline = load_design()
+    design = load_design()
+    return await _run_probes(directory, settings, budget, prior, design, plan(design[0]), DIRECTORY,
+                             transport=transport, sleep=sleep)
+
+
+async def _run_probes(directory, settings, budget, prior, design, spec, expected_directory, *, transport=None, sleep=asyncio.sleep):
+    cases, aliases, baseline = design
+    start, stop = spec["required_ledger_at_start"], spec["cumulative_attempt_stop"]
+    require(spec["cases"] == cases and spec["planned_requests"] == len(cases), "Probe design mismatch")
+    from literature_eval.system_consistency import check_start as check_ledger
+
     if not isinstance(transport, httpx.MockTransport):
         require(
-            directory == DIRECTORY
+            directory == expected_directory
             and isinstance(budget, PersistentRequestBudget)
             and budget.path == DEFAULT_ATTEMPT_LEDGER.absolute(),
             "Live execution requires fixed workspace and authoritative ledger",
         )
-    check_start(budget, prior)
+    check_ledger(budget, prior, start=start, stop=stop)
     require(settings.service_identity == TARGET_ID, "Target identity changed")
     require(
         not any(path.is_symlink() for path in (directory, *directory.parents)),
         "Unsafe experiment directory ancestry",
     )
     with experiment_output_lock(directory):
-        check_start(budget, prior)
+        check_ledger(budget, prior, start=start, stop=stop)
         require(
             not any(path.name != ".experiment.lock" for path in directory.iterdir()),
             "Retrievability output already exists; preserve and reconcile it",
         )
-        spec = plan(cases)
         config = {
             "protocol": spec,
             "protocol_sha256": fingerprint(spec),
@@ -333,15 +345,15 @@ async def run(
             retry_policy=RetryPolicy(maximum_retries=1),
             event_journal=RequestEventJournal(events),
             raw_recorder=AppendOnlyJsonl(raw).append,
-            experiment_id=EXPERIMENT,
-            trial_id=TRIAL,
+            experiment_id=spec["experiment_id"],
+            trial_id=spec["trial_id"],
             transport=transport,
             sleep=sleep,
         )
         try:
             async with client:
                 for case in cases:
-                    if budget.used != START + budget.new_attempts:
+                    if budget.used != start + budget.new_attempts:
                         reason = "unexpected_concurrent_reservations"
                         break
                     try:
