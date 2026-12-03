@@ -1,0 +1,19 @@
+{
+  "phase": "3.7.3.2",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "phase3_final_analysis_v3.json",
+      "source": "results/private/phase3_final_analysis_v3.json",
+      "bytes": 17665,
+      "sha256": "ceaa8556f2529a3a95f6bc73828a11c113a24dbeccd177bffdb72f0007cd727b",
+      "parts": [
+        {
+          "file": "phase3_final_analysis_v3.json",
+          "bytes": 17665,
+          "sha256": "ceaa8556f2529a3a95f6bc73828a11c113a24dbeccd177bffdb72f0007cd727b"
+        }
+      ]
+    }
+  ]
+}

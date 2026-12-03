@@ -1,0 +1,166 @@
+{
+  "phase": "3.7.3.1",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "ragas_http_events.jsonl",
+      "source": "results/private/ragas_http_events.jsonl",
+      "bytes": 5031849,
+      "sha256": "a44b3ac3a290a9989bdabb7f9de502e3aaf1b9d02993bcaad8164c3189b784f0",
+      "parts": [
+        {
+          "file": "ragas_http_events.part001.jsonl",
+          "bytes": 261587,
+          "sha256": "aa022adb742be0216dedd4c10fd9350e0551deb7ed2fa00eefbb3662b709ed3e"
+        },
+        {
+          "file": "ragas_http_events.part002.jsonl",
+          "bytes": 261747,
+          "sha256": "9343a0c0a8c3129939047fa3ca5faee4a8c71469d404681dcdba8da1e30518a8"
+        },
+        {
+          "file": "ragas_http_events.part003.jsonl",
+          "bytes": 261447,
+          "sha256": "d31681a59ce2b910095630e55367d42210275bb2334201317f1301d50163834e"
+        },
+        {
+          "file": "ragas_http_events.part004.jsonl",
+          "bytes": 261909,
+          "sha256": "9a481f2dc8473bb425caae511bf5d82f982e8fd3b0f9c0c358555084d3d0e9ce"
+        },
+        {
+          "file": "ragas_http_events.part005.jsonl",
+          "bytes": 261885,
+          "sha256": "68dcd9d65894cac33c17181cfd01abfdf03838f83411b0e6a8abedf05dbf74bf"
+        },
+        {
+          "file": "ragas_http_events.part006.jsonl",
+          "bytes": 261926,
+          "sha256": "ff344d8f4511cdfeb7ed090d847b56b4b106dcdea3066efb014b10f5055823f6"
+        },
+        {
+          "file": "ragas_http_events.part007.jsonl",
+          "bytes": 261632,
+          "sha256": "96926e7faeafac0e00bc87f9da4c7c0eee277958fd71f84ce540c54bef3a0370"
+        },
+        {
+          "file": "ragas_http_events.part008.jsonl",
+          "bytes": 261883,
+          "sha256": "5b72a03fa32c061a74f111535de4ed7bde83db86b0e28422f16a59b76f5bb49e"
+        },
+        {
+          "file": "ragas_http_events.part009.jsonl",
+          "bytes": 262083,
+          "sha256": "0dd83266a188022c4c695c15f76f8ceac66425b2d8d364ef49552ad4ba7e02eb"
+        },
+        {
+          "file": "ragas_http_events.part010.jsonl",
+          "bytes": 261752,
+          "sha256": "e77534a86cfe062b2815520099f83718f263eea1a3bf45528295d331492c3552"
+        },
+        {
+          "file": "ragas_http_events.part011.jsonl",
+          "bytes": 261884,
+          "sha256": "a5d349f566c4e04d4ead9bf90356f6396dc34379df19219a991b0c24fc47e782"
+        },
+        {
+          "file": "ragas_http_events.part012.jsonl",
+          "bytes": 261900,
+          "sha256": "3c544186ff7847abb528a480d5d454fadbafff510bbd079cbbcde51f769bd0d0"
+        },
+        {
+          "file": "ragas_http_events.part013.jsonl",
+          "bytes": 261709,
+          "sha256": "3afdd99f9f0ace37d82b63ae475bd7cf5a97e651dcacf3b0d79b5ed1e18c3e9e"
+        },
+        {
+          "file": "ragas_http_events.part014.jsonl",
+          "bytes": 261930,
+          "sha256": "73a7c7f97690a691ddbbcc49a9f52463d9167d597e15ebb5e787faa6cb7e2d44"
+        },
+        {
+          "file": "ragas_http_events.part015.jsonl",
+          "bytes": 261933,
+          "sha256": "76146fc1275b72019fb3db1658054665b7900b06bf1321bdc0bd4848ef776fd1"
+        },
+        {
+          "file": "ragas_http_events.part016.jsonl",
+          "bytes": 262111,
+          "sha256": "4dc36f6a200af6c4e2717ec8e0b52c5b90c395e8ca519f12166198a90d9011e4"
+        },
+        {
+          "file": "ragas_http_events.part017.jsonl",
+          "bytes": 261427,
+          "sha256": "e3feb90b056279733b50d2369c235ef6129a1741f18db869c171c7b4d66603b5"
+        },
+        {
+          "file": "ragas_http_events.part018.jsonl",
+          "bytes": 261872,
+          "sha256": "d8b5dae1946b8bd482cbcf3312e11a25e7a7e64f2fbab59e4b6170719b60cf53"
+        },
+        {
+          "file": "ragas_http_events.part019.jsonl",
+          "bytes": 261343,
+          "sha256": "0faba32e7f8f072fa91055e5e4930ec9dfdf29eb07a0c6a4541f628836674b6f"
+        },
+        {
+          "file": "ragas_http_events.part020.jsonl",
+          "bytes": 57889,
+          "sha256": "c77ee5a6d9b7f7a48dd4603c745d49440f82e67f0b646e9aa7ee641c45d5a391"
+        }
+      ]
+    },
+    {
+      "artifact": "ragas_relevancy_sensitivity_primary.jsonl",
+      "source": "results/private/ragas_relevancy_sensitivity_primary.jsonl",
+      "bytes": 106714,
+      "sha256": "f5ac4710545102f58e5389699509e9ccd9e75f6a0516da796e6af6b1cc7351cd",
+      "parts": [
+        {
+          "file": "ragas_relevancy_sensitivity_primary.jsonl",
+          "bytes": 106714,
+          "sha256": "f5ac4710545102f58e5389699509e9ccd9e75f6a0516da796e6af6b1cc7351cd"
+        }
+      ]
+    },
+    {
+      "artifact": "ragas_relevancy_sensitivity_primary_summary.json",
+      "source": "results/private/ragas_relevancy_sensitivity_primary_summary.json",
+      "bytes": 2097,
+      "sha256": "02269cfb82df009968dd67d5e1cde0aca7fcf90f78e4e27e6cfa4813dc4edcba",
+      "parts": [
+        {
+          "file": "ragas_relevancy_sensitivity_primary_summary.json",
+          "bytes": 2097,
+          "sha256": "02269cfb82df009968dd67d5e1cde0aca7fcf90f78e4e27e6cfa4813dc4edcba"
+        }
+      ]
+    },
+    {
+      "artifact": "ragas_relevancy_sensitivity_secondary.jsonl",
+      "source": "results/private/ragas_relevancy_sensitivity_secondary.jsonl",
+      "bytes": 106754,
+      "sha256": "caaeb8c1df09c14ca75d77d9135db1d142fe756016907a67f1ad78fc98956bd8",
+      "parts": [
+        {
+          "file": "ragas_relevancy_sensitivity_secondary.jsonl",
+          "bytes": 106754,
+          "sha256": "caaeb8c1df09c14ca75d77d9135db1d142fe756016907a67f1ad78fc98956bd8"
+        }
+      ]
+    },
+    {
+      "artifact": "ragas_relevancy_sensitivity_secondary_summary.json",
+      "source": "results/private/ragas_relevancy_sensitivity_secondary_summary.json",
+      "bytes": 2099,
+      "sha256": "9bc659e2c951861d7fa74ce0afbcb1c78c1ca2fb14f8552a2501708fda3f3a81",
+      "parts": [
+        {
+          "file": "ragas_relevancy_sensitivity_secondary_summary.json",
+          "bytes": 2099,
+          "sha256": "9bc659e2c951861d7fa74ce0afbcb1c78c1ca2fb14f8552a2501708fda3f3a81"
+        }
+      ]
+    }
+  ]
+}
