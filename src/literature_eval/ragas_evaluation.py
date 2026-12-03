@@ -808,6 +808,53 @@ def enforce_embedding_limit(payload: Mapping[str, Any], maximum_tokens: int = 51
     return "verified_tiktoken_model_encoding" if tokenizer is not None else "conservative_guard"
 
 
+def _q020_embedding_recovery(
+    payload: Mapping[str, Any], job: Mapping[str, Any]
+) -> dict[str, Any]:
+    """Permit only the exact frozen Q-020 question after two conservative estimates."""
+    inputs = _embedding_inputs(payload)
+    question = job.get("q020_recovery_question")
+    if (
+        job.get("question_id") != "Q-020"
+        or job.get("metric") != "answer_relevancy"
+        or job.get("judge_role") != "primary"
+        or not isinstance(question, str)
+        or payload.get("model") != job.get("q020_recovery_embedding_model")
+        or inputs != [question]
+        or not 512 < len(question.encode("utf-8")) <= 600
+    ):
+        raise EmbeddingInputLimitError("Embedding input is outside the scoped Q-020 recovery")
+    import tiktoken
+
+    estimates = {
+        name: len(tiktoken.get_encoding(name).encode(question, disallowed_special=()))
+        for name in ("cl100k_base", "o200k_base")
+    }
+    if max(estimates.values()) > 128:
+        raise EmbeddingInputLimitError("Q-020 recovery estimates exceed the conservative ceiling")
+    return {
+        "policy": "q020_exact_question_provider_usage_v1",
+        "question_fingerprint": fingerprint(question),
+        "utf8_bytes": len(question.encode("utf-8")),
+        "estimated_tokens": estimates,
+        "provider_limit": 512,
+    }
+
+
+def _validate_recovery_embedding(
+    body: bytes, metadata: dict[str, Any], job: dict[str, Any]
+) -> None:
+    usage = response_token_usage(body)
+    tokens = usage.get("prompt_tokens")
+    metadata["provider_reported_prompt_tokens"] = tokens
+    metadata["provider_usage_within_limit"] = (
+        type(tokens) is int and 0 < tokens <= 512 and not response_was_truncated(body)
+    )
+    job["embedding_recovery"] = dict(metadata)
+    if not metadata["provider_usage_within_limit"]:
+        raise EmbeddingInputLimitError("Q-020 recovery lacks acceptable provider token evidence")
+
+
 def response_token_usage(body: bytes) -> dict[str, int]:
     """Read only nonnegative integer usage counters; never journal response content."""
     try:
@@ -913,9 +960,14 @@ def _record_job_response(job: dict[str, Any], metadata: Mapping[str, Any]) -> No
 
 def _job_response_diagnostics(job: Mapping[str, Any] | None) -> dict[str, Any]:
     responses = list((job or {}).get("llm_response_diagnostics") or [])
-    if not responses:
-        return {"finish_reason": None, "completion_tokens": None, "truncated": False}
-    return dict(next((row for row in reversed(responses) if row.get("truncated")), responses[-1]))
+    result = (
+        dict(next((row for row in reversed(responses) if row.get("truncated")), responses[-1]))
+        if responses
+        else {"finish_reason": None, "completion_tokens": None, "truncated": False}
+    )
+    if (job or {}).get("embedding_recovery"):
+        result["embedding_recovery"] = dict(job["embedding_recovery"])
+    return result
 
 
 class RestrictedCachingTransport(httpx.AsyncBaseTransport):
@@ -997,20 +1049,26 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
         route_kind = "embedding" if path.endswith("/embeddings") else "llm"
         output_limit = requested_output_token_metadata(payload) if route_kind == "llm" else {}
         token_guard = None
+        recovery_metadata = None
         if route_kind == "embedding":
             try:
                 token_guard = enforce_embedding_limit(payload)
-            except EmbeddingInputLimitError as error:
-                self.event_journal.append(
-                    {
-                        **provenance,
-                        "event_kind": "embedding_rejected",
-                        "route_kind": route_kind,
-                        "model_requested": str(payload.get("model")),
-                        "error_type": type(error).__name__,
-                    }
-                )
-                raise
+            except EmbeddingInputLimitError:
+                try:
+                    recovery_metadata = _q020_embedding_recovery(payload, job)
+                    token_guard = "q020_exact_question_provider_usage_v1"
+                    job["embedding_recovery"] = dict(recovery_metadata)
+                except (EmbeddingInputLimitError, ImportError, ValueError, OSError) as error:
+                    self.event_journal.append(
+                        {
+                            **provenance,
+                            "event_kind": "embedding_rejected",
+                            "route_kind": route_kind,
+                            "model_requested": str(payload.get("model")),
+                            "error_type": type(error).__name__,
+                        }
+                    )
+                    raise EmbeddingInputLimitError("Embedding input rejected") from error
         identity = {
             "method": request.method,
             "origin_fingerprint": self.origin_fingerprint,
@@ -1023,6 +1081,8 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
         cached = None if job.get("refresh_failed") else self.cache.load(cache_key)
         if cached is not None:
             cached_body = base64.b64decode(cached["body_base64"])
+            if recovery_metadata is not None:
+                _validate_recovery_embedding(cached_body, recovery_metadata, job)
             diagnostics = response_diagnostics(cached_body) if route_kind == "llm" else {}
             if route_kind == "llm":
                 _record_job_response(job, {**output_limit, **diagnostics, "cache_hit": True})
@@ -1035,6 +1095,7 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                     "model_requested": str(payload.get("model")),
                     **output_limit,
                     **diagnostics,
+                    **({"embedding_recovery": recovery_metadata} if recovery_metadata else {}),
                 }
             )
             return httpx.Response(
@@ -1065,6 +1126,8 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                 }
                 if token_guard:
                     common["embedding_token_guard"] = token_guard
+                if recovery_metadata is not None:
+                    common["embedding_recovery"] = dict(recovery_metadata)
                 self.event_journal.append({**common, "event_kind": "http_attempt_started"})
                 started = time.monotonic()
                 attempt_request = httpx.Request(
@@ -1110,6 +1173,19 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                         request=request,
                     )
                     if 200 <= status < 300:
+                        if recovery_metadata is not None:
+                            try:
+                                _validate_recovery_embedding(response_body, recovery_metadata, job)
+                            finally:
+                                self.event_journal.append(
+                                    {
+                                        **provenance,
+                                        "event_kind": "embedding_recovery_validation",
+                                        "route_kind": route_kind,
+                                        "cache_key": cache_key,
+                                        "embedding_recovery": recovery_metadata,
+                                    }
+                                )
                         cache_status = "truncated" if diagnostics.get("truncated") else "success"
                         self.cache.store(
                             cache_key,
@@ -1336,6 +1412,8 @@ def _score_record(
                 "truncated": bool(response_metadata.get("truncated")),
             }
         )
+        if response_metadata.get("embedding_recovery"):
+            output["embedding_recovery"] = response_metadata["embedding_recovery"]
     return output
 
 
@@ -1802,6 +1880,15 @@ async def evaluate(args: argparse.Namespace) -> int:
     prepared, preparation = prepare_evaluation_inputs(write=not args.dry_run)
     selected = _selected_records(prepared, args)
     include_direct_relevancy = bool(getattr(args, "include_direct_relevancy", False))
+    recover_q020 = bool(getattr(args, "recover_q020_embedding", False))
+    if recover_q020 and (
+        args.judge != "primary"
+        or not args.resume
+        or [row["question_id"] for row in selected] != ["Q-020"]
+        or preparation["input_fingerprint"]
+        != "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4"
+    ):
+        raise ValueError("Q-020 embedding recovery requires the approved input and targeted resume")
     if include_direct_relevancy and args.judge == "secondary":
         raise ValueError("--include-direct-relevancy is supported only with --judge primary")
     if args.dry_run:
@@ -1862,6 +1949,7 @@ async def evaluate(args: argparse.Namespace) -> int:
         "resume": args.resume,
         "adopt_legacy_successes": args.adopt_legacy_successes,
         "transport_retries_disabled": True,
+        "recover_q020_embedding": recover_q020,
         "allowed_route_kinds": ["chat/completions", "embeddings"],
         "semantic_configuration": semantic_config,
         "supplementary_direct_response_relevancy": {
@@ -2093,6 +2181,11 @@ async def evaluate(args: argparse.Namespace) -> int:
                             and existing.get("status") in {"failure", "undefined"}
                         ),
                     }
+                    if recover_q020 and decision["metric"] == "answer_relevancy":
+                        job_metadata.update(
+                            q020_recovery_question=record["question"],
+                            q020_recovery_embedding_model=settings.embedding_model,
+                        )
                     job_token = REQUEST_JOB.set(job_metadata)
                     started = time.monotonic()
                     try:
@@ -2386,6 +2479,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--judge", choices=("primary", "secondary"))
     parser.add_argument(
+        "--recover-q020-embedding",
+        action="store_true",
+        help="Targeted Q-020 resume with estimated and provider-reported token checks",
+    )
+    parser.add_argument(
         "--include-direct-relevancy",
         action="store_true",
         help="Run the separate primary-judge direct-response-relevancy assessment",
@@ -2428,6 +2526,7 @@ def main() -> None:
             or args.resume
             or args.adopt_legacy_successes
             or args.include_direct_relevancy
+            or args.recover_q020_embedding
         ):
             raise SystemExit(
                 "Preparation does not accept --question-id, --judge, --resume, "

@@ -706,3 +706,28 @@ are excluded. Ragas AnswerRelevancy cache reuse can reduce effective sampling di
 direct-response-relevancy result remains supplementary and separately reported, not a replacement
 for standard Ragas. This correction performs no live calibration, pilot, full evaluation, or
 LiteratureExplorer request and changes no frozen data or dependencies.
+
+
+### Phase 3.5.1 — Full primary review and targeted embedding recovery (2026-12-03)
+
+The committed Phase 3.5 snapshot has 500 unique active standard rows (455 successful, one failed,
+44 N/A), 93 successful direct-relevancy rows and ten completed abstention assessments. The input
+fingerprint is unchanged. The 1,433 started runner requests include four unfinished Q-063 attempts
+(1004, 1010, 1011, 1012), all matched by later successful exact-cache-key requests (1014, 1016,
+1013, 1015 respectively); their original outcomes remain unknown. The primary abstention judge
+passed 8/10 (6/8 excluding Q-092 and Q-096). Q-096's numerical thresholds are supported by a
+retrieved main-text passage; appendix criteria differ, so preserve the pass and discuss source
+qualification rather than asserting hallucination. Q-093 and Q-098 are safe but terse abstentions
+that the judge marked as not meeting the expected strategy; compare secondary verdicts.
+
+Q-020's sole missing metric was blocked by the conservative UTF-8 byte guard, not a provider
+rejection. The user measured 547 bytes, 91 cl100k_base and 92 o200k_base estimated tokens.
+Portal access is unavailable, so the exact tokenizer is unknown. A narrowly scoped opt-in
+recovery path permits only the unchanged Q-020 singleton question on a targeted primary resume,
+with two estimates <=128, <=600 bytes and mandatory positive provider-reported input usage <=512.
+Provider token usage does not prove absence of undocumented truncation. All other requests keep
+the original guard. Record recovery provenance in the score and journal, fail closed on missing
+or excessive usage, and preserve the original failed review snapshot. Three offline regression
+tests cover scoped recovery, usage validation, and rejection of other inputs. No live requests,
+frozen data or dependency changes were made by the patch. Local tests and a single controlled
+recovery attempt remain required.

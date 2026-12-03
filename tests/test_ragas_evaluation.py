@@ -781,6 +781,101 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(events[0]["event_id"], events[1]["event_id"])
         self.assertEqual(events[1]["status"], "cancelled")
 
+    async def test_scoped_q020_embedding_recovery_checks_usage_and_preserves_input(self) -> None:
+        original = "a " * 270
+        job = {
+            "question_id": "Q-020",
+            "metric": "answer_relevancy",
+            "judge_role": "primary",
+            "q020_recovery_question": original,
+            "q020_recovery_embedding_model": "unknown-private-model",
+        }
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.calls += 1
+            self.assertEqual(json.loads(request.content)["input"], [original])
+            return httpx.Response(200, json={"data": [], "usage": {"prompt_tokens": 91}})
+
+        transport = self.transport(handler)
+        request = httpx.Request(
+            "POST",
+            "https://private.invalid/v1/embeddings",
+            json={"model": "unknown-private-model", "input": [original]},
+        )
+        token = evaluation.REQUEST_JOB.set(job)
+        try:
+            with patch("tiktoken.get_encoding") as encoding:
+                encoding.return_value.encode.return_value = [1] * 91
+                self.assertEqual((await transport.handle_async_request(request)).status_code, 200)
+                self.assertEqual((await transport.handle_async_request(request)).status_code, 200)
+        finally:
+            evaluation.REQUEST_JOB.reset(token)
+        self.assertEqual(self.calls, 1)
+        self.assertEqual(job["embedding_recovery"]["provider_reported_prompt_tokens"], 91)
+        self.assertTrue(job["embedding_recovery"]["provider_usage_within_limit"])
+        self.assertTrue(
+            any(
+                row["event_kind"] == "embedding_recovery_validation"
+                for row in load_jsonl(self.root / "events.jsonl")
+            )
+        )
+
+    async def test_scoped_q020_embedding_recovery_rejects_unverified_provider_usage(self) -> None:
+        original = "a " * 270
+        job = {
+            "question_id": "Q-020",
+            "metric": "answer_relevancy",
+            "judge_role": "primary",
+            "q020_recovery_question": original,
+            "q020_recovery_embedding_model": "unknown-private-model",
+        }
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.calls += 1
+            return httpx.Response(200, json={"data": [], "usage": {"prompt_tokens": 513}})
+
+        transport = self.transport(handler)
+        request = httpx.Request(
+            "POST",
+            "https://private.invalid/v1/embeddings",
+            json={"model": "unknown-private-model", "input": original},
+        )
+        token = evaluation.REQUEST_JOB.set(job)
+        try:
+            with patch("tiktoken.get_encoding") as encoding:
+                encoding.return_value.encode.return_value = [1] * 91
+                with self.assertRaises(evaluation.EmbeddingInputLimitError):
+                    await transport.handle_async_request(request)
+        finally:
+            evaluation.REQUEST_JOB.reset(token)
+        self.assertEqual(self.calls, 1)
+        self.assertFalse(job["embedding_recovery"]["provider_usage_within_limit"])
+        self.assertFalse(list((self.root / "cache").glob("*.json")))
+
+    def test_scoped_q020_embedding_recovery_rejects_other_inputs(self) -> None:
+        original = "a " * 270
+        job = {
+            "question_id": "Q-020",
+            "metric": "answer_relevancy",
+            "judge_role": "primary",
+            "q020_recovery_question": original,
+            "q020_recovery_embedding_model": "unknown-private-model",
+        }
+        payload = {"model": "unknown-private-model", "input": original}
+        for changed in (
+            {**job, "question_id": "Q-021"},
+            {**job, "metric": "faithfulness"},
+            {**job, "judge_role": "secondary"},
+        ):
+            with self.assertRaises(evaluation.EmbeddingInputLimitError):
+                evaluation._q020_embedding_recovery(payload, changed)
+        with self.assertRaises(evaluation.EmbeddingInputLimitError):
+            evaluation._q020_embedding_recovery({**payload, "input": original + "x"}, job)
+        with patch("tiktoken.get_encoding") as encoding:
+            encoding.return_value.encode.return_value = [1] * 129
+            with self.assertRaises(evaluation.EmbeddingInputLimitError):
+                evaluation._q020_embedding_recovery(payload, job)
+
     async def test_embedding_limit_rejects_without_truncation_or_http_call(self) -> None:
         transport = self.transport(
             lambda request: self.fail("over-limit embedding reached the network")

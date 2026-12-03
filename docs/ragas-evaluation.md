@@ -217,3 +217,36 @@ input integration test is skipped when the required private files are absent; ru
 the actual frozen artifacts. No live calls are needed for these checks. Check local Ruff and the
 full unittest suite before authorizing a live pilot. The embedding UTF-8 guard remains a conservative
 fallback, not a verified tokenizer for the private embedding model.
+
+## Phase 3.5.1 — Scoped Q-020 embedding recovery
+
+The full primary run completed 455/456 applicable standard scores, all 93 supplementary ratings,
+and all ten abstention assessments. Q-020's original question is 540 characters / 547 UTF-8
+bytes, so the conservative byte guard rejected it three times. The user measured 91 cl100k_base
+and 92 o200k_base tokens; the actual Lehmus embedding tokenizer could not be identified without
+portal access. These estimates are not exact counts for that model.
+
+An explicit `--recover-q020-embedding` option is restricted to a primary-judge, Q-020-only,
+`--resume` run against the approved frozen input fingerprint. Only a singleton embedding input
+identical to the frozen original question may use the exception; both approximate tokenizer
+counts must be at most 128 and UTF-8 length must be at most 600. Other inputs retain the original
+guard. The original question is sent unchanged, and the result is usable only if the provider
+reports a positive input-token count of at most 512 without an explicit truncation indication.
+Provider usage does not independently prove that the service never truncates. The recovery
+policy, estimates, input fingerprint and reported count are recorded in the journal and score.
+No metric formula, judge, reference, or other score changes; the execution configuration records
+the opt-in separately from semantic identity so completed work can be resumed. Failed validation
+is not cached as success. The initial failed snapshot remains intact. Do not retry repeatedly
+if the provider rejects the original input or fails to report acceptable usage.
+
+```bash
+RAGAS_DO_NOT_TRACK=true uv run --locked python -m literature_eval.ragas_evaluation \
+  --full-evaluation --judge primary --question-id Q-020 --resume \
+  --include-direct-relevancy --recover-q020-embedding --judge-max-tokens 4096 \
+  --max-concurrent-requests 1 --maximum-retries 0 \
+  --maximum-total-api-attempts 2000 --timeout-seconds 120 --metric-timeout-seconds 300
+```
+
+Omit `--refresh-failed` here to reuse the existing successful reverse-question LLM response.
+Afterward regenerate the full primary summary with `--resume` and without the recovery flag,
+then export the recovered primary snapshot separately (Phase 3.5.1).
