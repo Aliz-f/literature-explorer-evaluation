@@ -1,0 +1,100 @@
+{
+  "canonical_results": {
+    "answerable_means": {
+      "primary": {
+        "answer_relevancy": 0.7487392367896427,
+        "context_precision_with_reference": 0.647515432067486,
+        "context_recall": 0.6519408369408369,
+        "factual_correctness": 0.4166666666666667,
+        "faithfulness": 0.72921548767137
+      },
+      "secondary": {
+        "answer_relevancy": 0.7235752501514706,
+        "context_precision_with_reference": 0.5314043209617383,
+        "context_recall": 0.6704545454545454,
+        "factual_correctness": 0.512,
+        "faithfulness": 0.8155063120478497
+      }
+    },
+    "applicable_assessments": {
+      "primary": 559,
+      "secondary": 466
+    },
+    "corrected_answer_relevancy_per_judge": {
+      "primary": 93,
+      "secondary": 93
+    },
+    "direct_response_relevancy": 93,
+    "historical_standard_rows_excluded": 30,
+    "input_fingerprint": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
+    "not_applicable_standard_rows": {
+      "primary": 44,
+      "secondary": 44
+    },
+    "row_count": 1113,
+    "standard_applicable_per_judge": {
+      "primary": 456,
+      "secondary": 456
+    },
+    "standard_rows_per_judge": {
+      "primary": 500,
+      "secondary": 500
+    },
+    "status": "verified",
+    "structured_abstention_per_judge": {
+      "primary": 10,
+      "secondary": 10
+    }
+  },
+  "dataset": {
+    "ambiguous_question_ids_preserved": [
+      "Q-053",
+      "Q-060",
+      "Q-063",
+      "Q-082",
+      "Q-083",
+      "Q-089",
+      "Q-090"
+    ],
+    "answerable": 90,
+    "artifact_fingerprints": {
+      "normalized_responses": "a05cf172c1267db19a7bf269a17ef61a8a5895c19b76d83f08227ace4eaaa724",
+      "raw_sanitized_review_copy": "fbf342ca377dec5a49ca334c6401ee92f7741104a2a069542d9b46e077680ea2"
+    },
+    "automated_semantic_acceptances": 98,
+    "categories": 28,
+    "cross_document_comparative": 10,
+    "cross_document_multi_hop": 8,
+    "dataset_sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+    "difficulty": {
+      "easy": 30,
+      "hard": 30,
+      "medium": 40
+    },
+    "essential_reference_claims": 270,
+    "literatureexplorer_historical_attempts": 200,
+    "original_pdf_numerical_review_records": 16,
+    "original_pdfs_independently_inspected_in_this_audit": false,
+    "prepared_input_fingerprint": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
+    "question_types": {
+      "comparative": 20,
+      "conceptual": 20,
+      "multi_hop": 15,
+      "numerical_technical": 10,
+      "paper_specific": 25,
+      "unanswerable": 10
+    },
+    "records": 100,
+    "request_dataset_sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060",
+    "source_documents": 40,
+    "source_reviewed_exceptions": [
+      "Q-092",
+      "Q-096"
+    ],
+    "status": "verified",
+    "supporting_evidence_records": 251,
+    "unanswerability_investigations": 10,
+    "unanswerable": 10
+  },
+  "status": "verified"
+}

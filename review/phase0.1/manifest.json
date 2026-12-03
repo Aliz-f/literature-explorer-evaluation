@@ -1,0 +1,58 @@
+{
+  "phase": "0.1",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "pre_phase4_consistency.json",
+      "source": "results/private/pre_phase4_consistency.json",
+      "bytes": 2980,
+      "sha256": "67f97b130f53c63a75c6ef14a4352faae5f805a13ebabe2171cdaf575cecd3ec",
+      "parts": [
+        {
+          "file": "pre_phase4_consistency.json",
+          "bytes": 2980,
+          "sha256": "67f97b130f53c63a75c6ef14a4352faae5f805a13ebabe2171cdaf575cecd3ec"
+        }
+      ]
+    },
+    {
+      "artifact": "pre_phase4_credential_inspection.json",
+      "source": "results/private/pre_phase4_credential_inspection.json",
+      "bytes": 454,
+      "sha256": "80e8539eda18d5c2181dbe3f2b48ca0a50da9d3bb082cb01b5ee0a457f1a664a",
+      "parts": [
+        {
+          "file": "pre_phase4_credential_inspection.json",
+          "bytes": 454,
+          "sha256": "80e8539eda18d5c2181dbe3f2b48ca0a50da9d3bb082cb01b5ee0a457f1a664a"
+        }
+      ]
+    },
+    {
+      "artifact": "pre_phase4_restoration_verification.json",
+      "source": "results/private/pre_phase4_restoration_verification.json",
+      "bytes": 2983,
+      "sha256": "8e3575147acd71e660df73c0d3ba3fac13a03539df1f5fa66c351c0ce24ea369",
+      "parts": [
+        {
+          "file": "pre_phase4_restoration_verification.json",
+          "bytes": 2983,
+          "sha256": "8e3575147acd71e660df73c0d3ba3fac13a03539df1f5fa66c351c0ce24ea369"
+        }
+      ]
+    },
+    {
+      "artifact": "pre_phase4_verification_summary.json",
+      "source": "results/private/pre_phase4_verification_summary.json",
+      "bytes": 21056,
+      "sha256": "0d957091a952acd805ba6b9de392f6d0934e2a8bfbd0d397a09d589f3407655c",
+      "parts": [
+        {
+          "file": "pre_phase4_verification_summary.json",
+          "bytes": 21056,
+          "sha256": "0d957091a952acd805ba6b9de392f6d0934e2a8bfbd0d397a09d589f3407655c"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "httpx",
+    "instructor==1.18.0",
     "jsonschema>=4.23,<5",
     "matplotlib",
     "numpy",
@@ -15,6 +16,7 @@ dependencies = [
     "pymupdf",
     "python-dotenv",
     "ragas",
+    "tiktoken==0.14.0",
 ]
 
 [dependency-groups]

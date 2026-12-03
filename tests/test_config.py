@@ -38,8 +38,27 @@ class ConfigTests(unittest.TestCase):
             {"RAG_BASE_URL": "https://rag.example.invalid/v1/", "RAG_API_KEY": "secret"}
         )
         self.assertEqual(settings.base_url, "https://rag.example.invalid/v1")
+        self.assertEqual(settings.service_identity, "literatureexplorer")
         self.assertNotIn(settings.base_url, repr(settings))
         self.assertNotIn(settings.api_key, repr(settings))
+
+    def test_rag_service_identity_is_non_secret_and_validated(self):
+        settings = RAGSettings.from_env(
+            {
+                "RAG_BASE_URL": "https://rag.example.invalid",
+                "RAG_API_KEY": "secret",
+                "RAG_SERVICE_ID": "literatureexplorer-course",
+            }
+        )
+        self.assertEqual(settings.service_identity, "literatureexplorer-course")
+        with self.assertRaisesRegex(ValueError, "RAG_SERVICE_ID"):
+            RAGSettings.from_env(
+                {
+                    "RAG_BASE_URL": "https://rag.example.invalid",
+                    "RAG_API_KEY": "secret",
+                    "RAG_SERVICE_ID": "private url/unsafe",
+                }
+            )
 
     def test_rag_settings_do_not_require_lehmus_credentials(self):
         with self.assertRaisesRegex(ValueError, "RAG_API_KEY"):

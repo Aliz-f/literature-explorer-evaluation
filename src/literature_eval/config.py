@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from urllib.parse import urlsplit
@@ -86,6 +87,7 @@ class RAGSettings:
 
     base_url: str = field(repr=False)
     api_key: str = field(repr=False)
+    service_identity: str = "literatureexplorer"
 
     @classmethod
     def from_env(
@@ -111,9 +113,13 @@ class RAGSettings:
         missing = [name for name in required if not values.get(name, "").strip()]
         if missing:
             raise ValueError("Missing environment variables: " + ", ".join(missing))
+        service_identity = values.get("RAG_SERVICE_ID", "literatureexplorer").strip()
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", service_identity):
+            raise ValueError("Invalid non-secret service identity in RAG_SERVICE_ID")
         return cls(
             base_url=_validate_https_url(values["RAG_BASE_URL"], "RAG_BASE_URL"),
             api_key=values["RAG_API_KEY"].strip(),
+            service_identity=service_identity,
         )
 
 

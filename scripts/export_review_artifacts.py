@@ -8,7 +8,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -77,7 +76,15 @@ PHASE3411_OPTIONAL = (
     "ragas_methodology_calibration_http_events.jsonl",
     "ragas_methodology_calibration_results_v2.jsonl",
 )
-SENSITIVE_FIELDS = {"api_key", "authorization", "base_url", "access_token", "password"}
+SENSITIVE_FIELDS = {
+    "api_key",
+    "authorization",
+    "authorization_header",
+    "base_url",
+    "access_token",
+    "password",
+    "credentials",
+}
 
 
 def digest(data: bytes) -> str:
@@ -114,27 +121,45 @@ def safe_source(path: Path) -> Path:
     return source
 
 
-def check_fields(value: Any) -> None:
+def check_fields(value: Any, secrets: list[bytes] | None = None) -> None:
+    secrets = secrets or []
     if isinstance(value, dict):
         for key, child in value.items():
             if key.casefold() in SENSITIVE_FIELDS and child:
                 raise ValueError("Nonempty sensitive field in review artifact")
-            check_fields(child)
+            if key.casefold() == "body_base64" and child:
+                if not isinstance(child, str):
+                    raise ValueError("Encoded response body is not a string")
+                try:
+                    decoded = base64.b64decode(child, validate=True)
+                except (ValueError, TypeError) as error:
+                    raise ValueError("Encoded response body is malformed") from error
+                _check_blob(decoded, secrets)
+            check_fields(child, secrets)
     elif isinstance(value, list):
         for child in value:
-            check_fields(child)
+            check_fields(child, secrets)
+
+
+def _check_blob(data: bytes, secrets: list[bytes]) -> None:
+    if any(secret and secret in data for secret in secrets):
+        raise ValueError("Configured credential or private endpoint detected; export refused")
+    patterns = (
+        rb"(?i)authorization\s*[:=]\s*bearer\s+[^\s,}\"']+",
+        rb"(?i)bearer\s+[A-Za-z0-9._~+/-]{12,}",
+        rb"(?i)(?:api[_-]?key|access[_-]?token)\s*[:=]\s*[^\s,}\"']+",
+    )
+    if any(re.search(pattern, data) for pattern in patterns):
+        raise ValueError("Credential-shaped content detected; export refused")
 
 
 def check_content(data: bytes, suffix: str, secrets: list[bytes]) -> None:
-    if any(secret in data for secret in secrets):
-        raise ValueError("Configured credential or private endpoint detected; export refused")
-    if re.search(rb"(?i)authorization\s*[:=]\s*bearer\s+[^\s,}\"']+", data):
-        raise ValueError("Bearer authorization detected; export refused")
+    _check_blob(data, secrets)
     if suffix == ".json":
-        check_fields(json.loads(data))
+        check_fields(json.loads(data), secrets)
     elif suffix == ".jsonl":
         for line in _physical_jsonl_lines(data):
-            check_fields(json.loads(line))
+            check_fields(json.loads(line), secrets)
     data.decode("utf-8")
 
 
@@ -162,6 +187,11 @@ def _sanitize_value(value: Any, secrets: list[bytes], key: str | None = None) ->
                 rb"\1[REDACTED]",
                 raw,
             )
+            raw = re.sub(
+                rb"(?i)((?:api[_-]?key|access[_-]?token)\s*[:=]\s*)[^\s,}\"']+",
+                rb"\1[REDACTED]",
+                raw,
+            )
             return base64.b64encode(raw).decode("ascii")
         result = value
         for secret in secrets:
@@ -169,7 +199,11 @@ def _sanitize_value(value: Any, secrets: list[bytes], key: str | None = None) ->
         return re.sub(
             r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s,}\"']+",
             r"\1[REDACTED]",
-            result,
+            re.sub(
+                r"(?i)((?:api[_-]?key|access[_-]?token)\s*[:=]\s*)[^\s,}\"']+",
+                r"\1[REDACTED]",
+                result,
+            ),
         )
     return value
 
@@ -282,8 +316,8 @@ def export(phase: str, paths: list[Path], include_invalid_cache: bool) -> Path:
         if path.name in artifacts:
             raise ValueError(f"Duplicate artifact name: {path.name}")
         data = path.read_bytes()
-        if phase in {"2.2", "2.3", "2.4"}:
-            data = sanitize_review_artifact(data, path.suffix, secrets)
+        # Every future phase receives the same recursive sanitization boundary.
+        data = sanitize_review_artifact(data, path.suffix, secrets)
         artifacts[path.name] = (str(path.relative_to(ROOT)), data)
     if include_invalid_cache:
         artifacts["dataset_validation_invalid_response_cache.jsonl"] = (
@@ -329,8 +363,22 @@ def export(phase: str, paths: list[Path], include_invalid_cache: bool) -> Path:
             json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
         if target.exists():
-            shutil.rmtree(target)
-        stage.rename(target)
+            staged = {
+                path.relative_to(stage): path.read_bytes()
+                for path in stage.iterdir()
+                if path.is_file()
+            }
+            current = {
+                path.relative_to(target): path.read_bytes()
+                for path in target.iterdir()
+                if path.is_file() and not path.is_symlink()
+            }
+            if staged != current:
+                raise FileExistsError(
+                    f"Review snapshot identity phase{phase} already exists with different content"
+                )
+        else:
+            stage.rename(target)
     return target
 
 

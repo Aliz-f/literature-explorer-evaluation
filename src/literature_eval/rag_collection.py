@@ -18,16 +18,17 @@ from typing import Any
 
 from literature_eval.config import RAGSettings
 from literature_eval.rag_client import (
+    GLOBAL_REQUEST_CAP,
+    AttemptLedgerError,
     AuthenticationFailure,
     ConnectivityFailure,
-    CumulativeRequestBudget,
     EndpointResponse,
     LiteratureExplorerClient,
+    PersistentRequestBudget,
     RequestBudgetExceeded,
     RequestEventJournal,
     ResponseCache,
     RetryPolicy,
-    count_historical_attempts,
     load_jsonl,
 )
 
@@ -38,6 +39,7 @@ REQUESTS = PRIVATE / "final_rag_requests.jsonl"
 MANIFEST = PRIVATE / "final_dataset_manifest.json"
 EXPECTED_DATASET_SHA256 = "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0"
 EXPECTED_REQUESTS_SHA256 = "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060"
+ATTEMPT_LEDGER = PRIVATE / "literatureexplorer_attempt_ledger.jsonl"
 PILOT_IDS = ("Q-001", "Q-021", "Q-046", "Q-066", "Q-081", "Q-091")
 ENDPOINTS = ("generation", "retrieval")
 OUTPUT_NAMES = {
@@ -264,11 +266,18 @@ def normalize_endpoint(response: EndpointResponse) -> dict[str, Any]:
     common = {
         "endpoint": response.endpoint,
         "http_success": response.http_success,
+        "transport_success": response.transport_success,
+        "json_decode_success": response.json_decode_success,
+        "schema_valid": response.schema_valid,
+        "meaningful_content": response.meaningful_content,
+        "application_success": response.application_success,
         "status_code": response.status_code,
         "cache_hit": response.cache_hit,
         "request_attempts": response.attempts,
         "latency_seconds": response.latency_seconds,
         "logical_elapsed_seconds": response.logical_elapsed_seconds,
+        "queue_wait_seconds": response.queue_wait_seconds,
+        "retry_backoff_seconds": response.retry_backoff_seconds,
         "raw_response_record_reference": response.raw_response_record_id,
         "cache_key": response.cache_key,
         "error_type": response.error_type,
@@ -279,6 +288,12 @@ def normalize_endpoint(response: EndpointResponse) -> dict[str, Any]:
             **common,
             "parse_status": "not_attempted",
             "parse_error": "Response did not have a successful HTTP status",
+        }
+    if response.application_success is False:
+        return {
+            **common,
+            "parse_status": "invalid_application_response",
+            "parse_error": response.error_message or "Application-level response validation failed",
         }
     parsed = (
         parse_generation_response(response.raw_body_text)
@@ -387,6 +402,7 @@ def build_summary(
             float(part["latency_seconds"])
             for part in parts
             if isinstance(part.get("latency_seconds"), int | float)
+            and part.get("cache_hit") is not True
         ]
         if endpoint == "retrieval":
             chunk_counts = [
@@ -502,18 +518,13 @@ async def collect(args: argparse.Namespace) -> int:
         return 0
 
     outputs = {key: args.private_dir / name for key, name in OUTPUT_NAMES.items()}
-    existing_events = load_jsonl(outputs["events"])
-    historical_attempts = count_historical_attempts(outputs["events"])
-    cumulative_numbers = [
-        int(row["cumulative_attempt_number"])
-        for row in existing_events
-        if row.get("event_kind") == "http_attempt_started"
-        and isinstance(row.get("cumulative_attempt_number"), int)
-    ]
-    phase_historical_baseline = (
-        min(cumulative_numbers) - 1 if cumulative_numbers else historical_attempts
-    )
-    budget = CumulativeRequestBudget(args.maximum_total_api_attempts, historical_attempts)
+    if args.private_dir.resolve() == PRIVATE.resolve():
+        raise ValueError(
+            "Frozen Phase 2 output directory is read-only; select a new experiment directory"
+        )
+    if not args.experiment_id or not args.trial_id:
+        raise ValueError("Non-dry collection requires --experiment-id and --trial-id")
+    budget = PersistentRequestBudget(ATTEMPT_LEDGER, args.maximum_total_api_attempts)
     settings = RAGSettings.from_env()
     config = {
         "phase": "2.2" if args.pilot else "2.3",
@@ -523,14 +534,16 @@ async def collect(args: argparse.Namespace) -> int:
         "request_dataset_sha256": fingerprints["requests"],
         "endpoints": ["/v1/chat/completions", "/v1/context"],
         "maximum_total_api_attempts": args.maximum_total_api_attempts,
-        "historical_literature_explorer_attempts_before_phase_2_2": phase_historical_baseline,
-        "cumulative_literature_explorer_attempts_at_current_run_start": historical_attempts,
+        "authoritative_attempt_ledger": ATTEMPT_LEDGER.name,
+        "cumulative_literature_explorer_attempts_at_current_run_start": budget.used,
         "maximum_concurrent_requests": args.max_concurrent_requests,
         "timeout_seconds": args.timeout_seconds,
         "maximum_retries": args.maximum_retries,
         "resume": args.resume,
         "credentials_loaded": True,
         "private_base_url_recorded": False,
+        "experiment_id": args.experiment_id,
+        "trial_id": args.trial_id,
     }
     atomic_write(outputs["config"], config)
     outputs["issues"].parent.mkdir(parents=True, exist_ok=True)
@@ -556,6 +569,8 @@ async def collect(args: argparse.Namespace) -> int:
         retry_policy=RetryPolicy(maximum_retries=args.maximum_retries),
         event_journal=RequestEventJournal(outputs["events"]),
         raw_recorder=raw_writer.append,
+        experiment_id=args.experiment_id,
+        trial_id=args.trial_id,
     )
     stopped = False
     try:
@@ -581,7 +596,12 @@ async def collect(args: argparse.Namespace) -> int:
                         for value in responses
                         if isinstance(
                             value,
-                            (AuthenticationFailure, ConnectivityFailure, RequestBudgetExceeded),
+                            (
+                                AuthenticationFailure,
+                                AttemptLedgerError,
+                                ConnectivityFailure,
+                                RequestBudgetExceeded,
+                            ),
                         )
                     ),
                     None,
@@ -653,7 +673,12 @@ async def collect(args: argparse.Namespace) -> int:
                 )
                 if fatal is not None:
                     raise fatal
-    except (AuthenticationFailure, ConnectivityFailure, RequestBudgetExceeded) as error:
+    except (
+        AuthenticationFailure,
+        AttemptLedgerError,
+        ConnectivityFailure,
+        RequestBudgetExceeded,
+    ) as error:
         record_issue(
             {
                 "question_id": None,
@@ -732,7 +757,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--question-id", action="append", help="Limit the selected mode; repeatable"
     )
-    parser.add_argument("--maximum-total-api-attempts", type=int, default=240)
+    parser.add_argument("--maximum-total-api-attempts", type=int, default=GLOBAL_REQUEST_CAP)
     parser.add_argument("--max-concurrent-requests", type=int, choices=(1, 2), default=2)
     parser.add_argument("--timeout-seconds", type=float, default=60.0)
     parser.add_argument("--maximum-retries", type=int, default=2)
@@ -740,13 +765,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--requests", type=Path, default=REQUESTS)
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--private-dir", type=Path, default=PRIVATE)
+    parser.add_argument("--experiment-id")
+    parser.add_argument("--trial-id")
     return parser
 
 
 def main() -> None:
     args = build_parser().parse_args()
-    if args.maximum_total_api_attempts < 0:
-        raise SystemExit("--maximum-total-api-attempts must be non-negative")
+    if not 0 <= args.maximum_total_api_attempts <= GLOBAL_REQUEST_CAP:
+        raise SystemExit(f"--maximum-total-api-attempts must be between 0 and {GLOBAL_REQUEST_CAP}")
     if args.maximum_retries < 0:
         raise SystemExit("--maximum-retries must be non-negative")
     raise SystemExit(asyncio.run(collect(args)))

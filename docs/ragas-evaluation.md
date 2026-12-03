@@ -310,3 +310,16 @@ The final calibration and corrected sensitivity are complete. See `docs/phase3-f
 and `docs/phase3-review.md` for the pinned artifacts, reporting policy, measured results, and
 limitations. Verify the freeze offline with `scripts/analyze_phase3.py --verify-freeze`.
 Do not overwrite historical score snapshots. Further system tests belong to Phase 4.
+
+Build the analysis-ready canonical view offline with:
+
+```bash
+uv run --locked python scripts/build_canonical_results.py \
+  --output results/private/pre_phase4_canonical
+```
+
+The canonical JSONL/CSV keeps judges and metric families separate, selects only approved active
+configurations, uses corrected Answer Relevancy for reporting, retains original Answer Relevancy
+for sensitivity, and represents N/A as null. It excludes 30 historical pilot rows and preserves
+source artifact, configuration, record, recovery/adoption, question, difficulty, source-document
+and answerability provenance. It does not perform the deferred Phase 5 subgroup analysis.

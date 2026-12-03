@@ -233,3 +233,8 @@ snapshots. Use corrected Answer Relevancy for reporting; preserve the original c
 The two judges remain separate, with conditional unanswerable scores reported separately.
 No further Phase 3 live evaluation is warranted. Phase 4 uses the frozen baseline and shares
 the target request budget; Phase 5 retains subgroup, duplicate-context and coverage analysis.
+
+The pre-Phase-4 canonical loader reproduces the approved answerable means from full-precision
+records and emits 1,113 rows: 1,000 standard grid rows (including 88 explicit N/A rows), 93
+primary Direct Response Relevancy rows, and 20 structured-abstention rows. Applicable counts remain
+559 primary and 466 secondary. No judge/configuration aggregation is introduced.

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "status": "supplementary-approved-history",
+  "purpose": "Extend provenance coverage without modifying the authoritative Phase 3 freeze.",
+  "snapshots": [
+    {
+      "directory": "review/phase1.7",
+      "artifact_count": 19,
+      "part_count": 35,
+      "manifest_sha256": "953e64c0cf3f3f8f1ea67f71df2bb07ac3505c92dc6f683436d936ee37884f03"
+    },
+    {
+      "directory": "review/phase2.2",
+      "artifact_count": 7,
+      "part_count": 7,
+      "manifest_sha256": "a20d7a2eb800df71106f6798f9e79878aa143447e022f667360cd782cb0340f2"
+    }
+  ]
+}

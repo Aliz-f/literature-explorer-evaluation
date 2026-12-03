@@ -790,3 +790,15 @@ and 186 corrected applicable assessments are complete. Phase 3 Lehmus total 3,80
 LiteratureExplorer total 200. Freeze manifest pins 16 snapshots/79 artifacts including exported
 v4 analysis. Approved Phase 3; run final offline pinned-hash verification before merging.
 No new live calls or frozen artifact edits. Phase 4 and Phase 5 work remains in scope as planned.
+
+### Pre-Phase-4 audit and hardening (2026-12-03)
+
+Starting from approved commit `17ce68a`, the clean baseline passed 177 offline tests, Ruff lint and
+format checks, and the 16-snapshot/79-artifact Phase 3 freeze verification. The independent audit
+confirmed the frozen dataset, request, normalized response, prepared-input and score provenance.
+Hardening added the persistent 900-attempt target ledger initialized at 200, trial-specific caches,
+application-level response validation, separated timing, safe snapshot restoration, deterministic
+canonical results, supplementary Phase 1.7/2.2 provenance, immutable review identities, recursive
+secret screening, and offline CI. Frozen questions, references, responses, scores, historical
+failures, calibration mismatch and approved freeze manifest were not modified. Phase 4 remains
+unimplemented and unexecuted.

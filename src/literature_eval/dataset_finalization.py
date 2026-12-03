@@ -645,14 +645,29 @@ def _summary(
 
 
 def _write_outputs(output_dir: Path, payloads: Mapping[str, bytes]) -> None:
+    conflicts = [
+        name
+        for name, data in payloads.items()
+        if (output_dir / name).exists() and (output_dir / name).read_bytes() != data
+    ]
+    if conflicts:
+        raise FileExistsError(
+            "Refusing to replace frozen Phase 1 outputs; use a new output directory: "
+            + ", ".join(sorted(conflicts))
+        )
+    if all((output_dir / name).is_file() for name in payloads):
+        return
     with tempfile.TemporaryDirectory(prefix=".dataset-finalization-", dir=output_dir) as temporary:
         stage = Path(temporary)
         for name, data in payloads.items():
+            if (output_dir / name).is_file():
+                continue
             path = stage / name
             path.write_bytes(data)
             path.chmod(0o600)
         for name in payloads:
-            os.replace(stage / name, output_dir / name)
+            if (stage / name).exists():
+                os.replace(stage / name, output_dir / name)
 
 
 def finalize(paths: FinalizationPaths | None = None) -> dict[str, Any]:
