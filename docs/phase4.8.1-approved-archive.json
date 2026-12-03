@@ -1,0 +1,10 @@
+{
+  "approval": "independently inspected via repository connector and explicitly pinned on the project owner's instruction; approval step made no target, judge or embedding requests; local final regression execution not independently confirmed",
+  "artifact_sha256": {
+    "phase4_functionality_aggregate.csv": "6074975bf148511df6cad77b100482aafc0d18d90ae257dd7f793648fd7ee87a",
+    "phase4_robustness_source_metrics.csv": "db77e2687d8ebb2373360ff2b9ce8a5bc893f810a81ec7e785d4058c0bf29aef",
+    "phase4_supplementary_synthesis.json": "d5b15793a3373b7cbc959abe10013eacff7affb3b2f4fa25a4a3b27af118b782"
+  },
+  "manifest_sha256": "dce8be8d2d9720999a77bae6e62498b7201766ee9e14f8d685588114ab8aae73",
+  "phase": "4.8.1"
+}
