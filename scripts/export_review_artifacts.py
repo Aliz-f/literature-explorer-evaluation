@@ -58,6 +58,18 @@ PHASE22_REQUIRED = (
     "rag_response_schema_observations.json",
     "rag_collection_issues.jsonl",
 )
+PHASE32_REQUIRED = (
+    "ragas_evaluation_inputs.jsonl",
+    "ragas_preparation_summary.json",
+)
+PHASE34_REQUIRED = (
+    "ragas_scores.jsonl",
+    "ragas_abstention_results.jsonl",
+    "ragas_evaluation_summary.json",
+    "ragas_evaluation_config.json",
+    "ragas_http_events.jsonl",
+    "ragas_evaluation_issues.jsonl",
+)
 SENSITIVE_FIELDS = {"api_key", "authorization", "base_url", "access_token", "password"}
 
 
@@ -72,7 +84,13 @@ def fingerprint(value: Any) -> str:
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    with path.open(encoding="utf-8", newline="") as source:
+        return [json.loads(line) for line in source if line.strip()]
+
+
+def _physical_jsonl_lines(data: bytes) -> list[str]:
+    """Decode JSONL and split only at physical LF delimiters, never at U+2028."""
+    return [line for line in data.decode("utf-8").split("\n") if line.strip()]
 
 
 def safe_source(path: Path) -> Path:
@@ -108,9 +126,8 @@ def check_content(data: bytes, suffix: str, secrets: list[bytes]) -> None:
     if suffix == ".json":
         check_fields(json.loads(data))
     elif suffix == ".jsonl":
-        for line in data.splitlines():
-            if line.strip():
-                check_fields(json.loads(line))
+        for line in _physical_jsonl_lines(data):
+            check_fields(json.loads(line))
     data.decode("utf-8")
 
 
@@ -156,9 +173,7 @@ def sanitize_review_artifact(data: bytes, suffix: str, secrets: list[bytes]) -> 
         value = _sanitize_value(json.loads(data), secrets)
         return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
     if suffix == ".jsonl":
-        rows = [
-            _sanitize_value(json.loads(line), secrets) for line in data.splitlines() if line.strip()
-        ]
+        rows = [_sanitize_value(json.loads(line), secrets) for line in _physical_jsonl_lines(data)]
         return "".join(
             json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows
         ).encode()
@@ -327,6 +342,11 @@ def main() -> None:
         paths = [PRIVATE / name for name in PHASE18_REQUIRED]
     elif args.phase in {"2.2", "2.3", "2.4"}:
         paths = [PRIVATE / name for name in PHASE22_REQUIRED]
+    elif args.phase == "3.2":
+        paths = [ROOT / "results/private" / name for name in PHASE32_REQUIRED]
+    elif args.phase == "3.4":
+        results_private = ROOT / "results/private"
+        paths = [results_private / name for name in (*PHASE32_REQUIRED, *PHASE34_REQUIRED)]
     else:
         parser.error("Use --file for each artifact in a new phase")
     include_cache = args.phase == "1.7" and not args.file and not args.no_invalid_cache

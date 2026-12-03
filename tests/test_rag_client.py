@@ -164,9 +164,7 @@ class RAGClientTests(unittest.IsolatedAsyncioTestCase):
 
         client = self.client(
             handler,
-            retry_policy=RetryPolicy(
-                maximum_retries=1, maximum_delay_seconds=30, jitter_seconds=0
-            ),
+            retry_policy=RetryPolicy(maximum_retries=1, maximum_delay_seconds=30, jitter_seconds=0),
             sleep=fake_sleep,
         )
         async with client:

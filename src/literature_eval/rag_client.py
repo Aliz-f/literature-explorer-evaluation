@@ -138,12 +138,16 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.is_file():
         return []
     records: list[dict[str, Any]] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        value = json.loads(line)
-        if isinstance(value, dict):
-            records.append(value)
+    # JSONL records are separated by physical LF bytes.  str.splitlines() also treats
+    # embedded U+2028 characters as record boundaries and corrupts otherwise valid JSON.
+    with path.open(encoding="utf-8", newline="") as source:
+        for line in source:
+            line = line.removesuffix("\n").removesuffix("\r")
+            if not line.strip():
+                continue
+            value = json.loads(line)
+            if isinstance(value, dict):
+                records.append(value)
     return records
 
 

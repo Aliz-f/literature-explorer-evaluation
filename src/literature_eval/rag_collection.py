@@ -695,9 +695,7 @@ async def collect(args: argparse.Namespace) -> int:
         retrieval = row.get("retrieval", {}).get("retrieved_contexts")
         if not isinstance(generation, list) or not isinstance(retrieval, list):
             continue
-        normalized_generation = [
-            _normalize_chunk(chunk, i) for i, chunk in enumerate(generation)
-        ]
+        normalized_generation = [_normalize_chunk(chunk, i) for i, chunk in enumerate(generation)]
         if any(chunk is None for chunk in normalized_generation):
             continue
         paired_contexts += 1

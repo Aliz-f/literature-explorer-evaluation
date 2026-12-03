@@ -567,3 +567,37 @@ Reviewed collection commit 6414ffc8790a1b2714c4df0b66b5eba805e67bca. Independent
 **Preliminary answer observations, not scored:** seven unanswerable answers are exactly "I don't know.", Q-097 reports absent comparison statistics, Q-092 and Q-096 challenge the false premise. Q-096 includes specific threshold numbers that require source-grounding review; no automatic correctness score assigned. In Step 3 assess abstention/correction and unsupported additions separately, primary n=10 with n=8 sensitivity excluding the two documented dataset exceptions.
 
 **Decision:** approve Phases 2.3 and 2.4 and close Step 2. Added docs/rag-response-freeze.json (commit d3776b893895611205587e155144d95ee16edb18) recording exact verified artifact fingerprints, source commit, dataset linkage and verification counts. No further target calls needed for Step 3. Preserve existing snapshot and local originals; use frozen associated generation contexts for faithfulness and independent retrieval contexts for retrieval analysis. The self-imposed Step 2 maximum was 240; 200 actual cumulative target attempts, approximately 800 below the assignment's approximate 1000-request limit. Future Step 4 calls must share the same journal and remain bounded. No independent execution of local tests, live endpoint calls, or Ragas metrics in this review. Proceed to Step 3 with separate Lehmus judge accounting, cached/resumable evaluation and a small compatibility pilot; avoid re-running collection or modifying approved dataset/response bytes.
+
+
+### Phase 3.1 — Ragas/Lehmus compatibility approved (2026-12-03)
+
+The approved compatibility run passed all 6/6 checks for the selected Ragas 0.4.4 collection APIs,
+structured judge output and modern embedding interface. It made 14 Lehmus LLM requests and two
+Lehmus embedding requests; all 16 returned HTTP 200. These are Lehmus requests, remain separate
+from the frozen LiteratureExplorer journal, and are not repeated by Phases 3.2–3.3 implementation.
+
+
+### Phases 3.2–3.3 — Preparation and evaluation implementation (2026-12-03)
+
+Implemented deterministic fail-closed preparation and the Ragas evaluation runner. Offline
+preparation verified the approved dataset/request SHA-256 values, exact approved normalized/raw
+response SHA-256 values, 100 unique normalized records, 200 unique raw records and all 200
+raw-to-normalized correspondences. The prepared input contains 90 answerable and ten unanswerable
+records, keeps independent retrieval and generation-associated contexts separate with order and
+duplicates intact, preserves evidence and acceptance metadata, and leaves every unanswerable
+reference null. Three unanswerable responses currently meet the deterministic substantive-response
+gate for separately reported conditional faithfulness/relevancy. Q-092/Q-096 remain marked for the
+n=8 sensitivity view.
+
+The evaluation runner uses the five approved Ragas 0.4.4 collection metrics, async `ascore()` and
+`MetricResult.value`; primary/secondary judge names are mapped directly to the Phase 3 environment
+variables. It supports explicit preparation/pilot/full modes, dry-run, resume, targeted IDs,
+transport-boundary concurrency and cumulative attempt caps, persistent successful HTTP caches,
+per-metric checkpoints, safe retry/Retry-After behavior, route restrictions, and a non-truncating
+512-token embedding guard. Missing, failed, undefined and not-applicable results stay distinct.
+Added Phase 3.2/3.4 review-export presets and physical-LF JSONL regression coverage for the six
+embedded U+2028 characters.
+
+No live evaluation, calibration, pilot, full evaluation, LiteratureExplorer request, dependency
+change or dataset regeneration was performed. The next action, only after explicit approval, is the
+six-question primary-judge pilot with `--resume`; review its private outputs before any full run.

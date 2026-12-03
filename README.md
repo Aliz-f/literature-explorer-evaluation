@@ -8,18 +8,18 @@ Assess retrieval quality, generated answers, and observable API behaviour, then 
 
 ## Status
 
-Phases 1.1–1.8 are complete. Phase 2.1 implements the bounded LiteratureExplorer client and Phase
-2.2 completed the six-question pilot with 12/12 successful HTTP responses and no retries. The final
-dataset remains frozen at 100 records: 98 have compatible schema-valid semantic assessments, and
-Q-092/Q-096 are separately accepted source-reviewed structured-output exceptions.
+Phases 1.1–1.8 and 2.1–2.4 are complete: 100 generation and 100 independent-retrieval responses are
+frozen and approved. Phase 3.1 compatibility checks passed 6/6 with 14 Lehmus LLM and two embedding
+requests, all HTTP 200. Phases 3.2–3.3 are implemented with verified deterministic preparation and
+offline-tested, cached evaluation orchestration; no pilot or full Ragas evaluation has been run.
 
 ## Evaluation roadmap
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
 | 1. Create a test dataset | Source-traceable questions and reference answers | Complete (Phase 1.8) |
-| 2. Send questions to the RAG system | Cached raw responses and request metadata | Six-question pilot complete |
-| 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Not started |
+| 2. Send questions to the RAG system | Cached raw responses and request metadata | Complete (Phase 2.4) |
+| 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Implementation complete; evaluation not run |
 | 4. Test the overall system | Black-box test results | Not started |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
 | 6. Write a report | Report and reproducible submission | Not started |
@@ -565,6 +565,33 @@ automated passes, and the two exact documented exceptions are intact. It writes 
 `data/private/final_*` artifacts, including a question-ID/text-only RAG request file and a manifest
 of SHA-256 fingerprints. Re-running with unchanged inputs is byte-deterministic. See the
 [dataset finalization methodology](docs/dataset-finalization.md).
+
+## Phases 3.2–3.3: Ragas input preparation and evaluation
+
+Preparation verifies the approved dataset/request hashes and both frozen response fingerprints,
+reparses all 200 raw responses, joins the 100 records by exact ID/text, and writes deterministic
+private inputs without contacting either service:
+
+```bash
+uv run python -m literature_eval.ragas_evaluation --prepare-only
+```
+
+Live evaluation always requires an explicit scope and judge. Use `--dry-run` first; it verifies and
+plans without loading credentials or making Lehmus calls. Do not run these live commands until the
+pilot is approved:
+
+```bash
+uv run python -m literature_eval.ragas_evaluation --pilot --judge primary --dry-run
+# Later, when explicitly approved:
+# uv run python -m literature_eval.ragas_evaluation --pilot --judge primary --resume
+# uv run python -m literature_eval.ragas_evaluation --full-evaluation --judge primary --resume
+```
+
+The evaluator uses Ragas 0.4.4 collection metrics, keeps independent retrieval contexts separate
+from generation-associated contexts, records unanswerable reference metrics as not applicable, and
+assesses abstention/correction separately. Lehmus HTTP calls are endpoint-restricted, cached,
+bounded at the actual transport boundary, and journaled separately from LiteratureExplorer. See
+the [Ragas evaluation methodology](docs/ragas-evaluation.md).
 
 ## Layout
 

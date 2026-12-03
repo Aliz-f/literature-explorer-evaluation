@@ -38,6 +38,22 @@ class ReviewExportTests(unittest.TestCase):
             ),
         )
 
+    def test_phase32_and_phase34_presets_are_private_evaluation_artifacts(self) -> None:
+        self.assertEqual(
+            exporter.PHASE32_REQUIRED,
+            ("ragas_evaluation_inputs.jsonl", "ragas_preparation_summary.json"),
+        )
+        self.assertIn("ragas_scores.jsonl", exporter.PHASE34_REQUIRED)
+        self.assertIn("ragas_http_events.jsonl", exporter.PHASE34_REQUIRED)
+
+    def test_jsonl_sanitization_preserves_embedded_u2028_as_one_record(self) -> None:
+        source = (
+            json.dumps({"id": 1, "text": "before\u2028after"}, ensure_ascii=False) + "\n"
+        ).encode()
+        sanitized = exporter.sanitize_review_artifact(source, ".jsonl", [])
+        self.assertEqual(len(exporter._physical_jsonl_lines(sanitized)), 1)
+        self.assertEqual(json.loads(sanitized)["text"], "before\u2028after")
+
     def test_phase22_sanitizes_text_and_base64_without_changing_source(self) -> None:
         secret = b"https://private.example.invalid"
         row = {
