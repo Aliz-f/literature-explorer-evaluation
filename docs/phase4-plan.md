@@ -3,7 +3,9 @@
 ## Status and scope
 
 Approved for incremental development after the frozen Phases 1–3 and pre-Phase-4 hardening.
-Phase 4.1 implementation is offline only; its execution and review are pending. No Phase 4
+Phase 4.1 is complete based on locally reported checks and reviewed aggregate results.
+See [the evaluation log](evaluation-log.md) for measurements and verification provenance.
+The next step is Phase 4.2 protocol approval. No Phase 4
 live experiments are authorized by this plan alone. Exact cases, trial identities, expected
 behavior and acceptance criteria must be approved before each live subphase. This plan
 extends [the evaluation plan](evaluation-plan.md) and follows
@@ -89,6 +91,25 @@ pairs (98 identical), 40 selected documents, 90 answerable expected-source denom
 route, no live calls, tests/lint/format pass and full freeze verification. Report actual
 computed results and limitations rather than requiring performance to meet arbitrary targets.
 Review the derived output and confirm ledger unchanged before closing 4.1.
+
+**Execution record (2026-12-03):** Local Ruff lint/format and 213/213 offline tests passed.
+Full freeze verification passed (79 artifacts, 16 snapshots). The analyzer completed with
+zero target/judge requests, 100 responses per route, 98/100 identical context pairs and the
+expected source denominators. Ledger remained 200/900. The reported aggregate output
+satisfies the Phase 4.1 acceptance gate; the full generated private JSON is pending archival.
+The GitHub formatting-only commit was inspected; the test suite was not independently
+executed by the reviewer. Remote CI remains unresolved.
+
+To archive the derived result after inspecting its content, use the existing private exporter
+with an explicit new snapshot identity:
+
+```bash
+uv run --locked python scripts/export_review_artifacts.py --phase 4.1 \
+  --file results/private/phase4/4.1/baseline_system_analysis.json
+```
+
+Inspect the resulting review/phase4.1/ files before committing to the private repository.
+Do not export credentials, original PDFs, or private caches.
 
 ## Later subphases (proposed; not executed)
 

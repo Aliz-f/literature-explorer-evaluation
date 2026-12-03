@@ -22,7 +22,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | 4.1 offline implementation prepared; local execution/review pending; no live experiments |
+| 4 — Overall system tests | 4.1 complete and locally verified; 4.2 protocol approval next; no live experiments |
 | 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
 | 6 — Report and submission | Planned |
 
@@ -862,3 +862,49 @@ status and timing. These are inspection findings, not proof that the new Python 
 or full analyzer has run. Local lint, formatting, network-blocked tests, full freeze
 verification, report generation and review remain required. No credentials were accessed
 and no new LiteratureExplorer or Lehmus requests were made. Preserve the frozen baseline.
+
+### Phase 4.1 — Local execution and aggregate review (2026-12-03)
+
+User-reported local execution passed Ruff lint, formatting (76 files reported) and all
+213 network-blocked tests in 2.200 s. The separate pinned freeze verifier confirmed
+79 artifacts across 16 snapshots. The local analyzer produced
+`results/private/phase4/4.1/baseline_system_analysis.json` with status
+`computed_offline`. Reviewed GitHub commit `292c071` against `af3b7dd`:
+only formatting changes to the new analyzer and its tests. The aggregate output
+satisfies the planned Phase 4.1 checks. No target or judge requests were made;
+the user inspected the ledger and reported 200 used, 700 remaining.
+
+| Measurement | Generation | Retrieval |
+| --- | ---: | ---: |
+| HTTP 200 / JSON / parse successes | 100/100 each | 100/100 each |
+| Mean historical latency, s | 1.128929 | 0.366477 |
+| Median historical latency, s | 1.024691 | 0.334471 |
+| P95 historical latency, s | 2.141813 | 0.422495 |
+| Maximum historical latency, s | 2.590968 | 1.978558 |
+| Selected documents observed | 37/40 | 37/40 |
+| At least one expected source | 83/90 | 83/90 |
+| All expected sources | 71/90 | 71/90 |
+| Excess duplicate text chunks | 5/500 | 5/500 |
+| Responses with duplicates | 4/100 | 4/100 |
+| Unmatched source chunks | 85/500 | 86/500 |
+
+All responses exposed five contexts; no missing or ambiguous source identifiers were
+reported. The first matching expected source had median rank 1 and p95 rank 2 among
+83 hits on each route. Ordered normalized contexts were identical in 98/100 pairs.
+Generation answers averaged 106.39 whitespace-delimited words, median 84, range 3–328.
+Source fields were exposed in 100/100 generation responses; citation fields in 0/100.
+This does not establish absence of in-text citations or correctness of attribution.
+
+Seven answerable questions had no expected source match; twelve had some but not all.
+Three selected documents were not observed on each route. These are filename/ID
+matching diagnostics, not semantic recall, proof of missing index entries, or
+evidence of specific internal failure mechanisms. Historical latency may include
+queue wait. Exact-text duplication excludes semantic near-duplicates. The normalized
+generation and retrieval context comparison does not expose the hidden prompt.
+
+Phase 4.1 approved on locally reported outputs and independent GitHub diff inspection;
+the full generated private report has not yet been received or independently rerun.
+Archive it under a new private review identity after inspecting its contents, without
+changing any frozen Phase 1–3 snapshot. No live Phase 4 tests are approved yet.
+Phase 4.2 requires exact literal inputs, per-route expectations, and a bounded
+execution protocol before dispatch.
