@@ -1255,3 +1255,7 @@ provenance and offline checks. The latest CI run reported failure without access
 final local Python/Ruff execution and authoritative local ledger were not independently inspected.
 Phase 4 experimental/evidence scope is complete; final local regression sign-off remains
 unconfirmed. No Phase 5/6 implementation or new live calls during closure.
+
+### 2026-12-04 — Final Phase 4 local sign-off
+
+Student-reported terminal output at `e707178` established 284 passing offline tests, 122 formatted Python files, the 79-artifact/16-snapshot freeze verification, both synthesis verifiers and four approval pins. Ruff identified one B023 lint warning. Commit `3539932` fixed it by passing paired observations explicitly without changing calculations. The student then pulled `5194afa` and reported Ruff lint passed, 122 files formatted, all 284 offline tests passed in 9.196 seconds, and supplementary synthesis verification passed with 645 cumulative target attempts and zero new requests. Phase 4 local acceptance criteria are satisfied and the agreed scope is closed. Remote CI remains unresolved; no CI pass or reviewer-executed local test run is claimed. No new experiments or changes to frozen evidence. Phase 5/6 remain planned.
