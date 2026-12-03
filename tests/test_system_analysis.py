@@ -51,12 +51,14 @@ class SystemAnalysisTests(unittest.TestCase):
         self.assertIsNone(result["first_expected_source_rank"])
 
     def test_source_aliases_do_not_guess_ambiguous_names(self) -> None:
-        dataset = [{
-            "source_documents": [
-                {"document_id": "d1", "canonical_pdf_path": "dir/A.pdf"},
-                {"document_id": "d2", "canonical_pdf_path": "other/a.pdf"},
-            ]
-        }]
+        dataset = [
+            {
+                "source_documents": [
+                    {"document_id": "d1", "canonical_pdf_path": "dir/A.pdf"},
+                    {"document_id": "d2", "canonical_pdf_path": "other/a.pdf"},
+                ]
+            }
+        ]
         aliases, selected = source_index(dataset)
         self.assertEqual(selected, {"d1", "d2"})
         self.assertEqual(aliases["a.pdf"], {"d1", "d2"})

@@ -21,16 +21,12 @@ QUESTION_IDS = tuple(f"Q-{number:03d}" for number in range(1, 101))
 # Pin the selected artifacts independently of their mutable local snapshot manifests.
 PINS = {
     "phase1.8": {
-        "final_evaluation_dataset.jsonl":
-            "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+        "final_evaluation_dataset.jsonl": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
     },
     "phase2.3": {
-        "rag_collection_results.jsonl":
-            "a05cf172c1267db19a7bf269a17ef61a8a5895c19b76d83f08227ace4eaaa724",
-        "rag_http_events.jsonl":
-            "a64699cebf7340c6c9bf09a68b5f5ee877b6ab7d112f0c48b50eedc1cbac27b2",
-        "rag_raw_responses.jsonl":
-            "fbf342ca377dec5a49ca334c6401ee92f7741104a2a069542d9b46e077680ea2",
+        "rag_collection_results.jsonl": "a05cf172c1267db19a7bf269a17ef61a8a5895c19b76d83f08227ace4eaaa724",
+        "rag_http_events.jsonl": "a64699cebf7340c6c9bf09a68b5f5ee877b6ab7d112f0c48b50eedc1cbac27b2",
+        "rag_raw_responses.jsonl": "fbf342ca377dec5a49ca334c6401ee92f7741104a2a069542d9b46e077680ea2",
     },
 }
 
@@ -199,11 +195,12 @@ def analyze(root: Path = ROOT) -> dict[str, Any]:
     )
     require(len(starts) == 200 and starts.keys() == finishes.keys(), "HTTP journal mismatch")
     require(
-        sorted(row["cumulative_attempt_number"] for row in starts.values())
-        == list(range(1, 201)),
+        sorted(row["cumulative_attempt_number"] for row in starts.values()) == list(range(1, 201)),
         "Historical attempt sequence mismatch",
     )
-    events = unique_index(list(finishes.values()), lambda row: (row["question_id"], row["endpoint"]))
+    events = unique_index(
+        list(finishes.values()), lambda row: (row["question_id"], row["endpoint"])
+    )
     require(set(events) == expected_pairs, "Historical endpoint coverage mismatch")
     raw_by_id = unique_index(raw, lambda row: row["record_id"])
     require(len(raw_by_id) == 200, "Raw response count mismatch")
@@ -235,9 +232,13 @@ def analyze(root: Path = ROOT) -> dict[str, Any]:
                 start["question_id"] == raw_row["question_id"] == qid
                 and start["endpoint"] == raw_row["endpoint"] == route
                 and start["raw_response_record_id"] == event["raw_response_record_id"] == raw_id
-                and start["cache_key"] == event["cache_key"] == raw_row["cache_key"]
+                and start["cache_key"]
+                == event["cache_key"]
+                == raw_row["cache_key"]
                 == part["cache_key"]
-                and event["status_code"] == part["status_code"] == raw_row["response"]["status_code"],
+                and event["status_code"]
+                == part["status_code"]
+                == raw_row["response"]["status_code"],
                 f"Response/journal identity mismatch: {qid}/{route}",
             )
             latency = event["latency_seconds"]
@@ -258,33 +259,43 @@ def analyze(root: Path = ROOT) -> dict[str, Any]:
                 body = None
                 json_success = False
             answer = part.get("generated_answer")
-            observations.append({
-                "question_id": qid,
-                "question_type": question["question_type"],
-                "difficulty": question["difficulty"],
-                "endpoint": route,
-                "status_code": part["status_code"],
-                "http_success": part["http_success"],
-                "parse_status": part["parse_status"],
-                "json_decode_success": json_success,
-                "json_root_type": type(body).__name__ if json_success else None,
-                "json_object_keys": sorted(body) if isinstance(body, dict) else None,
-                "historical_latency_seconds": latency,
-                "normalized_result_cache_hit": part["cache_hit"],
-                "answer_characters": len(answer) if isinstance(answer, str) else None,
-                "answer_words_whitespace": len(answer.split()) if isinstance(answer, str) else None,
-                "finish_reason": part.get("finish_reason"),
-                "citations_exposed": part.get("citations") is not None if route == "generation" else None,
-                "sources_exposed": part.get("sources") is not None if route == "generation" else None,
-                "context": details,
-            })
+            observations.append(
+                {
+                    "question_id": qid,
+                    "question_type": question["question_type"],
+                    "difficulty": question["difficulty"],
+                    "endpoint": route,
+                    "status_code": part["status_code"],
+                    "http_success": part["http_success"],
+                    "parse_status": part["parse_status"],
+                    "json_decode_success": json_success,
+                    "json_root_type": type(body).__name__ if json_success else None,
+                    "json_object_keys": sorted(body) if isinstance(body, dict) else None,
+                    "historical_latency_seconds": latency,
+                    "normalized_result_cache_hit": part["cache_hit"],
+                    "answer_characters": len(answer) if isinstance(answer, str) else None,
+                    "answer_words_whitespace": len(answer.split())
+                    if isinstance(answer, str)
+                    else None,
+                    "finish_reason": part.get("finish_reason"),
+                    "citations_exposed": part.get("citations") is not None
+                    if route == "generation"
+                    else None,
+                    "sources_exposed": part.get("sources") is not None
+                    if route == "generation"
+                    else None,
+                    "context": details,
+                }
+            )
         generation = contexts_by_route["generation"]
         retrieval = contexts_by_route["retrieval"]
         if generation is not None and retrieval is not None:
-            comparable.append({
-                "question_id": qid,
-                "identical_ordered_normalized_contexts": generation == retrieval,
-            })
+            comparable.append(
+                {
+                    "question_id": qid,
+                    "identical_ordered_normalized_contexts": generation == retrieval,
+                }
+            )
 
     endpoint_summary = {}
     document_coverage = {}
@@ -306,7 +317,9 @@ def analyze(root: Path = ROOT) -> dict[str, Any]:
         endpoint_summary[route] = {
             "response_count": len(parts),
             "http_successes": sum(row["http_success"] is True for row in parts),
-            "parse_successes": sum(row["parse_status"] in {"parsed", "parsed_empty"} for row in parts),
+            "parse_successes": sum(
+                row["parse_status"] in {"parsed", "parsed_empty"} for row in parts
+            ),
             "json_successes": sum(row["json_decode_success"] for row in parts),
             "status_codes": dict(sorted(Counter(str(row["status_code"]) for row in parts).items())),
             "historical_latency_seconds": distribution(
@@ -317,14 +330,18 @@ def analyze(root: Path = ROOT) -> dict[str, Any]:
             "duplicate_text_excess": duplicates,
             "nonempty_text_chunks": nonempty,
             "duplicate_text_excess_rate": ratio(duplicates, nonempty),
-            "responses_with_duplicate_text": sum(row["duplicate_text_excess"] > 0 for row in contexts),
+            "responses_with_duplicate_text": sum(
+                row["duplicate_text_excess"] > 0 for row in contexts
+            ),
             "missing_source_chunks": sum(row["missing_source_chunks"] for row in contexts),
             "unmatched_source_chunks": sum(row["unmatched_source_chunks"] for row in contexts),
             "ambiguous_source_chunks": sum(row["ambiguous_source_chunks"] for row in contexts),
             "selected_documents_observed": len(hits),
             "selected_document_count": len(selected),
             "expected_source_eligible_questions": len(eligible),
-            "any_expected_source_hit_questions": sum(row["expected_document_hits"] > 0 for row in eligible),
+            "any_expected_source_hit_questions": sum(
+                row["expected_document_hits"] > 0 for row in eligible
+            ),
             "all_expected_sources_hit_questions": sum(
                 row["expected_document_hits"] == row["expected_document_count"] for row in eligible
             ),
@@ -333,13 +350,21 @@ def analyze(root: Path = ROOT) -> dict[str, Any]:
                 [row["answer_characters"] for row in parts if row["answer_characters"] is not None]
             ),
             "answer_words_whitespace": distribution(
-                [row["answer_words_whitespace"] for row in parts if row["answer_words_whitespace"] is not None]
+                [
+                    row["answer_words_whitespace"]
+                    for row in parts
+                    if row["answer_words_whitespace"] is not None
+                ]
             ),
             "citations_exposed_responses": (
-                sum(row["citations_exposed"] is True for row in parts) if route == "generation" else None
+                sum(row["citations_exposed"] is True for row in parts)
+                if route == "generation"
+                else None
             ),
             "sources_exposed_responses": (
-                sum(row["sources_exposed"] is True for row in parts) if route == "generation" else None
+                sum(row["sources_exposed"] is True for row in parts)
+                if route == "generation"
+                else None
             ),
         }
     return {
@@ -356,7 +381,9 @@ def analyze(root: Path = ROOT) -> dict[str, Any]:
         "document_coverage": document_coverage,
         "context_comparison": {
             "comparable_pairs": len(comparable),
-            "identical_pairs": sum(row["identical_ordered_normalized_contexts"] for row in comparable),
+            "identical_pairs": sum(
+                row["identical_ordered_normalized_contexts"] for row in comparable
+            ),
             "per_question": comparable,
         },
         "observations": observations,
@@ -399,17 +426,26 @@ def main() -> None:
     args = parser.parse_args()
     report = analyze()
     output = None if args.verify_only else str(write_report(ROOT, report))
-    print(json.dumps({
-        "status": report["status"],
-        "new_target_requests": report["new_target_requests"],
-        "new_judge_requests": report["new_judge_requests"],
-        "historical_http_attempts": report["historical_http_attempts"],
-        "endpoint_summary": report["endpoint_summary"],
-        "context_comparison": {
-            key: value for key, value in report["context_comparison"].items() if key != "per_question"
-        },
-        "output": output,
-    }, indent=2, sort_keys=True, allow_nan=False))
+    print(
+        json.dumps(
+            {
+                "status": report["status"],
+                "new_target_requests": report["new_target_requests"],
+                "new_judge_requests": report["new_judge_requests"],
+                "historical_http_attempts": report["historical_http_attempts"],
+                "endpoint_summary": report["endpoint_summary"],
+                "context_comparison": {
+                    key: value
+                    for key, value in report["context_comparison"].items()
+                    if key != "per_question"
+                },
+                "output": output,
+            },
+            indent=2,
+            sort_keys=True,
+            allow_nan=False,
+        )
+    )
 
 
 if __name__ == "__main__":
