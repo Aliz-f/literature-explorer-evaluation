@@ -1,0 +1,24 @@
+{
+  "phase": "4.1",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "baseline_system_analysis.json",
+      "source": "results/private/baseline_system_analysis.json",
+      "bytes": 264077,
+      "sha256": "579ecf610a43c65773f8d210dd4bc92fb66d99188ff2f752f3dae9bff240022a",
+      "parts": [
+        {
+          "file": "baseline_system_analysis.part001.json",
+          "bytes": 262142,
+          "sha256": "ae78ce11be6afa9f0e11ab1b8886cdeecee3bfed9fbee1eaa08a5f34dbd894c0"
+        },
+        {
+          "file": "baseline_system_analysis.part002.json",
+          "bytes": 1935,
+          "sha256": "177354be10fbe2cd4f8816c7afa50054f3a4acb253c35c43e88fa482984602a6"
+        }
+      ]
+    }
+  ]
+}

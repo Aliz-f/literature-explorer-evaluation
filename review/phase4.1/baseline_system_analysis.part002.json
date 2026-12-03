@@ -1,0 +1,69 @@
+        ],
+        "missing_source_chunks": 0,
+        "nonempty_text_count": 5,
+        "unmatched_source_chunks": 0
+      },
+      "difficulty": "hard",
+      "endpoint": "generation",
+      "finish_reason": "stop",
+      "historical_latency_seconds": 0.5026292810000541,
+      "http_success": true,
+      "json_decode_success": true,
+      "json_object_keys": [
+        "choices",
+        "contexts",
+        "created",
+        "id",
+        "model",
+        "object",
+        "sources",
+        "usage"
+      ],
+      "json_root_type": "dict",
+      "normalized_result_cache_hit": false,
+      "parse_status": "parsed",
+      "question_id": "Q-100",
+      "question_type": "unanswerable",
+      "sources_exposed": true,
+      "status_code": 200
+    },
+    {
+      "answer_characters": null,
+      "answer_words_whitespace": null,
+      "citations_exposed": null,
+      "context": {
+        "ambiguous_source_chunks": 0,
+        "chunk_count": 5,
+        "duplicate_text_excess": 0,
+        "expected_document_count": 0,
+        "expected_document_hits": 0,
+        "first_expected_source_rank": null,
+        "matched_selected_document_ids": [
+          "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a"
+        ],
+        "missing_source_chunks": 0,
+        "nonempty_text_count": 5,
+        "unmatched_source_chunks": 0
+      },
+      "difficulty": "hard",
+      "endpoint": "retrieval",
+      "finish_reason": null,
+      "historical_latency_seconds": 0.32269269099992925,
+      "http_success": true,
+      "json_decode_success": true,
+      "json_object_keys": [
+        "contexts",
+        "query"
+      ],
+      "json_root_type": "dict",
+      "normalized_result_cache_hit": false,
+      "parse_status": "parsed",
+      "question_id": "Q-100",
+      "question_type": "unanswerable",
+      "sources_exposed": null,
+      "status_code": 200
+    }
+  ],
+  "phase": "4.1",
+  "status": "computed_offline"
+}
