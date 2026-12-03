@@ -35,8 +35,9 @@ out-of-domain input despite irrelevant retrieval. See [the combined review](docs
 Phase 4.3 is complete: all 40 retrieval requests returned HTTP 200; 37 expected documents
 were matched at rank one (MRR 0.925), and the same three documents remained unobserved.
 See [the verified review](docs/phase4-retrievability-review.md). Phase 4.4 response consistency completed 40 calls; fresh trials agreed on 7/10 answers
-and all ordered contexts. The historical-schema compatibility defect is corrected in code;
-local offline reanalysis and archival remain pending. See [the correction](docs/phase4-consistency-correction.md).
+and all ordered contexts. The historical-schema correction is complete and independently
+reviewed; all baseline denominators are restored. [Twenty additional questions](docs/phase4-consistency-expansion.md)
+are fixed for supplementary trials; local checks and explicit execution remain pending.
 See the [Phase 4 experiment plan](docs/phase4-plan.md) for the proposed sequence, offline
 commands, acceptance criteria and budget. The last verified LiteratureExplorer accounting has 200
 cumulative baseline attempts plus nine Phase 4.2, 40 Phase 4.3 and 40 Phase 4.4 attempts (289/900), leaving 611. The mocked 202-attempt
@@ -52,7 +53,7 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Complete (Phase 2.4) |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
-| 4. Test the overall system | Black-box test results | 4.1–4.3 complete; 4.4 live run complete, offline correction pending |
+| 4. Test the overall system | Black-box test results | 4.1–4.3 complete; 4.4 initial corrected, supplementary implementation prepared |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
 | 6. Write a report | Report and reproducible submission | Not started |
 

@@ -29,12 +29,14 @@ review/phase4.4.2. The original result files are retained unchanged.
 3. Run `uv run --locked python -m literature_eval.system_consistency_reanalysis`.
 4. Export consistency_comparisons_corrected.json and
    consistency_summary_corrected.json under review/phase4.4.2.
-5. Commit both sanitized snapshots and formatting. Independent review pending.
+5. Commit both sanitized snapshots and formatting. **Completed:** both snapshots at
+   cd39276 independently verified. All ten baseline pairs per metric restored;
+   fresh trial observations unchanged. See [supplementary protocol](phase4-consistency-expansion.md).
 
 The 400 cumulative working ceiling was a project planning choice, not an
 assignment quota; the repository's assignment-constraints notes record guidance
 to remain below approximately 1,000 target attempts, while 900 is our own
 conservative enforcement cap. These are distinct from the chosen per-experiment
 allocations. Do not confuse the working allocation with a course requirement.
-A supplementary larger sample can be designed after correction, separately
-labeled as a post-initial-result expansion. No automatic expansion or repeat.
+A separately labeled post-initial-result expansion is now prepared. Do not rerun
+this historical correction after the ledger has advanced. No repeat of initial trials.

@@ -22,7 +22,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | 4.1–4.3 complete; 4.4 executed, offline correction pending |
+| 4 — Overall system tests | 4.1–4.3 complete; 4.4 initial corrected, supplementary implementation prepared |
 | 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
 | 6 — Report and submission | Planned |
 
@@ -1060,3 +1060,31 @@ and independent review still pending. No rerun of the initial live experiment.
 The 400 cumulative ceiling is a project planning allocation, not an assignment
 quota. Further consistency sampling may be a separately documented expansion
 after the corrected evidence is verified.
+
+### Phase 4.4 — Corrected initial results and supplementary implementation
+
+User reported all Ruff checks passed, 92 files formatted, 251/251 tests passed.
+Both original and corrected snapshots archived at cd39276. Independent review:
+eight complete artifacts, twelve parts, protocol, 40 unique endpoint/trial
+identities, exact payloads, starts/finishes, raw references and corrected archive
+links verified. Corrected baseline denominators ten per metric, fresh
+observations unchanged. All three pairwise exact answer agreements 7/10, token
+Jaccard 0.949916 / 0.906026 / 0.906654; all ordered context agreements 10/10 per
+pair per route. Q-025 varied abstention wording; Q-050 and Q-069 varied detail
+and emphasis, with added methodological claims or proposed analogies. Factual
+correctness is a separate assessment. No new requests; ledger 289/900, 611
+remaining. Local raw reparsing and ledger check reported successful; no
+independent Python execution. Remote CI unresolved.
+
+Prepared a supplementary 20-question run to bring consistency coverage to 30,
+with explicit post-initial-result design. All 16 nonempty type/difficulty
+strata covered; 9 easy, 12 medium, 9 hard. Fixed quotas and evenly spaced IDs
+selected without baseline quality outcomes. Five mock-only tests added.
+The shared runner retains original protocol and guards, derives subphase
+accounting from the fixed spec, and uses the corrected frozen baseline adapter.
+The supplementary module pins both initial snapshots, recomputes corrected
+observations, checks all 89 post-baseline reservation IDs, and produces
+separate and combined metrics. 80 new planned calls, 100 maximum including
+retries, cumulative stop 389; revised overall Phase 4 planning allocation
+500 cumulative, project hard cap 900 unchanged. No live dispatch or independent
+Python execution during implementation. See [supplementary protocol](phase4-consistency-expansion.md).
