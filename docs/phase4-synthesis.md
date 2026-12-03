@@ -16,5 +16,9 @@ The primary Phase 4.8 JSON/CSV synthesis has been generated and its corrected CS
 verified. A separate Phase 4.8.1 supplement adds per-language/per-endpoint source hits, reciprocal
 ranks and transitions, source-explicit transitions, the omitted functionality aggregate, and
 chronological request accounting. It writes new artifacts and never modifies Phase 4.8 or earlier
-archives. Final Phase 4 approval remains pending local checks, supplement export and explicit pinning.
+archives. Both synthesis snapshots are exported and independently verified; the primary
+[4.8 approval pin](phase4.8-approved-archive.json) and
+[supplementary 4.8.1 approval pin](phase4.8.1-approved-archive.json) are committed.
+The [closure record](phase4-closure.md) distinguishes archive approval from the remaining local
+regression sign-off. Do not regenerate or replace these snapshots.
 
