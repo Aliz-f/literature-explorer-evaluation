@@ -18,7 +18,7 @@
     "question_type": "conceptual",
     "difficulty": "medium",
     "question": "In the Surfer 2 architecture, how does the system's handling of the Orchestrator component change based on the perceived complexity of a task, and what are the specific operational differences between these two modes?",
-    "paraphrase": "How does Surfer 2 adapt its use of the Orchestrator to the perceived difficulty of a task? Explain the concrete operational differences between the two modes."
+    "paraphrase": "How does Surfer 2 adapt its use of the Orchestrator to the perceived complexity of a task? Explain the concrete operational differences between the two modes."
   },
   {
     "question_id": "Q-014",
@@ -53,7 +53,7 @@
     "question_type": "paper_specific",
     "difficulty": "easy",
     "question": "In the case study involving the reproduction of the public goods experiment, what specific discrepancy was observed between the LLM agents' behavior and the mechanism described in the original paper regarding contribution levels and preferences?",
-    "paraphrase": "When the public goods experiment was reproduced in the case study, how did the LLM agents' observed contribution levels and preferences diverge from the mechanism reported in the original paper?"
+    "paraphrase": "In the reproduced public goods experiment case study, what discrepancy did the researchers find between the LLM agents' behavior and the original paper's mechanism relating contribution levels to preferences?"
   },
   {
     "question_id": "Q-026",
@@ -179,7 +179,7 @@
     "question_type": "numerical_technical",
     "difficulty": "medium",
     "question": "Based on the hallucination analysis presented in the ChoiceMates study, how many total messages were examined, and what were the exact counts and percentages for (a) Factual Inaccuracy (Objective Information), (b) Irrelevant Response, and (c) Self‑Contradiction?",
-    "paraphrase": "In ChoiceMates' hallucination analysis, what was the total number of messages analyzed? Give the exact frequency and percentage for Factual Inaccuracy (Objective Information), Irrelevant Response, and Self-Contradiction."
+    "paraphrase": "In ChoiceMates' hallucination analysis, what was the total number of messages analyzed? Give the exact count and percentage for Factual Inaccuracy (Objective Information), Irrelevant Response, and Self-Contradiction."
   },
   {
     "question_id": "Q-090",
@@ -193,7 +193,7 @@
     "question_type": "unanswerable",
     "difficulty": "easy",
     "question": "What difference in average mathematics-question-quality score did EduAgentQG achieve over DataFactory on a shared evaluation dataset?",
-    "paraphrase": "On a shared evaluation dataset, how much did EduAgentQG's average mathematics-question-quality score differ from DataFactory's?"
+    "paraphrase": "By how much did the average mathematics-question-quality score achieved by EduAgentQG exceed DataFactory's on a shared evaluation dataset?"
   },
   {
     "question_id": "Q-097",
