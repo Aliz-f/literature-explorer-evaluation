@@ -175,6 +175,10 @@ def load_design(root: Path = ROOT):
         json.loads((root / CASE_FILE).read_text(encoding="utf-8")) == cases,
         "Frozen consistency case file mismatch",
     )
+    return load_selected_baseline(artifacts, dataset, cases)
+
+
+def load_selected_baseline(artifacts, dataset, cases):
     baseline = unique_index(
         rows(artifacts["rag_collection_results.jsonl"]), lambda r: r["question_id"]
     )
@@ -220,12 +224,13 @@ def plan(cases):
     }
 
 
-def check_start(budget, prior):
+def check_start(budget, prior, *, start=START, stop=STOP):
     require(
-        budget.used == START and budget.maximum_attempts == STOP, "Expected ledger 249 and cap 299"
+        budget.used == start and budget.maximum_attempts == stop,
+        f"Expected ledger {start} and cap {stop}",
     )
     require(
-        len(prior) == 49 and set(prior.values()) == set(range(201, 250)),
+        len(prior) == start - 200 and set(prior.values()) == set(range(201, start + 1)),
         "Prior reservations incomplete",
     )
     if isinstance(budget, PersistentRequestBudget):
@@ -343,6 +348,7 @@ def comparison_metrics(comparisons):
 
 
 def summarize(directory, spec, budget, prior, records, reason, comparisons):
+    start = spec["required_ledger_at_start"]
     ev = load_jsonl(directory / "consistency_http_events.jsonl")
     starts = [r for r in ev if r["event_kind"] == "http_attempt_started"]
     finishes = [r for r in ev if r["event_kind"] == "http_attempt_finished"]
@@ -350,11 +356,11 @@ def summarize(directory, spec, budget, prior, records, reason, comparisons):
     finish_ids = {r["event_id"] for r in finishes}
     used = budget.used
     reconciled = (
-        len(starts) == len(start_ids) == budget.new_attempts == used - START
+        len(starts) == len(start_ids) == budget.new_attempts == used - start
         and len(finishes) == len(finish_ids)
         and finish_ids <= start_ids.keys()
         and not (prior.keys() & start_ids.keys())
-        and set(start_ids.values()) == set(range(START + 1, used + 1))
+        and set(start_ids.values()) == set(range(start + 1, used + 1))
     )
     if isinstance(budget, PersistentRequestBudget):
         reconciled = reconciled and ledger_reservations(budget) == (prior | start_ids)
@@ -372,14 +378,14 @@ def summarize(directory, spec, budget, prior, records, reason, comparisons):
         and reconciled
         and finish_ids == start_ids.keys()
         and attempted == recorded == planned
-        and len(records) == 40
+        and len(records) == spec["planned_requests"]
     )
     metrics = comparison_metrics(comparisons)
     return {
-        "phase": "4.4",
+        "phase": spec["phase"],
         "status": "executed_pending_review" if complete else "stopped_or_incomplete",
         "protocol_sha256": fingerprint(spec),
-        "planned_cases": 40,
+        "planned_cases": spec["planned_requests"],
         "attempted_cases": len(attempted),
         "recorded_cases": len(recorded),
         "unexecuted_cases": sorted(planned - attempted),
@@ -407,7 +413,7 @@ def summarize(directory, spec, budget, prior, records, reason, comparisons):
         "accounting_reconciled": reconciled,
         "project_wide_cumulative_reserved_attempts": used,
         "remaining_global_budget": GLOBAL_REQUEST_CAP - used,
-        "cumulative_attempt_stop": STOP,
+        "cumulative_attempt_stop": spec["cumulative_attempt_stop"],
         "stop_reason": reason,
         "new_judge_requests": 0,
     }
@@ -422,24 +428,34 @@ async def run(
     sleep=asyncio.sleep,
 ):
     prior = verify_previous()
-    cases, baseline, by_id, aliases = load_design()
+    design = load_design()
+    return await _run_trials(
+        directory, settings, budget, prior, design, plan(design[0]), DIRECTORY,
+        transport=transport, sleep=sleep,
+    )
+
+
+async def _run_trials(directory, settings, budget, prior, design, spec, expected_directory, *, transport=None, sleep=asyncio.sleep):
+    cases, baseline, by_id, aliases = design
+    start, stop = spec["required_ledger_at_start"], spec["cumulative_attempt_stop"]
+    require(spec["cases"] == cases and spec["planned_requests"] == len(cases) * 4,
+            "Trial design mismatch")
     if not isinstance(transport, httpx.MockTransport):
         require(
-            directory == DIRECTORY
+            directory == expected_directory
             and isinstance(budget, PersistentRequestBudget)
             and budget.path == DEFAULT_ATTEMPT_LEDGER.absolute(),
             "Live run requires authoritative workspace",
         )
-    check_start(budget, prior)
+    check_start(budget, prior, start=start, stop=stop)
     require(settings.service_identity == TARGET_ID, "Target identity changed")
     require(not any(p.is_symlink() for p in (directory, *directory.parents)), "Unsafe directory")
     with experiment_output_lock(directory):
-        check_start(budget, prior)
+        check_start(budget, prior, start=start, stop=stop)
         require(
             not any(p.name != ".experiment.lock" for p in directory.iterdir()),
             "Consistency output already exists",
         )
-        spec = plan(cases)
         atomic_write(
             directory / "consistency_config.json",
             {
@@ -468,7 +484,7 @@ async def run(
                     retry_policy=RetryPolicy(maximum_retries=1),
                     event_journal=RequestEventJournal(events),
                     raw_recorder=AppendOnlyJsonl(raw).append,
-                    experiment_id=EXPERIMENT,
+                    experiment_id=spec["experiment_id"],
                     trial_id=trial,
                     transport=transport,
                     sleep=sleep,
@@ -476,7 +492,7 @@ async def run(
                 async with client:
                     for case in cases:
                         for route in ROUTES:
-                            if budget.used != START + budget.new_attempts:
+                            if budget.used != start + budget.new_attempts:
                                 reason = "unexpected_concurrent_reservations"
                                 break
                             try:

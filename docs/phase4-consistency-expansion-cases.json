@@ -1,0 +1,122 @@
+[
+  {
+    "question_id": "Q-006",
+    "question_type": "conceptual",
+    "difficulty": "easy",
+    "question": "Based on the description of the 'Agentic Self-Instruct' implementation, how does the system use 'weak' and 'strong' solvers to ensure the generated training data is of high quality and sufficiently challenging?"
+  },
+  {
+    "question_id": "Q-012",
+    "question_type": "conceptual",
+    "difficulty": "medium",
+    "question": "In the Surfer 2 architecture, how does the system's handling of the Orchestrator component change based on the perceived complexity of a task, and what are the specific operational differences between these two modes?"
+  },
+  {
+    "question_id": "Q-017",
+    "question_type": "conceptual",
+    "difficulty": "medium",
+    "question": "How does the OctoTools framework manage the complexity of task-specific tool selection when a large number of tools are available, and what is the computational complexity of the proposed optimization strategy?"
+  },
+  {
+    "question_id": "Q-020",
+    "question_type": "conceptual",
+    "difficulty": "hard",
+    "question": "The authors introduce a lightweight, model‑agnostic framework to assess how faithfully large language model (LLM) embeddings represent scalar numbers. Describe the three core metrics that constitute this framework and summarize the main empirical findings regarding (a) how linear reconstruction R² behaves as decimal precision and sign complexity increase, and (b) how the first principal component’s explained variance changes across providers. What overall trade‑off do the authors identify between numeric fidelity and introduced noise?"
+  },
+  {
+    "question_id": "Q-022",
+    "question_type": "paper_specific",
+    "difficulty": "easy",
+    "question": "According to the paper, what were the findings regarding Guideline 11 ('Make clear why the system did what it did') during the evaluation process?"
+  },
+  {
+    "question_id": "Q-026",
+    "question_type": "paper_specific",
+    "difficulty": "easy",
+    "question": "According to the paper, what are the primary differences between existing agent benchmarks (such as SWE-bench or WebArena) and the proposed Harness-Bench regarding how they approach the 'harness' or execution layer?"
+  },
+  {
+    "question_id": "Q-029",
+    "question_type": "paper_specific",
+    "difficulty": "easy",
+    "question": "In the ToolUniverse system, how does the Tool Finder's 'Keyword search' strategy differ from the 'Embedding search' strategy in terms of its underlying mechanism and how it evaluates relevance?"
+  },
+  {
+    "question_id": "Q-033",
+    "question_type": "paper_specific",
+    "difficulty": "medium",
+    "question": "In the development of Deliberate Lab's real-time human-LLM interaction capabilities, what specific challenge arose from the use of faster models, and how did the researchers modify the system to address it?"
+  },
+  {
+    "question_id": "Q-038",
+    "question_type": "paper_specific",
+    "difficulty": "medium",
+    "question": "Based on the provided text, explain the 'autonomy paradox' identified in the study. In your explanation, clarify why unconstrained agents were found to have higher measured autonomy than governed agents and describe the relationship between agent-level autonomy and system-level integrity as established by the authors.?"
+  },
+  {
+    "question_id": "Q-048",
+    "question_type": "comparative",
+    "difficulty": "medium",
+    "question": "In what ways do Deliberate Lab and AgentSociety 2 adopt different methods for enabling human–AI social research, specifically regarding (i) the role of live human participants versus simulated agents, and (ii) how each system structures the experimental workflow?"
+  },
+  {
+    "question_id": "Q-053",
+    "question_type": "comparative",
+    "difficulty": "medium",
+    "question": "Compare the limitations identified in the two papers regarding multi‑agent systems, focusing on coordination/communication overhead and token inefficiency.?"
+  },
+  {
+    "question_id": "Q-058",
+    "question_type": "comparative",
+    "difficulty": "hard",
+    "question": "How do Copilot instruction files and AGENTS.md files differ in (i) their typical size (average number of lines) and (ii) the predominant style of instructions they contain?"
+  },
+  {
+    "question_id": "Q-063",
+    "question_type": "comparative",
+    "difficulty": "hard",
+    "question": "Compare the impact of prompting skills and social skills on hiring probability as reported in the paper.?"
+  },
+  {
+    "question_id": "Q-070",
+    "question_type": "multi_hop",
+    "difficulty": "medium",
+    "question": "Both Autodata and EduAgentQG employ iterative agentic loops to improve synthetic data or question generation. Considering the evidence, how does the use of meta‑optimization (in Autodata) or multi‑agent iterative refinement (in EduAgentQG) affect (i) the quality of the generated artifacts (e.g., strong‑weak solver gap and RL performance for Autodata, win‑rate and diversity metrics for EduAgentQG) and (ii) the computational or iteration overhead required by each system?"
+  },
+  {
+    "question_id": "Q-075",
+    "question_type": "multi_hop",
+    "difficulty": "hard",
+    "question": "According to the paper, why does the scaling equation systematically over‑estimate the performance of Hybrid multi‑agent architectures, and how does the use of the Intelligence Index both enable and limit these predictions when applied to different model families that share the same Index score?"
+  },
+  {
+    "question_id": "Q-079",
+    "question_type": "multi_hop",
+    "difficulty": "hard",
+    "question": "How does employing a large‑language‑model (LLM)‑based planner to automate experimental steps (e.g., Suzuki and Sonogashira reactions) influence the scalability of scientific discovery, and what specific limitations arise from the model’s difficulty with domain‑specific data formats and its propensity for hallucinations?"
+  },
+  {
+    "question_id": "Q-084",
+    "question_type": "numerical_technical",
+    "difficulty": "easy",
+    "question": "According to the paper, what specific revenue-sharing model is cited as being currently used by companies like Beatoven.ai and its providers, and how is it described?"
+  },
+  {
+    "question_id": "Q-090",
+    "question_type": "numerical_technical",
+    "difficulty": "hard",
+    "question": "According to the study, how many articles were in the final corpus, what was the inter‑annotator agreement rate (including its reported standard deviation), how many dimensions, categories and codes does the final design space contain, how many systems were examined, and how many agents were coded?"
+  },
+  {
+    "question_id": "Q-093",
+    "question_type": "unanswerable",
+    "difficulty": "easy",
+    "question": "What difference in average mathematics-question-quality score did EduAgentQG achieve over DataFactory on a shared evaluation dataset?"
+  },
+  {
+    "question_id": "Q-097",
+    "question_type": "unanswerable",
+    "difficulty": "medium",
+    "question": "What difference in mean task-completion time did the ChoiceMates study report between ChoiceMates and its commercial MultiAgent baseline, and what was the exact p-value?"
+  }
+]
