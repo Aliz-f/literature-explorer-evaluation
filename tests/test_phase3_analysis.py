@@ -26,6 +26,21 @@ class Phase3AnalysisTests(unittest.TestCase):
         self.assertEqual(result["absolute_difference_at_least_0_3"], 2)
         self.assertIsNone(result["pearson"])
 
+    def test_numeric_fields_require_context_and_uncertainty(self):
+        full = analysis.check_requested_fields(
+            "Q-081", "Latency 32.67 ± 10.13 seconds. Shaders achieved 44.1 FPS."
+        )
+        self.assertTrue(all(full.values()))
+        missing = analysis.check_requested_fields("Q-081", "32.67 seconds and 44.1 FPS.")
+        self.assertFalse(missing["latency_with_uncertainty"])
+        self.assertTrue(missing["fps"])
+
+    def test_numeric_field_uses_correct_category(self):
+        fields = analysis.check_requested_fields(
+            "Q-085", "wooden level 8.5×; stone level 15.3×; iron level 6.4×"
+        )
+        self.assertEqual(fields, {"wooden": False, "stone": False, "iron": True})
+
     def test_duplicate_keys_rejected(self):
         with self.assertRaises(ValueError):
             analysis.keyed([{"q": 1}, {"q": 1}], ("q",))

@@ -130,3 +130,47 @@ hashes, active score grids and applicability, primary score preservation, supple
 coverage, journal IDs and request counts, and recomputes paired statistics. It writes
 results/private/phase3_final_analysis.json. The script does not read credentials or call models.
 Local execution and independent hash verification are still required before freezing Phase 3.
+
+## Final corrective audit — additional checks before freeze
+
+The committed Phase 3.7 analysis passed verification of 10 snapshots, 62 artifacts and 181
+parts, preserving the original hashes and all active scores. The uploaded Autodata PDF hash
+was independently recomputed again and matches the frozen identity. Additional issues were
+reviewed rather than silently accepting completion counts as methodological validity.
+
+1. Reverse-generation cache collapse is fixable. A new separate sensitivity runner uses
+   distinct per-question occurrence slots and the same original model settings, then audits
+   at least three successful distinct reverse requests for each of the 93 applicable questions
+   per judge. Keep the original result and compare the sensitivity. No claim of statistical
+   independence or guaranteed output diversity is made. Local pilot and complete execution pending.
+2. Numerical evidence: all ten numerical/technical cases are audited against the frozen evidence
+   with explicit field-specific literal checks, not a generic numeric metric. Q-081 and Q-085
+   match requested numerical values; Q-088 matches the requested counts, ratio and caveat.
+   Q-082 gives unrelated counts (question lacks an explicit paper identifier), Q-083 abstains,
+   Q-084 omits the 1/N split, Q-086 confuses the CoT test score .774 with the Agentic test score
+   .632 while giving 1.3k examples correctly (Autodata Table 2, p. 5, confirmed in uploaded PDF),
+   Q-087 gives the wrong irrelevant-response count/rate (28/2.85% versus 21/4.78%), Q-089 omits
+   23 participants, and Q-090 reports five instead of six dimensions. These post-hoc diagnostics
+   are tied to the exact frozen answer strings; matching a pattern is not proof of overall truth
+   or absence of additional unsupported claims. Keep all original Ragas scores.
+3. Faithfulness: 12 answerable questions have exactly the bare response "I don't know."; compare
+   means separately for these and the other 78 responses. The non-bare group may still include
+   partial or explanatory abstentions. Do not equate this with a general substantive-answer classifier.
+4. Structured abstention: report literal response actions (seven bare abstentions, one explanatory
+   abstention, two premise rejections) separately from the original judge verdicts. This is a
+   post-hoc behavior audit, not a new independent calibrated judge or a claim of corpus-wide truth.
+5. Wording risk: Q-053 refers to two unnamed papers; Q-082 asks for generic total counts without
+   naming a paper; Q-060, Q-063, Q-083, Q-089, Q-090 also lack explicit paper titles or named study
+   identifiers in the question. Some contain useful domain clues. This is a flag for ambiguity,
+   not a definitive invalidation of the questions. Do not edit the frozen benchmark after observing
+   responses. Future Phase 4 source-explicit probes can measure the effect without replacing it.
+6. The original secondary controlled calibration covered faithfulness and factual correctness,
+   not all secondary metrics. Retain the calibration scope limitation; complementary synthetic
+   checks are desirable before interpreting secondary results. Context-duplicate sensitivity,
+   category/difficulty breakdowns, and retrieval coverage are explicitly retained for Steps 4–5.
+7. Metadata: the role-neutral abstention summary label is corrected for future runs. Historical
+   summary bytes remain frozen. The README and roadmap now reflect actual execution status.
+
+The enhanced offline analyzer checks score ranges (cosine-derived Answer Relevancy may be negative),
+reports case-specific numerical matches and response groups, and compares the new sensitivity
+snapshot when present at review/phase3.7.3.1. The original baseline analysis is preserved.

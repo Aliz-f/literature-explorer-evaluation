@@ -1075,6 +1075,25 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
             "exact_body_base64": base64.b64encode(body).decode("ascii"),
             "provenance": self.cache_provenance,
         }
+        # A sensitivity run intentionally obtains separate reverse-generation calls.
+        # Distinguish repeated identical request bodies without altering the API payload.
+        sample_metadata = {}
+        if route_kind == "llm" and job.get("separate_reverse_requests"):
+            body_hash = identity["body_sha256"]
+            occurrences = job.setdefault("reverse_body_occurrences", {})
+            slot = occurrences.get(body_hash, 0) + 1
+            occurrences[body_hash] = slot
+            identity["reverse_sample"] = {
+                "policy": "per_question_body_occurrence_v1",
+                "question_id": job["question_id"],
+                "judge_role": job["judge_role"],
+                "slot": slot,
+            }
+            sample_metadata = {
+                "reverse_sample_slot": slot,
+                "reverse_sampling_policy": "per_question_body_occurrence_v1",
+                "request_temperature": payload.get("temperature"),
+            }
         cache_key = fingerprint(identity)
         cached = None if job.get("refresh_failed") else self.cache.load(cache_key)
         if cached is not None:
@@ -1084,6 +1103,8 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
             diagnostics = response_diagnostics(cached_body) if route_kind == "llm" else {}
             if route_kind == "llm":
                 _record_job_response(job, {**output_limit, **diagnostics, "cache_hit": True})
+                if sample_metadata and not diagnostics.get("truncated"):
+                    job.setdefault("successful_reverse_sample_keys", set()).add(cache_key)
             self.event_journal.append(
                 {
                     **provenance,
@@ -1094,6 +1115,7 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                     **output_limit,
                     **diagnostics,
                     **({"embedding_recovery": recovery_metadata} if recovery_metadata else {}),
+                    **sample_metadata,
                 }
             )
             return httpx.Response(
@@ -1121,6 +1143,7 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                     "retry_index": retry_index,
                     "cumulative_attempt_number": cumulative,
                     **output_limit,
+                    **sample_metadata,
                 }
                 if token_guard:
                     common["embedding_token_guard"] = token_guard
@@ -1171,6 +1194,8 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                         request=request,
                     )
                     if 200 <= status < 300:
+                        if sample_metadata and not diagnostics.get("truncated"):
+                            job.setdefault("successful_reverse_sample_keys", set()).add(cache_key)
                         if recovery_metadata is not None:
                             try:
                                 _validate_recovery_embedding(response_body, recovery_metadata, job)
@@ -1827,7 +1852,7 @@ def _summary_counts(
             "n_a": 0,
             "pending": sum(row["question_type"] == "unanswerable" for row in selected)
             - len(abstention),
-            "primary_all_unanswerable": {
+            "all_unanswerable": {
                 "recorded": len(abstention),
                 "behavior_met": sum(row.get("behavior_met") is True for row in abstention),
             },

@@ -271,3 +271,22 @@ RAGAS_DO_NOT_TRACK=true uv run --locked python -m literature_eval.ragas_evaluati
 
 Regenerate the full secondary summary on resume without the recovery flag and export Phase 3.6.1
 separately. Preserve Phase 3.6 and all primary results.
+
+## Final corrective review — reverse-generation sampling
+
+The original strictness=3 run used one distinct reverse-generation request key per applicable
+question and judge. Preserve the baseline review/phase3.5.1 and review/phase3.6.1 artifacts.
+The new scripts/recheck_answer_relevancy.py reruns only the 93 applicable Answer Relevancy
+assessments per judge, under the same frozen inputs, Ragas version, judge model, output budget,
+embedding model, and API sampling parameters. It distinguishes repeated identical LLM bodies by
+question ID, judge role, and occurrence slot in the cache identity (not the request payload).
+The first execution obtains separate HTTP requests; resumptions reuse the exact slots. It checks
+at least three distinct successful reverse-request keys and records actual request temperature
+when supplied. Separate HTTP requests do not guarantee distinct output text or statistically
+independent stochastic samples. Q-020 retains the existing scoped token-usage validation.
+The sensitivity checkpoint files are separate from baseline scores. The cumulative Phase 3
+runner journal is shared and the cap includes the 2,772 prior attempts. Do not run the judges
+concurrently in separate processes, because the journal/budget is not cross-process locked.
+
+The secondary abstention summary now uses the role-neutral all_unanswerable key. Older frozen
+summaries retain the historical primary_all_unanswerable label; the counts remain correct.

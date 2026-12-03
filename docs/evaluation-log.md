@@ -746,3 +746,18 @@ to the secondary judge; all original input, token, provider validation, caching 
 restrictions remain. The regression test now checks that secondary recovery is allowed and an
 unknown judge role is rejected. No live requests or frozen data/dependency changes are made by
 this patch. Execute local offline checks before attempting recovery.
+
+
+### Phase 3.7 — Corrective audit before final freeze (2026-12-03)
+
+The user's offline integrity analysis was exported at review/phase3.7 (commit b7d1c7f),
+confirming 10 snapshots, 62 artifacts and 181 parts verified, 1,025/1,025 applicable assessments
+complete, original frozen hashes preserved, and all prior primary rows unchanged. The final
+review identified the reverse-question cache collapse as an implementation issue rather than
+only an inherent metric limitation. Add separate resumable occurrence-keyed reverse-generation
+sensitivity for all 93 applicable items per judge. Keep original configurations and score
+snapshots intact. Also add offline numerical field diagnostics, response-group faithfulness,
+literal abstention action reporting, range checks, a role-neutral future abstention summary label,
+and updated status documentation. The known source ambiguity and judge disagreement are not
+silently removed. Local regression checks and the sensitivity run are pending; no live requests
+or frozen dataset/response changes were made by the patch.

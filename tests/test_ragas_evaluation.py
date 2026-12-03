@@ -525,6 +525,47 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
             sleep=sleep,
         )
 
+    async def test_reverse_sampling_slots_distinguish_identical_requests_and_resume(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.calls += 1
+            return httpx.Response(
+                200, json={"choices": [{"finish_reason": "stop"}]}
+            )
+
+        transport = self.transport(handler)
+        request = httpx.Request(
+            "POST",
+            "https://private.invalid/v1/chat/completions",
+            json={"model": "judge", "messages": [], "temperature": 0.3},
+        )
+        jobs = []
+        for _ in range(2):
+            job = {
+                "question_id": "Q-001",
+                "metric": "answer_relevancy",
+                "judge_role": "primary",
+                "separate_reverse_requests": True,
+            }
+            token = evaluation.REQUEST_JOB.set(job)
+            try:
+                for _ in range(3):
+                    self.assertEqual((await transport.handle_async_request(request)).status_code, 200)
+            finally:
+                evaluation.REQUEST_JOB.reset(token)
+            self.assertEqual(len(job["successful_reverse_sample_keys"]), 3)
+            jobs.append(job)
+        self.assertEqual(self.calls, 3)
+        self.assertEqual(
+            jobs[0]["successful_reverse_sample_keys"],
+            jobs[1]["successful_reverse_sample_keys"],
+        )
+        events = load_jsonl(self.root / "events.jsonl")
+        started = [row for row in events if row["event_kind"] == "http_attempt_started"]
+        cached = [row for row in events if row["event_kind"] == "cache_hit"]
+        self.assertEqual([row["reverse_sample_slot"] for row in started], [1, 2, 3])
+        self.assertEqual([row["reverse_sample_slot"] for row in cached], [1, 2, 3])
+        self.assertTrue(all(row["request_temperature"] == 0.3 for row in started))
+
     async def test_successful_request_cache_avoids_second_http_attempt(self) -> None:
         def handler(request: httpx.Request) -> httpx.Response:
             self.calls += 1

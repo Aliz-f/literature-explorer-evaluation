@@ -1,6 +1,6 @@
-# Evaluation plan — proposed, not executed
+# Evaluation plan — baseline phases 1–3 executed
 
-The six phases below are the agreed workflow. Exact sample sizes, metrics, and thresholds are provisional until the relevant phase. No results or claims about LiteratureExplorer have been established.
+The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. A final sampling sensitivity is pending before the Phase 3 freeze. Phase 4 onward is planned, not executed. See the Phase 3 review for measured results.
 
 ## 1. Create a test dataset
 
@@ -31,7 +31,7 @@ Inspect response schemas using a small pilot. Build a reusable client with bound
 
 ## 3. Evaluate the outputs using Ragas
 
-Candidate metrics: reference-based context precision, context recall, faithfulness, response relevancy, factual correctness (F1). Check requirements and compatibility of the installed Ragas version and Lehmus models before selecting final metrics. Use GPT OSS 120B as proposed primary judge and Gemma4 26B MoE as secondary on a subset. Use the supplied embedding model only where required and respect its input limit. Calibrate judges with controlled cases, compare scores on a fixed subset, cache judge calls and record failed or undefined scores. Evaluate abstention separately where reference-based metrics do not apply. Pin and record dependencies and run settings.
+Candidate metrics: reference-based context precision, context recall, faithfulness, response relevancy, factual correctness (F1). Check requirements and compatibility of the installed Ragas version and Lehmus models before selecting final metrics. Use GPT OSS 120B as the predefined primary judge and Gemma4 26B MoE as the secondary judge on all 100 frozen questions (expanded from the original subset proposal). Use the supplied embedding model only where required and respect its input limit. Calibrate judges with controlled cases, compare all applicable paired scores, cache judge calls and record failed or undefined scores. The final corrective check uses distinct resumable reverse-generation cache slots for Answer Relevancy, retains the original scores, and documents remaining limitations. Evaluate abstention separately where reference-based metrics do not apply. Pin and record dependencies and run settings.
 
 ## 4. Test the overall system
 

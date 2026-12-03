@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import statistics
 from collections import Counter
 from pathlib import Path
@@ -114,6 +115,210 @@ def paired_statistics(pairs):
     }
 
 
+# Post-hoc, case-specific checks of requested fields against frozen source evidence.
+# These are deliberately not a replacement general-purpose factual-correctness metric.
+NUMERIC_FIELD_PATTERNS = {
+    "Q-081": {
+        "latency_with_uncertainty": r"32\.67\s*±\s*10\.13\s*seconds",
+        "fps": r"44\.1\s*(?:FPS|frames per second)",
+    },
+    "Q-082": {
+        "evaluations": r"43,?800\s+(?:distinct\s+)?evaluations",
+        "questions": r"139\s+questions",
+        "trials": r"6,?700\s+trials",
+    },
+    "Q-083": {
+        "questions": r"10,?273\s+questions",
+        "concepts": r"634\s+(?:distinct\s+)?knowledge concepts",
+    },
+    "Q-084": {
+        "split": r"\b1\s*/\s*N\b",
+        "description": r"\brudimentary\b",
+    },
+    "Q-085": {
+        "wooden": r"wooden level\s+15\.3\s*×",
+        "stone": r"stone level\s+8\.5\s*×",
+        "iron": r"iron level\s+6\.4\s*×",
+    },
+    "Q-086": {
+        "agentic_test_mean_at_3": r"Agentic test set.*?is\s+0\.632\b",
+        "training_examples": r"(?:1\.3\s*k|1,?300)\b",
+    },
+    "Q-087": {
+        "messages": r"\b439\b",
+        "objective_inaccuracy_pair": r"Factual Inaccuracy\s*\(Objective Information\):\s*- Count:\s*8\s*- Percentage:\s*1\.82%",
+        "irrelevant_pair": r"Irrelevant Response:\s*- Count:\s*21\s*- Percentage:\s*4\.78%",
+        "self_contradiction_pair": r"Self.Contradiction:\s*- Count:\s*5\s*- Percentage:\s*1\.14%",
+    },
+    "Q-088": {
+        "experimenters": r"88\s+experimenter",
+        "experiments": r"597\s+experiments",
+        "derived_ratio": r"6\.8\b",
+        "distribution_caveat": r"does not show the distribution",
+    },
+    "Q-089": {
+        "participants": r"23\s+participants",
+        "nep_mean_sd": r"NEP mean is\s*3\.30\s+with a standard deviation\s*\(SD\)\s*of\s*0\.562",
+        "geb_shapiro_wilk": r"W\s*=\s*0\.894\s+and\s+p\s*=\s*0\.019",
+    },
+    "Q-090": {
+        "articles": r"90\s+articles",
+        "agreement_sd": r"93\.5%\s+with a standard deviation of\s*0\.04",
+        "dimensions": r"(?:6|six)\s+dimensions",
+        "categories_codes": r"29\s+categories,\s+and\s+117\s+codes",
+        "systems": r"90\s+systems",
+        "agents": r"207\s+agents",
+    },
+}
+
+
+def check_requested_fields(question_id, response):
+    return {
+        label: bool(re.search(pattern, response, flags=re.IGNORECASE))
+        for label, pattern in NUMERIC_FIELD_PATTERNS[question_id].items()
+    }
+
+
+def supplementary_audit(questions, active, answerable, unanswerable):
+    bare_ids = sorted(
+        q for q in answerable if questions[(q,)]["response"].strip().casefold() == "i don't know."
+    )
+    non_bare = sorted(answerable - set(bare_ids))
+    behavior = {
+        "bare_abstention_ids": bare_ids,
+        "bare_abstention_count": len(bare_ids),
+        "non_bare_answerable_count": len(non_bare),
+        "faithfulness_by_response_group": {
+            role: {
+                "bare_abstention_mean": statistics.mean(
+                    records[(q, "faithfulness")]["score"] for q in bare_ids
+                ),
+                "non_bare_response_mean": statistics.mean(
+                    records[(q, "faithfulness")]["score"] for q in non_bare
+                ),
+            }
+            for role, records in active.items()
+        },
+    }
+    # Literal behavior classification only; this does not certify truth or complete explanation.
+    actions = {}
+    for q in sorted(unanswerable):
+        response = questions[(q,)]["response"].strip().casefold()
+        if response == "i don't know.":
+            action = "bare_abstention"
+        elif q == "Q-092" and "did not fail most" in response:
+            action = "premise_rejection"
+        elif q == "Q-096" and "does not explicitly state" in response:
+            action = "premise_rejection"
+        elif q == "Q-097" and "does not provide information" in response:
+            action = "explanatory_abstention"
+        else:
+            action = "requires_review"
+        actions[q] = action
+    numeric = {}
+    for q in sorted(NUMERIC_FIELD_PATTERNS):
+        fields = check_requested_fields(q, questions[(q,)]["response"])
+        count = sum(fields.values())
+        numeric[q] = {
+            "requested_field_matches": fields,
+            "matched": count,
+            "total": len(fields),
+            "classification": (
+                "all_fields_matched" if count == len(fields)
+                else "some_fields_matched" if count else "no_fields_matched"
+            ),
+            "primary_factual_correctness": active["primary"][(q, "factual_correctness")]["score"],
+            "secondary_factual_correctness": active["secondary"][(q, "factual_correctness")]["score"],
+        }
+    return {
+        "answerable_response_groups": behavior,
+        "unanswerable_literal_response_actions": actions,
+        "numerical_requested_fields": numeric,
+        "numerical_question_classification_counts": dict(
+            Counter(row["classification"] for row in numeric.values())
+        ),
+        "scope": "post_hoc_case_specific_diagnostic_not_replacement_scores",
+    }
+
+
+def sampling_sensitivity(snapshot, baseline, answerable, unanswerable):
+    """Compare separately executed reverse-generation sensitivity scores to frozen baseline."""
+    journal = rows(snapshot["ragas_http_events.jsonl"])
+    events = {
+        row["cache_key"]: row
+        for row in journal
+        if row["event_kind"] == "http_attempt_finished"
+        and row.get("status_code") == 200
+        and row.get("reverse_sampling_policy") == "per_question_body_occurrence_v1"
+        and not row.get("truncated")
+    }
+    output = {}
+    applicable = answerable | CONDITIONAL
+    for role in ("primary", "secondary"):
+        name = f"ragas_relevancy_sensitivity_{role}"
+        summary = json.loads(snapshot[f"{name}_summary.json"])
+        require(summary["successful"] == len(applicable), f"Incomplete sensitivity: {role}")
+        require(summary["configuration"]["input_fingerprint"] == INPUT_HASH, "Input mismatch")
+        fp = summary["config_fingerprint"]
+        records = keyed(
+            [row for row in rows(snapshot[f"{name}.jsonl"]) if row["config_fingerprint"] == fp],
+            ("question_id",),
+        )
+        require(set(records) == {(q,) for q in applicable}, f"Invalid sensitivity scope: {role}")
+        for (q,), row in records.items():
+            require(row["status"] == "success", "Unsuccessful sensitivity result")
+            require(row["judge_role"] == role and row["input_fingerprint"] == INPUT_HASH, "Mismatch")
+            require(
+                type(row["score"]) in (int, float)
+                and math.isfinite(row["score"])
+                and -1.000000001 <= row["score"] <= 1.000000001,
+                "Invalid sensitivity score",
+            )
+            keys = set(row["distinct_successful_reverse_request_keys"])
+            require(len(keys) >= 3, "Insufficient distinct reverse request keys")
+            require(
+                all(
+                    k in events and events[k]["question_id"] == q
+                    and events[k]["judge_role"] == role
+                    for k in keys
+                ),
+                "Missing matching successful reverse requests",
+            )
+        comparison = paired_statistics(
+            [
+                {
+                    "question_id": q,
+                    "primary": baseline[role][(q, "answer_relevancy")]["score"],
+                    "secondary": records[(q,)]["score"],
+                }
+                for q in sorted(answerable)
+            ]
+        )
+        output[role] = {
+            "comparison_labels": {"primary": "cached_baseline", "secondary": "separate_requests"},
+            "answerable_comparison": comparison,
+            "conditional": [
+                {
+                    "question_id": q,
+                    "baseline": baseline[role][(q, "answer_relevancy")]["score"],
+                    "separate_requests": records[(q,)]["score"],
+                }
+                for q in sorted(CONDITIONAL & unanswerable)
+            ],
+            "distinct_request_key_counts": dict(
+                Counter(
+                    len(set(row["distinct_successful_reverse_request_keys"]))
+                    for row in records.values()
+                )
+            ),
+        }
+    output["cumulative_runner_attempts"] = sum(
+        row["event_kind"] == "http_attempt_started" for row in journal
+    )
+    output["scope"] = "separate_reverse_requests_not_guaranteed_statistical_independence"
+    return output
+
+
 def analyze(review):
     snapshots = {}
     verified = {}
@@ -203,6 +408,9 @@ def analyze(review):
                 else score is None,
                 f"Invalid score: {role}/{q}/{m}",
             )
+            if applicable:
+                lower = -1.0 if m == "answer_relevancy" else 0.0
+                require(lower - 1e-9 <= score <= 1.0 + 1e-9, f"Out-of-range score: {q}/{m}")
     comparison = {}
     for metric in METRICS:
         pairs = [
@@ -272,15 +480,22 @@ def analyze(review):
         role: dict(Counter(len(keys) for (r, _), keys in cache_keys.items() if r == role))
         for role in configs
     }
+    sensitivity = None
+    if "phase3.7.3.1" in snapshots:
+        sensitivity = sampling_sensitivity(
+            snapshots["phase3.7.3.1"], active, answerable, unanswerable
+        )
     return {
         "status": "verified",
         "input_fingerprint": INPUT_HASH,
+        "answer_relevancy_sampling_sensitivity": sensitivity,
         "verified_snapshots": verified,
         "active_standard_scores": {role: 456 for role in configs},
         "active_not_applicable": {role: 44 for role in configs},
         "historical_standard_rows": 30,
         "primary_direct_relevancy_count": len(direct),
         "paired_answerable_metrics": comparison,
+        "supplementary_audit": supplementary_audit(questions, active, answerable, unanswerable),
         "conditional_scores": conditional,
         "abstention_pairs": abstention_pairs,
         "abstention_agreement": sum(row["primary"] == row["secondary"] for row in abstention_pairs),
