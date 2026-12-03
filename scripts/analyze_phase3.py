@@ -156,9 +156,7 @@ def analyze(review):
     questions = keyed(rows(inputs), ("question_id",))
     ids = {f"Q-{i:03d}" for i in range(1, 101)}
     require(set(questions) == {(q,) for q in ids}, "Unexpected question IDs")
-    answerable = {
-        q for q in ids if questions[(q,)]["question_type"] != "unanswerable"
-    }
+    answerable = {q for q in ids if questions[(q,)]["question_type"] != "unanswerable"}
     unanswerable = ids - answerable
     require(len(answerable) == 90 and len(unanswerable) == 10, "Question count mismatch")
     configs = {
@@ -201,7 +199,8 @@ def analyze(review):
             score = row["score"]
             require(
                 (type(score) in (int, float) and math.isfinite(score))
-                if applicable else score is None,
+                if applicable
+                else score is None,
                 f"Invalid score: {role}/{q}/{m}",
             )
     comparison = {}
@@ -238,13 +237,13 @@ def analyze(review):
             require(row["input_fingerprint"] == INPUT_HASH, "Abstention input mismatch")
             pair[role] = row["behavior_met"]
         abstention_pairs.append(pair)
-    direct = keyed(
-        rows(primary["ragas_direct_relevancy_results.jsonl"]), ("question_id",)
-    )
+    direct = keyed(rows(primary["ragas_direct_relevancy_results.jsonl"]), ("question_id",))
     require(set(direct) == {(q,) for q in answerable | CONDITIONAL}, "Direct coverage mismatch")
     require(
-        all(row["status"] == "success" and row["input_fingerprint"] == INPUT_HASH
-            for row in direct.values()),
+        all(
+            row["status"] == "success" and row["input_fingerprint"] == INPUT_HASH
+            for row in direct.values()
+        ),
         "Invalid direct relevancy result",
     )
     events = rows(secondary["ragas_http_events.jsonl"])

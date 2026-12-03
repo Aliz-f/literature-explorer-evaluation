@@ -38,9 +38,7 @@ class Phase3AnalysisTests(unittest.TestCase):
             for index, chunk in enumerate(chunks):
                 name = f"part{index}.jsonl"
                 (directory / name).write_bytes(chunk)
-                parts.append(
-                    {"file": name, "bytes": len(chunk), "sha256": analysis.digest(chunk)}
-                )
+                parts.append({"file": name, "bytes": len(chunk), "sha256": analysis.digest(chunk)})
             full = b"".join(chunks)
             manifest = {
                 "artifacts": [
