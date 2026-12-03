@@ -1,0 +1,116 @@
+{
+  "collection_stopped": false,
+  "completed_question_results": 100,
+  "context_consistency": {
+    "comparable_pairs": 100,
+    "comparison_includes_order_text_source_score_and_metadata": true,
+    "identical_normalized_context_arrays": 98
+  },
+  "dataset_verification": {
+    "approved": true,
+    "dataset_sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+    "request_dataset_sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060",
+    "request_record_count": 100
+  },
+  "endpoints": {
+    "generation": {
+      "chunk_counts": {
+        "maximum": 5,
+        "median": 5.0,
+        "minimum": 5,
+        "observations": 100,
+        "total": 500
+      },
+      "http_success_rate": 1.0,
+      "http_successes": 100,
+      "latency_seconds": {
+        "count": 100,
+        "iqr": 0.5457122165000783,
+        "maximum": 2.5909684560010646,
+        "median": 1.0246906954999986,
+        "minimum": 0.4896438269998953,
+        "p95": 2.1418134241000075,
+        "q1": 0.7811138699999844,
+        "q3": 1.3268260865000627
+      },
+      "parse_success_rate": 1.0,
+      "parse_successes": 100,
+      "result_count": 100
+    },
+    "retrieval": {
+      "chunk_counts": {
+        "maximum": 5,
+        "median": 5.0,
+        "minimum": 5,
+        "observations": 100,
+        "total": 500
+      },
+      "http_success_rate": 1.0,
+      "http_successes": 100,
+      "latency_seconds": {
+        "count": 100,
+        "iqr": 0.07686400600005072,
+        "maximum": 1.978557894000005,
+        "median": 0.33447081600002093,
+        "minimum": 0.24715710099997068,
+        "p95": 0.42249510790113615,
+        "q1": 0.2927086307499849,
+        "q3": 0.3695726367500356
+      },
+      "parse_success_rate": 1.0,
+      "parse_successes": 100,
+      "result_count": 100
+    }
+  },
+  "phase": "2.3",
+  "request_accounting": {
+    "actual_cumulative_http_attempts": 200,
+    "cache_hits_in_current_results": 12,
+    "maximum_total_api_attempts": 240,
+    "retries": 0
+  },
+  "response_schema_observations": {
+    "actual_generation_contexts_exposed": true,
+    "generation": {
+      "observed_response_shapes": [
+        {
+          "count": 100,
+          "error": null,
+          "keys": [
+            "choices",
+            "contexts",
+            "created",
+            "id",
+            "model",
+            "object",
+            "sources",
+            "usage"
+          ],
+          "root_type": "dict"
+        }
+      ],
+      "parse_status_counts": {
+        "parsed": 100
+      }
+    },
+    "retrieval": {
+      "observed_response_shapes": [
+        {
+          "count": 100,
+          "error": null,
+          "keys": [
+            "contexts",
+            "query"
+          ],
+          "root_type": "dict"
+        }
+      ],
+      "parse_status_counts": {
+        "parsed": 100
+      }
+    },
+    "retrieval_context_provenance": "independent_retrieval_endpoint"
+  },
+  "selected_question_count": 100,
+  "summary_scope": "selected_questions"
+}
