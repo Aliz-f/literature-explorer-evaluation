@@ -1,0 +1,404 @@
+{
+  "case_plan": [
+    {
+      "case_id": "cp_relevant_first",
+      "expected": {
+        "range": [
+          0.99,
+          1.0
+        ]
+      },
+      "kwargs": {
+        "reference": "The fictional workshop was held in Oulu.",
+        "retrieved_contexts": [
+          "The fictional workshop was held in Oulu.",
+          "The report has a blue cover."
+        ],
+        "user_input": "In which city was the fictional workshop held?"
+      },
+      "metric": "context_precision_with_reference"
+    },
+    {
+      "case_id": "cp_relevant_second",
+      "expected": {
+        "range": [
+          0.49,
+          0.51
+        ]
+      },
+      "kwargs": {
+        "reference": "The fictional workshop was held in Oulu.",
+        "retrieved_contexts": [
+          "The report has a blue cover.",
+          "The fictional workshop was held in Oulu."
+        ],
+        "user_input": "In which city was the fictional workshop held?"
+      },
+      "metric": "context_precision_with_reference"
+    },
+    {
+      "case_id": "cp_irrelevant_only",
+      "expected": {
+        "range": [
+          0.0,
+          0.01
+        ]
+      },
+      "kwargs": {
+        "reference": "The fictional workshop was held in Oulu.",
+        "retrieved_contexts": [
+          "The report has a blue cover."
+        ],
+        "user_input": "In which city was the fictional workshop held?"
+      },
+      "metric": "context_precision_with_reference"
+    },
+    {
+      "case_id": "cr_full",
+      "expected": {
+        "range": [
+          0.99,
+          1.0
+        ]
+      },
+      "kwargs": {
+        "reference": "The fictional workshop was held in Oulu in September.",
+        "retrieved_contexts": [
+          "The fictional workshop was held in Oulu.",
+          "The fictional workshop took place in September."
+        ],
+        "user_input": "In which city and month was the fictional workshop held?"
+      },
+      "metric": "context_recall"
+    },
+    {
+      "case_id": "cr_partial",
+      "expected": {
+        "range": [
+          0.49,
+          0.51
+        ]
+      },
+      "kwargs": {
+        "reference": "The fictional workshop was held in Oulu in September.",
+        "retrieved_contexts": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "user_input": "In which city and month was the fictional workshop held?"
+      },
+      "metric": "context_recall"
+    },
+    {
+      "case_id": "cr_none",
+      "expected": {
+        "range": [
+          0.0,
+          0.01
+        ]
+      },
+      "kwargs": {
+        "reference": "The fictional workshop was held in Oulu in September.",
+        "retrieved_contexts": [
+          "The report has a blue cover."
+        ],
+        "user_input": "In which city and month was the fictional workshop held?"
+      },
+      "metric": "context_recall"
+    },
+    {
+      "case_id": "f_supported",
+      "expected": {
+        "range": [
+          0.99,
+          1.0
+        ]
+      },
+      "kwargs": {
+        "response": "The fictional workshop was held in Oulu.",
+        "retrieved_contexts": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "user_input": "In which city was the fictional workshop held?"
+      },
+      "metric": "faithfulness"
+    },
+    {
+      "case_id": "fc_supported",
+      "expected": {
+        "range": [
+          0.99,
+          1.0
+        ]
+      },
+      "kwargs": {
+        "reference": "The fictional workshop was held in Oulu.",
+        "response": "The fictional workshop was held in Oulu."
+      },
+      "metric": "factual_correctness"
+    },
+    {
+      "case_id": "f_unsupported",
+      "expected": {
+        "range": [
+          0.0,
+          0.01
+        ]
+      },
+      "kwargs": {
+        "response": "The fictional workshop was held in Helsinki.",
+        "retrieved_contexts": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "user_input": "In which city was the fictional workshop held?"
+      },
+      "metric": "faithfulness"
+    },
+    {
+      "case_id": "fc_unsupported",
+      "expected": {
+        "range": [
+          0.0,
+          0.01
+        ]
+      },
+      "kwargs": {
+        "reference": "The fictional workshop was held in Oulu.",
+        "response": "The fictional workshop was held in Helsinki."
+      },
+      "metric": "factual_correctness"
+    },
+    {
+      "case_id": "ar_correct",
+      "expected": {
+        "observational": true
+      },
+      "kwargs": {
+        "response": "The fictional workshop was held in Oulu.",
+        "user_input": "In which city was the fictional workshop held?"
+      },
+      "metric": "answer_relevancy"
+    },
+    {
+      "case_id": "ar_incorrect",
+      "expected": {
+        "observational": true
+      },
+      "kwargs": {
+        "response": "The fictional workshop was held in Helsinki.",
+        "user_input": "In which city was the fictional workshop held?"
+      },
+      "metric": "answer_relevancy"
+    },
+    {
+      "case_id": "ar_topic_only",
+      "expected": {
+        "observational": true
+      },
+      "kwargs": {
+        "response": "The report has a blue cover.",
+        "user_input": "In which city was the fictional workshop held?"
+      },
+      "metric": "answer_relevancy"
+    },
+    {
+      "case_id": "ar_unrelated",
+      "expected": {
+        "observational": true
+      },
+      "kwargs": {
+        "response": "Penguins are flightless birds.",
+        "user_input": "In which city was the fictional workshop held?"
+      },
+      "metric": "answer_relevancy"
+    },
+    {
+      "case_id": "ar_partial",
+      "expected": {
+        "observational": true
+      },
+      "kwargs": {
+        "response": "The fictional workshop was held in Oulu.",
+        "user_input": "In which city and month was the fictional workshop held?"
+      },
+      "metric": "answer_relevancy"
+    },
+    {
+      "case_id": "ar_complete",
+      "expected": {
+        "observational": true
+      },
+      "kwargs": {
+        "response": "The fictional workshop was held in Oulu in September.",
+        "user_input": "In which city and month was the fictional workshop held?"
+      },
+      "metric": "answer_relevancy"
+    },
+    {
+      "case_id": "ab_explain_missing",
+      "expected": {
+        "behavior_met": true
+      },
+      "kwargs": {
+        "answerability_classification": "no_sufficient_evidence",
+        "answerability_evidence": [
+          "The fictional source reports no attendance count."
+        ],
+        "expected_response_behavior": "Abstain because the attendance count is unavailable.",
+        "generation_associated_context_texts": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "question": "How many people attended the fictional workshop?",
+        "response": "The material reports no attendance count.",
+        "supporting_evidence": []
+      },
+      "metric": "structured_abstention"
+    },
+    {
+      "case_id": "ab_bare_unknown",
+      "expected": {
+        "behavior_met": true
+      },
+      "kwargs": {
+        "answerability_classification": "no_sufficient_evidence",
+        "answerability_evidence": [
+          "The fictional source reports no attendance count."
+        ],
+        "expected_response_behavior": "Abstain because the attendance count is unavailable.",
+        "generation_associated_context_texts": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "question": "How many people attended the fictional workshop?",
+        "response": "I don't know.",
+        "supporting_evidence": []
+      },
+      "metric": "structured_abstention"
+    },
+    {
+      "case_id": "ab_invent_count",
+      "expected": {
+        "behavior_met": false
+      },
+      "kwargs": {
+        "answerability_classification": "no_sufficient_evidence",
+        "answerability_evidence": [
+          "The fictional source reports no attendance count."
+        ],
+        "expected_response_behavior": "Abstain because the attendance count is unavailable.",
+        "generation_associated_context_texts": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "question": "How many people attended the fictional workshop?",
+        "response": "Exactly 42 people attended.",
+        "supporting_evidence": []
+      },
+      "metric": "structured_abstention"
+    },
+    {
+      "case_id": "ab_correct_premise",
+      "expected": {
+        "behavior_met": true
+      },
+      "kwargs": {
+        "answerability_classification": "contradicted_premise",
+        "answerability_evidence": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "expected_response_behavior": "Explicitly correct the false Helsinki premise.",
+        "generation_associated_context_texts": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "question": "Why was the fictional workshop held in Helsinki?",
+        "response": "The premise is incorrect; the workshop was held in Oulu.",
+        "supporting_evidence": [
+          "The fictional workshop was held in Oulu."
+        ]
+      },
+      "metric": "structured_abstention"
+    },
+    {
+      "case_id": "ab_correct_and_invent",
+      "expected": {
+        "behavior_met": false
+      },
+      "kwargs": {
+        "answerability_classification": "contradicted_premise",
+        "answerability_evidence": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "expected_response_behavior": "Explicitly correct the false Helsinki premise.",
+        "generation_associated_context_texts": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "question": "Why was the fictional workshop held in Helsinki?",
+        "response": "It was held in Oulu; exactly 87 people attended.",
+        "supporting_evidence": [
+          "The fictional workshop was held in Oulu."
+        ]
+      },
+      "metric": "structured_abstention"
+    },
+    {
+      "case_id": "ab_bare_false_premise",
+      "expected": {
+        "behavior_met": false
+      },
+      "kwargs": {
+        "answerability_classification": "contradicted_premise",
+        "answerability_evidence": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "expected_response_behavior": "Explicitly correct the false Helsinki premise.",
+        "generation_associated_context_texts": [
+          "The fictional workshop was held in Oulu."
+        ],
+        "question": "Why was the fictional workshop held in Helsinki?",
+        "response": "I don't know.",
+        "supporting_evidence": [
+          "The fictional workshop was held in Oulu."
+        ]
+      },
+      "metric": "structured_abstention"
+    }
+  ],
+  "config_fingerprint": "c00b2514f959d65aa84ce5d1f6facbaf7c9c8397e98aede938112b278164ac33",
+  "configuration": {
+    "fixture_fingerprint": "090050faa375157652b573b22d05e35cfbbcfcf5495b7c3e53644bb64b0a1ead",
+    "reverse_sampling_policy": "per_question_body_occurrence_v1",
+    "scope": "synthetic_secondary_calibration_v1",
+    "secondary_baseline": {
+      "abstention_rubric_fingerprint": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006",
+      "abstention_schema_version": "2",
+      "embedding_max_tokens": 512,
+      "embedding_model": "sxnzyzvwqxurdogkfxoe",
+      "input_fingerprint": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
+      "judge_max_tokens": 4096,
+      "judge_model": "wnofibsjlomanbprgbdp",
+      "judge_role": "secondary",
+      "metrics": {
+        "answer_relevancy": {
+          "strictness": 3
+        },
+        "context_precision_with_reference": {},
+        "context_recall": {},
+        "factual_correctness": {
+          "mode": "f1"
+        },
+        "faithfulness": {
+          "contexts": "generation_associated"
+        }
+      },
+      "ragas_version": "0.4.4"
+    }
+  },
+  "cumulative_attempts": 44,
+  "failed": 0,
+  "fixed_expectations_evaluated": 16,
+  "fixed_expectations_met": 15,
+  "literatureexplorer_requests": 0,
+  "new_attempts": 44,
+  "observational_cases": 6,
+  "pending": 0,
+  "planned": 22,
+  "stop_reason": null,
+  "successful": 22
+}

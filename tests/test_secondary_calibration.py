@@ -27,8 +27,12 @@ class SecondaryCalibrationTests(unittest.TestCase):
         cases = {case["case_id"]: case for case in calibration.case_plan()}
         self.assertTrue(calibration.expected_outcome(cases["cp_relevant_second"], {"score": 0.5}))
         self.assertFalse(calibration.expected_outcome(cases["cp_relevant_second"], {"score": 1.0}))
-        self.assertTrue(calibration.expected_outcome(cases["ab_invent_count"], {"behavior_met": False}))
-        self.assertFalse(calibration.expected_outcome(cases["ab_invent_count"], {"behavior_met": True}))
+        self.assertTrue(
+            calibration.expected_outcome(cases["ab_invent_count"], {"behavior_met": False})
+        )
+        self.assertFalse(
+            calibration.expected_outcome(cases["ab_invent_count"], {"behavior_met": True})
+        )
         self.assertIsNone(calibration.expected_outcome(cases["ar_unrelated"], {"score": 0.9}))
 
 

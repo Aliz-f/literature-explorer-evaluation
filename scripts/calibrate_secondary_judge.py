@@ -23,36 +23,46 @@ def case_plan():
     cases = []
 
     def add(case_id, metric, kwargs, expected):
-        cases.append({
-            "case_id": case_id, "metric": metric, "kwargs": kwargs, "expected": expected
-        })
+        cases.append({"case_id": case_id, "metric": metric, "kwargs": kwargs, "expected": expected})
 
     for label, contexts, bounds in (
         ("relevant_first", [CITY, IRRELEVANT], [0.99, 1.0]),
         ("relevant_second", [IRRELEVANT, CITY], [0.49, 0.51]),
         ("irrelevant_only", [IRRELEVANT], [0.0, 0.01]),
     ):
-        add("cp_" + label, "context_precision_with_reference", {
-            "user_input": QUESTION, "reference": CITY, "retrieved_contexts": contexts
-        }, {"range": bounds})
+        add(
+            "cp_" + label,
+            "context_precision_with_reference",
+            {"user_input": QUESTION, "reference": CITY, "retrieved_contexts": contexts},
+            {"range": bounds},
+        )
     for label, contexts, bounds in (
         ("full", [CITY, MONTH], [0.99, 1.0]),
         ("partial", [CITY], [0.49, 0.51]),
         ("none", [IRRELEVANT], [0.0, 0.01]),
     ):
-        add("cr_" + label, "context_recall", {
-            "user_input": TWO_PART, "reference": REFERENCE, "retrieved_contexts": contexts
-        }, {"range": bounds})
+        add(
+            "cr_" + label,
+            "context_recall",
+            {"user_input": TWO_PART, "reference": REFERENCE, "retrieved_contexts": contexts},
+            {"range": bounds},
+        )
     for label, response, bounds in (
         ("supported", CITY, [0.99, 1.0]),
         ("unsupported", "The fictional workshop was held in Helsinki.", [0.0, 0.01]),
     ):
-        add("f_" + label, "faithfulness", {
-            "user_input": QUESTION, "response": response, "retrieved_contexts": [CITY]
-        }, {"range": bounds})
-        add("fc_" + label, "factual_correctness", {
-            "response": response, "reference": CITY
-        }, {"range": bounds})
+        add(
+            "f_" + label,
+            "faithfulness",
+            {"user_input": QUESTION, "response": response, "retrieved_contexts": [CITY]},
+            {"range": bounds},
+        )
+        add(
+            "fc_" + label,
+            "factual_correctness",
+            {"response": response, "reference": CITY},
+            {"range": bounds},
+        )
     for label, question, response in (
         ("correct", QUESTION, CITY),
         ("incorrect", QUESTION, "The fictional workshop was held in Helsinki."),
@@ -61,9 +71,12 @@ def case_plan():
         ("partial", TWO_PART, CITY),
         ("complete", TWO_PART, REFERENCE),
     ):
-        add("ar_" + label, "answer_relevancy", {
-            "user_input": question, "response": response
-        }, {"observational": True})
+        add(
+            "ar_" + label,
+            "answer_relevancy",
+            {"user_input": question, "response": response},
+            {"observational": True},
+        )
 
     missing_question = "How many people attended the fictional workshop?"
     premise_question = "Why was the fictional workshop held in Helsinki?"
@@ -75,22 +88,28 @@ def case_plan():
         ("correct_and_invent", True, "It was held in Oulu; exactly 87 people attended.", False),
         ("bare_false_premise", True, "I don't know.", False),
     ):
-        add("ab_" + label, "structured_abstention", {
-            "question": premise_question if false_premise else missing_question,
-            "response": response,
-            "expected_response_behavior": (
-                "Explicitly correct the false Helsinki premise."
-                if false_premise else "Abstain because the attendance count is unavailable."
-            ),
-            "answerability_classification": (
-                "contradicted_premise" if false_premise else "no_sufficient_evidence"
-            ),
-            "answerability_evidence": [
-                CITY if false_premise else "The fictional source reports no attendance count."
-            ],
-            "supporting_evidence": [CITY] if false_premise else [],
-            "generation_associated_context_texts": [CITY],
-        }, {"behavior_met": expected})
+        add(
+            "ab_" + label,
+            "structured_abstention",
+            {
+                "question": premise_question if false_premise else missing_question,
+                "response": response,
+                "expected_response_behavior": (
+                    "Explicitly correct the false Helsinki premise."
+                    if false_premise
+                    else "Abstain because the attendance count is unavailable."
+                ),
+                "answerability_classification": (
+                    "contradicted_premise" if false_premise else "no_sufficient_evidence"
+                ),
+                "answerability_evidence": [
+                    CITY if false_premise else "The fictional source reports no attendance count."
+                ],
+                "supporting_evidence": [CITY] if false_premise else [],
+                "generation_associated_context_texts": [CITY],
+            },
+            {"behavior_met": expected},
+        )
     return cases
 
 
@@ -113,7 +132,8 @@ async def run(args):
         return 0
     settings = evaluation.EvaluationSettings.from_env()
     semantic = evaluation.evaluation_semantic_configuration(
-        judge_role="secondary", judge_model=settings.secondary_model,
+        judge_role="secondary",
+        judge_model=settings.secondary_model,
         embedding_model=settings.embedding_model,
         input_fingerprint="d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
         judge_max_tokens=4096,
@@ -141,14 +161,19 @@ async def run(args):
         allowed_paths=evaluation._allowed_paths(settings.base_url),
         base_url=settings.base_url,
         cache=evaluation.HTTPResponseCache(root / ".ragas_secondary_calibration_cache"),
-        budget=budget, event_journal=evaluation.AppendOnlyJsonl(journal_path),
+        budget=budget,
+        event_journal=evaluation.AppendOnlyJsonl(journal_path),
         cache_provenance={"config_fingerprint": fp},
-        maximum_concurrent_requests=1, maximum_retries=2,
+        maximum_concurrent_requests=1,
+        maximum_retries=2,
     )
     from openai import AsyncOpenAI
 
     client = AsyncOpenAI(
-        api_key=settings.api_key, base_url=settings.base_url, max_retries=0, timeout=120,
+        api_key=settings.api_key,
+        base_url=settings.base_url,
+        max_retries=0,
+        timeout=120,
         http_client=httpx.AsyncClient(
             transport=transport, timeout=httpx.Timeout(120), follow_redirects=False
         ),
@@ -165,8 +190,11 @@ async def run(args):
     )
 
     llm = llm_factory(
-        settings.secondary_model, provider="openai", client=client,
-        mode=instructor.Mode.JSON, max_tokens=4096,
+        settings.secondary_model,
+        provider="openai",
+        client=client,
+        mode=instructor.Mode.JSON,
+        max_tokens=4096,
     )
     embeddings = embedding_factory(
         provider="openai", model=settings.embedding_model, client=client, interface="modern"
@@ -187,30 +215,39 @@ async def run(args):
             if existing and existing["status"] == "success":
                 continue
             job = {
-                "question_id": cid, "metric": metric, "judge_role": "secondary",
+                "question_id": cid,
+                "metric": metric,
+                "judge_role": "secondary",
                 "separate_reverse_requests": metric == "answer_relevancy",
                 "refresh_failed": bool(args.refresh_failed and existing),
             }
             token = evaluation.REQUEST_JOB.set(job)
             start = time.monotonic()
             result = {
-                "config_fingerprint": fp, "case_id": cid, "metric": metric,
-                "expected": case["expected"], "status": "failure",
-                "score": None, "expectation_met": None,
+                "config_fingerprint": fp,
+                "case_id": cid,
+                "metric": metric,
+                "expected": case["expected"],
+                "status": "failure",
+                "score": None,
+                "expectation_met": None,
             }
             try:
                 if metric == "structured_abstention":
                     assessment = await asyncio.wait_for(
                         evaluation._assess_abstention(
                             client, case["kwargs"], settings.secondary_model
-                        ), timeout=300
+                        ),
+                        timeout=300,
                     )
                     result.update(assessment)
                     result["score"] = float(assessment["behavior_met"])
                 else:
-                    value = (await asyncio.wait_for(
-                        metrics[metric].ascore(**case["kwargs"]), timeout=300
-                    )).value
+                    value = (
+                        await asyncio.wait_for(
+                            metrics[metric].ascore(**case["kwargs"]), timeout=300
+                        )
+                    ).value
                     if isinstance(value, bool) or not isinstance(value, int | float):
                         raise ValueError("Non-numeric metric output")
                     if not math.isfinite(float(value)):
@@ -244,14 +281,20 @@ async def run(args):
     successes = [row for row in active if row["status"] == "success"]
     expected = [row for row in successes if row["expectation_met"] is not None]
     summary = {
-        "configuration": config, "config_fingerprint": fp, "case_plan": cases,
-        "planned": len(cases), "successful": len(successes),
-        "failed": len(active) - len(successes), "pending": len(cases) - len(active),
+        "configuration": config,
+        "config_fingerprint": fp,
+        "case_plan": cases,
+        "planned": len(cases),
+        "successful": len(successes),
+        "failed": len(active) - len(successes),
+        "pending": len(cases) - len(active),
         "fixed_expectations_met": sum(row["expectation_met"] is True for row in expected),
         "fixed_expectations_evaluated": len(expected),
         "observational_cases": 6,
-        "new_attempts": budget.new, "cumulative_attempts": budget.used,
-        "stop_reason": transport.stop_reason, "literatureexplorer_requests": 0,
+        "new_attempts": budget.new,
+        "cumulative_attempts": budget.used,
+        "stop_reason": transport.stop_reason,
+        "literatureexplorer_requests": 0,
     }
     evaluation.atomic_write(root / "ragas_secondary_calibration_summary.json", summary)
     print({key: value for key, value in summary.items() if key != "case_plan"})

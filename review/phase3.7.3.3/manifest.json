@@ -1,0 +1,45 @@
+{
+  "phase": "3.7.3.3",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "ragas_secondary_calibration_http_events.jsonl",
+      "source": "results/private/ragas_secondary_calibration_http_events.jsonl",
+      "bytes": 65780,
+      "sha256": "ea1ce768c5d4f4686af68d7b17a1e3e47b7e22ea5e19579e294d3f3f5176683d",
+      "parts": [
+        {
+          "file": "ragas_secondary_calibration_http_events.jsonl",
+          "bytes": 65780,
+          "sha256": "ea1ce768c5d4f4686af68d7b17a1e3e47b7e22ea5e19579e294d3f3f5176683d"
+        }
+      ]
+    },
+    {
+      "artifact": "ragas_secondary_calibration_results.jsonl",
+      "source": "results/private/ragas_secondary_calibration_results.jsonl",
+      "bytes": 12679,
+      "sha256": "c9a7b168e646fef6123031d878fd08b759889c7b262a84983e2375122819a851",
+      "parts": [
+        {
+          "file": "ragas_secondary_calibration_results.jsonl",
+          "bytes": 12679,
+          "sha256": "c9a7b168e646fef6123031d878fd08b759889c7b262a84983e2375122819a851"
+        }
+      ]
+    },
+    {
+      "artifact": "ragas_secondary_calibration_summary.json",
+      "source": "results/private/ragas_secondary_calibration_summary.json",
+      "bytes": 12063,
+      "sha256": "1962eba3da478a8d45c7b46a789839128d5016e50c53742a535620b1c063bef6",
+      "parts": [
+        {
+          "file": "ragas_secondary_calibration_summary.json",
+          "bytes": 12063,
+          "sha256": "1962eba3da478a8d45c7b46a789839128d5016e50c53742a535620b1c063bef6"
+        }
+      ]
+    }
+  ]
+}

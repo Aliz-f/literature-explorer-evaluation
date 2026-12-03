@@ -347,14 +347,16 @@ def secondary_calibration_audit(snapshot):
             json.dumps(
                 summary["configuration"], ensure_ascii=False, sort_keys=True, separators=(",", ":")
             ).encode("utf-8")
-        ) == fp,
+        )
+        == fp,
         "Secondary calibration configuration mismatch",
     )
     plan = keyed(summary["case_plan"], ("case_id",))
     records = keyed(rows(snapshot["ragas_secondary_calibration_results.jsonl"]), ("case_id",))
     require(len(plan) == 22 and plan.keys() == records.keys(), "Calibration coverage mismatch")
     require(
-        len(records) == summary["successful"] == 22 and summary["failed"] == summary["pending"] == 0,
+        len(records) == summary["successful"] == 22
+        and summary["failed"] == summary["pending"] == 0,
         "Incomplete secondary calibration",
     )
     journal = rows(snapshot["ragas_secondary_calibration_http_events.jsonl"])
@@ -390,7 +392,8 @@ def secondary_calibration_audit(snapshot):
             require(
                 len(keys) >= 3
                 and all(
-                    k in successful_keys and successful_keys[k]["question_id"] == key[0]
+                    k in successful_keys
+                    and successful_keys[k]["question_id"] == key[0]
                     and successful_keys[k]["judge_role"] == "secondary"
                     for k in keys
                 ),
@@ -402,10 +405,15 @@ def secondary_calibration_audit(snapshot):
             lo, hi = expected["range"]
             verdict = lo <= value <= hi
         require(row["expectation_met"] is verdict, "Calibration expectation mismatch")
-        diagnostics.append({
-            "case_id": key[0], "metric": row["metric"], "score": value,
-            "expected": expected, "expectation_met": verdict,
-        })
+        diagnostics.append(
+            {
+                "case_id": key[0],
+                "metric": row["metric"],
+                "score": value,
+                "expected": expected,
+                "expectation_met": verdict,
+            }
+        )
     fixed = [row for row in diagnostics if row["expectation_met"] is not None]
     require(
         len(fixed) == summary["fixed_expectations_evaluated"] == 16
