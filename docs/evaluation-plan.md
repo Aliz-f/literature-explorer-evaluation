@@ -1,6 +1,6 @@
 # Evaluation plan — baseline phases 1–3 executed
 
-The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. The corrected sampling sensitivity and complementary secondary calibration are complete; Phase 3 is approved and pinned in docs/phase3-freeze.json. Pre-Phase-4 hardening is complete for the agreed scope and locally verified (205 tests at `ad92b09`); H4 and H7 remain deferred and remote CI is unresolved. Phase 4.1 offline analysis is complete and independently verified. Initial and supplementary Phase 4.2 functionality, Phase 4.3 retrievability and Phase 4.4 consistency are complete and independently reviewed. Phase 4.5 is complete: 60/60 HTTP 200 without retries, ledger 525, archive verified, and a frozen-reference qualitative review recorded without new factuality scores (see [review](phase4-paraphrase-review.md)). Phase 4.6 now has a fixed deterministic 20-question cohort with Finnish and Persian translations and 80 planned calls (see [protocol](phase4-multilingual.md)). Phase 4.7 has 20 fixed source-explicit variants and 40 planned calls (see [protocol](phase4-source-explicit.md)). Both reuse the shared sequential runner, authoritative accounting, no-cache identities and bounded retries; each downstream phase requires explicit local archive approval. Phase 4.8 offline synthesis is implemented to preserve denominators, missingness, limitations and provenance (see [protocol](phase4-synthesis.md)). Phases 5–6 remain planned. See the Phase 3 review for measured results.
+The six phases below describe the agreed workflow. Phases 1–3 are frozen and approved. Phase 4.1–4.7 experiments are complete and independently reviewed; see the [multilingual](phase4-multilingual-review.md) and [source-explicit](phase4-source-explicit-review.md) reviews for the final live subphases. Phase 4.8 synthesis is generated and its corrected CSV bytes are verified. Final target accounting is 645 requests, with no further live experiments required. A separate offline Phase 4.8.1 supplement supplies per-endpoint robustness transitions, functionality aggregation, chronological accounting and provenance without modifying existing archives. Final Phase 4 approval remains pending local checks, supplement export and explicit pinning. Phases 5–6 remain planned and are not implemented.
 
 ## 1. Create a test dataset
 
@@ -68,11 +68,7 @@ All actual endpoint attempts count, including errors, retries and interrupted di
 approved baseline consumed exactly 200 LiteratureExplorer attempts. A single ignored ledger,
 initialized from the frozen Phase 2 journal, enforces a project-wide hard cap of 900 independently
 of experiment output directories; individual runs may choose a lower cumulative stop. Cache hits
-do not count. Judge and embedding requests are separate. The last verified accounting was 525
-cumulative attempts and 375 remaining, including 25 Phase 4.2, 120 Phase 4.3, 120 Phase 4.4
-and 60 Phase 4.5 attempts. Before any new live
-experiment, define its selected cases, endpoint routes, independent trial identities, expected
-behavior, evidence/metrics, per-experiment allowance, retry reserve, and stopping rules in a
-separate Phase 4 execution plan. The proposed allocation is in [phase4-plan.md](phase4-plan.md);
-future live cases still need approval. The remaining 375 is a ceiling, not a spending target. Reuse
-frozen baseline evidence where possible. Do not overwrite or rerun approved Phases 1–3.
+do not count. Judge and embedding requests are separate. Final verified accounting is 645 target
+requests. The 900-request cap was a project safeguard, not an assignment quota or spending target.
+No additional Phase 4 live experiment is required or authorized. Preserve all frozen evidence and
+archives; remaining work is offline verification and approval only.

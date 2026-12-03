@@ -1219,3 +1219,21 @@ procedure so future hashes are never invented. Implemented Phase 4.8 offline JSO
 with preserved denominators, missing responses, limitations and artifact provenance, without
 Phase 5/6 analysis. Added focused mock-only regressions. No tests, Ruff, live APIs, artifact exports,
 commits or pushes were run during this implementation turn.
+
+### Phases 4.6–4.8 — Verified execution and final offline supplement
+
+Phase 4.6 completed 80/80 requests without retries and Phase 4.7 completed 40/40 without retries;
+all archives and pins were independently verified. Final LiteratureExplorer accounting is 645.
+The multilingual review records 18 answerable questions per language, any-source hits of 18/12/13
+and all-source hits of 15/9/11 for English/Finnish/Persian, with MRR 1.0000/.6296/.6852.
+Manual response-language inspection found 13/20 Finnish and 14/20 Persian answers. The
+source-explicit intervention changed any/all hits from 18/15 to 19/16 and MRR from .90 to .95.
+Semantic observations remain qualitative; see the dedicated reviews.
+
+Phase 4.8 synthesis was generated and the corrected CSV bytes independently verified. Implemented
+a separate Phase 4.8.1 offline supplement for per-language/per-endpoint transitions, source-explicit
+transitions, the previously omitted functionality aggregate, chronological accounting and archive
+provenance. Existing archives and pins remain unchanged. No target, judge, embedding, Phase 5 or
+Phase 6 work was added. Final Phase 4 approval remains pending local checks, supplement generation,
+export and explicit pinning. No tests, Ruff, synthesis, exports, approval commands, commits or
+pushes were run during this implementation turn.

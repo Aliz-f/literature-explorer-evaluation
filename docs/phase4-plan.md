@@ -13,11 +13,12 @@ verified. [Phase 4.4 consistency](phase4-consistency.md) executed all 40 live ca
 reviewed. [Combined consistency](phase4-consistency-review.md) is complete for 30 questions.
 [Supplementary functionality](phase4-functionality-expansion-review.md) is complete.
 [Supplementary retrievability](phase4-retrievability-expansion-review.md) is complete and independently reviewed.
-[Phase 4.5](phase4-paraphrase-review.md) is complete: 60/60 HTTP 200 without retries,
-archive verified, ledger 525. Phases [4.6](phase4-multilingual.md),
-[4.7](phase4-source-explicit.md) and [4.8](phase4-synthesis.md) are implemented with fixed
-protocols; live subphases still require local dry-run, content review and sequential archive
-approval. This plan
+[Phase 4.5](phase4-paraphrase-review.md),
+[Phase 4.6](phase4-multilingual-review.md), and
+[Phase 4.7](phase4-source-explicit-review.md) are complete and independently reviewed.
+Phase 4.8 synthesis is generated and its corrected CSV verified. Total target accounting is 645;
+no further live experiments are required. The Phase 4.8.1 offline supplement and final approval
+remain pending local checks and explicit pinning. This plan
 extends [the evaluation plan](evaluation-plan.md) and follows
 [assignment constraints](assignment-constraints.md).
 
@@ -46,16 +47,10 @@ and actual command results.
 | 4.8 Synthesis | Offline comparisons and evidence preparation for Phase 5 | 0 | 0 |
 | Total | | 444 | 566 |
 
-The last verified target accounting shows 525/900 used, 375 remaining. Phase 4.2
-consumed 25 attempts, Phase 4.3 consumed 120, Phase 4.4 consumed 120, and Phase 4.5
-consumed 60. Phase 4.6 starts at 525. With no retries the expected project total is 645;
-the remaining Phase 4.6/4.7 maxima would bring it to 675. These are planning estimates,
-not assignment quotas. The project 900 hard cap remains in force. Stop before any subphase would exceed its approved cumulative threshold; count
-all reservations including failures/interruption; never count cache hits as requests.
-Stop on authentication or repeated connectivity failures, or when continuing would be
-inconsistent with assignment constraints. Do not make additional attempts merely to turn
-failed cases into successes. Judge/embedding requests have separate accounting; any new
-assessment requires a separately approved bounded scope and no repeated Phase 3 evaluation.
+Final verified target accounting is 645: 200 baseline, 25 Phase 4.2, 120 Phase 4.3,
+120 Phase 4.4, 60 Phase 4.5, 80 Phase 4.6 and 40 Phase 4.7. All remaining work is offline.
+The 900-request cap was a self-imposed safeguard rather than an assignment quota. Do not dispatch
+additional target, judge or embedding requests or repeat completed experiments.
 
 ## 4.1 — Offline baseline analysis
 
@@ -166,19 +161,17 @@ Complete, see [combined review](phase4-consistency-review.md); preserve initial 
 without retries; cumulative ledger 525. The verified qualitative review uses frozen references
 without adding factuality scores. Do not repeat.
 
-4.6: [fixed multilingual protocol](phase4-multilingual.md) and 20 literal Finnish/Persian
-case pairs implemented. Reuse the deterministic supplementary consistency cohort, with
-English frozen responses as baseline. Start 525, 80 planned, stop 625. Report response
-language separately and do not interpret cross-language lexical scores semantically.
+4.6: [fixed multilingual protocol](phase4-multilingual.md) and
+[verified review](phase4-multilingual-review.md) complete. All 80 requests completed without
+retries, ending at 605. Preserve cross-language lexical and causal limitations.
 
-4.7: [fixed source-explicit protocol](phase4-source-explicit.md) and 20 literal variants
-implemented, including Q-053, Q-060, Q-063, Q-082, Q-083, Q-089 and Q-090. Derive start
-from the approved Phase 4.6 archive, plan 40 requests, and stop at start + 50. Variants name
-expected papers without answers. Wording is a possible contributor, not causal proof.
+4.7: [fixed source-explicit protocol](phase4-source-explicit.md) and
+[verified review](phase4-source-explicit-review.md) complete. All 40 requests completed without
+retries, ending at 645. Wording is a possible contributor, not causal proof.
 
-4.8: [offline synthesis](phase4-synthesis.md) verifies approved archives and emits
-analysis-ready JSON/CSV with denominators, missingness, limitations and provenance. It
-prepares Phase 5 evidence without implementing Phase 5 or 6 and preserves original scores.
+4.8: [offline synthesis](phase4-synthesis.md) generated. The separate Phase 4.8.1 supplement
+adds source-hit/MRR transitions and the missing functionality aggregate without changing existing
+archives. Phase 5/6 remain outside scope. Final approval awaits local checks, export and pinning.
 
 ## Sequential archive approval gate
 
@@ -186,5 +179,5 @@ Future archive hashes are not predeclared. After each live phase, stage direct b
 copies in `results/private`, export with the existing exporter, inspect the manifest and content,
 then run `python -m literature_eval.phase4_archive --phase 4.6 --inspect`. Approval requires
 rerunning with `--approve --expected-manifest-sha256` and the exact inspected hash. Repeat for
-4.7 (and optionally 4.8 for Phase 5 handoff). Downstream verification fails closed if the pin is
+4.7, 4.8 and 4.8.1. Downstream verification fails closed if the pin is
 missing, the manifest changes or any reconstructed artifact hash differs.

@@ -1,5 +1,8 @@
 # Phase 4.7 — Source-explicit evaluation protocol
 
+**Status: complete and independently reviewed.** See the
+[verified source-explicit review](phase4-source-explicit-review.md).
+
 The 20 fixed cases include Q-053, Q-060, Q-063, Q-082, Q-083, Q-089 and Q-090. The remaining
 13 are the lowest non-mandatory IDs from the deterministic Phase 4.6 cohort. All are answer-bearing
 questions with expected papers. Each variant names the exact frozen supporting-paper title or
@@ -16,6 +19,6 @@ metrics, expected-source hits/ranks, source overlap and observed latency. Preser
 and denominators. Naming sources is a wording intervention; differences do not prove an underlying
 retrieval mechanism or cause. No new judge, embedding or factuality requests.
 
-Export and inspect the seven artifacts, inspect the candidate archive pin, and approve only its
-exact displayed manifest SHA-256. Phase 4.8 refuses unapproved or changed Phase 4.7 evidence.
+The seven-artifact archive was inspected and explicitly pinned. All 40 requests completed without
+retries, ending at cumulative attempt 645. Preserve the archive and approval pin unchanged.
 

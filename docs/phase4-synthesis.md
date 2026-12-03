@@ -12,3 +12,9 @@ cross-language lexical similarity as semantic quality, or implement Phase 5/6 re
 After export, the same inspect-and-explicitly-approve procedure can pin Phase 4.8 for later Phase 5
 work; no hash is predeclared.
 
+The primary Phase 4.8 JSON/CSV synthesis has been generated and its corrected CSV bytes independently
+verified. A separate Phase 4.8.1 supplement adds per-language/per-endpoint source hits, reciprocal
+ranks and transitions, source-explicit transitions, the omitted functionality aggregate, and
+chronological request accounting. It writes new artifacts and never modifies Phase 4.8 or earlier
+archives. Final Phase 4 approval remains pending local checks, supplement export and explicit pinning.
+

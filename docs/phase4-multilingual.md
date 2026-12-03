@@ -1,5 +1,8 @@
 # Phase 4.6 — Multilingual robustness protocol
 
+**Status: complete and independently reviewed.** See the
+[verified multilingual review](phase4-multilingual-review.md).
+
 Use the deterministic 20-question Phase 4.4 supplementary cohort: it was selected with fixed
 combined type/difficulty quotas and evenly spaced IDs without response outcomes. It covers all six
 question types and easy, medium and hard difficulty. The pinned case file contains one reviewed
@@ -21,7 +24,6 @@ marker diagnostic; undetermined Finnish is not counted as a failure. No judge or
 Twenty questions per language cannot establish corpus-wide multilingual performance.
 
 After execution, export all seven generated artifacts, inspect them, then run the archive inspector.
-Pin only the exact displayed manifest hash with `phase4_archive --approve`; Phase 4.7 refuses to run
-without that explicit local approval. A changed archive requires a new review identity, not an
-edited pin.
+The seven-artifact archive was inspected and explicitly pinned. All 80 requests completed without
+retries, ending at cumulative attempt 605. Preserve the archive and approval pin unchanged.
 

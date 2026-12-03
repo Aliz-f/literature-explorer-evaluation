@@ -42,18 +42,18 @@ The [supplementary functionality review](docs/phase4-functionality-expansion-rev
 [Supplementary retrievability](docs/phase4-retrievability-expansion-review.md) is complete and independently reviewed:
 80 successful supplementary probes, 107/120 combined target hits, MRR 0.865278, 37/40 unique
 selected documents observed; the same three documents remained unobserved.
-[Phase 4.5 paraphrase robustness](docs/phase4-paraphrase-review.md) is complete: all 60 calls
-returned HTTP 200 without retries; the seven-artifact archive and accounting at 525 were
-independently verified. Fixed protocols, literal cases, sequential runners and mock-only tests
-are implemented for [Finnish/Persian robustness](docs/phase4-multilingual.md),
-[source-explicit variants](docs/phase4-source-explicit.md), and
-[offline synthesis](docs/phase4-synthesis.md). Phases 4.6 and 4.7 require local dry-run/content
-approval, live execution, export and explicit archive pinning; Phase 4.8 runs only after those gates.
+[Phase 4.5 paraphrase robustness](docs/phase4-paraphrase-review.md),
+[Phase 4.6 multilingual robustness](docs/phase4-multilingual-review.md), and
+[Phase 4.7 source-explicit evaluation](docs/phase4-source-explicit-review.md) are complete and
+independently reviewed. Phase 4.8 synthesis is generated with corrected CSV bytes verified.
+All target experiments are complete at 645 cumulative LiteratureExplorer requests. A separate
+offline Phase 4.8.1 supplement adds robustness transitions and the missing functionality aggregate;
+final Phase 4 approval remains pending local checks, export and explicit archive pinning.
 See the [Phase 4 experiment plan](docs/phase4-plan.md) for the proposed sequence, offline
-commands, acceptance criteria and budget. The last verified LiteratureExplorer accounting has 200
-cumulative baseline attempts plus 25 Phase 4.2, 120 Phase 4.3, 120 Phase 4.4 and 60 Phase 4.5
-attempts (525/900), leaving 375. The mocked test output
-test output does not represent live requests. No additional target or judge calls were made
+commands, acceptance criteria and accounting. The final verified LiteratureExplorer accounting is
+645 requests: 200 baseline plus 25 Phase 4.2, 120 Phase 4.3, 120 Phase 4.4, 60 Phase 4.5,
+80 Phase 4.6 and 40 Phase 4.7. No further live experiments are required. Mocked test output does
+not represent live requests. No additional target or judge calls were made
 during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 [the evaluation log](docs/evaluation-log.md) for verification evidence and limitations.
 
@@ -65,7 +65,7 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Complete (Phase 2.4) |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
-| 4. Test the overall system | Black-box test results | 4.1–4.5 complete; 4.6–4.8 implemented, local execution pending |
+| 4. Test the overall system | Black-box test results | Experiments complete; final approval pending local offline gates |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
 | 6. Write a report | Report and reproducible submission | Not started |
 
@@ -175,7 +175,7 @@ uv run --locked python scripts/run_offline_tests.py -q
 ```
 
 Before any later target-system experiment, inspect the existing ignored, project-wide ledger.
-The last archived/local reported accounting is 525 used and 375 remaining. The initialization command below
+Final verified accounting is 645 target requests. The initialization command below
 verifies an existing ledger or initializes a genuinely unused workspace from the approved journal.
 Do not recreate a missing ledger or initialize an independent clone after live attempts without
 explicit accounting reconciliation; the historical 200-attempt journal is not a record of later

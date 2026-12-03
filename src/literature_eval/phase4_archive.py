@@ -14,7 +14,7 @@ from literature_eval.system_analysis import ROOT, ROUTES, require, rows, unique_
 from literature_eval.system_functionality import fingerprint
 from literature_eval.system_functionality_continuation import TARGET_ID
 
-APPROVABLE_PHASES = {"4.6", "4.7", "4.8"}
+APPROVABLE_PHASES = {"4.6", "4.7", "4.8", "4.8.1"}
 
 
 def approval_path(root: Path, phase: str) -> Path:
