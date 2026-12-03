@@ -433,11 +433,11 @@ class RAGClientTests(unittest.IsolatedAsyncioTestCase):
                 sleeping = asyncio.Event()
                 raw = []
 
-                async def sleep(delay):
+                async def sleep(delay, sleeping=sleeping):
                     sleeping.set()
                     await asyncio.Event().wait()
 
-                def handler(request):
+                def handler(request, transport_failure=transport_failure):
                     if transport_failure:
                         raise httpx.ConnectError("offline test", request=request)
                     return httpx.Response(502)
@@ -476,7 +476,7 @@ class RAGClientTests(unittest.IsolatedAsyncioTestCase):
             ("retrieval", {"contexts": [{"text": "ok", "content": 4}]}),
         )
         for index, (endpoint, body) in enumerate(bodies):
-            client = self.client(lambda request: httpx.Response(200, json=body))
+            client = self.client(lambda request, body=body: httpx.Response(200, json=body))
             async with client:
                 result = await client.request(
                     endpoint=endpoint, question_id=str(index), question=str(index)
