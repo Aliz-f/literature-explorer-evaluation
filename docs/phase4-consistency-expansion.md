@@ -90,4 +90,6 @@ consistency artifacts and, on completion, consistency_combined_comparisons.json
 and consistency_combined_summary.json. Stage direct copies under results/private
 with distinct filenames as needed; archive all eight in review/phase4.4.4.
 Preserve both initial snapshots. Stop on any unexplained issue; do not rerun
-or discard partial results. Local verification and live execution pending.
+or discard partial results. **Completed:** 80 successful attempts, no retries, ledger 369;
+archive at 9b048f2 independently verified. See [combined review](phase4-consistency-review.md).
+Commands are historical; do not execute again.

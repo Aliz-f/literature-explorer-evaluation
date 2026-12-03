@@ -22,7 +22,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | 4.1–4.3 complete; 4.4 initial corrected, supplementary implementation prepared |
+| 4 — Overall system tests | 4.1 and 4.4 complete; initial 4.2–4.3 complete, supplementary functionality prepared |
 | 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
 | 6 — Report and submission | Planned |
 
@@ -1088,3 +1088,35 @@ separate and combined metrics. 80 new planned calls, 100 maximum including
 retries, cumulative stop 389; revised overall Phase 4 planning allocation
 500 cumulative, project hard cap 900 unchanged. No live dispatch or independent
 Python execution during implementation. See [supplementary protocol](phase4-consistency-expansion.md).
+
+### Phase 4.4.4–4.4.5 — Supplementary execution and combined consistency review
+
+Local Ruff checks passed, 95 formatted files, 256/256 tests. All 80 supplementary
+requests completed successfully without retries; cumulative ledger 369/900,
+531 remaining. Archived at 9b048f2; independent verification of eight artifacts,
+16 parts, protocol, 80 unique trial/endpoint identities, raw references and exact
+payloads, request sequence 290–369. Combined observations equal union of initial
+corrected and supplementary observations; independent aggregate recalculation
+matched. All three pair comparisons use 30 questions. 44/90 exact answer matches
+(48.89%), 13/30 identical across all three versions; 176/180 ordered text/source
+matches, all text-set Jaccard 1.0. All four source mismatches concern Q-058, whose
+expected source hit and first rank are stable. The answer sample reveals stable
+errors (Q-058 AGENTS.md length 287 vs reference 142), stable abstention (Q-025,
+Q-070), and variation in detail and omissions. See [combined review](phase4-consistency-review.md).
+Targeted AI-assisted case inspection, not exhaustive scoring of all 90 answers.
+Phase 4.4 closed for descriptive scope. No independent Python execution; remote
+CI unresolved.
+
+### Phase 4.2.4 — Supplementary functionality implementation
+
+User approved expanding the earlier functionality and retrievability experiments.
+Eight new benign inputs F-005–012, both routes, 16 new endpoint cases, 24 combined.
+Tab and newline probes do not retry; only the exact known blank-query 502 can
+continue, recorded as misclassified validation failure. Other errors retain stop
+policy. Pin all eight supplementary consistency artifacts, recheck request
+provenance and recompute combined metrics; reconcile all 169 post-baseline
+reservations. Seven mock-only tests. Start 369, 16 planned calls, 24 maximum
+(cumulative stop 393). Separate outputs and semantic expectations. No live
+dispatch yet. See [protocol](phase4-functionality-expansion.md).
+Supplementary retrievability planned: 40 metadata/title and 40 topic probes
+with exact evidence-supported query wording to be reviewed before dispatch.

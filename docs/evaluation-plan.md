@@ -1,6 +1,6 @@
 # Evaluation plan — baseline phases 1–3 executed
 
-The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. The corrected sampling sensitivity and complementary secondary calibration are complete; Phase 3 is approved and pinned in docs/phase3-freeze.json. Pre-Phase-4 hardening is complete for the agreed scope and locally verified (205 tests at `ad92b09`); H4 and H7 remain deferred and remote CI is unresolved. Phase 4.1 offline analysis is complete on the phase4 branch (213 locally passing tests and unchanged ledger); Phase 4.1 archive is independently verified. Phase 4.2 is complete: initial and continuation archives independently verified, eight cases and nine attempts, four semantic expectations met (see [combined review](phase4-functionality-review.md)). Phase 4.3 is complete (40 calls, 37 rank-one target hits, independently verified archive; see [review](phase4-retrievability-review.md)). Phase 4.4 initial run and offline correction are complete and independently reviewed; the 20-question supplementary implementation is prepared (see [expansion](phase4-consistency-expansion.md)). Local checks and explicit execution remain pending. Phases 5–6 remain planned. See the Phase 3 review for measured results.
+The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. The corrected sampling sensitivity and complementary secondary calibration are complete; Phase 3 is approved and pinned in docs/phase3-freeze.json. Pre-Phase-4 hardening is complete for the agreed scope and locally verified (205 tests at `ad92b09`); H4 and H7 remain deferred and remote CI is unresolved. Phase 4.1 offline analysis is complete on the phase4 branch (213 locally passing tests and unchanged ledger); Phase 4.1 archive is independently verified. Initial Phase 4.2 is complete: initial and continuation archives independently verified, eight cases and nine attempts, four semantic expectations met (see [combined review](phase4-functionality-review.md)). Initial Phase 4.3 is complete (40 calls, 37 rank-one target hits, independently verified archive; see [review](phase4-retrievability-review.md)). Phase 4.4 initial and supplementary runs are complete and independently reviewed (see [combined review](phase4-consistency-review.md)). Supplementary functionality implementation is prepared (see [protocol](phase4-functionality-expansion.md)); supplementary retrievability is planned next. Local checks and explicit execution of supplementary functionality remain pending. Phases 5–6 remain planned. See the Phase 3 review for measured results.
 
 ## 1. Create a test dataset
 
@@ -68,10 +68,10 @@ All actual endpoint attempts count, including errors, retries and interrupted di
 approved baseline consumed exactly 200 LiteratureExplorer attempts. A single ignored ledger,
 initialized from the frozen Phase 2 journal, enforces a project-wide hard cap of 900 independently
 of experiment output directories; individual runs may choose a lower cumulative stop. Cache hits
-do not count. Judge and embedding requests are separate. The last locally reported accounting was 289
-cumulative attempts and 611 remaining, including nine Phase 4.2, 40 Phase 4.3 and 40 Phase 4.4 attempts. Before any new live
+do not count. Judge and embedding requests are separate. The last locally reported accounting was 369
+cumulative attempts and 531 remaining, including nine Phase 4.2, 40 Phase 4.3 and 120 Phase 4.4 attempts. Before any new live
 experiment, define its selected cases, endpoint routes, independent trial identities, expected
 behavior, evidence/metrics, per-experiment allowance, retry reserve, and stopping rules in a
 separate Phase 4 execution plan. The proposed allocation is in [phase4-plan.md](phase4-plan.md);
-future live cases still need approval. The remaining 611 is a ceiling, not a spending target. Reuse
+future live cases still need approval. The remaining 531 is a ceiling, not a spending target. Reuse
 frozen baseline evidence where possible. Do not overwrite or rerun approved Phases 1–3.

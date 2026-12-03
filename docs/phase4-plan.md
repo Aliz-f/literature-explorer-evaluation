@@ -5,13 +5,14 @@
 Approved for incremental development after the frozen Phases 1–3 and pre-Phase-4 hardening.
 Phase 4.1 is complete based on locally reported checks and reviewed aggregate results.
 See [the evaluation log](evaluation-log.md) for measurements and verification provenance.
-The archive is independently verified. Phase 4.2 is complete, including both
+The archive is independently verified. Initial Phase 4.2 is complete, including both
 stages and the [combined semantic review](phase4-functionality-review.md).
-[Phase 4.3 retrievability](phase4-retrievability-review.md) is complete and independently
+Initial [Phase 4.3 retrievability](phase4-retrievability-review.md) is complete and independently
 verified. [Phase 4.4 consistency](phase4-consistency.md) executed all 40 live calls; the
 [offline correction](phase4-consistency-correction.md) is complete and independently
-reviewed. [Supplementary consistency](phase4-consistency-expansion.md) is implemented,
-pending local verification and explicit execution. No further live
+reviewed. [Combined consistency](phase4-consistency-review.md) is complete for 30 questions.
+[Supplementary functionality](phase4-functionality-expansion.md) is implemented, pending
+local verification and explicit execution. Supplementary retrievability planned next. No further live
 experiments are authorized by this plan alone. Exact cases, trial identities, expected
 behavior and acceptance criteria must be approved before each live subphase. This plan
 extends [the evaluation plan](evaluation-plan.md) and follows
@@ -34,20 +35,21 @@ and actual command results.
 | 4.3 Retrievability | One targeted retrieval-only query for each selected document | 40 | 50 |
 | 4.4 Initial consistency | Ten frozen questions, two new trials, both endpoints | 40 | 50 |
 | 4.4.4 Supplementary consistency | Twenty additional frozen questions, two trials, both endpoints | 80 | 100 |
+| 4.2.4 Supplementary functionality | Eight additional benign inputs, both routes | 16 | 24 |
+| 4.3 supplementary retrievability (proposed) | Metadata/title and topic probe per selected document | 80 | 100 |
 | 4.5 Paraphrases | Twelve meaning-preserving variants, both endpoints | 24 | 32 |
 | 4.6 Multilingual | Eight questions, Finnish and Persian variants, both endpoints | 32 | 40 |
 | 4.7 Source-explicit probes | Seven identified ambiguous questions, both endpoints | 14 | 16 |
 | 4.8 Synthesis | Offline comparisons and evidence preparation for Phase 5 | 0 | 0 |
-| Total | | 238 | 300 |
+| Total | | 334 | 424 |
 
-The last locally reported target accounting shows 289/900 used, 611 remaining. Phase 4.2
-consumed nine attempts, Phase 4.3 consumed 40, and Phase 4.4 consumed 40. The planned
-supplementary consistency sample has 80 nominal calls and up to 20 extra attempts
-(cumulative stop 389). The revised Phase 4 working allocation is 500 cumulative,
-not a course quota. The separate 900 hard cap remains in force. The revised 62-attempt
-retry allowance is a maximum, not a goal; 400 attempts remain outside the allocation.
-With no further retries the expected project total is 439; even if all remaining
-subphase maxima are used it is 477. Stop before any subphase would exceed its approved cumulative threshold; count
+The last locally reported target accounting shows 369/900 used, 531 remaining. Phase 4.2
+consumed nine attempts, Phase 4.3 consumed 40, and Phase 4.4 consumed 120. Supplementary
+functionality has 16 nominal calls, 24 maximum (cumulative stop 393). Supplementary
+retrievability has 80 proposed calls, 100 proposed maximum, conditional on exact design
+verification. The revised planning allocation is 625 cumulative, not a course quota.
+The project 900 hard cap remains in force. With no further retries the expected project
+total is 535; all remaining proposed maxima would bring it to 583. Stop before any subphase would exceed its approved cumulative threshold; count
 all reservations including failures/interruption; never count cache hits as requests.
 Stop on authentication or repeated connectivity failures, or when continuing would be
 inconsistent with assignment constraints. Do not make additional attempts merely to turn
@@ -128,22 +130,25 @@ uv run --locked python scripts/export_review_artifacts.py --phase 4.1 \
 Inspect the resulting review/phase4.1/ files before committing to the private repository.
 Do not export credentials, original PDFs, or private caches.
 
-## Live subphases (4.2–4.3 complete; 4.4 initial corrected, supplementary prepared)
+## Live subphases (initial 4.2–4.3 and combined 4.4 complete; supplementary 4.2 prepared)
 
-4.2: complete; see [original functionality protocol](phase4-functionality.md),
+4.2: initial scope complete; see [original functionality protocol](phase4-functionality.md),
 [bounded continuation](phase4-functionality-continuation.md) and
 [combined review](phase4-functionality-review.md). The predeclared design used
 controlled rejection/appropriate abstention as acceptable outcomes; an HTTP 200 alone is
 not semantic success. Keep malformed payloads, transport failures, timeouts and retry
 simulations in offline mocks; do not intentionally trigger rate limiting or authentication
-failures on the target. Approve literal inputs and validation policy before execution.
+failures on the target. [Supplementary functionality](phase4-functionality-expansion.md)
+contains the eight new literal inputs and validation policy; verify locally before execution.
 
 4.3: see [fixed retrievability protocol](phase4-retrievability.md) and
 [40 literal queries](phase4-retrievability-cases.json). Source-specific query per selected
 document; only the independent retrieval route. Record exact unique source matches,
 first rank, missing and ambiguous aliases, and observed coverage. Absence from a response
 does not prove absence from the index. Execution and archival complete; see
-[verified results](phase4-retrievability-review.md).
+[verified results](phase4-retrievability-review.md). Add 40 evidence-supported metadata/title
+queries and 40 topic queries, retrieval only, after supplementary functionality is archived.
+Freeze exact wording and verify document identities before dispatch; compare all three strategies.
 
 4.4: see [fixed consistency protocol](phase4-consistency.md) and
 [ten literal questions](phase4-consistency-cases.json). Two fresh trials with distinct
@@ -152,7 +157,7 @@ and context agreement, lexical overlap, expected source hits and timing; inspect
 changed claims offline. Agreement alone does not establish correctness. Initial live
 execution and offline correction complete. See [supplementary protocol](phase4-consistency-expansion.md)
 and [20 additional literal questions](phase4-consistency-expansion-cases.json).
-Local verification and explicit execution pending; preserve initial cohorts separately.
+Complete, see [combined review](phase4-consistency-review.md); preserve initial cohorts separately.
 
 4.5: twelve paraphrases with unchanged source target, meaning and required claims; approve
 the variants before live calls. Compare paired outcomes against the frozen baseline.
