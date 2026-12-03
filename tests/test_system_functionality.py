@@ -45,10 +45,14 @@ class ProtocolTests(unittest.TestCase):
             "invalid_success_response",
         )
         self.assertEqual(
-            classify({
-                "endpoint": "generation", "status_code": 200,
-                "http_success": True, "application_success": True,
-            }),
+            classify(
+                {
+                    "endpoint": "generation",
+                    "status_code": 200,
+                    "http_success": True,
+                    "application_success": True,
+                }
+            ),
             "generation_semantic_review",
         )
 

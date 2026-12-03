@@ -14,8 +14,8 @@ from literature_eval.config import RAGSettings
 from literature_eval.rag_client import (
     DEFAULT_ATTEMPT_LEDGER,
     GLOBAL_REQUEST_CAP,
-    AuthenticationFailure,
     AttemptLedgerError,
+    AuthenticationFailure,
     ConnectivityFailure,
     CumulativeRequestBudget,
     LiteratureExplorerClient,
@@ -94,8 +94,10 @@ def classify(normalized: dict[str, Any]) -> str:
     """Transport/schema labels only; never infer semantic validity from HTTP success."""
     status = normalized.get("status_code")
     if status in {400, 422}:
-        return "controlled_rejection_review" if normalized.get("json_decode_success") else (
-            "unstructured_rejection_review"
+        return (
+            "controlled_rejection_review"
+            if normalized.get("json_decode_success")
+            else ("unstructured_rejection_review")
         )
     if not normalized.get("http_success"):
         return "unexpected_http_failure"
@@ -124,10 +126,8 @@ def run_summary(
     if isinstance(budget, PersistentRequestBudget):
         reservations = load_jsonl(budget.path)[1:]
         reserved = {row["attempt_id"]: row["cumulative_attempt_number"] for row in reservations}
-        reconciled = (
-            len(reserved) == budget.new_attempts == len(starts)
-            and all(reserved.get(row["event_id"]) == row["cumulative_attempt_number"]
-                    for row in starts)
+        reconciled = len(reserved) == budget.new_attempts == len(starts) and all(
+            reserved.get(row["event_id"]) == row["cumulative_attempt_number"] for row in starts
         )
     else:
         reconciled = ledger_used - START == budget.new_attempts == len(starts)
@@ -248,7 +248,8 @@ async def run(
                         # Keep fatal status evidence, including authentication errors, in the
                         # journal/raw files; no fabricated normalized response is created.
                         finished = [
-                            item for item in load_jsonl(events)
+                            item
+                            for item in load_jsonl(events)
                             if item.get("event_kind") == "http_attempt_finished"
                             and item.get("question_id") == case["case_id"]
                             and item.get("endpoint") == case["endpoint"]
@@ -299,13 +300,18 @@ def main() -> None:
     verify_inputs()
     budget = PersistentRequestBudget(DEFAULT_ATTEMPT_LEDGER, STOP)
     if args.dry_run:
-        print(json.dumps({
-            "protocol": protocol(),
-            "protocol_sha256": fingerprint(protocol()),
-            "ledger_used": budget.used,
-            "eligible_for_live_run": budget.used == START and not DIRECTORY.exists(),
-            "new_requests": 0,
-        }, indent=2))
+        print(
+            json.dumps(
+                {
+                    "protocol": protocol(),
+                    "protocol_sha256": fingerprint(protocol()),
+                    "ledger_used": budget.used,
+                    "eligible_for_live_run": budget.used == START and not DIRECTORY.exists(),
+                    "new_requests": 0,
+                },
+                indent=2,
+            )
+        )
         return
     if budget.used != START or DIRECTORY.exists():
         raise SystemExit("Existing attempts or output: stop and reconcile before any further calls")
