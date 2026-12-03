@@ -1,10 +1,10 @@
 # Phase 4 — Closure and verification record
 
 **Date:** 2026-12-04  
-**Status:** All agreed experiments, evidence reviews, offline syntheses and archive approvals complete. Local offline tests, freeze, both synthesis verifiers and approval pins passed as reported by the student; final lint recheck after a focused fix remains pending.  
+**Status:** All agreed experiments, evidence reviews, offline syntheses and archive approvals complete. Final local verification complete (student-reported command output); remote CI remains unresolved.  
 **Reviewed evidence commit:** `cbcb10337ee306d01e8154b050e4d155a46d8fd5` (branch `phase4`).
 
-Phase 4 is closed for its agreed experimental and evidence scope; no further live dispatch is required. This is not a claim that the latest Python/Ruff checks or remote CI passed. Use the approved evidence for Phase 5, subject to the final post-fix offline lint/regression check below.
+Phase 4 is closed for its agreed experimental and evidence scope; no further live dispatch is required. The student-reported post-fix Ruff and offline regression checks passed. Remote CI is not claimed to have passed. The approved evidence is ready for Phase 5.
 
 ## Evidence integrity
 
@@ -62,11 +62,11 @@ Phase 4 added 445 target attempts; no new judge or embedding requests. Eleven ch
 - [Source-explicit review](phase4-source-explicit-review.md): per endpoint, any-source hits 18/20 to 19/20, all-source hits 15/20 to 16/20, MRR 0.90 to 0.95.
 - [Primary synthesis](../review/phase4.8/manifest.json) and [supplementary synthesis](../review/phase4.8.1/manifest.json) retain the denominators, chronological accounting, source-hit transitions, functionality outcomes and provenance. The supplement clarifies the primary synthesis's historical initial missing cases and nonchronological subphase listing; do not sum overlapping continuation denominators as distinct functionality cases.
 
-## Remaining verification limitation
+## Historical connector-review limitations
 
 The latest reviewed GitHub Actions push run [47229723789](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47229723789) was reported failed and returned no job details. Cause unresolved. The private authoritative local ledger, source PDF collection, ignored workspace, and final local test output are not directly accessible in the connector review. The previous locally reported tests and freeze checks are historical evidence, not proof of a new run at the closure commit. No live APIs, judge calls, embedding calls, or local Python tests were executed in this closure review. The qualitative answer review is AI-assisted, not exhaustive human grading, and source identifiers do not establish relevance, correctness or internal causes.
 
-Run the following offline checks from the repository root after pulling the closure changes, if the final checks have not already been captured:
+For reproducibility, the following offline checks can be run from the repository root. The final student-reported checks have been captured; see the addenda below.
 
 ```bash
 git switch phase4
@@ -82,8 +82,12 @@ uv run --locked python -m literature_eval.phase4_archive --phase 4.8.1 --inspect
 uv run --locked python -c "from literature_eval.phase4_archive import load_approved_archive; from literature_eval.system_analysis import ROOT; [load_approved_archive(ROOT, p) for p in ('4.6', '4.7', '4.8', '4.8.1')]; print('Four archive approval pins verified')"
 ```
 
-Record actual local outcomes, including any failure. Expected test count is 284 if all earlier 282 plus two new supplementary regression tests are present; do not record a pass without execution evidence. Both analyzers should return 645 cumulative attempts and zero new requests. A failure is an offline verification issue; preserve the data and investigate without rerunning the experiments. Phase 5 (comprehensive analysis) and Phase 6 (report/submission) have not been implemented here.
+Record actual local outcomes, including any failure. The final student-reported test count is 284; do not record a fresh pass without execution evidence. Both analyzers should return 645 cumulative attempts and zero new requests. A failure is an offline verification issue; preserve the data and investigate without rerunning the experiments. Phase 5 (comprehensive analysis) and Phase 6 (report/submission) have not been implemented here.
 
 ## Local verification addendum — 2026-12-04
 
 The student supplied actual local terminal output after pulling closure commit `e707178`: 284/284 offline tests passed (8.816 s), 122 Python files already formatted, 79 frozen artifacts across 16 snapshots verified, primary synthesis verified 10 experiments and 645 cumulative attempts, supplementary synthesis verified 645 attempts, both reported zero new requests, and all four approval pins (4.6, 4.7, 4.8, 4.8.1) verified. Ruff lint reported exactly one B023 warning in the supplementary metrics helper. Commit `3539932` passes the paired observations explicitly as a function argument instead of closing over a loop variable; the same data and calculation are retained. The fix was committed via the repository connector. No existing result or archive changed. The previous paragraph records the historical state of the connector-only review; the student output now supplies the missing local execution evidence at the pre-fix commit. Final post-fix Ruff and offline test execution remain to be reported; remote CI status is not inferred from local results. The historical four unfinished judge attempts remain frozen, not new target requests. Mocked collection output at 202 attempts is not the actual project ledger.
+
+## Final post-fix sign-off — 2026-12-04
+
+The student supplied terminal output confirming a fast-forward from `e707178` to `5194afa9789a3548a0a09f5ff2c4f794253882a2`. Ruff lint: all checks passed; Ruff format: 122 files already formatted; offline regression suite: 284 tests passed in 9.196 seconds; supplementary verification: `offline_supplementary_synthesis_complete`, 645 cumulative target attempts, zero new requests. The preceding local freeze, primary synthesis and four approval-pin verification results remain valid because the lint fix did not alter archived data, pins or frozen inputs. These are student-executed checks, not independent local execution by the repository reviewer. Phase 4 is complete and approved for the agreed scope. Remote CI remains unresolved and is not represented as a pass. No further live experiments or local sign-off commands are required for Phase 4. Phase 5 and Phase 6 remain unimplemented.
