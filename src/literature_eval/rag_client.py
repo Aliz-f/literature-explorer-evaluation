@@ -29,6 +29,13 @@ from literature_eval.config import RAGSettings
 
 TRANSIENT_STATUS_CODES = frozenset({408, 425, 429, 500, 502, 503, 504})
 GLOBAL_REQUEST_CAP = 900
+APPROVED_HISTORICAL_ATTEMPTS = 200
+APPROVED_HISTORICAL_SHA256 = "a64699cebf7340c6c9bf09a68b5f5ee877b6ab7d112f0c48b50eedc1cbac27b2"
+DEFAULT_ATTEMPT_LEDGER = (
+    Path(__file__).resolve().parents[2] / "data/private/literatureexplorer_attempt_ledger.jsonl"
+)
+CONTEXT_TEXT_FIELDS = ("text", "content", "page_content", "snippet")
+GENERATION_CONTEXT_FIELDS = ("contexts", "context", "retrieved_contexts", "retrieval_context")
 ENDPOINT_PATHS = {
     "generation": "chat/completions",
     "retrieval": "context",
@@ -136,10 +143,19 @@ class CumulativeRequestBudget:
 class PersistentRequestBudget:
     """Cross-process, fail-closed target-attempt accounting independent of experiment output."""
 
-    def __init__(self, path: Path, maximum_attempts: int = GLOBAL_REQUEST_CAP) -> None:
+    def __init__(
+        self,
+        path: Path,
+        maximum_attempts: int = GLOBAL_REQUEST_CAP,
+        *,
+        expected_historical_attempts: int = APPROVED_HISTORICAL_ATTEMPTS,
+        expected_journal_sha256: str = APPROVED_HISTORICAL_SHA256,
+    ) -> None:
         if not 0 <= maximum_attempts <= GLOBAL_REQUEST_CAP:
             raise ValueError(f"maximum_attempts must be between 0 and {GLOBAL_REQUEST_CAP}")
         self.path = path.absolute()
+        self.expected_historical_attempts = expected_historical_attempts
+        self.expected_journal_sha256 = expected_journal_sha256
         self.maximum_attempts = maximum_attempts
         self._new_attempts = 0
         self._lock = threading.Lock()
@@ -153,7 +169,7 @@ class PersistentRequestBudget:
         historical_journal: Path,
         *,
         expected_journal_sha256: str,
-        expected_historical_attempts: int = 200,
+        expected_historical_attempts: int = APPROVED_HISTORICAL_ATTEMPTS,
         global_cap: int = GLOBAL_REQUEST_CAP,
     ) -> PersistentRequestBudget:
         if global_cap != GLOBAL_REQUEST_CAP:
@@ -167,6 +183,8 @@ class PersistentRequestBudget:
             rows = [json.loads(line) for line in data.decode().split("\n") if line.strip()]
         except (UnicodeDecodeError, json.JSONDecodeError) as error:
             raise AttemptLedgerError("Approved historical attempt journal is corrupt") from error
+        if any(not isinstance(row, dict) for row in rows):
+            raise AttemptLedgerError("Approved historical attempt journal is corrupt")
         attempts = sum(row.get("event_kind") == "http_attempt_started" for row in rows)
         if attempts != expected_historical_attempts:
             raise AttemptLedgerError("Approved historical attempt count mismatch")
@@ -174,51 +192,61 @@ class PersistentRequestBudget:
         if path.is_symlink() or path.parent.is_symlink():
             raise AttemptLedgerError("Attempt ledger path is symlinked")
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a+", encoding="utf-8") as ledger:
-            fcntl.flock(ledger.fileno(), fcntl.LOCK_EX)
-            ledger.seek(0)
-            existing = ledger.read()
-            if existing.strip():
-                cls._validate_text(existing, global_cap)
-                header = json.loads(existing.splitlines()[0])
-                if (
-                    header.get("historical_attempts") != expected_historical_attempts
-                    or header.get("historical_journal_sha256") != expected_journal_sha256
-                ):
-                    raise AttemptLedgerError(
-                        "Existing ledger does not match the approved historical journal"
-                    )
-            else:
-                record = {
-                    "event_kind": "historical_initialization",
-                    "global_cap": global_cap,
-                    "historical_attempts": attempts,
-                    "historical_journal_sha256": expected_journal_sha256,
-                    "schema_version": 1,
-                }
+        # A separate initialization lock distinguishes a new file from a truncated ledger.
+        lock_path = path.with_name(path.name + ".initialize.lock")
+        if lock_path.is_symlink():
+            raise AttemptLedgerError("Attempt ledger initialization lock is symlinked")
+        with lock_path.open("a+", encoding="utf-8") as lock:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+            if path.exists() or path.is_symlink():
+                return cls(
+                    path,
+                    global_cap,
+                    expected_historical_attempts=expected_historical_attempts,
+                    expected_journal_sha256=expected_journal_sha256,
+                )
+            record = {
+                "event_kind": "historical_initialization",
+                "global_cap": global_cap,
+                "historical_attempts": attempts,
+                "historical_journal_sha256": expected_journal_sha256,
+                "schema_version": 1,
+            }
+            with path.open("x", encoding="utf-8") as ledger:
+                fcntl.flock(ledger.fileno(), fcntl.LOCK_EX)
                 ledger.write(json.dumps(record, sort_keys=True) + "\n")
                 ledger.flush()
                 os.fsync(ledger.fileno())
-            fcntl.flock(ledger.fileno(), fcntl.LOCK_UN)
-        return cls(path, global_cap)
+            path.chmod(0o600)
+        return cls(
+            path,
+            global_cap,
+            expected_historical_attempts=expected_historical_attempts,
+            expected_journal_sha256=expected_journal_sha256,
+        )
 
-    @staticmethod
-    def _validate_text(text: str, expected_cap: int = GLOBAL_REQUEST_CAP) -> tuple[int, int]:
+    def _validate_text(self, text: str) -> tuple[int, int]:
         try:
             rows = [json.loads(line) for line in text.split("\n") if line.strip()]
         except json.JSONDecodeError as error:
             raise AttemptLedgerError("Authoritative attempt ledger is corrupt") from error
-        if not rows or rows[0].get("event_kind") != "historical_initialization":
+        if (
+            not rows
+            or any(not isinstance(row, dict) for row in rows)
+            or rows[0].get("event_kind") != "historical_initialization"
+        ):
             raise AttemptLedgerError("Authoritative attempt ledger is not initialized")
         first = rows[0]
         historical = first.get("historical_attempts")
         cap = first.get("global_cap")
         if (
             type(historical) is not int
+            or historical != self.expected_historical_attempts
             or historical < 0
-            or cap != expected_cap
-            or historical > expected_cap
+            or cap != GLOBAL_REQUEST_CAP
+            or historical > GLOBAL_REQUEST_CAP
             or first.get("schema_version") != 1
+            or first.get("historical_journal_sha256") != self.expected_journal_sha256
             or not re.fullmatch(r"[0-9a-f]{64}", str(first.get("historical_journal_sha256")))
         ):
             raise AttemptLedgerError("Authoritative attempt ledger header is inconsistent")
@@ -227,9 +255,12 @@ class PersistentRequestBudget:
         for row in rows[1:]:
             if (
                 row.get("event_kind") != "http_attempt_reserved"
+                or type(row.get("cumulative_attempt_number")) is not int
                 or row.get("cumulative_attempt_number") != expected
                 or not isinstance(row.get("attempt_id"), str)
+                or not row["attempt_id"]
                 or row["attempt_id"] in seen_ids
+                or expected > GLOBAL_REQUEST_CAP
             ):
                 raise AttemptLedgerError("Authoritative attempt ledger sequence is inconsistent")
             seen_ids.add(row["attempt_id"])
@@ -266,11 +297,19 @@ class PersistentRequestBudget:
 
     def consume(self, *, attempt_id: str | None = None) -> int:
         attempt_id = attempt_id or uuid.uuid4().hex
+        if self.path.is_symlink() or self.path.parent.is_symlink():
+            raise AttemptLedgerError("Authoritative attempt ledger is unsafe")
         try:
             with self.path.open("r+", encoding="utf-8") as ledger:
                 fcntl.flock(ledger.fileno(), fcntl.LOCK_EX)
                 text = ledger.read()
                 _, used = self._validate_text(text)
+                if any(
+                    json.loads(line).get("attempt_id") == attempt_id
+                    for line in text.split("\n")
+                    if line.strip()
+                ):
+                    raise AttemptLedgerError("Attempt ID is already reserved")
                 effective_cap = min(self.maximum_attempts, GLOBAL_REQUEST_CAP)
                 if used >= effective_cap:
                     raise RequestBudgetExceeded(
@@ -397,13 +436,11 @@ class ResponseCache:
         except (OSError, json.JSONDecodeError):
             return None
         if isinstance(value, dict):
-            if value.get("application_success") is True:
-                return value
-            # Legacy Phase 2 cache records predate the explicit application-success field.
-            if value.get("application_success") is None and value.get("http_success") is True:
+            # Revalidate cached application success, including legacy checkpoints.
+            if value.get("application_success") in (True, None) and value.get("http_success") is True:
                 endpoint = value.get("endpoint")
                 body = value.get("raw_body_text")
-                if isinstance(endpoint, str) and isinstance(body, str):
+                if endpoint in ENDPOINT_PATHS and isinstance(body, str):
                     validation = _application_validation(endpoint, body)
                     if validation["application_success"] is True:
                         return {**value, **validation}
@@ -463,6 +500,19 @@ RawRecorder = Callable[[Mapping[str, Any]], None]
 Sleep = Callable[[float], Awaitable[Any]]
 
 
+def valid_context_chunk(chunk: Any) -> bool:
+    if isinstance(chunk, str):
+        return True
+    if not isinstance(chunk, dict):
+        return False
+    fields = [chunk[name] for name in CONTEXT_TEXT_FIELDS if name in chunk]
+    return bool(fields) and all(isinstance(value, str) for value in fields)
+
+
+def valid_generation_contexts(contexts: Any) -> bool:
+    return isinstance(contexts, list) and all(valid_context_chunk(chunk) for chunk in contexts)
+
+
 def _application_validation(endpoint: str, body: str) -> dict[str, bool | str | None]:
     result: dict[str, bool | str | None] = {
         "json_decode_success": False,
@@ -492,6 +542,11 @@ def _application_validation(endpoint: str, body: str) -> dict[str, bool | str | 
         if not isinstance(message, dict) or not isinstance(message.get("content"), str):
             result["application_error"] = "Missing choices[0].message.content string"
             return result
+        for location in (message, choices[0], value):
+            for name in GENERATION_CONTEXT_FIELDS:
+                if name in location and not valid_generation_contexts(location[name]):
+                    result["application_error"] = "Invalid generation context structure"
+                    return result
         result["schema_valid"] = True
         if not message["content"].strip():
             result["application_error"] = "Generation content is empty"
@@ -514,12 +569,7 @@ def _application_validation(endpoint: str, body: str) -> dict[str, bool | str | 
             result["application_error"] = "Retrieval chunk container is not a list"
             return result
         for chunk in chunks:
-            if isinstance(chunk, str):
-                continue
-            if not isinstance(chunk, dict) or not any(
-                isinstance(chunk.get(name), str)
-                for name in ("text", "content", "page_content", "snippet")
-            ):
+            if not valid_context_chunk(chunk):
                 result["application_error"] = "Invalid retrieval context text type"
                 return result
         result["schema_valid"] = True
@@ -598,6 +648,13 @@ class LiteratureExplorerClient:
             raise ValueError("maximum_concurrent_requests must be 1 or 2")
         if timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive")
+        if not isinstance(transport, httpx.MockTransport) and (
+            not isinstance(budget, PersistentRequestBudget)
+            or budget.path != DEFAULT_ATTEMPT_LEDGER.absolute()
+            or budget.expected_historical_attempts != APPROVED_HISTORICAL_ATTEMPTS
+            or budget.expected_journal_sha256 != APPROVED_HISTORICAL_SHA256
+        ):
+            raise AttemptLedgerError("Live requests require the pinned authoritative attempt ledger")
         self.settings = settings
         self.cache = cache
         self.budget = budget
@@ -750,6 +807,8 @@ class LiteratureExplorerClient:
                     ).encode("utf-8")
                 ).hexdigest(),
             }
+            active_attempt = False
+            attempt_completed = False
             try:
                 async with self._semaphore:
                     async with self._global_dispatch_slot():
@@ -758,6 +817,7 @@ class LiteratureExplorerClient:
                         cumulative = self._consume_budget(event_id)
                         started_at = _utc_now()
                         attempt_started = time.monotonic()
+                        active_attempt = True
                         self._record_event(
                             {
                                 **common,
@@ -825,6 +885,7 @@ class LiteratureExplorerClient:
                         "request_id": response_metadata["request_id"],
                     }
                 )
+                attempt_completed = True
                 attempts = retry_index + 1
                 result = EndpointResponse(
                     endpoint=endpoint,
@@ -944,8 +1005,22 @@ class LiteratureExplorerClient:
                     self.retry_policy.maximum_delay_seconds,
                 ) + random.uniform(0.0, self.retry_policy.jitter_seconds)
                 total_backoff += delay
-                await self.sleep(delay)
+                try:
+                    await self.sleep(delay)
+                except asyncio.CancelledError:
+                    self._record_event(
+                        {**common, "event_kind": "request_cancelled_during_backoff"}
+                    )
+                    raise
             except asyncio.CancelledError:
+                if not active_attempt or attempt_completed:
+                    kind = (
+                        "request_cancelled_during_backoff"
+                        if attempt_completed
+                        else "request_cancelled_before_dispatch"
+                    )
+                    self._record_event({**common, "event_kind": kind})
+                    raise
                 finished_at = _utc_now()
                 latency = time.monotonic() - attempt_started
                 self._record_raw(
