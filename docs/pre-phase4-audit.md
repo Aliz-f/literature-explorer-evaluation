@@ -159,3 +159,37 @@ uv run --locked python scripts/initialize_target_budget.py
 uv run --locked python scripts/inspect_credentials.py \
   --output results/private/pre_phase4_credential_inspection.json
 ```
+
+## Targeted follow-up to the independent review
+
+The prior audit and its reported 195 tests are historical evidence for commit
+`afc51f9a2946a5dde06a12a15b93cd7feeadaad5`, not verification of this follow-up.
+The independent review subsequently identified seven defects. This follow-up implements only
+H1, H2, H3, H5 and H6; H4 and H7 are explicitly deferred.
+
+| ID | Follow-up change |
+| --- | --- |
+| H1 | Cancellation before dispatch consumes no reservation; cancellation during an active attempt records a single interruption; cancellation in retry backoff records no duplicate completion. |
+| H2 | A nonblocking process lock and immutable experiment configuration protect output directories. Incompatible reuse and unbound prior outputs are refused; successfully completed normalized rows are preserved on resume. |
+| H3 | Production uses the pinned 200-attempt journal identity and default persistent ledger; invalid or empty existing ledgers fail closed. Explicit fixture identities and in-memory budgets are not accepted by the live client. The cap remains 900. |
+| H5 | New summaries distinguish experiment starts, interruptions, unmatched starts and cache events from the global reserved count, historical baseline and remaining budget. |
+| H6 | Generation context arrays and all recognized context text fields are validated consistently with normalization. Invalid responses cannot become successful cache checkpoints; valid empty retrieval is preserved. |
+| H4 (deferred) | Canonical loading and restoration do not yet independently pin every artifact to the approved freeze manifest. Run the separate freeze verifier before using them. |
+| H7 (deferred) | Historical summary builder does not independently establish mandatory check execution. Record actual command results; never infer readiness from that builder alone. |
+
+Regression tests have been added but the new suite, Ruff and offline verification must be
+executed before merge. No new live target or judge calls were made to implement the follow-up.
+No Phase 4 implementation or changes to frozen artifacts, dependency versions, or approved
+scores are intended. Check the actual branch diff and the freeze verifier before approval.
+Do not declare readiness until all mandatory verification passes. The previously approved
+historical scores and 1,113 canonical rows remain the acceptance criteria.
+
+The global ledger is a local cooperating-process safeguard, not cross-machine accounting.
+Do not delete, truncate or replace the ledger or initialize an independent clone after live
+experiments have started without explicit accounting reconciliation. The original 200-attempt
+journal is a historical baseline, not a reconstruction of later reservations.
+Use the separate experiment identity for each target, with a different non-secret
+`RAG_SERVICE_ID` if the service changes. Existing experiment directories from before the
+binding change are not automatically adopted: use a fresh directory or reconcile them manually.
+A completed trial can be resumed with no new requests. Changing the selected cases, service,
+retry policy, timeout, concurrency, dataset or trial requires a new output directory.
