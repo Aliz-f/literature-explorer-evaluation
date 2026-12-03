@@ -41,7 +41,12 @@ from literature_eval.system_analysis import (
     rows,
     source_index,
 )
-from literature_eval.system_functionality import FATAL, fingerprint, verify_inputs
+from literature_eval.system_functionality import (
+    BASELINE_REPORT_SHA256,
+    FATAL,
+    fingerprint,
+    verify_inputs,
+)
 from literature_eval.system_functionality_continuation import (
     TARGET_ID,
     ledger_reservations,
@@ -129,7 +134,9 @@ def load_design(root: Path = ROOT):
     require(json.loads((root / CASE_FILE).read_text(encoding="utf-8")) == cases,
             "Frozen query file differs from deterministic design")
     aliases, selected = source_index(dataset)
-    report = json.loads(verify_snapshot(root / "review/phase4.1")["baseline_system_analysis.json"].data)
+    artifact = verify_snapshot(root / "review/phase4.1")["baseline_system_analysis.json"]
+    require(artifact.sha256 == BASELINE_REPORT_SHA256, "Baseline report fingerprint mismatch")
+    report = json.loads(artifact.data)
     baseline = {
         row["document_id"]
         for row in report["document_coverage"]["retrieval"]

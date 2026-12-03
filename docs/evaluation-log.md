@@ -22,7 +22,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | 4.1 complete; 4.2.1 partial run verified; 4.2.2 continuation prepared |
+| 4 — Overall system tests | 4.1–4.2 complete; 4.3 implementation prepared, local verification pending |
 | 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
 | 6 — Report and submission | Planned |
 
@@ -969,4 +969,43 @@ case permits continuing, recorded as a validation failure. All other unresolved
 transient failures retain the original stopping policy and bounded retries.
 This prospective amendment does not alter the original experiment. No new live
 requests or local test execution during implementation; local verification and
+explicit execution remain pending.
+
+### Phase 4.2.2–4.2.3 — Execution, archival and combined review
+
+Local outputs: 232/232 offline tests passed; the full freeze verified 79 artifacts
+across 16 snapshots. Final Ruff output was not supplied; remote CI remains
+unresolved. The continuation ran the five remaining cases once each, including
+the exact blank-query HTTP 502 on retrieval. The amended stopping policy operated
+as planned. All eight endpoint cases have now been recorded, nine total reservations
+including the original retry. No Lehmus requests. Local accounting 209/900, 691
+remaining. The archived continuation at `2d94f8c` was independently inspected:
+five fingerprints, both stages' protocol hashes, nine start/finish and raw
+response identities, exact payloads, unique case coverage and sequence 201–209
+all matched. The first four ledger IDs were directly compared with user-provided
+ledger rows; the continuation ledger reconciliation is locally reported and will
+be checked directly again by the Phase 4.3 runner. No independent Python test rerun.
+
+[Combined functionality review](phase4-functionality-review.md) records the eight
+evidence-based verdicts and artifact pins. Both empty-input cases met expectations;
+both whitespace cases did not. Generation appropriately abstained on punctuation
+and out-of-domain input, whereas retrieval returned meaningless or irrelevant
+contexts. Retrieval semantic verdicts are not response-schema failures or proof
+of violating a documented nearest-neighbor contract. Four of eight expectations
+met (3/4 generation, 1/4 retrieval), descriptive only. No target repair or repeated
+request is warranted. Phase 4.2 closed for agreed scope.
+
+### Phase 4.3 — Fixed retrievability implementation
+
+Prepared the [retrievability protocol](phase4-retrievability.md), 40 fixed literal
+queries in phase4-retrievability-cases.json, a runner and eight offline tests.
+All selected documents are included once, ordered by canonical filename. Query
+labels derive from filenames, not independently verified bibliographic titles.
+Only independent retrieval; no reference answers, generation calls or new judges.
+Starting ledger 209; 40 planned calls and up to ten additional attempts, cumulative
+stop 259; no cache reads or automatic resume. Verify prior pinned archives and
+all nine ledger IDs. Exact document-source match/rank diagnostics compare the
+previous 37/40 baseline coverage with title-assisted observations without
+inferring index membership or claim relevance. Implementation and documentation
+only; no new API requests or independent local Python execution. Local checks and
 explicit execution remain pending.

@@ -1,6 +1,6 @@
 # Evaluation plan — baseline phases 1–3 executed
 
-The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. The corrected sampling sensitivity and complementary secondary calibration are complete; Phase 3 is approved and pinned in docs/phase3-freeze.json. Pre-Phase-4 hardening is complete for the agreed scope and locally verified (205 tests at `ad92b09`); H4 and H7 remain deferred and remote CI is unresolved. Phase 4.1 offline analysis is complete on the phase4 branch (213 locally passing tests and unchanged ledger); Phase 4.1 archive is independently verified. Phase 4.2.1 stopped safely after four live attempts, all reconciled and archived. Phase 4.2.2 bounded continuation is implemented (see [continuation protocol](phase4-functionality-continuation.md)); local checks and explicit execution remain pending. Phases 5–6 remain planned. See the Phase 3 review for measured results.
+The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. The corrected sampling sensitivity and complementary secondary calibration are complete; Phase 3 is approved and pinned in docs/phase3-freeze.json. Pre-Phase-4 hardening is complete for the agreed scope and locally verified (205 tests at `ad92b09`); H4 and H7 remain deferred and remote CI is unresolved. Phase 4.1 offline analysis is complete on the phase4 branch (213 locally passing tests and unchanged ledger); Phase 4.1 archive is independently verified. Phase 4.2 is complete: initial and continuation archives independently verified, eight cases and nine attempts, four semantic expectations met (see [combined review](phase4-functionality-review.md)). Phase 4.3 fixed retrievability protocol and implementation are prepared (see [protocol](phase4-retrievability.md)); local checks and explicit execution remain pending. Phases 5–6 remain planned. See the Phase 3 review for measured results.
 
 ## 1. Create a test dataset
 
@@ -68,10 +68,10 @@ All actual endpoint attempts count, including errors, retries and interrupted di
 approved baseline consumed exactly 200 LiteratureExplorer attempts. A single ignored ledger,
 initialized from the frozen Phase 2 journal, enforces a project-wide hard cap of 900 independently
 of experiment output directories; individual runs may choose a lower cumulative stop. Cache hits
-do not count. Judge and embedding requests are separate. The last verified ledger reported 204
-cumulative attempts and 696 remaining, including four reconciled Phase 4.2.1 attempts. Before any new live
+do not count. Judge and embedding requests are separate. The last verified accounting reported 209
+cumulative attempts and 691 remaining, including nine reconciled Phase 4.2 attempts. Before any new live
 experiment, define its selected cases, endpoint routes, independent trial identities, expected
 behavior, evidence/metrics, per-experiment allowance, retry reserve, and stopping rules in a
 separate Phase 4 execution plan. The proposed allocation is in [phase4-plan.md](phase4-plan.md);
-future live cases still need approval. The remaining 696 is a ceiling, not a spending target. Reuse
+future live cases still need approval. The remaining 691 is a ceiling, not a spending target. Reuse
 frozen baseline evidence where possible. Do not overwrite or rerun approved Phases 1–3.

@@ -91,6 +91,7 @@ data/private/experiments/phase4.2/functionality-continuation-v1/. The summary
 distinguishes new and combined reservations, attempted and recorded cases, and
 remaining allowance. Inspect before exporting sanitized copies via the existing
 exporter (stage direct files in results/private first). Use a new review/phase4.2.2
-snapshot. Do not replace review/phase4.2.1. Combined semantic review (4.2.3) remains
-pending. Status: continuation implemented; local verification and live execution
-not yet performed.
+snapshot. Do not replace review/phase4.2.1. **Historical execution completed:** five
+cases, five attempts, cumulative 209/900. Snapshot review/phase4.2.2 at 2d94f8c was
+independently verified. See [combined semantic review](phase4-functionality-review.md).
+Do not rerun these historical commands.

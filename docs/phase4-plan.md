@@ -5,11 +5,11 @@
 Approved for incremental development after the frozen Phases 1–3 and pre-Phase-4 hardening.
 Phase 4.1 is complete based on locally reported checks and reviewed aggregate results.
 See [the evaluation log](evaluation-log.md) for measurements and verification provenance.
-The archive is independently verified. [Phase 4.2.1](phase4-functionality.md)
-stopped safely after four reconciled live attempts and is archived. The
-[Phase 4.2.2 continuation](phase4-functionality-continuation.md) is implemented,
-pending local verification and explicit execution. No further live experiments
-are authorized by this plan alone. Exact cases, trial identities, expected
+The archive is independently verified. Phase 4.2 is complete, including both
+stages and the [combined semantic review](phase4-functionality-review.md).
+[Phase 4.3 retrievability](phase4-retrievability.md) is implemented with fixed
+queries, pending local verification and explicit execution. No further live
+experiments are authorized by this plan alone. Exact cases, trial identities, expected
 behavior and acceptance criteria must be approved before each live subphase. This plan
 extends [the evaluation plan](evaluation-plan.md) and follows
 [assignment constraints](assignment-constraints.md).
@@ -36,9 +36,9 @@ and actual command results.
 | 4.8 Synthesis | Offline comparisons and evidence preparation for Phase 5 | 0 | 0 |
 | Total | | 158 | 200 |
 
-The last verified target ledger shows 204/900 used, 696 remaining. Phase 4.2.1
-consumed four of its twelve-attempt allowance. Phase 4.2.2 may reserve at most eight
-more attempts, cumulative stop 212. The Phase 4 working ceiling remains 400 cumulative.
+The last verified target accounting shows 209/900 used, 691 remaining. Phase 4.2
+consumed nine of its twelve-attempt allowance. Phase 4.3 may reserve at most 50
+additional attempts, cumulative stop 259. The Phase 4 working ceiling remains 400 cumulative.
 The 42-attempt retry allowance is a maximum, not a goal. 500 additional attempts remain
 unallocated. Stop before any subphase would exceed its approved cumulative threshold; count
 all reservations including failures/interruption; never count cache hits as requests.
@@ -121,20 +121,21 @@ uv run --locked python scripts/export_review_artifacts.py --phase 4.1 \
 Inspect the resulting review/phase4.1/ files before committing to the private repository.
 Do not export credentials, original PDFs, or private caches.
 
-## Live subphases (4.2.1 partial execution archived; others not executed)
+## Live subphases (4.2 complete; 4.3 implementation prepared)
 
-4.2: see [original functionality protocol](phase4-functionality.md) and
-[bounded continuation](phase4-functionality-continuation.md) for the partial execution,
-remaining five inputs, amended stopping rule and current commands. Predeclare
+4.2: complete; see [original functionality protocol](phase4-functionality.md),
+[bounded continuation](phase4-functionality-continuation.md) and
+[combined review](phase4-functionality-review.md). The predeclared design used
 controlled rejection/appropriate abstention as acceptable outcomes; an HTTP 200 alone is
 not semantic success. Keep malformed payloads, transport failures, timeouts and retry
 simulations in offline mocks; do not intentionally trigger rate limiting or authentication
 failures on the target. Approve literal inputs and validation policy before execution.
 
-4.3: source-specific query per selected document; only the independent retrieval route.
-Record exact unique source matches, first rank, missing and ambiguous aliases, and observed
-coverage. Absence from the response does not prove absence from the index. Freeze query
-wording before dispatch; avoid using references to inject the answer.
+4.3: see [fixed retrievability protocol](phase4-retrievability.md) and
+[40 literal queries](phase4-retrievability-cases.json). Source-specific query per selected
+document; only the independent retrieval route. Record exact unique source matches,
+first rank, missing and ambiguous aliases, and observed coverage. Absence from a response
+does not prove absence from the index. Local verification and explicit execution pending.
 
 4.4: select ten frozen cases across type/difficulty without cherry-picking. Compare
 two fresh trials and the original baseline. Use distinct trial identities; resume does
