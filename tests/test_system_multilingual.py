@@ -49,9 +49,7 @@ class DesignTests(unittest.TestCase):
 
     def test_response_language_is_separate_and_conservative(self):
         self.assertTrue(
-            response_language("Tämä on tutkimuksen mukaan tulos.", "fi")[
-                "matches_expected"
-            ]
+            response_language("Tämä on tutkimuksen mukaan tulos.", "fi")["matches_expected"]
         )
         self.assertTrue(response_language("این پاسخ بر اساس مقاله است.", "fa")["matches_expected"])
         self.assertFalse(response_language("This answer is English.", "fa")["matches_expected"])
@@ -114,4 +112,3 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
                 ],
                 20,
             )
-

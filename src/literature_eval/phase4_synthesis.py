@@ -15,7 +15,11 @@ from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import ROOT, require
 from literature_eval.system_source_explicit import (
     load_design as load_source_design,
+)
+from literature_eval.system_source_explicit import (
     plan as source_plan,
+)
+from literature_eval.system_source_explicit import (
     verify_previous as verify_pre_source,
 )
 
@@ -108,21 +112,13 @@ def build_synthesis(root: Path = ROOT):
     fx = _json(archives["phase4.2.4"][0], "expansion_functionality_summary.json")
     r1 = _json(archives["phase4.3"][0], "retrievability_summary.json")
     rx = _json(archives["phase4.3.2"][0], "expansion_retrievability_combined_summary.json")
-    consistency = _json(
-        archives["phase4.4.4"][0], "expansion_consistency_combined_summary.json"
-    )
+    consistency = _json(archives["phase4.4.4"][0], "expansion_consistency_combined_summary.json")
     paraphrase = _json(archives["phase4.5"][0], "paraphrase_summary.json")
-    paraphrase_pairs = _json(
-        archives["phase4.5"][0], "paraphrase_paired_summary.json"
-    )
+    paraphrase_pairs = _json(archives["phase4.5"][0], "paraphrase_paired_summary.json")
     multilingual = _json(archives["phase4.6"][0], "multilingual_summary.json")
-    multilingual_language = _json(
-        archives["phase4.6"][0], "multilingual_language_summary.json"
-    )
+    multilingual_language = _json(archives["phase4.6"][0], "multilingual_language_summary.json")
     source = _json(archives["phase4.7"][0], "source_explicit_summary.json")
-    source_pairs = _json(
-        archives["phase4.7"][0], "source_explicit_paired_summary.json"
-    )
+    source_pairs = _json(archives["phase4.7"][0], "source_explicit_paired_summary.json")
     rows = [
         _row(
             "4.1",
@@ -272,10 +268,8 @@ def build_synthesis(root: Path = ROOT):
             "4.3": r1["unexecuted_case_ids"] + r1["attempted_without_result"],
             "4.3.2": [],
             "4.4": [],
-            "4.5": paraphrase["unexecuted_cases"]
-            + paraphrase["attempted_without_result"],
-            "4.6": multilingual["unexecuted_cases"]
-            + multilingual["attempted_without_result"],
+            "4.5": paraphrase["unexecuted_cases"] + paraphrase["attempted_without_result"],
+            "4.6": multilingual["unexecuted_cases"] + multilingual["attempted_without_result"],
             "4.7": source["unexecuted_cases"] + source["attempted_without_result"],
         },
         "verified_aggregate_evidence": {
@@ -325,9 +319,7 @@ def _write_csv(path: Path, rows: list[dict]) -> None:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         for row in rows:
-            writer.writerow(
-                {**row, "provenance": json.dumps(row["provenance"], sort_keys=True)}
-            )
+            writer.writerow({**row, "provenance": json.dumps(row["provenance"], sort_keys=True)})
         handle.flush()
         os.fsync(handle.fileno())
         temporary = Path(handle.name)

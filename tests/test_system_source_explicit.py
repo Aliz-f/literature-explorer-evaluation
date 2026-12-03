@@ -100,4 +100,3 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
                 if row["event_kind"] == "http_attempt_started"
             ]
             self.assertEqual(len({row["cache_key"] for row in starts}), 40)
-

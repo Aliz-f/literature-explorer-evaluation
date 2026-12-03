@@ -50,8 +50,7 @@ def load_approved_archive(root: Path, phase: str):
     require(
         set(artifacts) == set(approval["artifact_sha256"])
         and all(
-            artifacts[name].sha256 == digest
-            for name, digest in approval["artifact_sha256"].items()
+            artifacts[name].sha256 == digest for name, digest in approval["artifact_sha256"].items()
         ),
         f"Phase {phase} approved artifacts changed",
     )
@@ -85,7 +84,9 @@ def verify_trial_archive(
         and config["target_service_identity"] == TARGET_ID
         and summary["status"] == "executed_pending_review"
         and summary["accounting_reconciled"] is True
-        and summary["planned_cases"] == summary["attempted_cases"] == summary["recorded_cases"]
+        and summary["planned_cases"]
+        == summary["attempted_cases"]
+        == summary["recorded_cases"]
         == spec["planned_requests"]
         and summary["unexecuted_cases"] == []
         and summary["attempted_without_result"] == []
@@ -108,20 +109,18 @@ def verify_trial_archive(
         records, lambda row: (row["trial_id"], row["question_id"], row["endpoint"])
     )
     planned = [
-        (trial, case, route)
-        for trial in spec["trials"]
-        for case in cases
-        for route in ROUTES
+        (trial, case, route) for trial in spec["trials"] for case in cases for route in ROUTES
     ]
-    planned_identities = [
-        (trial, case["question_id"], route) for trial, case, route in planned
-    ]
+    planned_identities = [(trial, case["question_id"], route) for trial, case, route in planned]
     case_by_id = {case["question_id"]: case for case in cases}
     collapsed_identities = list(
         dict.fromkeys((row["trial_id"], row["question_id"], row["endpoint"]) for row in starts)
     )
     require(
-        len(starts) == len(finishes) == len(reservations) == len(raw)
+        len(starts)
+        == len(finishes)
+        == len(reservations)
+        == len(raw)
         == summary["experiment_reserved_attempts"]
         and len(records) == len(planned)
         and collapsed_identities == planned_identities
@@ -156,19 +155,31 @@ def verify_trial_archive(
         require(
             all(row.get(key) == value for key, value in case.items())
             and start["event_id"] == finish["event_id"]
-            and start["question_id"] == finish["question_id"] == response["question_id"]
+            and start["question_id"]
+            == finish["question_id"]
+            == response["question_id"]
             == case["question_id"]
             and start["endpoint"] == finish["endpoint"] == response["endpoint"] == route
             and start["trial_id"] == finish["trial_id"] == provenance["trial_id"] == trial
-            and start["experiment_id"] == finish["experiment_id"]
-            == provenance["experiment_id"] == spec["experiment_id"]
-            and start["logical_test_case_id"] == finish["logical_test_case_id"]
-            == provenance["logical_test_case_id"] == case["question_id"]
-            and start["target_service_identity"] == finish["target_service_identity"]
-            == provenance["target_service_identity"] == TARGET_ID
-            and start["cache_key"] == finish["cache_key"] == response["cache_key"]
-            == row["cache_key"] == cache_key
-            and start["request_payload_sha256"] == finish["request_payload_sha256"]
+            and start["experiment_id"]
+            == finish["experiment_id"]
+            == provenance["experiment_id"]
+            == spec["experiment_id"]
+            and start["logical_test_case_id"]
+            == finish["logical_test_case_id"]
+            == provenance["logical_test_case_id"]
+            == case["question_id"]
+            and start["target_service_identity"]
+            == finish["target_service_identity"]
+            == provenance["target_service_identity"]
+            == TARGET_ID
+            and start["cache_key"]
+            == finish["cache_key"]
+            == response["cache_key"]
+            == row["cache_key"]
+            == cache_key
+            and start["request_payload_sha256"]
+            == finish["request_payload_sha256"]
             == fingerprint(payload)
             and response["request"]["payload"] == payload
             and response["request"]["method"] == "POST"
@@ -188,8 +199,7 @@ def verify_trial_archive(
         require(
             [attempt["retry_index"] for attempt in attempts] == list(range(len(attempts)))
             and row["request_attempts"] == len(attempts)
-            and row["raw_response_record_reference"]
-            == attempts[-1]["raw_response_record_id"],
+            and row["raw_response_record_reference"] == attempts[-1]["raw_response_record_id"],
             f"Experiment retry provenance mismatch: {identity}",
         )
     current = {row["event_id"]: row["cumulative_attempt_number"] for row in starts}

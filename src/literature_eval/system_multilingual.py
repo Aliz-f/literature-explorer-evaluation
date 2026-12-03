@@ -29,8 +29,14 @@ from literature_eval.system_consistency_expansion import build_expansion
 from literature_eval.system_functionality import fingerprint, verify_inputs
 from literature_eval.system_paraphrase import (
     EXPERIMENT as PARAPHRASE_EXPERIMENT,
+)
+from literature_eval.system_paraphrase import (
     load_design as load_paraphrase_design,
+)
+from literature_eval.system_paraphrase import (
     plan as paraphrase_plan,
+)
+from literature_eval.system_paraphrase import (
     verify_previous as verify_pre_paraphrase,
 )
 
@@ -41,7 +47,7 @@ TRIALS = ("finnish-01", "persian-01")
 QUERY_FIELDS = {"finnish-01": "finnish", "persian-01": "persian"}
 DIRECTORY = ROOT / "data/private/experiments/phase4.6/multilingual-v1"
 CASE_FILE = "docs/phase4-multilingual-cases.json"
-CASE_SHA256 = "710ca0e53359f60bcbf6bc0eba1e8cddbc6267948f3ac6474f69607c4baf10fb"
+CASE_SHA256 = "f66c1f6e00036da240611f576676e0b6d747f25e2648358db480ab2512ca86c3"
 PARAPHRASE_PINS = {
     "paraphrase_comparisons.json": "5fa0a83fbf429203bc2a31f4066579e84b4b77eb79df19ffb9800e525aebf556",
     "paraphrase_config.json": "d132e5f3d54cff6d1990bf15ae99b74c1b6fe58584478a970a4a729ecfa2aff0",
@@ -97,8 +103,7 @@ def load_design(root: Path = ROOT):
             set(case) == set(original) | {"finnish", "persian"}
             and all(case[key] == value for key, value in original.items())
             and all(
-                isinstance(case[key], str) and case[key].strip()
-                for key in ("finnish", "persian")
+                isinstance(case[key], str) and case[key].strip() for key in ("finnish", "persian")
             )
             and case["finnish"] != case["question"] != case["persian"]
             and _ascii_digits(case["finnish"]) == _ascii_digits(case["question"])
@@ -205,8 +210,7 @@ def multilingual_report(comparisons, summary):
     for trial, language in (("finnish-01", "fi"), ("persian-01", "fa")):
         generation = [row for row in comparisons if row["endpoint"] == "generation"]
         diagnostics = [
-            response_language(row["versions"][trial]["answer"], language)
-            for row in generation
+            response_language(row["versions"][trial]["answer"], language) for row in generation
         ]
         latency = [
             row["versions"][trial]["latency_seconds"]
