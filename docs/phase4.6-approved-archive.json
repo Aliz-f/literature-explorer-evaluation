@@ -1,0 +1,14 @@
+{
+  "approval": "locally inspected and explicitly pinned; approval step made no requests",
+  "artifact_sha256": {
+    "multilingual_comparisons.json": "814537d10ec88683b93e7b29c501b31506c2a92bbdd1b21d37a00a76d0e1fbb1",
+    "multilingual_config.json": "e9d1fbbb75ac08780eb881a7588ec0da884f9eeb9ddbcdf5535b2fb64cdc1e30",
+    "multilingual_http_events.jsonl": "c54af5f1c6dbc90f1640825804d092d71f0380e90714e5109cc93c0ea0ab1cf4",
+    "multilingual_language_summary.json": "be93428b3df7a9b4b6028a9c63a92e2242769c251ded55213abdc9062d0cc53c",
+    "multilingual_raw_responses.jsonl": "48d95fc8ddf0138265a639b01391048ca7c5dd115920ef9593ad57541f477f9d",
+    "multilingual_results.jsonl": "df9c1c1df4f880bbcec864afeb16791e886fb455632a2ea9a518fb0bb8be85f2",
+    "multilingual_summary.json": "0db18ec88c4bbab8156f3c0f4af71f97bc82584c3e35a2923f3f7d0e7eede06b"
+  },
+  "manifest_sha256": "17586daf505c06da71d321e38ff81adb7f4584ba1f19b71c55209fa39730d532",
+  "phase": "4.6"
+}
