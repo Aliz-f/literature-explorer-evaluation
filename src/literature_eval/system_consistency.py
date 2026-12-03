@@ -8,7 +8,6 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
-from typing import Any
 
 import httpx
 
@@ -23,6 +22,7 @@ from literature_eval.rag_client import (
     RequestEventJournal,
     ResponseCache,
     RetryPolicy,
+    _application_validation,
     load_jsonl,
 )
 from literature_eval.rag_collection import (
@@ -30,6 +30,8 @@ from literature_eval.rag_collection import (
     atomic_write,
     experiment_output_lock,
     normalize_endpoint,
+    parse_generation_response,
+    parse_retrieval_response,
 )
 from literature_eval.system_analysis import (
     ROOT,
@@ -122,6 +124,37 @@ def verify_previous(root: Path = ROOT) -> dict[str, int]:
     return prior | current
 
 
+def adapt_frozen_response(row, raw, route):
+    """Derive modern success status from the pinned historical raw response."""
+    require(
+        row["endpoint"] == raw["endpoint"] == route
+        and row["raw_response_record_reference"] == raw["record_id"]
+        and row["cache_key"] == raw["cache_key"]
+        and row["status_code"] == raw["response"]["status_code"],
+        "Frozen response provenance mismatch",
+    )
+    body = raw["response"]["body_text"]
+    valid = (
+        isinstance(body, str)
+        and row.get("http_success") is True
+        and 200 <= row["status_code"] < 300
+        and row.get("parse_status") in {"parsed", "parsed_empty"}
+        and row.get("application_success") is not False
+        and _application_validation(route, body)["application_success"] is True
+    )
+    if valid:
+        parsed = parse_generation_response(body) if route == "generation" else parse_retrieval_response(body)
+        fields = (
+            ("generated_answer", "generation_contexts", "actual_generation_contexts_exposed")
+            if route == "generation"
+            else ("retrieved_contexts",)
+        )
+        require(parsed["parse_status"] == row["parse_status"]
+                and all(parsed.get(field) == row.get(field) for field in fields),
+                "Frozen response content differs from raw reparse")
+    return {**row, "application_success": bool(valid)}
+
+
 def load_design(root: Path = ROOT):
     artifacts = read_pinned(root)
     dataset = rows(artifacts["final_evaluation_dataset.jsonl"])
@@ -130,9 +163,18 @@ def load_design(root: Path = ROOT):
             "Frozen consistency case file mismatch")
     baseline = unique_index(rows(artifacts["rag_collection_results.jsonl"]), lambda r: r["question_id"])
     by_id = unique_index(dataset, lambda r: r["question_id"])
+    raw_by_id = unique_index(rows(artifacts["rag_raw_responses.jsonl"]), lambda r: r["record_id"])
     for case in cases:
         qid = case["question_id"]
         require(baseline[qid]["question"] == case["question"], "Baseline question mismatch")
+        updated = dict(baseline[qid])
+        for route in ROUTES:
+            part = updated[route]
+            raw = raw_by_id[part["raw_response_record_reference"]]
+            require(raw["question_id"] == qid, "Frozen raw question mismatch")
+            updated[route] = adapt_frozen_response(part, raw, route)
+            require(updated[route]["application_success"], f"Selected baseline invalid: {qid}/{route}")
+        baseline[qid] = updated
     aliases, _ = source_index(dataset)
     return cases, baseline, by_id, aliases
 
@@ -240,10 +282,27 @@ def observations(cases, baseline, records, by_id, aliases):
                     "source_diagnostic": context_details(contexts, aliases, expected) if contexts is not None else None,
                 }
             pairs = {}
-            for l, r in (("baseline", TRIALS[0]), ("baseline", TRIALS[1]), TRIALS):
-                pairs[f"{l}__{r}"] = compare(versions[l], versions[r], route)
+            for left, right in (("baseline", TRIALS[0]), ("baseline", TRIALS[1]), TRIALS):
+                pairs[f"{left}__{right}"] = compare(versions[left], versions[right], route)
             result.append({**case, "endpoint": route, "versions": details, "comparisons": pairs})
     return result
+
+
+def comparison_metrics(comparisons):
+    metrics = {}
+    for route in ROUTES:
+        metrics[route] = {}
+        for pair in ("baseline__trial-01", "baseline__trial-02", "trial-01__trial-02"):
+            selected = [r["comparisons"][pair] for r in comparisons if r["endpoint"] == route]
+            metrics[route][pair] = {}
+            for key in selected[0]:
+                values = [r[key] for r in selected if r[key] is not None]
+                metrics[route][pair][key] = {
+                    "comparable": len(values),
+                    "mean": ratio(sum(values), len(values)),
+                    **({"equal_count": sum(values)} if key.endswith("_equal") else {}),
+                }
+    return metrics
 
 
 def summarize(directory, spec, budget, prior, records, reason, comparisons):
@@ -268,19 +327,7 @@ def summarize(directory, spec, budget, prior, records, reason, comparisons):
     attempted = {identity(r) for r in starts}
     recorded = {identity(r) for r in records}
     complete = reason is None and reconciled and finish_ids == start_ids.keys() and attempted == recorded == planned and len(records) == 40
-    metrics = {}
-    for route in ROUTES:
-        metrics[route] = {}
-        for pair in ("baseline__trial-01", "baseline__trial-02", "trial-01__trial-02"):
-            selected = [r["comparisons"][pair] for r in comparisons if r["endpoint"] == route]
-            metrics[route][pair] = {}
-            for key in selected[0]:
-                values = [r[key] for r in selected if r[key] is not None]
-                metrics[route][pair][key] = {
-                    "comparable": len(values),
-                    "mean": ratio(sum(values), len(values)),
-                    **({"equal_count": sum(values)} if key.endswith("_equal") else {}),
-                }
+    metrics = comparison_metrics(comparisons)
     return {
         "phase": "4.4",
         "status": "executed_pending_review" if complete else "stopped_or_incomplete",

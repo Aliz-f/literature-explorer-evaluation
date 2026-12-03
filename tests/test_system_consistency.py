@@ -15,6 +15,7 @@ from literature_eval.system_consistency import (
     START,
     STOP,
     TRIALS,
+    adapt_frozen_response,
     check_start,
     compare,
     load_design,
@@ -49,6 +50,25 @@ class DesignTests(unittest.TestCase):
         self.assertFalse(c["answer_exact_equal"])
         self.assertAlmostEqual(c["answer_token_jaccard"], 3 / 5)
         self.assertIsNone(c["ordered_text_source_equal"])
+
+    def test_actual_frozen_baseline_is_comparable(self):
+        cases, baseline, _, _ = load_design()
+        for case in cases:
+            for route in ("generation", "retrieval"):
+                row = baseline[case["question_id"]][route]
+                self.assertTrue(row["application_success"])
+                self.assertTrue(compare(row, row, route)["ordered_text_source_equal"])
+                if route == "generation":
+                    self.assertTrue(compare(row, row, route)["answer_exact_equal"])
+
+    def test_legacy_http_success_does_not_override_invalid_body(self):
+        row = {"endpoint": "generation", "raw_response_record_reference": "raw",
+               "cache_key": "key", "status_code": 200, "http_success": True,
+               "parse_status": "parsed"}
+        raw = {"endpoint": "generation", "record_id": "raw", "cache_key": "key",
+               "response": {"status_code": 200, "body_text": '{"error":"invalid"}'}}
+        self.assertFalse(adapt_frozen_response(row, raw, "generation")["application_success"])
+        self.assertNotIn("application_success", row)
 
     def test_incomplete_prior_refused(self):
         with self.assertRaises(ValueError):
@@ -86,6 +106,9 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
         result = await self.execute(handler)
         self.assertEqual(result["status"], "executed_pending_review")
         self.assertEqual(len(seen), 40)
+        for pair in ("baseline__trial-01", "baseline__trial-02"):
+            self.assertEqual(result["comparisons"]["generation"][pair]["answer_exact_equal"]["comparable"], 10)
+            self.assertEqual(result["comparisons"]["retrieval"][pair]["ordered_text_source_equal"]["comparable"], 10)
         self.assertEqual(result["project_wide_cumulative_reserved_attempts"], 289)
         self.assertTrue(result["accounting_reconciled"])
         self.assertEqual(result["comparisons"]["generation"]["trial-01__trial-02"]["answer_exact_equal"]["equal_count"], 10)
