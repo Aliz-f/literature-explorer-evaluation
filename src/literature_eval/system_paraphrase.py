@@ -126,31 +126,47 @@ def verify_previous(root: Path = ROOT):
         require(
             start["cumulative_attempt_number"] == number
             and all(row.get(k) == v for k, v in case.items())
-            and start["question_id"] == end["question_id"] == response["question_id"]
+            and start["question_id"]
+            == end["question_id"]
+            == response["question_id"]
             == case["case_id"]
             and start["endpoint"] == end["endpoint"] == response["endpoint"] == "retrieval"
-            and start["logical_test_case_id"] == end["logical_test_case_id"]
-            == provenance["logical_test_case_id"] == case["case_id"]
-            and start["experiment_id"] == end["experiment_id"] == provenance["experiment_id"]
+            and start["logical_test_case_id"]
+            == end["logical_test_case_id"]
+            == provenance["logical_test_case_id"]
+            == case["case_id"]
+            and start["experiment_id"]
+            == end["experiment_id"]
+            == provenance["experiment_id"]
             == RETRIEVAL_EXPERIMENT
             and start["trial_id"] == end["trial_id"] == provenance["trial_id"] == "trial-01"
-            and start["target_service_identity"] == end["target_service_identity"]
-            == provenance["target_service_identity"] == TARGET_ID
+            and start["target_service_identity"]
+            == end["target_service_identity"]
+            == provenance["target_service_identity"]
+            == TARGET_ID
             and start["retry_index"] == end["retry_index"] == response["retry_index"] == 0
             and response["record_id"] not in seen_raw
-            and end["raw_response_record_id"] == response["record_id"]
+            and end["raw_response_record_id"]
+            == response["record_id"]
             == row["raw_response_record_reference"]
-            and start["cache_key"] == end["cache_key"] == response["cache_key"]
-            == row["cache_key"] == expected_cache
-            and start["request_payload_sha256"] == end["request_payload_sha256"]
+            and start["cache_key"]
+            == end["cache_key"]
+            == response["cache_key"]
+            == row["cache_key"]
+            == expected_cache
+            and start["request_payload_sha256"]
+            == end["request_payload_sha256"]
             == fingerprint(payload)
             and response["request"]["payload"] == payload
             and response["request"]["route"] == "/v1/context"
             and response["request"]["method"] == "POST"
-            and start["request_started_at"] == end["request_started_at"]
+            and start["request_started_at"]
+            == end["request_started_at"]
             == response["request"]["started_at"]
             and end["request_finished_at"] == response["request"]["finished_at"]
-            and end["status_code"] == row["status_code"] == response["response"]["status_code"]
+            and end["status_code"]
+            == row["status_code"]
+            == response["response"]["status_code"]
             == 200
             and row["cache_hit"] is False
             and row["request_attempts"] == 1

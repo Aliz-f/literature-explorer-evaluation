@@ -150,7 +150,9 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(records[0]["question"], self.cases[0]["question"])
         self.assertEqual(records[0]["paraphrase"], self.cases[0]["paraphrase"])
         paired = json.loads((self.directory / "paraphrase_paired_summary.json").read_text())
-        self.assertEqual(paired["paired_metrics"]["retrieval"]["comparable_expected_source_pairs"], 27)
+        self.assertEqual(
+            paired["paired_metrics"]["retrieval"]["comparable_expected_source_pairs"], 27
+        )
         self.assertEqual(paired["semantic_review_status"], "pending_reference_review")
         self.assertEqual(paired["new_judge_requests"], 0)
 
@@ -166,7 +168,9 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
             result["comparisons"]["generation"][pair]["answer_exact_equal"]["comparable"], 0
         )
         paired = json.loads((self.directory / "paraphrase_paired_summary.json").read_text())
-        self.assertEqual(paired["paired_metrics"]["retrieval"]["comparable_expected_source_pairs"], 0)
+        self.assertEqual(
+            paired["paired_metrics"]["retrieval"]["comparable_expected_source_pairs"], 0
+        )
 
     async def test_cap_preserved(self):
         calls = 0
