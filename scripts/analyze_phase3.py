@@ -224,11 +224,16 @@ def supplementary_audit(questions, active, answerable, unanswerable):
             "matched": count,
             "total": len(fields),
             "classification": (
-                "all_fields_matched" if count == len(fields)
-                else "some_fields_matched" if count else "no_fields_matched"
+                "all_fields_matched"
+                if count == len(fields)
+                else "some_fields_matched"
+                if count
+                else "no_fields_matched"
             ),
             "primary_factual_correctness": active["primary"][(q, "factual_correctness")]["score"],
-            "secondary_factual_correctness": active["secondary"][(q, "factual_correctness")]["score"],
+            "secondary_factual_correctness": active["secondary"][(q, "factual_correctness")][
+                "score"
+            ],
         }
     return {
         "answerable_response_groups": behavior,
@@ -267,7 +272,9 @@ def sampling_sensitivity(snapshot, baseline, answerable, unanswerable):
         require(set(records) == {(q,) for q in applicable}, f"Invalid sensitivity scope: {role}")
         for (q,), row in records.items():
             require(row["status"] == "success", "Unsuccessful sensitivity result")
-            require(row["judge_role"] == role and row["input_fingerprint"] == INPUT_HASH, "Mismatch")
+            require(
+                row["judge_role"] == role and row["input_fingerprint"] == INPUT_HASH, "Mismatch"
+            )
             require(
                 type(row["score"]) in (int, float)
                 and math.isfinite(row["score"])
@@ -278,7 +285,8 @@ def sampling_sensitivity(snapshot, baseline, answerable, unanswerable):
             require(len(keys) >= 3, "Insufficient distinct reverse request keys")
             require(
                 all(
-                    k in events and events[k]["question_id"] == q
+                    k in events
+                    and events[k]["question_id"] == q
                     and events[k]["judge_role"] == role
                     for k in keys
                 ),

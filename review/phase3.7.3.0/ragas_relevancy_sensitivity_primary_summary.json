@@ -1,0 +1,29 @@
+{
+  "applicable": 2,
+  "baseline_scores_replaced": false,
+  "config_fingerprint": "307fcd936a0824b3fa38034b1a2d59f1742636ad20dab694a9c342ddad6e582b",
+  "configuration": {
+    "baseline_config_fingerprint": "e2f264f9811561d5f0b220fc71a10c92fe00bb7fade7bb4959b5b3dd43aafbfb",
+    "embedding_model": "sxnzyzvwqxurdogkfxoe",
+    "input_fingerprint": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
+    "judge_max_tokens": 4096,
+    "judge_model": "azsydsttjnlbfjbgqnwd",
+    "judge_role": "primary",
+    "metric": "answer_relevancy",
+    "reverse_sampling_policy": "per_question_body_occurrence_v1",
+    "strictness": 3
+  },
+  "cumulative_attempts": 2782,
+  "failed": 0,
+  "historical_attempts": 2772,
+  "maximum_total_api_attempts": 4000,
+  "new_attempts": 10,
+  "pending": 0,
+  "selected_questions": [
+    "Q-020",
+    "Q-084"
+  ],
+  "stop_reason": null,
+  "successful": 2,
+  "undefined": 0
+}

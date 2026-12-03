@@ -195,7 +195,8 @@ async def run(args):
     finally:
         await client.close()
     active = [
-        row for row in checkpoints.records()
+        row
+        for row in checkpoints.records()
         if row["config_fingerprint"] == fp and row["question_id"] in selected
     ]
     summary = {

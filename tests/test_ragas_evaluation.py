@@ -528,9 +528,7 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
     async def test_reverse_sampling_slots_distinguish_identical_requests_and_resume(self) -> None:
         def handler(request: httpx.Request) -> httpx.Response:
             self.calls += 1
-            return httpx.Response(
-                200, json={"choices": [{"finish_reason": "stop"}]}
-            )
+            return httpx.Response(200, json={"choices": [{"finish_reason": "stop"}]})
 
         transport = self.transport(handler)
         request = httpx.Request(
@@ -549,7 +547,9 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
             token = evaluation.REQUEST_JOB.set(job)
             try:
                 for _ in range(3):
-                    self.assertEqual((await transport.handle_async_request(request)).status_code, 200)
+                    self.assertEqual(
+                        (await transport.handle_async_request(request)).status_code, 200
+                    )
             finally:
                 evaluation.REQUEST_JOB.reset(token)
             self.assertEqual(len(job["successful_reverse_sample_keys"]), 3)
