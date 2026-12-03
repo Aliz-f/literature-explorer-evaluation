@@ -1,0 +1,408 @@
+{
+  "combined_live_attempts": 120,
+  "combined_metrics": {
+    "generation": {
+      "baseline__trial-01": {
+        "answer_exact_equal": {
+          "comparable": 30,
+          "equal_count": 13,
+          "mean": 0.43333333333333335
+        },
+        "answer_token_jaccard": {
+          "comparable": 30,
+          "mean": 0.9021686365500953
+        },
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 30,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        }
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": {
+          "comparable": 30,
+          "equal_count": 17,
+          "mean": 0.5666666666666667
+        },
+        "answer_token_jaccard": {
+          "comparable": 30,
+          "mean": 0.9004890220904722
+        },
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 29,
+          "mean": 0.9666666666666667
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 0.9777777777777777
+        }
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": {
+          "comparable": 30,
+          "equal_count": 14,
+          "mean": 0.4666666666666667
+        },
+        "answer_token_jaccard": {
+          "comparable": 30,
+          "mean": 0.8962603616600336
+        },
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 29,
+          "mean": 0.9666666666666667
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 0.9777777777777777
+        }
+      }
+    },
+    "retrieval": {
+      "baseline__trial-01": {
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 29,
+          "mean": 0.9666666666666667
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 0.9777777777777777
+        }
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 29,
+          "mean": 0.9666666666666667
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 0.9777777777777777
+        }
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 30,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        }
+      }
+    }
+  },
+  "corrected_archive_sha256": {
+    "consistency_comparisons_corrected.json": "5b133f0b242dda1112a1c43fad44d380b94f357ed2956bc03e01cf3fc6557f37",
+    "consistency_summary_corrected.json": "8548fe3170099aa4f6050e1004f5dea76e7d88dff43f835d166d9f28b0b04d7b"
+  },
+  "difficulty_counts": {
+    "easy": 9,
+    "hard": 9,
+    "medium": 12
+  },
+  "initial_live_attempts": 40,
+  "initial_metrics": {
+    "generation": {
+      "baseline__trial-01": {
+        "answer_exact_equal": {
+          "comparable": 10,
+          "equal_count": 7,
+          "mean": 0.7
+        },
+        "answer_token_jaccard": {
+          "comparable": 10,
+          "mean": 0.9499159183619845
+        },
+        "context_text_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 10,
+          "equal_count": 10,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        }
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": {
+          "comparable": 10,
+          "equal_count": 7,
+          "mean": 0.7
+        },
+        "answer_token_jaccard": {
+          "comparable": 10,
+          "mean": 0.9060260431517916
+        },
+        "context_text_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 10,
+          "equal_count": 10,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        }
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": {
+          "comparable": 10,
+          "equal_count": 7,
+          "mean": 0.7
+        },
+        "answer_token_jaccard": {
+          "comparable": 10,
+          "mean": 0.9066536585365853
+        },
+        "context_text_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 10,
+          "equal_count": 10,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        }
+      }
+    },
+    "retrieval": {
+      "baseline__trial-01": {
+        "context_text_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 10,
+          "equal_count": 10,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        }
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 10,
+          "equal_count": 10,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        }
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 10,
+          "equal_count": 10,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 10,
+          "mean": 1.0
+        }
+      }
+    }
+  },
+  "initial_questions": 10,
+  "new_judge_requests": 0,
+  "original_archive_sha256": {
+    "consistency_comparisons.json": "db4d95b4cac470ea2c0bd698a37eca952dda4f97e160fbff3d0f0d97434a21d6",
+    "consistency_config.json": "9f511baf4ef39cb0d865ce115d031c0e84ad8b3df06c6f996330f1cc56f0ead8",
+    "consistency_http_events.jsonl": "7d8dba0b8d07df15fe08d07a68cfe6a54e1f85c5c8f2f08124231cb2482aac49",
+    "consistency_raw_responses.jsonl": "07ff41fa75f73d4d766ee554b259886d4cc0893bc28e6935a8d039189eb715a3",
+    "consistency_results.jsonl": "f099ca7d8e0bfb470dd56559e13b4838974279c012dc07fd1febdf69b2db1036",
+    "consistency_summary.json": "fb86e29f8781f71cbdbee0fda24deeda0b4c9d102c07d899978b5a3eb3f41632"
+  },
+  "phase": "4.4.5",
+  "project_wide_cumulative_reserved_attempts": 369,
+  "question_count": 30,
+  "question_type_counts": {
+    "comparative": 6,
+    "conceptual": 6,
+    "multi_hop": 4,
+    "numerical_technical": 4,
+    "paper_specific": 7,
+    "unanswerable": 3
+  },
+  "remaining_global_budget": 531,
+  "status": "executed_pending_semantic_review",
+  "supplementary_live_attempts": 80,
+  "supplementary_metrics": {
+    "generation": {
+      "baseline__trial-01": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 6,
+          "mean": 0.3
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.8782949956441506
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 20,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 1.0
+        }
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 10,
+          "mean": 0.5
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.8977205115598125
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 19,
+          "mean": 0.95
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.9666666666666668
+        }
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": {
+          "comparable": 20,
+          "equal_count": 7,
+          "mean": 0.35
+        },
+        "answer_token_jaccard": {
+          "comparable": 20,
+          "mean": 0.8910637132217577
+        },
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 19,
+          "mean": 0.95
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.9666666666666668
+        }
+      }
+    },
+    "retrieval": {
+      "baseline__trial-01": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 19,
+          "mean": 0.95
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.9666666666666668
+        }
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 19,
+          "mean": 0.95
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 0.9666666666666668
+        }
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": {
+          "comparable": 20,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 20,
+          "equal_count": 20,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 20,
+          "mean": 1.0
+        }
+      }
+    }
+  },
+  "supplementary_protocol_sha256": "eab59699a7916fbef17f3346f67ed46b3bd8f1d46fcd11d85931b172a1d99365",
+  "supplementary_questions": 20
+}

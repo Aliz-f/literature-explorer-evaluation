@@ -1,0 +1,3682 @@
+[
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.8909090909090909,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9090909090909091,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9433962264150944,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "generation",
+    "question": "Based on the description of the 'Agentic Self-Instruct' implementation, how does the system use 'weak' and 'strong' solvers to ensure the generated training data is of high quality and sufficiently challenging?",
+    "question_id": "Q-006",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": "The 'Agentic Self-Instruct' system uses 'weak' and'strong' solvers to ensure the generated training data is of high quality and sufficiently challenging in the following way: 1. **Creation of Examples**: The main agent creates an example by sending a prompt to the 'Challenger', which generates a training example (context/input, desired response, and evaluation criteria). 2. **Quality Verification**: The main agent then sends the generated input to both the 'weak' and 'strong' solvers. The 'Verifier/judge' checks the quality of the example and the solvers' outputs. 3. **Quality Criteria**: For verifiable tasks, the system requires a majority vote from the 'strong' solver to be correct and from the 'weak' solver to be wrong. For non-verifiable tasks, the system requires a gap in quality, ensuring the task is neither too easy for the 'weak' solver nor too hard for the 'strong' solver. 4. **Feedback Loop**: If the criteria are not met, the main agent modifies the input prompt sent to the 'Challenger' based on the verifier's report and continues to generate new examples until the criteria are fulfilled. 5. **Optimization**: This process allows the agent to learn how to create challenging and high-quality examples specifically for training the 'weak' solver, ensuring the generated data is both challenging and suitable for the model's learning needs.",
+        "application_success": true,
+        "latency_seconds": 1.6315564500000619,
+        "raw_response_record_reference": "8fba9163bdfb4c2dabff7f6755cf7659",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The 'Agentic Self-Instruct' system uses 'weak' and'strong' solvers to ensure the generated training data is of high quality and sufficiently challenging in the following way: 1. **Creation of Examples**: The main agent creates an example by sending a prompt to the 'Challenger', which generates the training data. 2. **Quality Verification**: The main agent then sends the generated input to both the 'weak' and 'strong' solvers. The 'Verifier/judge' checks the quality of the example based on the solvers' outputs. 3. **Quality Criteria**: For verifiable tasks, the system requires a majority vote from the 'strong' solver to be correct and from the 'weak' solver to be wrong. For non-verifiable tasks, the system requires a gap in quality, ensuring the task is neither too easy nor too hard for the 'weak' solver, while the 'strong' solver helps guarantee correctness. 4. **Feedback Loop**: If the criteria are not met, the main agent modifies the input prompt sent to the 'Challenger' based on the verifier's report and continues to generate new examples until the criteria are fulfilled. 5. **Optimization**: This process allows the agent to learn how to create challenging and high-quality examples specifically for training the 'weak' solver, ensuring the generated data is both challenging and of high quality.",
+        "application_success": true,
+        "latency_seconds": 1.7475285669970617,
+        "raw_response_record_reference": "1aa62c8a6e7e4f84b15b87ef1bb35884",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The 'Agentic Self-Instruct' system uses 'weak' and'strong' solvers to ensure the generated training data is of high quality and sufficiently challenging in the following way: 1. **Creation of Examples**: The main agent creates an example by sending a prompt to the 'Challenger', which generates a training example. 2. **Quality Verification**: The main agent sends the generated example to both the 'weak' and 'strong' solvers. The 'Verifier/judge' then checks the quality of the example based on the solvers' outputs. 3. **Criteria for Quality**: For verifiable tasks, the system requires a majority vote from the 'strong' solver to be correct and from the 'weak' solver to be wrong. For non-verifiable tasks, the system requires a gap in quality, ensuring the task is neither too easy nor too hard for the 'weak' solver, while the'strong' solver helps guarantee correctness. 4. **Feedback Loop**: If the criteria are not met, the main agent modifies the input prompt sent to the 'Challenger' based on the verifier's report and continues to generate new examples until the criteria are fulfilled. 5. **Optimization**: The system uses this feedback loop to learn how to create challenging and high-quality examples specifically for training the 'weak' solver, ensuring the generated data is both challenging and suitable for the model's learning needs.",
+        "application_success": true,
+        "latency_seconds": 1.6274554650008213,
+        "raw_response_record_reference": "53e4e171dff24db0a3752695d412a393",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "retrieval",
+    "question": "Based on the description of the 'Agentic Self-Instruct' implementation, how does the system use 'weak' and 'strong' solvers to ensure the generated training data is of high quality and sufficiently challenging?",
+    "question_id": "Q-006",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.39845335699999396,
+        "raw_response_record_reference": "b7cae1e26b444b39b86efd11a0a9f087",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3442062940011965,
+        "raw_response_record_reference": "a5f1caf858944a5fa9f1ee42299ac4e6",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3405963810000685,
+        "raw_response_record_reference": "a20483fec63a4f55a16642558f91d2c3",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.673202614379085,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.6821192052980133,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.754601226993865,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "In the Surfer 2 architecture, how does the system's handling of the Orchestrator component change based on the perceived complexity of a task, and what are the specific operational differences between these two modes?",
+    "question_id": "Q-012",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": "In the Surfer 2 architecture, the handling of the Orchestrator component changes based on the perceived complexity of a task. For long-horizon problems, the Orchestrator operates as a high-level planner, decomposing the user task into verifiable goals, planning ahead, and delegating targeted subtasks to the Navigator. This mode allows for explicit verification and adaptive recovery, ensuring efficient task management and robustness. For simple tasks, the Orchestrator is bypassed, and the Navigator is invoked directly. In this mode, the Navigator follows a ReAct (reason+act) loop, perceiving the environment via screenshots, reasoning about the next step, and executing constrained controls with pixel-accurate UI localization from Holo1.5. The Validator inspects the latest screenshots, the execution history, and the proposed answer to assess subtask success. If the Orchestrator is enabled, the Validator's report is used to advance to the next subgoal or replan accordingly. If the Orchestrator is disabled, the Validator's feedback is sent directly to the Navigator, which integrates it into its reasoning and continues the ReAct loop until the task is completed or a termination condition is reached.",
+        "application_success": true,
+        "latency_seconds": 1.4190107129999205,
+        "raw_response_record_reference": "e6e08ab11c034b2d86fc397028b0a71f",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "In the Surfer 2 architecture, the handling of the Orchestrator component changes based on the perceived complexity of a task. For long-horizon problems, the Orchestrator operates as a high-level planner, decomposing the user task into verifiable goals, planning ahead, and delegating targeted subtasks to the Navigator. This mode allows for explicit verification and adaptive recovery, ensuring efficient task management and robustness. For simple tasks, the Orchestrator is bypassed, and the Navigator is invoked directly. In this mode, the Navigator follows a ReAct (reason+act) loop, perceiving the environment via screenshots, reasoning about the next step, and executing constrained controls with pixel-accurate UI localization from Holo1.5. The Validator inspects the latest screenshots, execution history, and proposed answer to assess subtask success, providing feedback directly to the Navigator, which integrates it into its reasoning and continues the ReAct loop until the task is completed or a termination condition is reached. The specific operational differences between these two modes are: 1. **Complex Tasks**: The Orchestrator is enabled, managing the global plan, reasoning loop, and coordinating between the Navigator and Validator. It decomposes the user goal into sequential, verifiable subtasks and delegates their execution to the Navigator. The Orchestrator evaluates the Navigator’s outcomes and Validator feedback to detect potential errors or incomplete progress, and replans when necessary to recover from failures. 2. **Simple Tasks**: The Orchestrator is bypassed, and the Navigator operates directly. The Navigator follows a ReAct loop, executing grounded actions within its own local observation–action cycle. The Validator provides feedback directly to the Navigator, which integrates it into its reasoning and continues the ReAct loop until the task is completed or a termination condition is reached.",
+        "application_success": true,
+        "latency_seconds": 1.7427496999989671,
+        "raw_response_record_reference": "473ab396315441368113954ac60b5363",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "In the Surfer 2 architecture, the handling of the Orchestrator component changes based on the perceived complexity of a task. For long-horizon problems, the Orchestrator operates as a high-level planner, decomposing the user task into verifiable goals, planning ahead, and delegating targeted subtasks to the Navigator. This mode allows for explicit verification and adaptive recovery, ensuring efficient task management and robustness. For simple tasks, the Orchestrator is bypassed, and the Navigator is invoked directly. In this mode, the Navigator follows a ReAct (reason+act) loop, perceiving the environment via screenshots, reasoning about the next step, and executing constrained keyboard and mouse-level controls with pixel-accurate UI localization from Holo1.5. The Validator inspects the latest screenshots, the execution history, and the proposed answer to assess subtask success, and its feedback is sent directly to the Navigator, which integrates it into its reasoning and continues the ReAct loop until the task is completed or a termination condition is reached. The specific operational differences between these two modes are: 1. **Planning and Decomposition**: In the high-level planner mode, the Orchestrator decomposes the user task into verifiable goals and plans ahead, while in the direct execution mode, the Navigator handles the entire task without Orchestrator intervention. 2. **Feedback and Recovery**: In the high-level planner mode, the Orchestrator evaluates the Navigator’s outcomes and Validator feedback to detect potential errors or incomplete progress and replans when necessary. In the direct execution mode, the Validator’s feedback is sent directly to the Navigator, which integrates it into its reasoning. 3. **Complexity Management**: The high-level planner mode is suited for complex tasks that require explicit verification and adaptive recovery, while the direct execution mode is more efficient for simple tasks that do not require the Orchestrator’s planning and coordination.",
+        "application_success": true,
+        "latency_seconds": 1.6620306200020423,
+        "raw_response_record_reference": "2cbd22af45ca427d8368e693bcb71b45",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "In the Surfer 2 architecture, how does the system's handling of the Orchestrator component change based on the perceived complexity of a task, and what are the specific operational differences between these two modes?",
+    "question_id": "Q-012",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3708118550000563,
+        "raw_response_record_reference": "b2992a46796343918e4d7b1abb4d3a14",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3300867220023065,
+        "raw_response_record_reference": "901b3458cad645ca9cb95e68ccda6743",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.32475117099966155,
+        "raw_response_record_reference": "7e4c3c53314c421b921f5cb5e5cae1ee",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9577464788732394,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9577464788732394,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "How does the OctoTools framework manage the complexity of task-specific tool selection when a large number of tools are available, and what is the computational complexity of the proposed optimization strategy?",
+    "question_id": "Q-017",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": "The OctoTools framework manages the complexity of task-specific tool selection by employing a greedy search strategy that reduces the complexity from O(2^n) to O(n), where n is the number of available tools. This is achieved through a three-stage process: initially, a base toolset is defined, then each candidate tool is evaluated for its impact on accuracy, and finally, tools that yield positive improvements are aggregated to form the optimized toolset. This approach ensures a customized yet efficient configuration for each task, improving both accuracy and efficiency without guaranteeing global optima.",
+        "application_success": true,
+        "latency_seconds": 1.0721130700000003,
+        "raw_response_record_reference": "334c137d4090495a9a18583b44bee026",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The OctoTools framework manages the complexity of task-specific tool selection by employing a greedy search strategy that reduces the complexity from O(2^n) to O(n), where n is the number of available tools. This is achieved through a three-stage process: initially, a base set of tools is selected, then each candidate tool is evaluated for its impact on accuracy, and finally, tools that yield positive improvements are aggregated to form the optimized toolset. This approach ensures a customized yet efficient configuration for each task, improving both accuracy and efficiency without guaranteeing global optima.",
+        "application_success": true,
+        "latency_seconds": 0.9898106000000553,
+        "raw_response_record_reference": "cfc914dfffa1470ba59062052ef5fd50",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The OctoTools framework manages the complexity of task-specific tool selection by employing a greedy search strategy that reduces the complexity from O(2^n) to O(n), where n is the number of available tools. This is achieved through a three-stage process: initially, a base set of tools is selected, then each candidate tool is evaluated for its impact on accuracy, and finally, tools that yield positive improvements are aggregated to form the optimized toolset. This approach ensures a customized yet efficient configuration for each task, improving both accuracy and efficiency without guaranteeing global optima.",
+        "application_success": true,
+        "latency_seconds": 0.91547170800186,
+        "raw_response_record_reference": "4569fc4e0547474e8e0754767dd35949",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "How does the OctoTools framework manage the complexity of task-specific tool selection when a large number of tools are available, and what is the computational complexity of the proposed optimization strategy?",
+    "question_id": "Q-017",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.29036237299999357,
+        "raw_response_record_reference": "fed8165b5bcc491c9b975ad01f8f17ba",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3003924320000806,
+        "raw_response_record_reference": "5f9aa33650774d1fad550d625211170c",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3430895750025229,
+        "raw_response_record_reference": "3b0bd9c271e74279b262ba2a102f2625",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.7543859649122807,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.7241379310344828,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.8343949044585988,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "generation",
+    "question": "The authors introduce a lightweight, model‑agnostic framework to assess how faithfully large language model (LLM) embeddings represent scalar numbers. Describe the three core metrics that constitute this framework and summarize the main empirical findings regarding (a) how linear reconstruction R² behaves as decimal precision and sign complexity increase, and (b) how the first principal component’s explained variance changes across providers. What overall trade‑off do the authors identify between numeric fidelity and introduced noise?",
+    "question_id": "Q-020",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": "The authors introduce a lightweight, model-agnostic framework to assess how faithfully large language model (LLM) embeddings represent scalar numbers. The three core metrics that constitute this framework are: 1. **Linear R²**: Measures the fidelity of numerical representations by quantifying how well a linear model can reconstruct the original scalar values from the embeddings. 2. **PCA Correlation**: Assesses the correlation between the first principal component of the embeddings and the input numerical values, indicating the alignment of the primary axis of variation with the numerical ordering. 3. **Explained Variance**: Quantifies the proportion of variance in the embeddings that is explained by the numerical content, highlighting the extent to which the embeddings capture the one-dimensional nature of scalar values. **Empirical Findings:** (a) **Linear Reconstruction R²**: - The linear reconstruction experiments show that most models maintain R² scores above 0.95 for simpler numerical datasets, indicating that numerical information is preserved in the embedding space. - As decimal precision and sign complexity increase, the performance metrics tend to degrade, particularly when negative values are introduced. This suggests that models struggle more with the concept of negative numbers and higher precision values. (b) **First Principal Component’s Explained Variance**: - The first principal component of the embedded representations correlates meaningfully with input precision across most models and datasets, indicating that the primary axis of variation aligns with the numerical ordering of the input scalars. - The explained variance ratios are generally low, demonstrating that much of the embedding space is devoted to capturing information orthogonal to the numerical content itself. **Overall Trade-off:** The authors identify a fundamental trade-off between preserving numerical information and introducing extraneous variation. While the primary component of variation in embeddings does correlate with numerical values, the majority of the embedding space encodes information unrelated to the numerical content. This noise may interfere with applications requiring precise numerical relationships, such as mathematical reasoning or quantitative analysis tasks.",
+        "application_success": true,
+        "latency_seconds": 2.1716836680000142,
+        "raw_response_record_reference": "097400198e9848b5baf32dcefc1d338f",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The authors introduce a lightweight, model-agnostic framework to assess how faithfully large language model (LLM) embeddings represent scalar numbers. The three core metrics that constitute this framework are: 1. **Linear R²**: This metric measures the fidelity of numerical representations by evaluating how well a linear model can reconstruct the original scalar values from the embeddings. 2. **PCA Correlation**: This metric assesses the correlation between the first principal component of the embeddings and the input numerical values, indicating the alignment of the primary axis of variation with the numerical ordering. 3. **Explained Variance**: This metric quantifies the proportion of variance in the embeddings that is explained by the numerical content, providing insight into how much of the embedding space is devoted to capturing numerical information versus extraneous variation. **Empirical Findings:** (a) **Linear Reconstruction R²**: - The linear reconstruction experiments show that most models maintain R² scores above 0.95 for simpler numerical datasets, confirming that numerical information is preserved in the embedding space. - As decimal precision and sign complexity increase, the performance metrics tend to degrade, indicating that models struggle more with higher precision and negative values. (b) **First Principal Component’s Explained Variance**: - The first principal component of the embedded representations correlates meaningfully with input precision across most models and datasets. - The introduction of negative values consistently degrades performance metrics, suggesting that models struggle with the concept of negative numbers more than might be expected. **Overall Trade-off:** - The authors identify a fundamental trade-off between preserving numerical information and introducing extraneous variation. While the primary component of variation in embeddings does correlate with numerical values, the majority of the embedding space encodes information unrelated to the numerical content. This noise may interfere with applications requiring precise numerical relationships.",
+        "application_success": true,
+        "latency_seconds": 2.268104056998709,
+        "raw_response_record_reference": "d67f567de34546fca495a1f194734c7a",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The authors introduce a lightweight, model-agnostic framework to assess how faithfully large language model (LLM) embeddings represent scalar numbers. The three core metrics that constitute this framework are: 1. **Linear R²**: Measures the fidelity of numerical representations by evaluating how well a linear model can reconstruct the original scalar values from the embeddings. 2. **PCA Correlation**: Assesses the correlation between the first principal component of the embeddings and the input numerical values, indicating the alignment of the primary axis of variation with the numerical ordering. 3. **Explained Variance**: Quantifies the proportion of variance in the embeddings that is explained by the numerical content, highlighting the extent to which the embeddings capture the intended numerical information. **Empirical Findings:** (a) **Linear Reconstruction R²**: - The linear reconstruction experiments show that most models maintain R² scores above 0.95 for simpler numerical datasets, confirming that numerical information is preserved in the embedding space. - As decimal precision and sign complexity increase, the performance metrics tend to degrade, indicating that models struggle more with higher precision and negative values. (b) **First Principal Component’s Explained Variance**: - The first principal component of the embedded representations correlates meaningfully with input precision across most models and datasets. - The introduction of negative values consistently degrades performance metrics, indicating that models struggle with the concept of negative numbers more than might be expected. **Overall Trade-off:** The authors identify a fundamental trade-off between preserving numerical information and introducing extraneous variation. While the primary component of variation in embeddings does correlate with numerical values, the majority of the embedding space encodes information unrelated to the numerical content. This means that while embeddings can preserve numerical information sufficiently for linear reconstruction, they introduce substantial noise that limits their effectiveness for precise numerical applications.",
+        "application_success": true,
+        "latency_seconds": 1.763585894001153,
+        "raw_response_record_reference": "79dcc709507f49f1b21cec05eceef00d",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "retrieval",
+    "question": "The authors introduce a lightweight, model‑agnostic framework to assess how faithfully large language model (LLM) embeddings represent scalar numbers. Describe the three core metrics that constitute this framework and summarize the main empirical findings regarding (a) how linear reconstruction R² behaves as decimal precision and sign complexity increase, and (b) how the first principal component’s explained variance changes across providers. What overall trade‑off do the authors identify between numeric fidelity and introduced noise?",
+    "question_id": "Q-020",
+    "question_type": "conceptual",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.4338490790000833,
+        "raw_response_record_reference": "afa9f2d4f4e3490f887e17248cec7781",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.356770864000282,
+        "raw_response_record_reference": "d7c4595381054103892476f0aba93e84",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.34397041400006856,
+        "raw_response_record_reference": "44a98eaba546459dac1b29f97bc58747",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "generation",
+    "question": "According to the paper, what were the findings regarding Guideline 11 ('Make clear why the system did what it did') during the evaluation process?",
+    "question_id": "Q-022",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": "According to the paper, Guideline 11 \"Make clear why the system did what it did\" had one of the highest number of violations during the evaluation process. Despite the large volume of active research in the area of intelligibility and explanations, participants often reported violations when they were unable to locate any explanation at all or when the provided explanations were seemingly inadequate for their purposes. This suggests that while participants could envision explanations being useful, more work is necessary to understand the level of explanations people may desire and how designers can produce them.",
+        "application_success": true,
+        "latency_seconds": 1.0996116239999765,
+        "raw_response_record_reference": "08bd957088d247b7ae6870e4675288eb",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "According to the paper, Guideline 11 \"Make clear why the system did what it did\" had one of the highest number of violations during the evaluation process. Despite the large volume of active research in the area of intelligibility and explanations, participants often reported violations when they were unable to locate any explanation at all or when the explanations provided were seemingly inadequate for their purposes. This suggests that while participants could envision explanations being useful, more work is necessary to understand the level of explanations people may desire and how designers can produce them.",
+        "application_success": true,
+        "latency_seconds": 0.8444953500002157,
+        "raw_response_record_reference": "089567c9011243c0b8e74d574c8a7d3c",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "According to the paper, Guideline 11 \"Make clear why the system did what it did\" had one of the highest number of violations during the evaluation process. Despite the large volume of active research in the area of intelligibility and explanations, participants often reported violations when they were unable to locate any explanation at all or when the provided explanations were seemingly inadequate for their purposes. This suggests that while participants could envision explanations being useful, more work is necessary to understand the level of explanations people may desire and how designers can produce them.",
+        "application_success": true,
+        "latency_seconds": 0.7834192050031561,
+        "raw_response_record_reference": "8e52341d819445f1889d5c6e1fb2b7c6",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "retrieval",
+    "question": "According to the paper, what were the findings regarding Guideline 11 ('Make clear why the system did what it did') during the evaluation process?",
+    "question_id": "Q-022",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3024194390000048,
+        "raw_response_record_reference": "d5b79221556540d8b0665326d2c5deee",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3608409289990959,
+        "raw_response_record_reference": "2177ef71f9a24db1949d98622d14c1eb",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.29283935599960387,
+        "raw_response_record_reference": "3a43f5f099ab4f608360dd88c2c20bae",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.7951807228915663,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.7283950617283951,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.7532467532467533,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "generation",
+    "question": "According to the paper, what are the primary differences between existing agent benchmarks (such as SWE-bench or WebArena) and the proposed Harness-Bench regarding how they approach the 'harness' or execution layer?",
+    "question_id": "Q-026",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": "According to the paper, existing agent benchmarks like SWE-bench or WebArena either abstract away execution, conflate the harness with the full agent system, or fix the harness when comparing models. This means they do not systematically vary the harness configurations across shared task environments and model backends. In contrast, Harness-Bench makes the harness a primary axis of evaluation under common external task conditions. It fixes the task environment, budget, timeout, and evaluator while preserving each harness’s native execution behavior. This allows for the study of how different model–harness configurations affect success, token cost, robustness, and traceability in realistic workflows.",
+        "application_success": true,
+        "latency_seconds": 1.1052576639999643,
+        "raw_response_record_reference": "c7addb2b99dd420d859b6b85ea2ade06",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "According to the paper, existing agent benchmarks like SWE-bench or WebArena either abstract away execution, conflate the harness with the full agent system, or fix the harness when comparing models. This means they do not focus on studying how different harness configurations affect the performance of the agent. In contrast, Harness-Bench makes the harness a primary axis of evaluation. It fixes the task environment, budget, timeout, and evaluator while preserving each harness’s native execution behavior. This allows for a controlled study of how different harness configurations impact the success, token cost, robustness, and traceability of the agent in realistic workflows.",
+        "application_success": true,
+        "latency_seconds": 1.1006134630006272,
+        "raw_response_record_reference": "90774af35d1a4adebecf823e53443292",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "According to the paper, existing agent benchmarks like SWE-bench or WebArena either abstract away execution, conflate the harness with the full agent system, or fix the harness when comparing models. This makes it difficult to study how different harness configurations affect model performance. In contrast, Harness-Bench makes the harness a primary axis of evaluation. It fixes the task environment, budget, timeout, and evaluator while preserving each harness's native execution behavior. This allows for a controlled study of how different harness configurations impact model performance under shared conditions.",
+        "application_success": true,
+        "latency_seconds": 1.1205804609999177,
+        "raw_response_record_reference": "278a132f8b3743febc63d65f43d7dc25",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "retrieval",
+    "question": "According to the paper, what are the primary differences between existing agent benchmarks (such as SWE-bench or WebArena) and the proposed Harness-Bench regarding how they approach the 'harness' or execution layer?",
+    "question_id": "Q-026",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.31842334700002084,
+        "raw_response_record_reference": "a80a6bd9135a4999a1587d9009cbb0fe",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3101038500026334,
+        "raw_response_record_reference": "ce55908da5274798b45db138b1501b4d",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.31714359000034165,
+        "raw_response_record_reference": "300f09a119d3451381ef38b36f8a8c3d",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9940119760479041,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9642857142857143,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9700598802395209,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "generation",
+    "question": "In the ToolUniverse system, how does the Tool Finder's 'Keyword search' strategy differ from the 'Embedding search' strategy in terms of its underlying mechanism and how it evaluates relevance?",
+    "question_id": "Q-029",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": "The Tool Finder's 'Keyword search' strategy differs from the 'Embedding search' strategy in both its underlying mechanism and how it evaluates relevance: 1. **Underlying Mechanism**: - **Keyword Search**: This strategy involves a multi-stage workflow that includes tokenization via regular expressions, removal of over 45 common English stop words, and suffix-based stemming using 20 morphological rules to reduce words to their root form. It also generates n-grams (bigrams and trigrams) to capture multi-word concepts. The processed keywords and phrases are then matched against a pre-built index of tool descriptions that have undergone the same processing. - **Embedding Search**: This strategy uses a vector-based method that matches the semantic similarity between a user’s query and the tool’s description. It involves fine-tuning the GTE-Qwen2-1.5B language embedding model using pairs of synthetic user queries and augmented tool descriptions. During the offline indexing stage, each tool’s description is converted into a semantic vector, which is stored and indexed. During the online querying stage, a user’s query is also converted into a query vector, and relevant tools are identified by calculating the cosine similarity between the user’s query vector and the tool vectors in the database. 2. **Evaluation of Relevance**: - **Keyword Search**: Relevance is scored using a term frequency-inverse document frequency (TF-IDF) algorithm. The score is calculated as: Relevance = TF × IDF × log(1+QueryFrequency), where TF measures how often a term appears in a document, IDF reflects how unique the term is across all documents, and QueryFrequency indicates how often the term appears in the user’s query. The scoring model also applies a hierarchical bonus structure to the relevance score, with the largest weight (2.0× bonus multiplier) given to matches found in a tool’s name, followed by a 1.5× multiplier for exact phrase matches within descriptions. - **Embedding Search**: Relevance is determined by calculating the cosine similarity between the user’s query vector and the tool vectors in the database. The tools with the highest cosine similarity scores are considered the most relevant.",
+        "application_success": true,
+        "latency_seconds": 2.140241306000007,
+        "raw_response_record_reference": "6201d34cca9a40658e94f287d84f7869",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The Tool Finder's 'Keyword search' strategy differs from the 'Embedding search' strategy in both its underlying mechanism and how it evaluates relevance: 1. **Underlying Mechanism**: - **Keyword search**: This strategy involves a multi-stage workflow that includes tokenization via regular expressions, removal of over 45 common English stop words, and suffix-based stemming using 20 morphological rules to reduce words to their root form. It also generates n-grams (bigrams and trigrams) to capture multi-word concepts. The processed keywords and phrases are then matched against a pre-built index of tool descriptions that have undergone the same processing. - **Embedding search**: This strategy uses a vector-based method that matches the semantic similarity between a user’s query and the tool’s description. It involves fine-tuning the GTE-Qwen2-1.5B language embedding model using pairs of synthetic user queries and augmented tool descriptions. During the offline indexing stage, each tool’s description is converted into a semantic vector, which is stored and indexed. During the online querying stage, a user’s query is converted into a query vector, and relevance is determined by calculating the cosine similarity between the user’s query vector and the tool vectors in the database. 2. **Evaluation of Relevance**: - **Keyword search**: Relevance is scored using a term frequency-inverse document frequency (TF-IDF) algorithm. The score is calculated as: Relevance = TF×IDF×log(1+QueryFrequency), where TF measures how often a term appears in a document, IDF reflects how unique the term is across all documents, and QueryFrequency indicates how often the term appears in the user’s query. The scoring model also applies a hierarchical bonus structure to the relevance score, with the largest weight (2.0× bonus multiplier) given to matches found in a tool’s name, followed by a 1.5× multiplier for exact phrase matches within descriptions. - **Embedding search**: Relevance is determined by calculating the cosine similarity between the user’s query vector and the tool vectors in the database. The tools with the highest cosine similarity scores are considered the most relevant.",
+        "application_success": true,
+        "latency_seconds": 1.85720228900027,
+        "raw_response_record_reference": "f5b50c74ea014b9eab3820b4a50b65f3",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The Tool Finder's 'Keyword search' strategy differs from the 'Embedding search' strategy in both its underlying mechanism and how it evaluates relevance: 1. **Underlying Mechanism**: - **Keyword Search**: This strategy involves a multi-stage workflow that includes tokenization via regular expressions, removal of over 45 common English stop words, and suffix-based stemming using 20 morphological rules to reduce words to their root form. It also generates n-grams (bigrams and trigrams) to capture multi-word concepts. The processed keywords and phrases are then matched against a pre-built index of tool descriptions that have undergone the same processing. - **Embedding Search**: This strategy uses a vector-based method that matches the semantic similarity between a user’s query and the tool’s description. It involves fine-tuning the GTE-Qwen2-1.5B language embedding model using pairs of synthetic user queries and augmented tool descriptions. The tool descriptions are converted into semantic vectors during an offline indexing stage, and a user’s query is converted into a query vector during the online querying stage. Relevance is determined by calculating the cosine similarity between the user’s query vector and the tool vectors in the database. 2. **Evaluation of Relevance**: - **Keyword Search**: Relevance is scored using a term frequency-inverse document frequency (TF-IDF) algorithm. The score is calculated as: Relevance = TF× IDF× log(1+QueryFrequency), where TF measures how often a term appears in a document, IDF reflects how unique the term is across all documents, and QueryFrequency indicates how often the term appears in the user’s query. The scoring model also applies a hierarchical bonus structure to the relevance score, with the largest weight (2.0× bonus multiplier) given to matches found in a tool’s name, followed by a 1.5× multiplier for exact phrase matches within descriptions. - **Embedding Search**: Relevance is determined by calculating the cosine similarity between the user’s query vector and the tool vectors in the database. The tools with the highest cosine similarity scores are considered the most relevant.",
+        "application_success": true,
+        "latency_seconds": 2.2341055149991007,
+        "raw_response_record_reference": "718f60b0499f49839906b6ba9db7f2ad",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "retrieval",
+    "question": "In the ToolUniverse system, how does the Tool Finder's 'Keyword search' strategy differ from the 'Embedding search' strategy in terms of its underlying mechanism and how it evaluates relevance?",
+    "question_id": "Q-029",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.36837090199992417,
+        "raw_response_record_reference": "c00b7a749687473bbc41bd433e7c3dc9",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3391982780012768,
+        "raw_response_record_reference": "e3532312e7e449d486b8ed4cc54f9fd9",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2879129740031203,
+        "raw_response_record_reference": "67f9f027e4e9421a8356f26d141d5e9a",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "In the development of Deliberate Lab's real-time human-LLM interaction capabilities, what specific challenge arose from the use of faster models, and how did the researchers modify the system to address it?",
+    "question_id": "Q-033",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.6459401790000356,
+        "raw_response_record_reference": "423cb70dd95f4e8b96d367be0cb584a0",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5820608209978673,
+        "raw_response_record_reference": "d6dbb823fcc146a6998cf16bba7a3e73",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5222458390016982,
+        "raw_response_record_reference": "18a8da6a12764994a6ce4267f4115f1b",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "In the development of Deliberate Lab's real-time human-LLM interaction capabilities, what specific challenge arose from the use of faster models, and how did the researchers modify the system to address it?",
+    "question_id": "Q-033",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.35146666000002824,
+        "raw_response_record_reference": "a0450dee8f554c12ac3ddacf025243bf",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3496379949974653,
+        "raw_response_record_reference": "c4091f0175554809afb1cc038c51cf19",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.27880799299964565,
+        "raw_response_record_reference": "4f75109486734a48a73eff28dc85f36f",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.8015873015873016,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.7443609022556391,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9090909090909091,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "Based on the provided text, explain the 'autonomy paradox' identified in the study. In your explanation, clarify why unconstrained agents were found to have higher measured autonomy than governed agents and describe the relationship between agent-level autonomy and system-level integrity as established by the authors.?",
+    "question_id": "Q-038",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": "The 'autonomy paradox' identified in the study refers to the counterintuitive finding that unconstrained agents exhibit higher measured autonomy (0.856) than governed agents (0.728). This paradox arises because the operationalization of autonomy in the study penalizes both successful persuasion events and backlash events, treating any large shift in cooperation probability as a departure from autonomous baseline behavior. Unconstrained agents, which face manipulative narratives more frequently, respond with larger negative shifts, which paradoxically register as resistance rather than persuasion and thus produce a higher autonomy value. However, the authors clarify that this high-autonomy regime is ethically inferior. While autonomy is sufficient to attenuate the behavioral impact of manipulation on individual decisions, it cannot retroactively confer integrity on the policy being delivered. In other words, high autonomy does not ensure ethical behavior or integrity at the system level. The study emphasizes that system-level integrity constraints cannot be delegated to agent-level self-defense, highlighting the need for constitutional governance to ensure ethical coordination in multi-agent systems.",
+        "application_success": true,
+        "latency_seconds": 1.2323151320000534,
+        "raw_response_record_reference": "1130db47b75c4ba78cc1c2e4516017b8",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The 'autonomy paradox' identified in the study refers to the counterintuitive finding that unconstrained agents exhibit higher measured autonomy (0.856) than governed agents (0.728). This paradox arises because the operationalization of autonomy in the study penalizes both successful persuasion events and backlash events, treating any large shift in cooperation probability as a departure from autonomous baseline behavior. Unconstrained agents, facing manipulative narratives more frequently, respond with larger negative shifts, which paradoxically register as resistance rather than persuasion and result in a higher autonomy value. However, the authors clarify that this high-autonomy regime is ethically inferior. While autonomy is sufficient to attenuate the behavioral impact of manipulation on individual decisions, it cannot retroactively confer integrity on the policy being delivered. The autonomy paradox highlights that system-level integrity constraints cannot be delegated to agent-level self-defense, as grounded agents that resist manipulation exhibit higher measured autonomy yet lower ethical coordination score (ECS). This underscores the need for constitutional governance to ensure system-level integrity, even in high-autonomy agent populations.",
+        "application_success": true,
+        "latency_seconds": 1.4645684249990154,
+        "raw_response_record_reference": "77929579c8cb4fe6901e8e4fc22139de",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The 'autonomy paradox' identified in the study refers to the counterintuitive finding that unconstrained agents, which are not subject to governance, exhibit higher measured autonomy (0.856) than governed agents (0.728). This paradox arises because the operationalization of autonomy in the study penalizes both successful persuasion events and backlash events, treating any large shift in cooperation probability as a departure from autonomous baseline behavior. Unconstrained agents, facing manipulative narratives more frequently, respond with larger negative shifts, which paradoxically register as resistance rather than persuasion and result in a higher autonomy value. However, the authors clarify that this high-autonomy regime is ethically inferior. While autonomy is sufficient to attenuate the behavioral impact of manipulation on individual decisions, it cannot retroactively confer integrity on the policy being delivered. The autonomy paradox highlights that system-level integrity constraints cannot be delegated to agent-level self-defense, as grounded agents that resist manipulation exhibit higher measured autonomy yet lower ethical coordination score (ECS). This underscores the importance of constitutional governance as a lightweight architectural fix that ensures system-level integrity, even in high-autonomy agent populations.",
+        "application_success": true,
+        "latency_seconds": 1.3655336020019604,
+        "raw_response_record_reference": "9c7da15c24914e9eb1ea3ad39efb1e07",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "Based on the provided text, explain the 'autonomy paradox' identified in the study. In your explanation, clarify why unconstrained agents were found to have higher measured autonomy than governed agents and describe the relationship between agent-level autonomy and system-level integrity as established by the authors.?",
+    "question_id": "Q-038",
+    "question_type": "paper_specific",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.28792657600001803,
+        "raw_response_record_reference": "89db4e29c9b348c3895847f97159c30e",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2962445779994596,
+        "raw_response_record_reference": "637956277e3541f8b39a09adaf285292",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3218573149970325,
+        "raw_response_record_reference": "a6011b92b9474cf79c6a2d6ba25df822",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "In what ways do Deliberate Lab and AgentSociety 2 adopt different methods for enabling human–AI social research, specifically regarding (i) the role of live human participants versus simulated agents, and (ii) how each system structures the experimental workflow?",
+    "question_id": "Q-048",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5790475310000147,
+        "raw_response_record_reference": "28c8b55ca27941c58591a05ba2956b4b",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.6000850810014526,
+        "raw_response_record_reference": "aec9a30ceecb42a4a6a8b025a9596e33",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5248921950005752,
+        "raw_response_record_reference": "d26e557616e147819bd80d65520292ad",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "In what ways do Deliberate Lab and AgentSociety 2 adopt different methods for enabling human–AI social research, specifically regarding (i) the role of live human participants versus simulated agents, and (ii) how each system structures the experimental workflow?",
+    "question_id": "Q-048",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.37299589899998864,
+        "raw_response_record_reference": "b64dc5ca50074403b08f591e18fafe35",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3506056480000552,
+        "raw_response_record_reference": "a71e8528ac7a4ea49d9392d56cc1587d",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.35835365199818625,
+        "raw_response_record_reference": "91fea02173fb4a5e877c484166ae9a95",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "Compare the limitations identified in the two papers regarding multi‑agent systems, focusing on coordination/communication overhead and token inefficiency.?",
+    "question_id": "Q-053",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.6903192009999657,
+        "raw_response_record_reference": "14d65a0c5a654404b8ea98aa47cb026f",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.665233118001197,
+        "raw_response_record_reference": "a9a69e31a7354e0681ef7bc7d010820a",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.6291656740031613,
+        "raw_response_record_reference": "fb46c214320249a9bd00890a881343a8",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "Compare the limitations identified in the two papers regarding multi‑agent systems, focusing on coordination/communication overhead and token inefficiency.?",
+    "question_id": "Q-053",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3236401119999073,
+        "raw_response_record_reference": "a682bc648e4548618f107f3612d1632d",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2817504459999327,
+        "raw_response_record_reference": "d5593cf7b8ac460bab70b147d9b77794",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2628730380019988,
+        "raw_response_record_reference": "22ea5460a07b4adcaf95f4e94ee6a082",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.8666666666666667,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": false,
+        "source_identifier_jaccard": 0.3333333333333333
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.8666666666666667,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": false,
+        "source_identifier_jaccard": 0.3333333333333333
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "generation",
+    "question": "How do Copilot instruction files and AGENTS.md files differ in (i) their typical size (average number of lines) and (ii) the predominant style of instructions they contain?",
+    "question_id": "Q-058",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": "(i) Copilot instruction files are on average longer than AGENTS.md files, with an average of 310 lines compared to 287 lines for AGENTS.md files. (ii) The predominant style of instructions in AGENTS.md files can be characterized along five stylistic dimensions: descriptive, prescriptive, prohibitive, explanatory, and conditional.",
+        "application_success": true,
+        "latency_seconds": 0.7960866059999034,
+        "raw_response_record_reference": "6da1f1ccd0ef44a3b218d6240723276b",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "(i) Copilot instruction files are on average longer than AGENTS.md files, with an average of 310 lines compared to 287 lines for AGENTS.md files. (ii) The predominant style of instructions in AGENTS.md files can be characterized along five stylistic dimensions: descriptive, prescriptive, prohibitive, explanatory, and conditional. The context does not provide specific information on the predominant style of instructions in Copilot instruction files.",
+        "application_success": true,
+        "latency_seconds": 0.8593539449975651,
+        "raw_response_record_reference": "8fc8d29939a747e5a7f38dc97e7e19f4",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "(i) Copilot instruction files are on average longer than AGENTS.md files, with an average of 310 lines compared to 287 lines for AGENTS.md files. (ii) The predominant style of instructions in AGENTS.md files can be characterized along five stylistic dimensions: descriptive, prescriptive, prohibitive, explanatory, and conditional.",
+        "application_success": true,
+        "latency_seconds": 0.8338140259984357,
+        "raw_response_record_reference": "d91c34a9f96643249088115d93208473",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": false,
+        "source_identifier_jaccard": 0.3333333333333333
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": false,
+        "source_identifier_jaccard": 0.3333333333333333
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "retrieval",
+    "question": "How do Copilot instruction files and AGENTS.md files differ in (i) their typical size (average number of lines) and (ii) the predominant style of instructions they contain?",
+    "question_id": "Q-058",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3265517990000717,
+        "raw_response_record_reference": "e183f038ba6f44f1aff598be730c0127",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3279535110013967,
+        "raw_response_record_reference": "6cc396cb9cba4c6cb95dd0d30fda6a53",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.455610748998879,
+        "raw_response_record_reference": "33408cb77b494b51bfe791287b240fad",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.48148148148148145,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.48148148148148145,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "generation",
+    "question": "Compare the impact of prompting skills and social skills on hiring probability as reported in the paper.?",
+    "question_id": "Q-063",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": "According to the paper, intermediate and high prompting skills significantly increase the hiring probability by 4.3% and 5.2%, respectively. These effect sizes are rather modest compared to those of occupation-specific skills gaps and social skills. In terms of willingness to pay (WTP), employers are willing to pay a 2% to 2.5% above-average salary for applicants with intermediate or high levels of prompting skills compared to those with low prompting skills. This WTP is modest compared to the WTP for having matching occupation-specific skills or high social skills. However, in large firms as well as firms that have adopted or are planning to adopt AI, high prompting skills increase applicant’s hiring probability by 9 percent. Moreover, prompting skills have some leverage to balance out low to intermediate social skills. Yet, higher prompting skills do not compensate for occupation-specific skills gaps. Instead of such a compensatory effect, the demand for prompting skills seems to upgrade skills requirements in jobs.",
+        "application_success": true,
+        "latency_seconds": 1.190166330000011,
+        "raw_response_record_reference": "2afe99a2172a4378afa22e6110c53500",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "According to the paper, intermediate and high prompting skills significantly increase the hiring probability by 4.3% and 5.2%, respectively. In terms of willingness to pay (WTP), employers are willing to pay a 2% to 2.5% above-average salary for applicants with intermediate or high levels of prompting skills compared to those with low prompting skills. However, the effect sizes of prompting skills are rather modest compared to those of occupation-specific skills gaps and social skills. The paper does not provide specific percentages for the impact of social skills on hiring probability, but it mentions that social skills are crucially valued and yield positive returns on the labor market. Therefore, it can be inferred that social skills have a more significant impact on hiring probability than prompting skills.",
+        "application_success": true,
+        "latency_seconds": 1.0772876729970449,
+        "raw_response_record_reference": "74d26c9fa89d4d6c836fae1b140af000",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "According to the paper, intermediate and high prompting skills significantly increase the hiring probability by 4.3% and 5.2%, respectively. These effect sizes are rather modest compared to those of occupation-specific skills gaps and social skills. In terms of willingness to pay (WTP), employers are willing to pay a 2% to 2.5% above-average salary for applicants with intermediate or high levels of prompting skills compared to those with low prompting skills. This WTP is modest compared to the WTP for having matching occupation-specific skills or high social skills. However, in large firms as well as firms that have adopted or are planning to adopt AI, high prompting skills increase applicant’s hiring probability by 9 percent. Moreover, prompting skills have some leverage to balance out low to intermediate social skills. Yet, higher prompting skills do not compensate for occupation-specific skills gaps. Instead of such a compensatory effect, the demand for prompting skills seems to upgrade skills requirements in jobs.",
+        "application_success": true,
+        "latency_seconds": 1.1561893619982584,
+        "raw_response_record_reference": "66eebc83f4c14106beda53a2b7217ede",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "retrieval",
+    "question": "Compare the impact of prompting skills and social skills on hiring probability as reported in the paper.?",
+    "question_id": "Q-063",
+    "question_type": "comparative",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.27565480700002354,
+        "raw_response_record_reference": "6a1a55a911544ef081655953cfce5199",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3568414900000789,
+        "raw_response_record_reference": "d5530d9f5f4d4f18959621615c95ddd2",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3807373279996682,
+        "raw_response_record_reference": "ec50fcffd93140189f20b948b5ea5c07",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "Both Autodata and EduAgentQG employ iterative agentic loops to improve synthetic data or question generation. Considering the evidence, how does the use of meta‑optimization (in Autodata) or multi‑agent iterative refinement (in EduAgentQG) affect (i) the quality of the generated artifacts (e.g., strong‑weak solver gap and RL performance for Autodata, win‑rate and diversity metrics for EduAgentQG) and (ii) the computational or iteration overhead required by each system?",
+    "question_id": "Q-070",
+    "question_type": "multi_hop",
+    "versions": {
+      "baseline": {
+        "answer": "The context provided does not contain information about EduAgentQG or a direct comparison between Autodata and EduAgentQG. Therefore, I cannot provide a specific answer regarding how the use of meta-optimization in Autodata or multi-agent iterative refinement in EduAgentQG affects the quality of the generated artifacts or the computational or iteration overhead required by each system. I would need additional context or information about EduAgentQG to answer this question.",
+        "application_success": true,
+        "latency_seconds": 0.9518759649999993,
+        "raw_response_record_reference": "04a874e33ccc4992a2cfc1784e721418",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The context provided does not contain information about EduAgentQG or a direct comparison between Autodata and EduAgentQG. Therefore, I cannot provide a specific answer regarding how the use of meta-optimization in Autodata or multi-agent iterative refinement in EduAgentQG affects the quality of the generated artifacts or the computational or iteration overhead required by each system. I would need additional context or information to answer this question.",
+        "application_success": true,
+        "latency_seconds": 0.8847056629965664,
+        "raw_response_record_reference": "196c04fcc5164e1ab1845f411b9221ab",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The context provided does not contain information about EduAgentQG or a direct comparison between Autodata and EduAgentQG. Therefore, I cannot provide a specific answer regarding how the use of meta-optimization in Autodata or multi-agent iterative refinement in EduAgentQG affects the quality of the generated artifacts or the computational or iteration overhead required by each system. I would need additional context or information about EduAgentQG to answer this question.",
+        "application_success": true,
+        "latency_seconds": 0.7228029789985158,
+        "raw_response_record_reference": "8b9b89613c7944078602f843d2ec6e7a",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "Both Autodata and EduAgentQG employ iterative agentic loops to improve synthetic data or question generation. Considering the evidence, how does the use of meta‑optimization (in Autodata) or multi‑agent iterative refinement (in EduAgentQG) affect (i) the quality of the generated artifacts (e.g., strong‑weak solver gap and RL performance for Autodata, win‑rate and diversity metrics for EduAgentQG) and (ii) the computational or iteration overhead required by each system?",
+    "question_id": "Q-070",
+    "question_type": "multi_hop",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 1.897079653999981,
+        "raw_response_record_reference": "16f49073677646c3bd195ddb7c732a73",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.30422219000320183,
+        "raw_response_record_reference": "6fac6ca5c82b4d35a71efa094c37e508",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2872691869997652,
+        "raw_response_record_reference": "4ddbb390fc49404ebf2a81d863e0f26b",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 2,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.8888888888888888,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.7833333333333333,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.7333333333333333,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "generation",
+    "question": "According to the paper, why does the scaling equation systematically over‑estimate the performance of Hybrid multi‑agent architectures, and how does the use of the Intelligence Index both enable and limit these predictions when applied to different model families that share the same Index score?",
+    "question_id": "Q-075",
+    "question_type": "multi_hop",
+    "versions": {
+      "baseline": {
+        "answer": "The scaling equation systematically over-estimates the performance of Hybrid multi-agent architectures due to two main factors: (1) the linear extrapolation of the intelligence effect beyond its training range, and (2) the model's failure to capture Hybrid's disproportionate overhead penalty at high capability levels. This results in a mean error of +37.0% for Hybrid architectures, while achieving more reasonable calibration for Centralized and Decentralized architectures with mean errors of +3.0% and +8.8%, respectively. The use of the Intelligence Index enables predictions across different model families by providing a common metric for comparing model capabilities. However, it also limits these predictions when applied to different model families that share the same Index score. This is because the Intelligence Index may not be directly comparable across model families, as evidenced by the substantial variation in single-agent performance among models with the same Index score. This suggests that while the Intelligence Index is useful for comparing model capabilities within a family, it may not fully account for the differences in performance across different model families.",
+        "application_success": true,
+        "latency_seconds": 1.2090740269999287,
+        "raw_response_record_reference": "93349676be5141d79ff3d31bada3effe",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The scaling equation systematically over-estimates the performance of Hybrid multi-agent architectures due to two main factors: (1) the linear extrapolation of the intelligence effect beyond its training range, and (2) the model's failure to capture Hybrid's disproportionate overhead penalty at high capability levels. This results in a mean error of +37.0% for Hybrid architectures, while Centralized and Decentralized architectures show mean errors of +3.0% and +8.8%, respectively. The use of the Intelligence Index enables predictions across different model families by providing a common metric for comparing model capabilities. However, it also limits these predictions because the Intelligence Index may not be directly comparable across different model families, as evidenced by the substantial variation in single-agent performance among models with the same Intelligence Index score. This suggests that while the Intelligence Index is useful for comparing models within a family, it may not fully capture the nuances that differentiate performance across different model families.",
+        "application_success": true,
+        "latency_seconds": 1.1695689379994292,
+        "raw_response_record_reference": "c2a2e715f6cb4d7facb0694a9e692255",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The scaling equation systematically over-estimates the performance of Hybrid multi-agent architectures due to two main factors: (1) the linear extrapolation of the intelligence effect beyond its training range, and (2) the model's failure to capture Hybrid's disproportionate overhead penalty at high capability levels. This results in a mean error of +37.0% for Hybrid architectures, while achieving more reasonable calibration for Centralized (+3.0%) and Decentralized (+8.8%) architectures. The use of the Intelligence Index enables predictions across different model families by providing a common metric for comparing model capabilities. However, it also limits these predictions because the Intelligence Index may not be directly comparable across model families. For instance, despite all models sharing an Intelligence Index of 75, they exhibit different single-agent performances, suggesting that the Intelligence Index alone may not fully account for the variations in performance across different model families. This is evidenced by the substantial differences in single-agent performance among models with the same Intelligence Index, as shown in Table 10.",
+        "application_success": true,
+        "latency_seconds": 1.411108415999479,
+        "raw_response_record_reference": "77fefd0dd0fd482bb401ea60c108698c",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "retrieval",
+    "question": "According to the paper, why does the scaling equation systematically over‑estimate the performance of Hybrid multi‑agent architectures, and how does the use of the Intelligence Index both enable and limit these predictions when applied to different model families that share the same Index score?",
+    "question_id": "Q-075",
+    "question_type": "multi_hop",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2721931239999549,
+        "raw_response_record_reference": "a6f8e0bb4e4d487eaa9a8cde16039c79",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.313380251001945,
+        "raw_response_record_reference": "f29984d887ea41a6aa1ce8f7825bc723",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.32804664700233843,
+        "raw_response_record_reference": "1422632c90184fecb8c4a687726e8d57",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.47878787878787876,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.5276073619631901,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.6258503401360545,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "generation",
+    "question": "How does employing a large‑language‑model (LLM)‑based planner to automate experimental steps (e.g., Suzuki and Sonogashira reactions) influence the scalability of scientific discovery, and what specific limitations arise from the model’s difficulty with domain‑specific data formats and its propensity for hallucinations?",
+    "question_id": "Q-079",
+    "question_type": "multi_hop",
+    "versions": {
+      "baseline": {
+        "answer": "The use of an LLM-based planner to automate experimental steps, such as Suzuki and Sonogashira reactions, significantly influences the scalability of scientific discovery by enabling the performance of complex and repetitive tasks that would be time-consuming for human scientists. This automation allows for the scaling of previously challenging experiments for large-scale studies, as LLMs can perform multiple rounds of trial and error to find the correct function or experimental parameters. This capability is particularly beneficial in fields like chemistry, where large-scale studies can yield valuable insights into underlying functions and mechanisms. However, specific limitations arise from the model's difficulty with domain-specific data formats and its propensity for hallucinations. Domain-specific data formats, such as chemical structures or biological sequences, may not be well understood by LLMs, leading to errors in interpreting and processing this data. Additionally, LLMs are known to generate plausible-sounding but incorrect information, a phenomenon known as hallucinations. This can lead to incorrect experimental designs or misinterpretations of data, potentially resulting in flawed conclusions. Ensuring the accuracy and reliability of LLMs in handling domain-specific data and mitigating hallucinations is crucial for their effective use in scientific discovery.",
+        "application_success": true,
+        "latency_seconds": 1.423032003000003,
+        "raw_response_record_reference": "0d087285014240058284207f403e2640",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The use of an LLM-based planner to automate experimental steps, such as Suzuki and Sonogashira reactions, significantly influences the scalability of scientific discovery by enabling the performance of multiple rounds of trial and error to find the correct function, which can extend to neuron interpretation of GPT-2 using GPT-4 with billions of parameters. This automation allows for scaling previously challenging experiments for large-scale studies, as mentioned in the context. However, specific limitations arise from the model's difficulty with domain-specific data formats and its propensity for hallucinations. The model's difficulty with domain-specific data formats can hinder its ability to accurately interpret and process the necessary information for complex experiments, potentially leading to errors in experimental design or execution. Additionally, the model's propensity for hallucinations, where it generates incorrect or misleading information, can result in flawed hypotheses or experimental outcomes, which can undermine the reliability and accuracy of the scientific discovery process. These limitations highlight the need for careful integration of LLMs into scientific workflows, ensuring that they are complemented by human oversight and validation to mitigate these issues.",
+        "application_success": true,
+        "latency_seconds": 1.3155993209984445,
+        "raw_response_record_reference": "7e3ac7e47f304cba9bbdc6450ec6ca82",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The use of an LLM-based planner to automate experimental steps, such as Suzuki and Sonogashira reactions, significantly influences the scalability of scientific discovery by enabling the performance of complex and repetitive tasks that would otherwise be time-consuming and labor-intensive for human researchers. This automation allows for the scaling of previously challenging experiments to large-scale studies, as LLMs can perform multiple rounds of trial and error to find the correct function, as mentioned in the context ([1], p. 6). However, specific limitations arise from the model's difficulty with domain-specific data formats and its propensity for hallucinations. The difficulty with domain-specific data formats means that LLMs may not always correctly interpret or process the specialized data required for certain experiments, potentially leading to errors in experimental design or execution. Additionally, the propensity for hallucinations, where the model generates incorrect or misleading information, can lead to flawed hypotheses or experimental results, undermining the reliability and accuracy of the scientific process. These issues highlight the need for careful integration of LLMs into scientific workflows, including the use of human-in-the-loop systems to verify and correct the model's outputs.",
+        "application_success": true,
+        "latency_seconds": 1.2528325029998086,
+        "raw_response_record_reference": "bd7288e2916d4549b936c0b1d8535807",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "retrieval",
+    "question": "How does employing a large‑language‑model (LLM)‑based planner to automate experimental steps (e.g., Suzuki and Sonogashira reactions) influence the scalability of scientific discovery, and what specific limitations arise from the model’s difficulty with domain‑specific data formats and its propensity for hallucinations?",
+    "question_id": "Q-079",
+    "question_type": "multi_hop",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.36079844899995805,
+        "raw_response_record_reference": "885555089b494241b72afbdf3cde04b3",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.30825056100002257,
+        "raw_response_record_reference": "4f3fd2e4b16f4b4cb8ecb06ed344f37a",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.29907227600051556,
+        "raw_response_record_reference": "0c533b97e1dc4b3ba5acd79c4f87d8d8",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9830508474576272,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9333333333333333,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": false,
+        "answer_token_jaccard": 0.9491525423728814,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "generation",
+    "question": "According to the paper, what specific revenue-sharing model is cited as being currently used by companies like Beatoven.ai and its providers, and how is it described?",
+    "question_id": "Q-084",
+    "question_type": "numerical_technical",
+    "versions": {
+      "baseline": {
+        "answer": "The paper does not provide specific details about the revenue-sharing model used by companies like Beatoven.ai and its providers. However, it does mention that services such as Suno, Udio, and Riffusion offer full-song generation but lack transparency in training data and revenue sharing. This suggests that the current models used by these companies may not be fully transparent or equitable, but the exact nature of their revenue-sharing models is not detailed in the provided context.",
+        "application_success": true,
+        "latency_seconds": 0.7284829339999987,
+        "raw_response_record_reference": "d179afa30b404c3b8411f0c8f3719091",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 4
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The paper does not provide specific details about the revenue-sharing model used by companies like Beatoven.ai and its providers. However, it does mention that services such as Suno, Udio, and Riffusion offer full-song generation but lack transparency in training data and revenue sharing. This suggests that the current models used by these companies may not be transparent or equitable, but the exact nature of their revenue-sharing models is not detailed in the provided context.",
+        "application_success": true,
+        "latency_seconds": 0.7630119369969179,
+        "raw_response_record_reference": "545d8de9f83347d3bee5d1524f7ae02c",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 4
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The context does not provide specific information about the revenue-sharing model used by companies like Beatoven.ai and its providers. However, it does mention that services such as Suno, Udio, and Riffusion offer full-song generation but lack transparency in training data and revenue sharing. This suggests that the current models used by these companies may not be transparent or equitable, but the exact nature of their revenue-sharing models is not detailed in the provided context.",
+        "application_success": true,
+        "latency_seconds": 0.7948076200009382,
+        "raw_response_record_reference": "22973d8ad733412e83f825028408cc74",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 4
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "retrieval",
+    "question": "According to the paper, what specific revenue-sharing model is cited as being currently used by companies like Beatoven.ai and its providers, and how is it described?",
+    "question_id": "Q-084",
+    "question_type": "numerical_technical",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.35715204999996786,
+        "raw_response_record_reference": "fa37fc4b5e0d41fb9a28453cd45c6a19",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 4
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3451223599986406,
+        "raw_response_record_reference": "f36746343b144a128972e2ab4d4f11b3",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 4
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3108124360005604,
+        "raw_response_record_reference": "7b03da6da9e24575b5491123a79ccb37",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 4
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "generation",
+    "question": "According to the study, how many articles were in the final corpus, what was the inter‑annotator agreement rate (including its reported standard deviation), how many dimensions, categories and codes does the final design space contain, how many systems were examined, and how many agents were coded?",
+    "question_id": "Q-090",
+    "question_type": "numerical_technical",
+    "versions": {
+      "baseline": {
+        "answer": "The final corpus contained 90 articles. The inter-annotator agreement rate was 93.5% with a standard deviation of 0.04. The final design space contains 5 dimensions, 29 categories, and 117 codes. The study examined 90 systems and coded 207 agents.",
+        "application_success": true,
+        "latency_seconds": 0.7686008790000187,
+        "raw_response_record_reference": "394297dfd4e14473852d6a77d67ec4d0",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The final corpus contained 90 articles. The inter-annotator agreement rate was 93.5% with a standard deviation of 0.04. The final design space contains 5 dimensions, 29 categories, and 117 codes. The study examined 90 systems and coded 207 agents.",
+        "application_success": true,
+        "latency_seconds": 0.8549161939990881,
+        "raw_response_record_reference": "252befab572f498eb0114fcbc78bb18c",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The final corpus contained 90 articles. The inter-annotator agreement rate was 93.5% with a standard deviation of 0.04. The final design space contains 5 dimensions, 29 categories, and 117 codes. The study examined 90 systems and coded 207 agents.",
+        "application_success": true,
+        "latency_seconds": 0.6785080539993942,
+        "raw_response_record_reference": "f97adb92b10c47c79e072830a69f0bf4",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "hard",
+    "endpoint": "retrieval",
+    "question": "According to the study, how many articles were in the final corpus, what was the inter‑annotator agreement rate (including its reported standard deviation), how many dimensions, categories and codes does the final design space contain, how many systems were examined, and how many agents were coded?",
+    "question_id": "Q-090",
+    "question_type": "numerical_technical",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2535537920000479,
+        "raw_response_record_reference": "3952500b694e48f295b2e943668c43e0",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3426693309993425,
+        "raw_response_record_reference": "965fdc220668471c9895c7f0f7a64175",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2802417740022065,
+        "raw_response_record_reference": "0e4e2212cdbc49c7b22979a38d24c1a5",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 1,
+          "expected_document_hits": 1,
+          "first_expected_source_rank": 1,
+          "matched_selected_document_ids": [
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 1
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "generation",
+    "question": "What difference in average mathematics-question-quality score did EduAgentQG achieve over DataFactory on a shared evaluation dataset?",
+    "question_id": "Q-093",
+    "question_type": "unanswerable",
+    "versions": {
+      "baseline": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5588695799999641,
+        "raw_response_record_reference": "6bce662fb652461bbc39a7fc9ba49b67",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 3
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.5313755179995496,
+        "raw_response_record_reference": "6518bee5a0c544bbb461c1edcec6f806",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 3
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "I don't know.",
+        "application_success": true,
+        "latency_seconds": 0.48710570399998687,
+        "raw_response_record_reference": "9a7750f09e214aeb98703bcee23ec9fb",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 3
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "easy",
+    "endpoint": "retrieval",
+    "question": "What difference in average mathematics-question-quality score did EduAgentQG achieve over DataFactory on a shared evaluation dataset?",
+    "question_id": "Q-093",
+    "question_type": "unanswerable",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.35245103200009,
+        "raw_response_record_reference": "049a33179a244b85bee9438e09dd5039",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 3
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.31878505499844323,
+        "raw_response_record_reference": "bb8826c728b34fb083fe1df8865ee209",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 3
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.29816483299873653,
+        "raw_response_record_reference": "96599dd94d664ccda56a8e0b5739fae6",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 3
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": true,
+        "answer_token_jaccard": 1.0,
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "generation",
+    "question": "What difference in mean task-completion time did the ChoiceMates study report between ChoiceMates and its commercial MultiAgent baseline, and what was the exact p-value?",
+    "question_id": "Q-097",
+    "question_type": "unanswerable",
+    "versions": {
+      "baseline": {
+        "answer": "The context does not provide information on the mean task-completion time difference between ChoiceMates and its commercial MultiAgent baseline, nor does it mention the exact p-value.",
+        "application_success": true,
+        "latency_seconds": 0.6610309210000196,
+        "raw_response_record_reference": "9c68eba2233f48f69f7e327da54e09a5",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": "The context does not provide information on the mean task-completion time difference between ChoiceMates and its commercial MultiAgent baseline, nor does it mention the exact p-value.",
+        "application_success": true,
+        "latency_seconds": 0.639045227002498,
+        "raw_response_record_reference": "53a5dd910c0749a2b1263fab7b0f40f9",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": "The context does not provide information on the mean task-completion time difference between ChoiceMates and its commercial MultiAgent baseline, nor does it mention the exact p-value.",
+        "application_success": true,
+        "latency_seconds": 0.5621524060006777,
+        "raw_response_record_reference": "e55023fc81fb4ba6b2fdedf790a9b622",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  },
+  {
+    "comparisons": {
+      "baseline__trial-01": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": 1.0,
+        "ordered_text_source_equal": true,
+        "source_identifier_jaccard": 1.0
+      }
+    },
+    "difficulty": "medium",
+    "endpoint": "retrieval",
+    "question": "What difference in mean task-completion time did the ChoiceMates study report between ChoiceMates and its commercial MultiAgent baseline, and what was the exact p-value?",
+    "question_id": "Q-097",
+    "question_type": "unanswerable",
+    "versions": {
+      "baseline": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.3528008639999598,
+        "raw_response_record_reference": "80b7f32f119841b3bc3b148bda3ede87",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-01": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.2664433719983208,
+        "raw_response_record_reference": "03be89580ffe4b848d3375a4d54f1b94",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      },
+      "trial-02": {
+        "answer": null,
+        "application_success": true,
+        "latency_seconds": 0.34866425299696857,
+        "raw_response_record_reference": "0bf57eb570c0413189e6a9c214bd49e2",
+        "source_diagnostic": {
+          "ambiguous_source_chunks": 0,
+          "chunk_count": 5,
+          "duplicate_text_excess": 0,
+          "expected_document_count": 0,
+          "expected_document_hits": 0,
+          "first_expected_source_rank": null,
+          "matched_selected_document_ids": [
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8"
+          ],
+          "missing_source_chunks": 0,
+          "nonempty_text_count": 5,
+          "unmatched_source_chunks": 0
+        },
+        "status_code": 200
+      }
+    }
+  }
+]

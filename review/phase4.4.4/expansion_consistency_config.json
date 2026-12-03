@@ -1,0 +1,244 @@
+{
+  "protocol": {
+    "cases": [
+      {
+        "difficulty": "easy",
+        "question": "Based on the description of the 'Agentic Self-Instruct' implementation, how does the system use 'weak' and 'strong' solvers to ensure the generated training data is of high quality and sufficiently challenging?",
+        "question_id": "Q-006",
+        "question_type": "conceptual"
+      },
+      {
+        "difficulty": "medium",
+        "question": "In the Surfer 2 architecture, how does the system's handling of the Orchestrator component change based on the perceived complexity of a task, and what are the specific operational differences between these two modes?",
+        "question_id": "Q-012",
+        "question_type": "conceptual"
+      },
+      {
+        "difficulty": "medium",
+        "question": "How does the OctoTools framework manage the complexity of task-specific tool selection when a large number of tools are available, and what is the computational complexity of the proposed optimization strategy?",
+        "question_id": "Q-017",
+        "question_type": "conceptual"
+      },
+      {
+        "difficulty": "hard",
+        "question": "The authors introduce a lightweight, model‑agnostic framework to assess how faithfully large language model (LLM) embeddings represent scalar numbers. Describe the three core metrics that constitute this framework and summarize the main empirical findings regarding (a) how linear reconstruction R² behaves as decimal precision and sign complexity increase, and (b) how the first principal component’s explained variance changes across providers. What overall trade‑off do the authors identify between numeric fidelity and introduced noise?",
+        "question_id": "Q-020",
+        "question_type": "conceptual"
+      },
+      {
+        "difficulty": "easy",
+        "question": "According to the paper, what were the findings regarding Guideline 11 ('Make clear why the system did what it did') during the evaluation process?",
+        "question_id": "Q-022",
+        "question_type": "paper_specific"
+      },
+      {
+        "difficulty": "easy",
+        "question": "According to the paper, what are the primary differences between existing agent benchmarks (such as SWE-bench or WebArena) and the proposed Harness-Bench regarding how they approach the 'harness' or execution layer?",
+        "question_id": "Q-026",
+        "question_type": "paper_specific"
+      },
+      {
+        "difficulty": "easy",
+        "question": "In the ToolUniverse system, how does the Tool Finder's 'Keyword search' strategy differ from the 'Embedding search' strategy in terms of its underlying mechanism and how it evaluates relevance?",
+        "question_id": "Q-029",
+        "question_type": "paper_specific"
+      },
+      {
+        "difficulty": "medium",
+        "question": "In the development of Deliberate Lab's real-time human-LLM interaction capabilities, what specific challenge arose from the use of faster models, and how did the researchers modify the system to address it?",
+        "question_id": "Q-033",
+        "question_type": "paper_specific"
+      },
+      {
+        "difficulty": "medium",
+        "question": "Based on the provided text, explain the 'autonomy paradox' identified in the study. In your explanation, clarify why unconstrained agents were found to have higher measured autonomy than governed agents and describe the relationship between agent-level autonomy and system-level integrity as established by the authors.?",
+        "question_id": "Q-038",
+        "question_type": "paper_specific"
+      },
+      {
+        "difficulty": "medium",
+        "question": "In what ways do Deliberate Lab and AgentSociety 2 adopt different methods for enabling human–AI social research, specifically regarding (i) the role of live human participants versus simulated agents, and (ii) how each system structures the experimental workflow?",
+        "question_id": "Q-048",
+        "question_type": "comparative"
+      },
+      {
+        "difficulty": "medium",
+        "question": "Compare the limitations identified in the two papers regarding multi‑agent systems, focusing on coordination/communication overhead and token inefficiency.?",
+        "question_id": "Q-053",
+        "question_type": "comparative"
+      },
+      {
+        "difficulty": "hard",
+        "question": "How do Copilot instruction files and AGENTS.md files differ in (i) their typical size (average number of lines) and (ii) the predominant style of instructions they contain?",
+        "question_id": "Q-058",
+        "question_type": "comparative"
+      },
+      {
+        "difficulty": "hard",
+        "question": "Compare the impact of prompting skills and social skills on hiring probability as reported in the paper.?",
+        "question_id": "Q-063",
+        "question_type": "comparative"
+      },
+      {
+        "difficulty": "medium",
+        "question": "Both Autodata and EduAgentQG employ iterative agentic loops to improve synthetic data or question generation. Considering the evidence, how does the use of meta‑optimization (in Autodata) or multi‑agent iterative refinement (in EduAgentQG) affect (i) the quality of the generated artifacts (e.g., strong‑weak solver gap and RL performance for Autodata, win‑rate and diversity metrics for EduAgentQG) and (ii) the computational or iteration overhead required by each system?",
+        "question_id": "Q-070",
+        "question_type": "multi_hop"
+      },
+      {
+        "difficulty": "hard",
+        "question": "According to the paper, why does the scaling equation systematically over‑estimate the performance of Hybrid multi‑agent architectures, and how does the use of the Intelligence Index both enable and limit these predictions when applied to different model families that share the same Index score?",
+        "question_id": "Q-075",
+        "question_type": "multi_hop"
+      },
+      {
+        "difficulty": "hard",
+        "question": "How does employing a large‑language‑model (LLM)‑based planner to automate experimental steps (e.g., Suzuki and Sonogashira reactions) influence the scalability of scientific discovery, and what specific limitations arise from the model’s difficulty with domain‑specific data formats and its propensity for hallucinations?",
+        "question_id": "Q-079",
+        "question_type": "multi_hop"
+      },
+      {
+        "difficulty": "easy",
+        "question": "According to the paper, what specific revenue-sharing model is cited as being currently used by companies like Beatoven.ai and its providers, and how is it described?",
+        "question_id": "Q-084",
+        "question_type": "numerical_technical"
+      },
+      {
+        "difficulty": "hard",
+        "question": "According to the study, how many articles were in the final corpus, what was the inter‑annotator agreement rate (including its reported standard deviation), how many dimensions, categories and codes does the final design space contain, how many systems were examined, and how many agents were coded?",
+        "question_id": "Q-090",
+        "question_type": "numerical_technical"
+      },
+      {
+        "difficulty": "easy",
+        "question": "What difference in average mathematics-question-quality score did EduAgentQG achieve over DataFactory on a shared evaluation dataset?",
+        "question_id": "Q-093",
+        "question_type": "unanswerable"
+      },
+      {
+        "difficulty": "medium",
+        "question": "What difference in mean task-completion time did the ChoiceMates study report between ChoiceMates and its commercial MultiAgent baseline, and what was the exact p-value?",
+        "question_id": "Q-097",
+        "question_type": "unanswerable"
+      }
+    ],
+    "combined_quotas": [
+      [
+        "conceptual",
+        "easy",
+        2
+      ],
+      [
+        "conceptual",
+        "medium",
+        3
+      ],
+      [
+        "conceptual",
+        "hard",
+        1
+      ],
+      [
+        "paper_specific",
+        "easy",
+        4
+      ],
+      [
+        "paper_specific",
+        "medium",
+        2
+      ],
+      [
+        "paper_specific",
+        "hard",
+        1
+      ],
+      [
+        "comparative",
+        "medium",
+        3
+      ],
+      [
+        "comparative",
+        "hard",
+        3
+      ],
+      [
+        "multi_hop",
+        "medium",
+        2
+      ],
+      [
+        "multi_hop",
+        "hard",
+        2
+      ],
+      [
+        "numerical_technical",
+        "easy",
+        2
+      ],
+      [
+        "numerical_technical",
+        "medium",
+        1
+      ],
+      [
+        "numerical_technical",
+        "hard",
+        1
+      ],
+      [
+        "unanswerable",
+        "easy",
+        1
+      ],
+      [
+        "unanswerable",
+        "medium",
+        1
+      ],
+      [
+        "unanswerable",
+        "hard",
+        1
+      ]
+    ],
+    "corrected_archive_sha256": {
+      "consistency_comparisons_corrected.json": "5b133f0b242dda1112a1c43fad44d380b94f357ed2956bc03e01cf3fc6557f37",
+      "consistency_summary_corrected.json": "8548fe3170099aa4f6050e1004f5dea76e7d88dff43f835d166d9f28b0b04d7b"
+    },
+    "cumulative_attempt_stop": 389,
+    "dispatch_order": "trial, ascending question ID, generation then retrieval",
+    "endpoints": [
+      "generation",
+      "retrieval"
+    ],
+    "experiment_id": "phase4.4-consistency-expansion-v1",
+    "maximum_concurrent_requests": 1,
+    "maximum_retries": 1,
+    "metrics": "same corrected Phase 4.4 comparison metrics; no judge calls",
+    "original_archive_sha256": {
+      "consistency_comparisons.json": "db4d95b4cac470ea2c0bd698a37eca952dda4f97e160fbff3d0f0d97434a21d6",
+      "consistency_config.json": "9f511baf4ef39cb0d865ce115d031c0e84ad8b3df06c6f996330f1cc56f0ead8",
+      "consistency_http_events.jsonl": "7d8dba0b8d07df15fe08d07a68cfe6a54e1f85c5c8f2f08124231cb2482aac49",
+      "consistency_raw_responses.jsonl": "07ff41fa75f73d4d766ee554b259886d4cc0893bc28e6935a8d039189eb715a3",
+      "consistency_results.jsonl": "f099ca7d8e0bfb470dd56559e13b4838974279c012dc07fd1febdf69b2db1036",
+      "consistency_summary.json": "fb86e29f8781f71cbdbee0fda24deeda0b4c9d102c07d899978b5a3eb3f41632"
+    },
+    "phase": "4.4.4",
+    "planned_requests": 80,
+    "prior_protocol_sha256": "190d99844fb6576ecb25d688e2641402a3ac0b00ea5cb62d38902d0768c896d4",
+    "required_ledger_at_start": 289,
+    "resume": false,
+    "selection_rule": "post-initial-result expansion; fixed combined quotas, evenly spaced IDs among remaining questions",
+    "timeout_seconds": 60,
+    "trials": [
+      "trial-01",
+      "trial-02"
+    ],
+    "use_cache": false
+  },
+  "protocol_sha256": "eab59699a7916fbef17f3346f67ed46b3bd8f1d46fcd11d85931b172a1d99365",
+  "target_service_identity": "literatureexplorer"
+}
