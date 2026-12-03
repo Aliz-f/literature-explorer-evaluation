@@ -46,8 +46,8 @@ and actual command results.
 The last archived target accounting shows 465/900 used, 435 remaining. Phase 4.2
 consumed 25 attempts, Phase 4.3 consumed 120, and Phase 4.4 consumed 120. Supplementary
 retrievability completed all 80 calls without retries. The next subphase starts at 465.
-The user approved expanded sample sizes for the upcoming experiments; exact variants
-are not yet implemented. With no further retries the expected project total is 645;
+The user approved expanded sample sizes for the upcoming experiments; 30 fixed
+paraphrases are implemented and pending local verification/wording approval. With no further retries the expected project total is 645;
 all remaining proposed maxima would bring it to 695. These are planning estimates,
 not assignment quotas. The project 900 hard cap remains in force. Stop before any subphase would exceed its approved cumulative threshold; count
 all reservations including failures/interruption; never count cache hits as requests.
@@ -160,8 +160,10 @@ execution and offline correction complete. See [supplementary protocol](phase4-c
 and [20 additional literal questions](phase4-consistency-expansion-cases.json).
 Complete, see [combined review](phase4-consistency-review.md); preserve initial cohorts separately.
 
-4.5: thirty paraphrases with unchanged source target, meaning and required claims; approve
-the variants before live calls. Compare paired outcomes against the frozen baseline.
+4.5: [fixed paraphrase protocol](phase4-paraphrase.md) implemented. Reuse 30 consistency
+questions, preserve meaning and original source targets, dispatch only the fixed variants
+on both routes. 60 nominal calls, start 465, stop 545. Compare against frozen baseline
+and same-wording variation; local checks, wording approval, live execution and review pending.
 
 4.6: twenty cases translated into Finnish and Persian, with English as baseline; verify
 translation equivalence and named entities/numbers before dispatch. The small selected
