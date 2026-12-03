@@ -101,11 +101,16 @@ The GitHub formatting-only commit was inspected; the test suite was not independ
 executed by the reviewer. Remote CI remains unresolved.
 
 To archive the derived result after inspecting its content, use the existing private exporter
-with an explicit new snapshot identity:
+with an explicit new snapshot identity. The exporter only accepts direct files in
+results/private or data/private, so stage an identical copy in results/private first:
 
 ```bash
+cp results/private/phase4/4.1/baseline_system_analysis.json \
+  results/private/baseline_system_analysis.json
+cmp results/private/phase4/4.1/baseline_system_analysis.json \
+  results/private/baseline_system_analysis.json
 uv run --locked python scripts/export_review_artifacts.py --phase 4.1 \
-  --file results/private/phase4/4.1/baseline_system_analysis.json
+  --file results/private/baseline_system_analysis.json
 ```
 
 Inspect the resulting review/phase4.1/ files before committing to the private repository.
