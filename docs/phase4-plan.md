@@ -12,8 +12,7 @@ verified. [Phase 4.4 consistency](phase4-consistency.md) executed all 40 live ca
 [offline correction](phase4-consistency-correction.md) is complete and independently
 reviewed. [Combined consistency](phase4-consistency-review.md) is complete for 30 questions.
 [Supplementary functionality](phase4-functionality-expansion-review.md) is complete.
-[Supplementary retrievability](phase4-retrievability-expansion.md) is implemented, pending
-local verification and explicit execution. No further live
+[Supplementary retrievability](phase4-retrievability-expansion-review.md) is complete and independently reviewed. No further live
 experiments are authorized by this plan alone. Exact cases, trial identities, expected
 behavior and acceptance criteria must be approved before each live subphase. This plan
 extends [the evaluation plan](evaluation-plan.md) and follows
@@ -44,12 +43,12 @@ and actual command results.
 | 4.8 Synthesis | Offline comparisons and evidence preparation for Phase 5 | 0 | 0 |
 | Total | | 444 | 566 |
 
-The last locally reported target accounting shows 385/900 used, 515 remaining. Phase 4.2
-consumed 25 attempts, Phase 4.3 consumed 40, and Phase 4.4 consumed 120. Supplementary
-retrievability has 80 nominal calls, 100 maximum (cumulative stop 485).
+The last archived target accounting shows 465/900 used, 435 remaining. Phase 4.2
+consumed 25 attempts, Phase 4.3 consumed 120, and Phase 4.4 consumed 120. Supplementary
+retrievability completed all 80 calls without retries. The next subphase starts at 465.
 The user approved expanded sample sizes for the upcoming experiments; exact variants
 are not yet implemented. With no further retries the expected project total is 645;
-all remaining proposed maxima would bring it to 715. These are planning estimates,
+all remaining proposed maxima would bring it to 695. These are planning estimates,
 not assignment quotas. The project 900 hard cap remains in force. Stop before any subphase would exceed its approved cumulative threshold; count
 all reservations including failures/interruption; never count cache hits as requests.
 Stop on authentication or repeated connectivity failures, or when continuing would be
@@ -131,7 +130,7 @@ uv run --locked python scripts/export_review_artifacts.py --phase 4.1 \
 Inspect the resulting review/phase4.1/ files before committing to the private repository.
 Do not export credentials, original PDFs, or private caches.
 
-## Live subphases (4.2 and 4.4 complete; supplementary 4.3 prepared)
+## Live subphases (4.2–4.4 complete)
 
 4.2: initial scope complete; see [original functionality protocol](phase4-functionality.md),
 [bounded continuation](phase4-functionality-continuation.md) and
@@ -150,7 +149,7 @@ first rank, missing and ambiguous aliases, and observed coverage. Absence from a
 does not prove absence from the index. Execution and archival complete; see
 [verified results](phase4-retrievability-review.md). [Supplementary protocol](phase4-retrievability-expansion.md)
 implements 40 evidence-supported metadata/title queries and 40 topic queries, retrieval only.
-Review fixed wording and verify locally before dispatch; compare all three strategies.
+Completed: see [combined review](phase4-retrievability-expansion-review.md). No further retrievability calls.
 
 4.4: see [fixed consistency protocol](phase4-consistency.md) and
 [ten literal questions](phase4-consistency-cases.json). Two fresh trials with distinct
