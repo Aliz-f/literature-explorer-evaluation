@@ -42,6 +42,9 @@ The [supplementary functionality review](docs/phase4-functionality-expansion-rev
 [Supplementary retrievability](docs/phase4-retrievability-expansion-review.md) is complete and independently reviewed:
 80 successful supplementary probes, 107/120 combined target hits, MRR 0.865278, 37/40 unique
 selected documents observed; the same three documents remained unobserved.
+[Phase 4.5 paraphrase robustness](docs/phase4-paraphrase.md) is implemented: 30 fixed variants
+of the consistency cohort, both endpoints, 60 nominal calls, start 465 and stop 545.
+Local verification, wording approval, live execution and archive review are pending.
 See the [Phase 4 experiment plan](docs/phase4-plan.md) for the proposed sequence, offline
 commands, acceptance criteria and budget. The last verified LiteratureExplorer accounting has 200
 cumulative baseline attempts plus 25 Phase 4.2, 120 Phase 4.3 and 120 Phase 4.4 attempts (465/900), leaving 435. The mocked 202-attempt
@@ -57,7 +60,7 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Complete (Phase 2.4) |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
-| 4. Test the overall system | Black-box test results | 4.1–4.4 complete; 4.5 next |
+| 4. Test the overall system | Black-box test results | 4.1–4.4 complete; 4.5 implemented, execution pending |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
 | 6. Write a report | Report and reproducible submission | Not started |
 
