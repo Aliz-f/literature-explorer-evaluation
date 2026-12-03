@@ -3,12 +3,15 @@ from __future__ import annotations
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from literature_eval.artifact_integrity import VerifiedArtifact
 from literature_eval.system_analysis import (
     ROOT,
     analyze,
     context_details,
     distribution,
+    read_pinned,
     source_index,
     source_key,
     unique_index,
@@ -58,6 +61,24 @@ class SystemAnalysisTests(unittest.TestCase):
         self.assertEqual(selected, {"d1", "d2"})
         self.assertEqual(aliases["a.pdf"], {"d1", "d2"})
         self.assertIsNone(source_key("https://example.invalid/a.pdf"))
+
+    def test_independent_pin_rejects_replaced_snapshot_artifact(self) -> None:
+        artifact = VerifiedArtifact(
+            name="final_evaluation_dataset.jsonl",
+            data=b"modified",
+            sha256="0" * 64,
+            source="fixture",
+            snapshot="phase1.8",
+            sanitized_review_copy=False,
+        )
+        with (
+            patch(
+                "literature_eval.system_analysis.verify_snapshot",
+                return_value={artifact.name: artifact},
+            ),
+            self.assertRaisesRegex(ValueError, "Approved fingerprint mismatch"),
+        ):
+            read_pinned(ROOT)
 
     def test_duplicate_record_ids_fail_closed(self) -> None:
         with self.assertRaises(ValueError):

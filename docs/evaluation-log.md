@@ -22,7 +22,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | Ready for planning/development; no Phase 4 experiments executed |
+| 4 — Overall system tests | 4.1 offline implementation prepared; local execution/review pending; no live experiments |
 | 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
 | 6 — Report and submission | Planned |
 
@@ -843,3 +843,22 @@ its specific cases, expected behavior, trial identities, request allocations and
 rules before making any live requests. The provisional original budget is historical;
 700 target attempts remain available as of the last verified ledger, not a mandate to spend them.
 Phase 5 and Phase 6 remain planned. Preserve all frozen artifacts and historical findings.
+
+### Phase 4.1 — Offline system analysis implementation (2026-12-03)
+
+On the phase4 branch, added [phase4-plan.md](phase4-plan.md), the deterministic
+`literature_eval.system_analysis` module, and regression tests at implementation commit
+`e99465e`. The proposed 158 target attempts plus 42 retry allowances are a planning ceiling
+of 200 additional attempts, subject to approval of exact cases and cumulative stops.
+No live Phase 4 testing is authorized by the plan alone.
+
+The offline analysis reads pinned Phase 1.8/2.3 review artifacts, joins the normalized and
+sanitized raw responses to original event IDs, and measures historical endpoint timing,
+HTTP/JSON/parse outcomes, context counts/duplication, exact source coverage and expected
+source hits, answer lengths, citation/source exposure, and context agreement. Repository
+inspection confirmed 100 normalized records, 200 original start/finish pairs, 12 cached
+normalized records and 200 unique raw response records with matching journal identity,
+status and timing. These are inspection findings, not proof that the new Python test suite
+or full analyzer has run. Local lint, formatting, network-blocked tests, full freeze
+verification, report generation and review remain required. No credentials were accessed
+and no new LiteratureExplorer or Lehmus requests were made. Preserve the frozen baseline.

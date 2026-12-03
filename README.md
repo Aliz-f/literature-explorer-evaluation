@@ -23,8 +23,10 @@ inputs are unchanged. H1, H2, H3, H5, and H6 were implemented and tested; H4 and
 intentionally deferred. GitHub Actions reported failures without accessible job details;
 the approval is based on successful locally reported checks, not a passing CI run.
 
-**Current stage:** Phase 4 is ready for planning and development. No Phase 4 live experiments
-have been implemented or executed. The last verified LiteratureExplorer ledger has 200
+**Current stage (phase4 branch):** Phase 4.1 offline baseline analysis is implemented and
+awaits local execution and review. No Phase 4 live experiments have been implemented or executed.
+See the [Phase 4 experiment plan](docs/phase4-plan.md) for the proposed sequence, offline
+commands, acceptance criteria and budget. The last verified LiteratureExplorer ledger has 200
 cumulative attempts out of the 900-attempt project cap, leaving 700. The mocked 202-attempt
 test output does not represent live requests. No additional target or judge calls were made
 during hardening. See [the audit report](docs/pre-phase4-audit.md) and
@@ -38,11 +40,11 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 2. Send questions to the RAG system | Cached raw responses and request metadata | Complete (Phase 2.4) |
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
-| 4. Test the overall system | Black-box test results | Ready for planning/development; not executed |
+| 4. Test the overall system | Black-box test results | 4.1 offline implementation; verification pending; no live experiments |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
 | 6. Write a report | Report and reproducible submission | Not started |
 
-See [evaluation plan](docs/evaluation-plan.md) for the proposed scope and [assignment constraints](docs/assignment-constraints.md) for the operating rules.
+See [evaluation plan](docs/evaluation-plan.md), [Phase 4 experiment plan](docs/phase4-plan.md) and [assignment constraints](docs/assignment-constraints.md) for scope and operating rules.
 
 ## Local setup
 

@@ -1,6 +1,6 @@
 # Evaluation plan — baseline phases 1–3 executed
 
-The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. The corrected sampling sensitivity and complementary secondary calibration are complete; Phase 3 is approved and pinned in docs/phase3-freeze.json. Pre-Phase-4 hardening is complete for the agreed scope and locally verified (205 tests at `ad92b09`); H4 and H7 remain deferred and remote CI is unresolved. Phase 4 is ready for planning/development, not executed. Phases 5–6 remain planned. See the Phase 3 review for measured results.
+The six phases below describe the agreed workflow. Phases 1 and 2 are frozen; the full primary and secondary Phase 3 baseline and offline integrity audit are complete. The corrected sampling sensitivity and complementary secondary calibration are complete; Phase 3 is approved and pinned in docs/phase3-freeze.json. Pre-Phase-4 hardening is complete for the agreed scope and locally verified (205 tests at `ad92b09`); H4 and H7 remain deferred and remote CI is unresolved. Phase 4.1 offline analysis is implemented on the phase4 branch; local verification is pending and no new live experiments have been executed. Phases 5–6 remain planned. See the Phase 3 review for measured results.
 
 ## 1. Create a test dataset
 
@@ -39,6 +39,9 @@ separate metric families. Approved dependencies, roles and fingerprints are unch
 
 ## 4. Test the overall system
 
+See [Phase 4 experiment plan](phase4-plan.md) for the proposed subphases, initial budget,
+and Phase 4.1 offline implementation and verification commands.
+
 Candidate tests: API functionality and schema, latency (both routes), error handling and input validation, sampled document retrievability, repeated-question consistency, paraphrase robustness, multi-hop and numerical accuracy, citation attribution if exposed, hallucinations and appropriate abstention, multilingual robustness, and benign task-boundary probes if relevant to the intended product. Do not stress test or perform invasive security testing. Define expected behaviour, document any assumptions and record raw results. Reuse evidence from phase 2 where possible.
 
 ## 5. Analyze the results
@@ -69,5 +72,6 @@ do not count. Judge and embedding requests are separate. The last verified ledge
 cumulative attempts and 700 remaining. No Phase 4 live tests have run. Before any new live
 experiment, define its selected cases, endpoint routes, independent trial identities, expected
 behavior, evidence/metrics, per-experiment allowance, retry reserve, and stopping rules in a
-separate Phase 4 execution plan. The remaining 700 is a ceiling, not a spending target. Reuse
+separate Phase 4 execution plan. The proposed allocation is in [phase4-plan.md](phase4-plan.md);
+exact live cases still need approval. The remaining 700 is a ceiling, not a spending target. Reuse
 frozen baseline evidence where possible. Do not overwrite or rerun approved Phases 1–3.

@@ -96,7 +96,8 @@ def ratio(numerator: int, denominator: int) -> float | None:
 def source_key(value: Any) -> str | None:
     if not isinstance(value, str) or not value.strip() or "://" in value:
         return None
-    return unicodedata.normalize("NFC", value.strip().replace("\\", "/").rsplit("/", 1)[-1]).casefold()
+    basename = value.strip().replace("\\", "/").rsplit("/", 1)[-1]
+    return unicodedata.normalize("NFC", basename).casefold()
 
 
 def source_index(dataset: list[dict[str, Any]]) -> tuple[dict[str, set[str]], set[str]]:
@@ -126,9 +127,13 @@ def context_details(
         text = " ".join(chunk["text"].split())
         if text:
             texts.append(text)
-        key = source_key(chunk.get("source_identifier"))
-        if key is None:
+        source = chunk.get("source_identifier")
+        if not isinstance(source, str) or not source.strip():
             missing += 1
+            continue
+        key = source_key(source)
+        if key is None:
+            unmatched += 1
             continue
         candidates = aliases.get(key, set())
         if len(candidates) != 1:
