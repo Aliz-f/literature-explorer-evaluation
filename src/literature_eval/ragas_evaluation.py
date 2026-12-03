@@ -779,9 +779,7 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
         self.ensure_running()
         job = REQUEST_JOB.get() or {}
         provenance = {
-            key: job[key]
-            for key in ("question_id", "metric", "judge_role")
-            if key in job
+            key: job[key] for key in ("question_id", "metric", "judge_role") if key in job
         }
         body = await request.aread()
         try:
