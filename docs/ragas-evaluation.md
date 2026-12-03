@@ -250,3 +250,24 @@ RAGAS_DO_NOT_TRACK=true uv run --locked python -m literature_eval.ragas_evaluati
 Omit `--refresh-failed` here to reuse the existing successful reverse-question LLM response.
 Afterward regenerate the full primary summary with `--resume` and without the recovery flag,
 then export the recovered primary snapshot separately (Phase 3.5.1).
+
+## Phase 3.6.1 — Secondary Q-020 recovery
+
+The primary recovery succeeded with provider-reported 123 input tokens for the unchanged question.
+The full secondary run completed 455/456 applicable standard scores and all ten abstention
+assessments. Its only failure is the same Q-020 byte guard. The explicit recovery option now
+accepts either primary or secondary judge, still restricted to Q-020, targeted resume, the
+approved input fingerprint, and all original estimate and provider-usage checks. The metric and
+semantic configuration are unchanged. Reuse the secondary reverse-question cache; do not enable
+`--refresh-failed`. Do not enable primary-only direct relevancy for the secondary judge.
+
+```bash
+RAGAS_DO_NOT_TRACK=true uv run --locked python -m literature_eval.ragas_evaluation \
+  --full-evaluation --judge secondary --question-id Q-020 --resume \
+  --recover-q020-embedding --judge-max-tokens 4096 \
+  --max-concurrent-requests 1 --maximum-retries 0 \
+  --maximum-total-api-attempts 4000 --timeout-seconds 120 --metric-timeout-seconds 300
+```
+
+Regenerate the full secondary summary on resume without the recovery flag and export Phase 3.6.1
+separately. Preserve Phase 3.6 and all primary results.

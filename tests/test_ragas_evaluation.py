@@ -865,10 +865,16 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
         for changed in (
             {**job, "question_id": "Q-021"},
             {**job, "metric": "faithfulness"},
-            {**job, "judge_role": "secondary"},
+            {**job, "judge_role": "unknown"},
         ):
             with self.assertRaises(evaluation.EmbeddingInputLimitError):
                 evaluation._q020_embedding_recovery(payload, changed)
+        with patch("tiktoken.get_encoding") as encoding:
+            encoding.return_value.encode.return_value = [1] * 91
+            metadata = evaluation._q020_embedding_recovery(
+                payload, {**job, "judge_role": "secondary"}
+            )
+            self.assertEqual(metadata["estimated_tokens"]["cl100k_base"], 91)
         with self.assertRaises(evaluation.EmbeddingInputLimitError):
             evaluation._q020_embedding_recovery({**payload, "input": original + "x"}, job)
         with patch("tiktoken.get_encoding") as encoding:

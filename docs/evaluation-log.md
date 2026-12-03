@@ -731,3 +731,18 @@ or excessive usage, and preserve the original failed review snapshot. Three offl
 tests cover scoped recovery, usage validation, and rejection of other inputs. No live requests,
 frozen data or dependency changes were made by the patch. Local tests and a single controlled
 recovery attempt remain required.
+
+
+### Phase 3.6.1 — Secondary embedding recovery (2026-12-03)
+
+The full primary evaluation recovered Q-020 Answer Relevancy (0.9187260517026893) with 123
+provider-reported question tokens; both new embedding requests returned HTTP 200. No new LLM
+request was needed. Comparing the 530 score rows before and after recovery found only Q-020
+changed. All 559 applicable primary assessments are successful. The secondary evaluation of all
+100 questions used 1,335 additional attempts, completed 455/456 applicable Ragas scores and ten
+abstention assessments, and had only the expected Q-020 embedding guard failure. Both judges
+use the same embedding model. This patch extends the existing narrowly scoped recovery option
+to the secondary judge; all original input, token, provider validation, caching and resume
+restrictions remain. The regression test now checks that secondary recovery is allowed and an
+unknown judge role is rejected. No live requests or frozen data/dependency changes are made by
+this patch. Execute local offline checks before attempting recovery.

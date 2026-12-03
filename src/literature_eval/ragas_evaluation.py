@@ -815,7 +815,7 @@ def _q020_embedding_recovery(payload: Mapping[str, Any], job: Mapping[str, Any])
     if (
         job.get("question_id") != "Q-020"
         or job.get("metric") != "answer_relevancy"
-        or job.get("judge_role") != "primary"
+        or job.get("judge_role") not in {"primary", "secondary"}
         or not isinstance(question, str)
         or payload.get("model") != job.get("q020_recovery_embedding_model")
         or inputs != [question]
@@ -1880,7 +1880,7 @@ async def evaluate(args: argparse.Namespace) -> int:
     include_direct_relevancy = bool(getattr(args, "include_direct_relevancy", False))
     recover_q020 = bool(getattr(args, "recover_q020_embedding", False))
     if recover_q020 and (
-        args.judge != "primary"
+        args.judge not in {"primary", "secondary"}
         or not args.resume
         or [row["question_id"] for row in selected] != ["Q-020"]
         or preparation["input_fingerprint"]
