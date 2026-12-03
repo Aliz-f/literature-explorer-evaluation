@@ -630,14 +630,36 @@ def analyze(review):
     }
 
 
+def verify_freeze(review):
+    freeze = json.loads((ROOT / "docs/phase3-freeze.json").read_bytes())
+    require(freeze["status"] == "approved", "Phase 3 freeze is not approved")
+    count = 0
+    for snapshot in freeze["snapshots"]:
+        directory = review / Path(snapshot["directory"]).name
+        artifacts, _ = read_snapshot(directory)
+        expected = {item["artifact"]: item for item in snapshot["artifacts"]}
+        require(artifacts.keys() == expected.keys(), f"Frozen artifact scope: {directory.name}")
+        for name, data in artifacts.items():
+            item = expected[name]
+            require(
+                len(data) == item["bytes"] and digest(data) == item["sha256"],
+                f"Frozen artifact mismatch: {directory.name}/{name}",
+            )
+            count += 1
+    return {"status": "verified", "snapshots": len(freeze["snapshots"]), "artifacts": count}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--review", type=Path, default=ROOT / "review")
+    parser.add_argument("--verify-freeze", action="store_true")
     parser.add_argument(
         "--output", type=Path, default=ROOT / "results/private/phase3_final_analysis.json"
     )
     args = parser.parse_args()
     report = analyze(args.review)
+    if args.verify_freeze:
+        report["freeze_verification"] = verify_freeze(args.review)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n",

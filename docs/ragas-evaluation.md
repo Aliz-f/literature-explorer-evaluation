@@ -303,3 +303,10 @@ expectation is a diagnostic finding, not grounds to rerun until it passes. Recor
 including any mismatches; these are synthetic calibration checks, not independent validation.
 The 120-attempt calibration cap is separate from the baseline/sensitivity runner's 4,000 cap;
 include actual calibration attempts in the Phase 3 total. No LiteratureExplorer requests.
+
+## Frozen Phase 3 results
+
+The final calibration and corrected sensitivity are complete. See `docs/phase3-freeze.json`
+and `docs/phase3-review.md` for the pinned artifacts, reporting policy, measured results, and
+limitations. Verify the freeze offline with `scripts/analyze_phase3.py --verify-freeze`.
+Do not overwrite historical score snapshots. Further system tests belong to Phase 4.

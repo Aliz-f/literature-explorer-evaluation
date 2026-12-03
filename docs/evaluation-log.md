@@ -777,3 +777,16 @@ calibration cap 120, no target calls. Offline analyzer verifies calibration cove
 expectations, journal and reverse-generation keys, and computes corrected cross-judge statistics.
 No live requests, frozen artifacts or dependencies changed by this patch. Local tests and
 calibration execution are required before final freeze.
+
+
+### Phase 3.7.5 — Final approval and freeze (2026-12-03)
+
+Reviewed commit b8283a9: 22/22 complementary secondary calibration executions, 15/16 fixed
+expectations, six observational relevancy cases, 44 HTTP 200 attempts (38 LLM, six embedding),
+12 cache hits. The negative factual correctness case scored .50 instead of 0–.01; retained as
+an observed judge limitation. Latest code changes were formatting only. V4 local analysis passed
+15 snapshots/78 artifacts/230 parts and corrected cross-judge statistics. All 1,025 baseline
+and 186 corrected applicable assessments are complete. Phase 3 Lehmus total 3,809 attempts;
+LiteratureExplorer total 200. Freeze manifest pins 16 snapshots/79 artifacts including exported
+v4 analysis. Approved Phase 3; run final offline pinned-hash verification before merging.
+No new live calls or frozen artifact edits. Phase 4 and Phase 5 work remains in scope as planned.

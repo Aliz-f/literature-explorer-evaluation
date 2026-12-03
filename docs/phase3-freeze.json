@@ -1,0 +1,535 @@
+{
+  "phase": "3.7.5",
+  "status": "approved",
+  "date": "2026-12-03",
+  "source_commit": "b8283a90e4c5c1fcbf49425e268e26ff4c719692",
+  "dataset_sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+  "request_dataset_sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060",
+  "input_fingerprint": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
+  "primary_config_fingerprint": "e2f264f9811561d5f0b220fc71a10c92fe00bb7fade7bb4959b5b3dd43aafbfb",
+  "secondary_config_fingerprint": "45c7a9d0058f834c1d6c886f1df76b337e1433710892a48d98f565c031837b76",
+  "corrected_relevancy_configs": {
+    "primary": "307fcd936a0824b3fa38034b1a2d59f1742636ad20dab694a9c342ddad6e582b",
+    "secondary": "c2706b22893b688762517b9c7fcb819881691494f46b01304b11e23c63cf08f2"
+  },
+  "analysis_policy": {
+    "primary_judge": "GPT OSS 120B",
+    "secondary_judge": "Gemma4 26B MoE",
+    "main_standard_scores": "review/phase3.6.1/ragas_scores.jsonl (reassemble parts; filter active role/config; replace only Answer Relevancy for reporting using corrected checkpoints, not by modifying rows)",
+    "corrected_answer_relevancy": "review/phase3.7.3.1",
+    "direct_relevancy": "review/phase3.5.1",
+    "abstention": "review/phase3.6.1",
+    "final_analysis": "review/phase3.7.3.4/phase3_final_analysis_v4.json",
+    "conditional_unanswerable_metrics": "report separately for Q-092, Q-096, Q-097",
+    "judge_aggregation": "report separately; no averaging judges or configurations"
+  },
+  "verification": {
+    "questions": 100,
+    "answerable": 90,
+    "unanswerable": 10,
+    "primary_applicable_assessments": 559,
+    "secondary_applicable_assessments": 466,
+    "baseline_successful": 1025,
+    "corrected_relevancy_successful": 186,
+    "secondary_calibration_successful": 22,
+    "secondary_calibration_fixed_expectations_met": 15,
+    "secondary_calibration_fixed_expectations_evaluated": 16,
+    "secondary_calibration_observational": 6,
+    "runner_attempts": 3697,
+    "runner_finished_http_200": 3693,
+    "runner_unfinished": 4,
+    "prior_compatibility_and_calibration_attempts": 68,
+    "final_secondary_calibration_attempts": 44,
+    "total_phase3_lehmus_attempts": 3809,
+    "literatureexplorer_attempts": 200,
+    "local_v4_verified_snapshots": 15,
+    "local_v4_verified_artifacts": 78,
+    "local_v4_verified_parts": 230
+  },
+  "snapshots": [
+    {
+      "directory": "review/phase1.8",
+      "artifacts": [
+        {
+          "artifact": "final_dataset_distribution.csv",
+          "bytes": 1947,
+          "sha256": "d400eb4da5b8958c09fb8acb5f23f9c2ec1e406fb1daf7735b2ff5d178cfa144"
+        },
+        {
+          "artifact": "final_dataset_exceptions.jsonl",
+          "bytes": 17007,
+          "sha256": "c3097f2df9c731d7be4cdaeb6c4576154edb329f7bb47eea0daaf98a48d2bd12"
+        },
+        {
+          "artifact": "final_dataset_manifest.json",
+          "bytes": 2909,
+          "sha256": "e3253231c60bb25cb3c6e6249e1a1785724e31e824904ef6aeec9f8b2485a6e8"
+        },
+        {
+          "artifact": "final_dataset_summary.json",
+          "bytes": 3641,
+          "sha256": "56f92cab8dc651114b8fb53116922b5fe9e1a9257e1f4a8f445c8dc9e178d799"
+        },
+        {
+          "artifact": "final_evaluation_dataset.jsonl",
+          "bytes": 911600,
+          "sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0"
+        },
+        {
+          "artifact": "final_rag_requests.jsonl",
+          "bytes": 26520,
+          "sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase2.3",
+      "artifacts": [
+        {
+          "artifact": "rag_collection_config.json",
+          "bytes": 1980,
+          "sha256": "4f8161c0cfceff0050cf35a20eb2ff89ca7f14b9f49b40f4676029378907b7ad"
+        },
+        {
+          "artifact": "rag_collection_issues.jsonl",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "artifact": "rag_collection_results.jsonl",
+          "bytes": 1790550,
+          "sha256": "a05cf172c1267db19a7bf269a17ef61a8a5895c19b76d83f08227ace4eaaa724"
+        },
+        {
+          "artifact": "rag_collection_summary.json",
+          "bytes": 2992,
+          "sha256": "bba1fd2fe640ae58517d93e1221489fe06610f9623afa238677196fb53d8122a"
+        },
+        {
+          "artifact": "rag_http_events.jsonl",
+          "bytes": 211316,
+          "sha256": "a64699cebf7340c6c9bf09a68b5f5ee877b6ab7d112f0c48b50eedc1cbac27b2"
+        },
+        {
+          "artifact": "rag_raw_responses.jsonl",
+          "bytes": 3940440,
+          "sha256": "fbf342ca377dec5a49ca334c6401ee92f7741104a2a069542d9b46e077680ea2"
+        },
+        {
+          "artifact": "rag_response_schema_observations.json",
+          "bytes": 788,
+          "sha256": "8828eccda9e5ec63c7cccdb441fd20972abb3b7208001922373a9316727efdc5"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.2",
+      "artifacts": [
+        {
+          "artifact": "ragas_evaluation_inputs.jsonl",
+          "bytes": 3768325,
+          "sha256": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4"
+        },
+        {
+          "artifact": "ragas_preparation_summary.json",
+          "bytes": 1522,
+          "sha256": "02cc6ae074513855c7ce625754501ada942ea9e927f193ce16a4fdec430f7583"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.4",
+      "artifacts": [
+        {
+          "artifact": "ragas_abstention_results.jsonl",
+          "bytes": 1361,
+          "sha256": "cf9edff862d5e6e98e6f041c488b56571e839f07b9c570df24a50cac7c775e61"
+        },
+        {
+          "artifact": "ragas_evaluation_config.json",
+          "bytes": 2176,
+          "sha256": "708a53bb5329cb62328374aa28b97d36cb47d5dc666e485ca4d57e1658b62915"
+        },
+        {
+          "artifact": "ragas_evaluation_inputs.jsonl",
+          "bytes": 3768325,
+          "sha256": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4"
+        },
+        {
+          "artifact": "ragas_evaluation_issues.jsonl",
+          "bytes": 2831,
+          "sha256": "d54e441cf1a4db4921d93e369c2fbc49b4df6ea8139c9ec5b68c1a8520f712f2"
+        },
+        {
+          "artifact": "ragas_evaluation_summary.json",
+          "bytes": 3082,
+          "sha256": "733d3032a841e44fa71be7734a4b3ad9a168f8d7b9ba04e6d2d1b2816dadd605"
+        },
+        {
+          "artifact": "ragas_http_events.jsonl",
+          "bytes": 77746,
+          "sha256": "13094ef4864744d88d69cd717f7b82a0e92d850fd3aad008eaedf0d32c1babc7"
+        },
+        {
+          "artifact": "ragas_preparation_summary.json",
+          "bytes": 1522,
+          "sha256": "02cc6ae074513855c7ce625754501ada942ea9e927f193ce16a4fdec430f7583"
+        },
+        {
+          "artifact": "ragas_scores.jsonl",
+          "bytes": 18439,
+          "sha256": "c7236ff893add98e4c4dca5d799e6228a0780967903f1df7f3781350dde4211f"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.4.1.1",
+      "artifacts": [
+        {
+          "artifact": "ragas_methodology_calibration_http_events.jsonl",
+          "bytes": 31252,
+          "sha256": "8c50f061f1529a973568ae34920a154ff6e12113729f4e95709cf951f52924c0"
+        },
+        {
+          "artifact": "ragas_methodology_calibration_summary.json",
+          "bytes": 36460,
+          "sha256": "7d189b87b0cfd5d6af535cea7193496962ee6cc751a8a5ff6506d698e27934a1"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.4.4",
+      "artifacts": [
+        {
+          "artifact": "ragas_abstention_results.jsonl",
+          "bytes": 3063,
+          "sha256": "a19649975ff12fba7d72d54a8868d38f00ba02158c12bfe3ee9a014c3adff0d3"
+        },
+        {
+          "artifact": "ragas_direct_relevancy_results.jsonl",
+          "bytes": 7573,
+          "sha256": "6e51bbea95f88bf7a55d8c02114e1fa7ae35be7ff28cbbcc73d08203923ed024"
+        },
+        {
+          "artifact": "ragas_evaluation_config.json",
+          "bytes": 2581,
+          "sha256": "9cf02cb1030cc8d1e109a46620969c8d7d9af0405a3bc1e10ea9640646e2865d"
+        },
+        {
+          "artifact": "ragas_evaluation_inputs.jsonl",
+          "bytes": 3768325,
+          "sha256": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4"
+        },
+        {
+          "artifact": "ragas_evaluation_issues.jsonl",
+          "bytes": 2831,
+          "sha256": "d54e441cf1a4db4921d93e369c2fbc49b4df6ea8139c9ec5b68c1a8520f712f2"
+        },
+        {
+          "artifact": "ragas_evaluation_summary.json",
+          "bytes": 3313,
+          "sha256": "45c0557e422577e996e535ff787a9e1c527cb89d751a3e8d5b2b9bda559acdbe"
+        },
+        {
+          "artifact": "ragas_http_events.jsonl",
+          "bytes": 104933,
+          "sha256": "05ceaf47ef275fbc36e6671d84f5d567ad952a61062aeaf72501807060475b4b"
+        },
+        {
+          "artifact": "ragas_preparation_summary.json",
+          "bytes": 1522,
+          "sha256": "02cc6ae074513855c7ce625754501ada942ea9e927f193ce16a4fdec430f7583"
+        },
+        {
+          "artifact": "ragas_scores.jsonl",
+          "bytes": 45325,
+          "sha256": "4051e4fc12cd2985f377a06bbdeb98f457fb2c0d257169dea2c4c36f1eb1ddf1"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.5",
+      "artifacts": [
+        {
+          "artifact": "ragas_abstention_results.jsonl",
+          "bytes": 18149,
+          "sha256": "23776c5680fb76bc0c5a3dca0e848e33762f3af3ba0e8eb9d0d9c3e6bab22e46"
+        },
+        {
+          "artifact": "ragas_direct_relevancy_results.jsonl",
+          "bytes": 146180,
+          "sha256": "bf3642815f275f8dc958f300b464a712803ef87cdc1de61e81f5927f38c60fde"
+        },
+        {
+          "artifact": "ragas_evaluation_config.json",
+          "bytes": 3814,
+          "sha256": "b20ed61d12a9bce63d7eb1b467224e2d5eb4eac71ce329d23e96b3bf3ea5f0ba"
+        },
+        {
+          "artifact": "ragas_evaluation_issues.jsonl",
+          "bytes": 4502,
+          "sha256": "dc9ccdebc4e5708d221c5e40ab3d11df2a75566cd6f3d798d146fb5f9f7609c8"
+        },
+        {
+          "artifact": "ragas_evaluation_summary.json",
+          "bytes": 4590,
+          "sha256": "d018591038532243be05c03cd4590fb6e5d9f2464d125fe67832f01fbf1c5448"
+        },
+        {
+          "artifact": "ragas_http_events.jsonl",
+          "bytes": 1930510,
+          "sha256": "ef7908a1561f2e92a6ce2277c1730512d4f35c6fe8f7e4ff02d6921202c8dfef"
+        },
+        {
+          "artifact": "ragas_preparation_summary.json",
+          "bytes": 1522,
+          "sha256": "02cc6ae074513855c7ce625754501ada942ea9e927f193ce16a4fdec430f7583"
+        },
+        {
+          "artifact": "ragas_scores.jsonl",
+          "bytes": 441372,
+          "sha256": "79dfdec99b550c87b61ce6e5e588430e1e662335f5cf870d78a6c15ffb20f6c8"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.5.1",
+      "artifacts": [
+        {
+          "artifact": "ragas_abstention_results.jsonl",
+          "bytes": 18149,
+          "sha256": "23776c5680fb76bc0c5a3dca0e848e33762f3af3ba0e8eb9d0d9c3e6bab22e46"
+        },
+        {
+          "artifact": "ragas_direct_relevancy_results.jsonl",
+          "bytes": 146180,
+          "sha256": "bf3642815f275f8dc958f300b464a712803ef87cdc1de61e81f5927f38c60fde"
+        },
+        {
+          "artifact": "ragas_evaluation_config.json",
+          "bytes": 3848,
+          "sha256": "b85d6e2a76b681851b7b04ee047acf04074326d19e73c237746636a43823538f"
+        },
+        {
+          "artifact": "ragas_evaluation_issues.jsonl",
+          "bytes": 4502,
+          "sha256": "dc9ccdebc4e5708d221c5e40ab3d11df2a75566cd6f3d798d146fb5f9f7609c8"
+        },
+        {
+          "artifact": "ragas_evaluation_summary.json",
+          "bytes": 4590,
+          "sha256": "e3535c6d46eea927c911bf70444442587220dccf21172f9864745d6cbf7602ed"
+        },
+        {
+          "artifact": "ragas_http_events.jsonl",
+          "bytes": 1935394,
+          "sha256": "e36f5fa2a0ba387a0082591195224881516bc6ed1f7da90e70aae0f9ebb504ff"
+        },
+        {
+          "artifact": "ragas_preparation_summary.json",
+          "bytes": 1522,
+          "sha256": "02cc6ae074513855c7ce625754501ada942ea9e927f193ce16a4fdec430f7583"
+        },
+        {
+          "artifact": "ragas_scores.jsonl",
+          "bytes": 441708,
+          "sha256": "7a037dfcf1e9253deedddc3ee1e492d893e847057aaae218f73d6e73921843f1"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.6",
+      "artifacts": [
+        {
+          "artifact": "ragas_abstention_results.jsonl",
+          "bytes": 35516,
+          "sha256": "e7fd4f17969176169f2bee0f71c0d5c9fc6197f80b6f5301eff8abd00bc9d36c"
+        },
+        {
+          "artifact": "ragas_evaluation_config.json",
+          "bytes": 3084,
+          "sha256": "e723d05966c6f6a3559a2b315c96a61b16dddd92b3496c581df2a56d254437b4"
+        },
+        {
+          "artifact": "ragas_evaluation_issues.jsonl",
+          "bytes": 5060,
+          "sha256": "17559004beff726f5f68e2b15288511c081d42eda2018802501ca2b72426abaa"
+        },
+        {
+          "artifact": "ragas_evaluation_summary.json",
+          "bytes": 4499,
+          "sha256": "688178c478a0ba80c4d977af5527a4c1c80ea2b82ad62c27b602392509dd9744"
+        },
+        {
+          "artifact": "ragas_http_events.jsonl",
+          "bytes": 3762164,
+          "sha256": "9c6c54b41f8bcb139ed78be479590f896b2c66b78600c6f22327f14a1d2e6ce7"
+        },
+        {
+          "artifact": "ragas_scores.jsonl",
+          "bytes": 863384,
+          "sha256": "844570278b0ee5f8d4a294bd4a0abbbf8f65de37433e73b9021421fdef308d6c"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.6.1",
+      "artifacts": [
+        {
+          "artifact": "ragas_abstention_results.jsonl",
+          "bytes": 35516,
+          "sha256": "e7fd4f17969176169f2bee0f71c0d5c9fc6197f80b6f5301eff8abd00bc9d36c"
+        },
+        {
+          "artifact": "ragas_evaluation_config.json",
+          "bytes": 3083,
+          "sha256": "4dc485d1d427e52337b85e06b4b4035dfc3c2f9cfed60e62e09781268a3218bf"
+        },
+        {
+          "artifact": "ragas_evaluation_issues.jsonl",
+          "bytes": 5060,
+          "sha256": "17559004beff726f5f68e2b15288511c081d42eda2018802501ca2b72426abaa"
+        },
+        {
+          "artifact": "ragas_evaluation_summary.json",
+          "bytes": 4496,
+          "sha256": "36db04b3cf3815676f5988c3fa847600f9c3307bcd7cc8dc5b2c37179e37fec9"
+        },
+        {
+          "artifact": "ragas_http_events.jsonl",
+          "bytes": 3767061,
+          "sha256": "4c8a6fd2ab78a37aae396bfd30a6ad5d737715c8ae998ceb5741996d344b03c5"
+        },
+        {
+          "artifact": "ragas_scores.jsonl",
+          "bytes": 863721,
+          "sha256": "047817f794596bd9f545bb728243dab0a7c9e557fb033985e86fa32918b82009"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.7",
+      "artifacts": [
+        {
+          "artifact": "phase3_final_analysis.json",
+          "bytes": 8620,
+          "sha256": "401ee4e5d02a2529bff3b94a37064a5a0b7ca4744feb9d5bbab92c56dd738988"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.7.3.0",
+      "artifacts": [
+        {
+          "artifact": "phase3_final_analysis_v2.json",
+          "bytes": 13652,
+          "sha256": "79888a5a38e383529e727d21325d6e6c7a3ac38bf23a2bcbb99f9073a40d5f1c"
+        },
+        {
+          "artifact": "ragas_http_events.jsonl",
+          "bytes": 3796723,
+          "sha256": "a24865de57b2d47fb1a7de229678cbb42acc5adab15f3f5bad59b21b4e6c81ca"
+        },
+        {
+          "artifact": "ragas_relevancy_sensitivity_primary.jsonl",
+          "bytes": 2636,
+          "sha256": "a261ae0652533a16a95aa136106636a62bc99ab193613581856a9f50f34f4f9d"
+        },
+        {
+          "artifact": "ragas_relevancy_sensitivity_primary_summary.json",
+          "bytes": 911,
+          "sha256": "aec1d2bc2266a9f280cab6dd83e8f10a12934d631bd20a3d35d042f8ace1da1a"
+        },
+        {
+          "artifact": "ragas_relevancy_sensitivity_secondary.jsonl",
+          "bytes": 2624,
+          "sha256": "382c07bd34fc4b95aaa60f1abf624e69aa3feb9ac6bd12990a991c99cb133100"
+        },
+        {
+          "artifact": "ragas_relevancy_sensitivity_secondary_summary.json",
+          "bytes": 913,
+          "sha256": "e68a19747f92933320312fe1b26a4cb88b84f8cfbb09ea296d0c7e923df0563b"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.7.3.1",
+      "artifacts": [
+        {
+          "artifact": "ragas_http_events.jsonl",
+          "bytes": 5031849,
+          "sha256": "a44b3ac3a290a9989bdabb7f9de502e3aaf1b9d02993bcaad8164c3189b784f0"
+        },
+        {
+          "artifact": "ragas_relevancy_sensitivity_primary.jsonl",
+          "bytes": 106714,
+          "sha256": "f5ac4710545102f58e5389699509e9ccd9e75f6a0516da796e6af6b1cc7351cd"
+        },
+        {
+          "artifact": "ragas_relevancy_sensitivity_primary_summary.json",
+          "bytes": 2097,
+          "sha256": "02269cfb82df009968dd67d5e1cde0aca7fcf90f78e4e27e6cfa4813dc4edcba"
+        },
+        {
+          "artifact": "ragas_relevancy_sensitivity_secondary.jsonl",
+          "bytes": 106754,
+          "sha256": "caaeb8c1df09c14ca75d77d9135db1d142fe756016907a67f1ad78fc98956bd8"
+        },
+        {
+          "artifact": "ragas_relevancy_sensitivity_secondary_summary.json",
+          "bytes": 2099,
+          "sha256": "9bc659e2c951861d7fa74ce0afbcb1c78c1ca2fb14f8552a2501708fda3f3a81"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.7.3.2",
+      "artifacts": [
+        {
+          "artifact": "phase3_final_analysis_v3.json",
+          "bytes": 17665,
+          "sha256": "ceaa8556f2529a3a95f6bc73828a11c113a24dbeccd177bffdb72f0007cd727b"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.7.3.3",
+      "artifacts": [
+        {
+          "artifact": "ragas_secondary_calibration_http_events.jsonl",
+          "bytes": 65780,
+          "sha256": "ea1ce768c5d4f4686af68d7b17a1e3e47b7e22ea5e19579e294d3f3f5176683d"
+        },
+        {
+          "artifact": "ragas_secondary_calibration_results.jsonl",
+          "bytes": 12679,
+          "sha256": "c9a7b168e646fef6123031d878fd08b759889c7b262a84983e2375122819a851"
+        },
+        {
+          "artifact": "ragas_secondary_calibration_summary.json",
+          "bytes": 12063,
+          "sha256": "1962eba3da478a8d45c7b46a789839128d5016e50c53742a535620b1c063bef6"
+        }
+      ]
+    },
+    {
+      "directory": "review/phase3.7.3.4",
+      "artifacts": [
+        {
+          "artifact": "phase3_final_analysis_v4.json",
+          "bytes": 24410,
+          "sha256": "926ec8b731ceae3eb95ba9d5b3f43ab7126ce03e8ed15266c3d828bf1ce6863b"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "All scores completed; not all answers or calibration expectations correct.",
+    "Final secondary calibration factual correctness negative example scored 0.5 versus expected 0–0.01; preserve as diagnostic evidence.",
+    "Separate reverse-generation requests fix the cache collapse but do not guarantee statistically independent samples or output diversity at temperature 0.01.",
+    "Primary and secondary are automated judges, not ground truth. Case-specific numerical checks and source audit do not replace Ragas.",
+    "Original score rows, frozen dataset, responses, and prior manifests remain unchanged.",
+    "V4 analysis was produced by the user locally and reviewed through GitHub. Final pinned artifact byte verification should be run locally before merging.",
+    "Phase 4/5 still include context duplication sensitivity, source-explicit probes, black-box tests, coverage and subgroup analyses."
+  ]
+}

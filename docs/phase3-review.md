@@ -200,3 +200,36 @@ of diverse or statistically independent outputs. Preserve original scores and re
 The final complementary synthetic secondary calibration has been implemented with a fixed
 22-case plan (16 expected outcomes, six observational), separate checkpoint and request journal,
 and a 120-attempt cumulative calibration cap. Local tests and live results are pending.
+
+## Final secondary calibration and Phase 3 approval
+
+The complementary calibration at commit b8283a90e4c5c1fcbf49425e268e26ff4c719692 completed
+all 22 assessments. Fifteen of 16 fixed expectations were met; all six observational Answer
+Relevancy cases completed. Context precision 3/3, context recall 3/3, faithfulness 2/2,
+factual correctness 1/2, structured abstention 6/6. The negative factual correctness case
+(response Helsinki, reference Oulu) scored .50 rather than the expected 0–.01. This is a
+calibration finding, not an execution failure; the exact claim decomposition is not established.
+Do not change the expectation or rerun successful cases to obtain a pass.
+The six relevancy observations (correct, incorrect, topic-only, unrelated, partial, complete)
+were .980436, .980436, .805821, .763923, .969468, .975212. This supports retaining direct
+relevancy as a supplementary measure rather than treating Answer Relevancy as correctness.
+The final calibration used 44 HTTP attempts (38 LLM, six embedding), all HTTP 200, with 12 cache
+hits and no unfinished attempts or truncated responses. Phase 3 totals: 3,697 runner attempts
+(including four historical unfinished), 68 earlier calibration/compatibility, 44 complementary
+calibration = 3,809 Lehmus attempts. LiteratureExplorer remains at 200 attempts.
+
+The local v4 analysis verified 15 snapshots, 78 artifacts, 230 parts before its own export.
+Final approval pins 16 snapshots and 79 artifacts including that exported analysis, in
+`docs/phase3-freeze.json`. The final local verification command is:
+
+```bash
+uv run --locked python scripts/analyze_phase3.py --verify-freeze \
+  --output results/private/phase3_freeze_verification.json
+```
+
+This checks the pinned artifact hashes in addition to the existing analysis, without any API
+calls. The original standard scores and corrected relevancy scores are retained in separate
+snapshots. Use corrected Answer Relevancy for reporting; preserve the original comparison.
+The two judges remain separate, with conditional unanswerable scores reported separately.
+No further Phase 3 live evaluation is warranted. Phase 4 uses the frozen baseline and shares
+the target request budget; Phase 5 retains subgroup, duplicate-context and coverage analysis.
