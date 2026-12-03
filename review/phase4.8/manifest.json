@@ -1,0 +1,32 @@
+{
+  "phase": "4.8",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "phase4_experiment_summary.csv",
+      "source": "results/private/phase4_experiment_summary.csv",
+      "bytes": 8946,
+      "sha256": "45ac0fdaaa8717a4eab7d5b114bc4c4a4821b86457f2655e02c0200796ef8adc",
+      "parts": [
+        {
+          "file": "phase4_experiment_summary.csv",
+          "bytes": 8946,
+          "sha256": "45ac0fdaaa8717a4eab7d5b114bc4c4a4821b86457f2655e02c0200796ef8adc"
+        }
+      ]
+    },
+    {
+      "artifact": "phase4_synthesis.json",
+      "source": "results/private/phase4_synthesis.json",
+      "bytes": 124589,
+      "sha256": "63989bee4a82deb5dc1362d074bcfd813c63c8ba4cc825a36132207abe01dba5",
+      "parts": [
+        {
+          "file": "phase4_synthesis.json",
+          "bytes": 124589,
+          "sha256": "63989bee4a82deb5dc1362d074bcfd813c63c8ba4cc825a36132207abe01dba5"
+        }
+      ]
+    }
+  ]
+}

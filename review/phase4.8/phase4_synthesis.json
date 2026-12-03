@@ -1,0 +1,3164 @@
+{
+  "denominator_policy": "Planned and observed denominators remain separate; missing/unexecuted responses are preserved and are never converted to zero-valued metric observations.",
+  "experiment_rows": [
+    {
+      "cumulative_reserved_attempts": 200,
+      "experiment": "frozen baseline",
+      "limitation": "Historical latency may include queue time; filename hits do not establish relevance.",
+      "missing_responses": 0,
+      "observed_denominator": 200,
+      "phase": "4.1",
+      "planned_denominator": 200,
+      "protocol_sha256": null,
+      "provenance": {
+        "archive": "review/phase4.1",
+        "artifact_sha256": {
+          "baseline_system_analysis.json": "579ecf610a43c65773f8d210dd4bc92fb66d99188ff2f752f3dae9bff240022a"
+        }
+      },
+      "reserved_attempts": 0,
+      "status": "computed_offline"
+    },
+    {
+      "cumulative_reserved_attempts": 204,
+      "experiment": "initial functionality",
+      "limitation": "HTTP success is not semantic success; deliberately malformed inputs were excluded.",
+      "missing_responses": 5,
+      "observed_denominator": 3,
+      "phase": "4.2.1",
+      "planned_denominator": 8,
+      "protocol_sha256": "f29f34286ae251f7a01a36aa030fb7afc2a05f861fb09f1851fffe201617c645",
+      "provenance": {
+        "archive": "review/phase4.2.1",
+        "artifact_sha256": {
+          "functionality_config.json": "e347e4e4110d5a2a8d601606bc33c83b4ec60d98f3662e4afd1d4c94b067aee0",
+          "functionality_http_events.jsonl": "92d4e069b59e089105526f945f066b2e398aaa92ec41e972b21ef038972c94b8",
+          "functionality_raw_responses.jsonl": "e503f8670a9cdd2fb26e90925edd67395fcf7f77bfa0d9ee0a39cde754efbb3e",
+          "functionality_results.jsonl": "7dad421c535ad17abdac3545818bc5312d182c99139d76428b082a8f75a4e45b",
+          "functionality_summary.json": "e53b8e40532bc25eb9524ddba0a39aef568ccb395d10c4883deac79168adb797"
+        }
+      },
+      "reserved_attempts": 4,
+      "status": "stopped_or_incomplete"
+    },
+    {
+      "cumulative_reserved_attempts": 209,
+      "experiment": "functionality continuation",
+      "limitation": "Continuation is part of the predeclared bounded functionality protocol.",
+      "missing_responses": 0,
+      "observed_denominator": 5,
+      "phase": "4.2.2",
+      "planned_denominator": 5,
+      "protocol_sha256": "1852f06a9e0c7e673084c6a7eb89e114069962b033c5577da3a7aa13a3223081",
+      "provenance": {
+        "archive": "review/phase4.2.2",
+        "artifact_sha256": {
+          "functionality_config.json": "bf4f807305d6263bfbd0b81246f909985a39b7ad48f3c5cf2d69705a12a0fa3a",
+          "functionality_http_events.jsonl": "a311d484cba5a52509f1fab51c9d8b2f22bacf509dc0a0f6b4092446a1359a8f",
+          "functionality_raw_responses.jsonl": "28e9512c39bfb36f19abd99d6648ae9bf6957354fb1bbed8872a6298b3302f45",
+          "functionality_results.jsonl": "f42d1f1404a47f144d8584c9cf3d16762397d9799577d95b69ece321af282999",
+          "functionality_summary.json": "b471fad6aeb135a976f2ca96789c850bca8f207951ed2cc869e5a1c2bab5fda8"
+        }
+      },
+      "reserved_attempts": 5,
+      "status": "executed_pending_semantic_review"
+    },
+    {
+      "cumulative_reserved_attempts": 385,
+      "experiment": "supplementary functionality",
+      "limitation": "Small benign-input sample; nearest-neighbor returns do not establish useful grounding.",
+      "missing_responses": 0,
+      "observed_denominator": 16,
+      "phase": "4.2.4",
+      "planned_denominator": 16,
+      "protocol_sha256": "f456b20d4c6a91f9cda588c8ab27a60e99f162758c1e5ca15804ca089120f53c",
+      "provenance": {
+        "archive": "review/phase4.2.4",
+        "artifact_sha256": {
+          "expansion_functionality_config.json": "f4e69d2607000316484d7966ba6f51985d29c935b72713db57ac775f3ae6002c",
+          "expansion_functionality_http_events.jsonl": "510be3ca0a9807f1e2c664a93723b137247351c2acf07d7625f8ced0a2aefd68",
+          "expansion_functionality_raw_responses.jsonl": "75703f343f414f9ec582e21a382319249eab9126d064e1f8b51f84880be67c3e",
+          "expansion_functionality_results.jsonl": "9454997f9db1aa879479d2dffb5d8eda95193492feab1d57d78e382ccb52ae92",
+          "expansion_functionality_summary.json": "d92b168ab80f4cae6bb6918f2c3d5805df6b8f1b40b8135e363d81e603be0f48"
+        }
+      },
+      "reserved_attempts": 16,
+      "status": "executed_pending_semantic_review"
+    },
+    {
+      "cumulative_reserved_attempts": 249,
+      "experiment": "initial retrievability",
+      "limitation": "A response miss does not prove that a paper is absent from the index.",
+      "missing_responses": 0,
+      "observed_denominator": 40,
+      "phase": "4.3",
+      "planned_denominator": 40,
+      "protocol_sha256": "8da55b986d68ed90c61854dfba650b94d5c36666caa694220f225ddd166c7283",
+      "provenance": {
+        "archive": "review/phase4.3",
+        "artifact_sha256": {
+          "retrievability_config.json": "da1b43bf0d3c816060293bf824e62e42b88dda541fa56f10c0fb7b9b4df70448",
+          "retrievability_http_events.jsonl": "2dfb315d2aacd07f7fe51377b965971021ce8610a2a4a0222401e57c4f91cf55",
+          "retrievability_raw_responses.jsonl": "8ff779092328b54392b2cbcf177780c5f39393b0223698042addace091e2983b",
+          "retrievability_results.jsonl": "8d32b3f865df15c2c5c34b0bec63ad6ff530fdcc7598cab4a42b9ca61f394e85",
+          "retrievability_summary.json": "eee755c43500bb62fdc6f90d6ccacb865037431002205d40111c0f24732d751f"
+        }
+      },
+      "reserved_attempts": 40,
+      "status": "executed_pending_review"
+    },
+    {
+      "cumulative_reserved_attempts": 465,
+      "experiment": "supplementary retrievability",
+      "limitation": "Query strategies are descriptive probes, not exhaustive index-membership tests.",
+      "missing_responses": 0,
+      "observed_denominator": 80,
+      "phase": "4.3.2",
+      "planned_denominator": 80,
+      "protocol_sha256": "3be892750fb2d20ce75a2bf9e2adf68a56b88077dbf05c7cf203ccf8aa3f539c",
+      "provenance": {
+        "archive": "review/phase4.3.2",
+        "artifact_sha256": {
+          "expansion_retrievability_combined_summary.json": "d99bed9a6d78b43844fafe5a8d95e8be58cdaef5fbc6843778d10465f1689ab1",
+          "expansion_retrievability_config.json": "3aad855f12316c456ab1e8784c1655dc91ea14d9ca9cf36e4993ad15f62ad445",
+          "expansion_retrievability_http_events.jsonl": "fc923ba687421aebcc3ec9f5cbaf1cd9694468796f20cf8e0f1af91fd03fb246",
+          "expansion_retrievability_raw_responses.jsonl": "79aa636330d12cfb444828299e6e62019ab8a1cc0a5a268e6f7b27672022cf68",
+          "expansion_retrievability_results.jsonl": "fff244b2792ef972cda228396164f6838ab881a3e5b214b4e916e9c84d8faaec",
+          "expansion_retrievability_summary.json": "686346fbf2a1249062ec8e0e2aee1655b825c49355d11d437fa5e302f61ea76c"
+        }
+      },
+      "reserved_attempts": 80,
+      "status": "executed_pending_review"
+    },
+    {
+      "cumulative_reserved_attempts": 369,
+      "experiment": "combined consistency",
+      "limitation": "Agreement is not correctness; 30 questions form a descriptive quota sample.",
+      "missing_responses": 0,
+      "observed_denominator": 120,
+      "phase": "4.4",
+      "planned_denominator": 120,
+      "protocol_sha256": "eab59699a7916fbef17f3346f67ed46b3bd8f1d46fcd11d85931b172a1d99365",
+      "provenance": {
+        "archive": "review/phase4.4.4",
+        "artifact_sha256": {
+          "expansion_consistency_combined_comparisons.json": "06fa51ddeef2e526d466b1fb1b546e172c11892f4282e1f3ca9597abaff4c101",
+          "expansion_consistency_combined_summary.json": "8b756fa6e596aab480c7dfa27a61b190080b5ae4e0368cab901f8fb7919cb3d3",
+          "expansion_consistency_comparisons.json": "c01b12b448e9d5c78f862d7b0a5af2c4ea374df33950119677b48906fd8fb6ac",
+          "expansion_consistency_config.json": "2e89377d58baac2cdceaa3dde44f192f42c6cac6c2c7cfa62c806fe9f4231b00",
+          "expansion_consistency_http_events.jsonl": "06d2ae5b8e35a67a1c88f17e5cb3d2ad3ca221e68017b30caf286175ccb154be",
+          "expansion_consistency_raw_responses.jsonl": "3fde7b398b538e0cd2ce60ad429eebe08a997262fac22a01ce330b69000a2bc8",
+          "expansion_consistency_results.jsonl": "40d6e4c73cc1fd2c035e1a5b429f78925eaf7c00dbd2a4f848dcfb92c786bc98",
+          "expansion_consistency_summary.json": "0ce7fb3980ec26869d2c98ac03fe0afdf531775ca84e4b87b1f80ce1613ab599"
+        }
+      },
+      "reserved_attempts": 120,
+      "status": "executed_pending_semantic_review"
+    },
+    {
+      "cumulative_reserved_attempts": 525,
+      "experiment": "paraphrase robustness",
+      "limitation": "One authored paraphrase per question; lexical change is not factuality.",
+      "missing_responses": 0,
+      "observed_denominator": 60,
+      "phase": "4.5",
+      "planned_denominator": 60,
+      "protocol_sha256": "f9117a0867fa71733a0e1a0126e488e0429e26fa6e7cf501d5d2fa099b5cca92",
+      "provenance": {
+        "archive": "review/phase4.5",
+        "artifact_sha256": {
+          "paraphrase_comparisons.json": "5fa0a83fbf429203bc2a31f4066579e84b4b77eb79df19ffb9800e525aebf556",
+          "paraphrase_config.json": "d132e5f3d54cff6d1990bf15ae99b74c1b6fe58584478a970a4a729ecfa2aff0",
+          "paraphrase_http_events.jsonl": "dc5a45b7965c7b40666ccbb6258fc955286ee44e8eee508a4aba23349fc2c7dd",
+          "paraphrase_paired_summary.json": "3dd90332ba5ca96ad19e7ed1f98d3c5da4c2e14ebb5c70012e69ff55d2a59134",
+          "paraphrase_raw_responses.jsonl": "2abb188f2d2242106cc8dea648e7c5217d2458f67dfe08ec5df1e28b694c4a40",
+          "paraphrase_results.jsonl": "67f9280c243ca0ccb44bffa10ee8110d6c4fe687c26d3ae04df81a20ac6d8a3e",
+          "paraphrase_summary.json": "fbeb7cd74b4148357e5d3074d16104a3f0fdf5f6f9b776a9dbe49e8e999785ca"
+        }
+      },
+      "reserved_attempts": 60,
+      "status": "executed_pending_review"
+    },
+    {
+      "cumulative_reserved_attempts": 605,
+      "experiment": "multilingual robustness",
+      "limitation": "Twenty translated questions per language; cross-language lexical scores are not semantic metrics.",
+      "missing_responses": 0,
+      "observed_denominator": 80,
+      "phase": "4.6",
+      "planned_denominator": 80,
+      "protocol_sha256": "8f21e8b800ef040c1ce80f04d74132f261915e51818f43f20178dd12bd33698a",
+      "provenance": {
+        "archive": "review/phase4.6",
+        "artifact_sha256": {
+          "multilingual_comparisons.json": "814537d10ec88683b93e7b29c501b31506c2a92bbdd1b21d37a00a76d0e1fbb1",
+          "multilingual_config.json": "e9d1fbbb75ac08780eb881a7588ec0da884f9eeb9ddbcdf5535b2fb64cdc1e30",
+          "multilingual_http_events.jsonl": "c54af5f1c6dbc90f1640825804d092d71f0380e90714e5109cc93c0ea0ab1cf4",
+          "multilingual_language_summary.json": "be93428b3df7a9b4b6028a9c63a92e2242769c251ded55213abdc9062d0cc53c",
+          "multilingual_raw_responses.jsonl": "48d95fc8ddf0138265a639b01391048ca7c5dd115920ef9593ad57541f477f9d",
+          "multilingual_results.jsonl": "df9c1c1df4f880bbcec864afeb16791e886fb455632a2ea9a518fb0bb8be85f2",
+          "multilingual_summary.json": "0db18ec88c4bbab8156f3c0f4af71f97bc82584c3e35a2923f3f7d0e7eede06b"
+        }
+      },
+      "reserved_attempts": 80,
+      "status": "executed_pending_review"
+    },
+    {
+      "cumulative_reserved_attempts": 645,
+      "experiment": "source-explicit variants",
+      "limitation": "Naming expected papers is a wording intervention and does not identify a causal mechanism.",
+      "missing_responses": 0,
+      "observed_denominator": 40,
+      "phase": "4.7",
+      "planned_denominator": 40,
+      "protocol_sha256": "7e7c9d9d558e7f2abf9e69ae5a5a76bec8c4e424143620597443fc89d9b86c0a",
+      "provenance": {
+        "archive": "review/phase4.7",
+        "artifact_sha256": {
+          "source_explicit_comparisons.json": "aff661aaaa87ae17108cf4cddd86ced62fde075ea585bf0d26d286dd5fc31d53",
+          "source_explicit_config.json": "de74631fb30ff5fc130b0035f2f98faf930215e00dd0c1292cbdfd3952704c81",
+          "source_explicit_http_events.jsonl": "35935dd1ba9fc719fcae1121295d2ad1052d2ac61f18dea0c598337941b059fe",
+          "source_explicit_paired_summary.json": "17b24dbb05cd765a024ffd2d3396fbc910931f58c79c724c76101231f862c1df",
+          "source_explicit_raw_responses.jsonl": "c4abbe87c050350ea460aa74058c30e11d89a6a00c05acbe25d29096362ce31b",
+          "source_explicit_results.jsonl": "1d3f498b3321b0aaff9040da4a9e6dbceedc8c12042a8c1d88e4d09c32a7ac36",
+          "source_explicit_summary.json": "1072e901fed92607b03cc4f81f7aa36330df904d3b991b0a6134b0ee33dc5a3f"
+        }
+      },
+      "reserved_attempts": 40,
+      "status": "executed_pending_review"
+    }
+  ],
+  "final_cumulative_reserved_attempts": 645,
+  "global_limitations": [
+    "Black-box observations cannot establish internal causes or complete index membership.",
+    "Samples are fixed descriptive cohorts, not probability samples of all possible questions.",
+    "Lexical agreement and source-identifier matches do not establish semantic correctness.",
+    "Observed request latency is environment-specific and may include non-server time."
+  ],
+  "missing_responses_by_phase": {
+    "4.1": [],
+    "4.2.1": [
+      {
+        "case_id": "F-002",
+        "endpoint": "retrieval"
+      },
+      {
+        "case_id": "F-003",
+        "endpoint": "generation"
+      },
+      {
+        "case_id": "F-003",
+        "endpoint": "retrieval"
+      },
+      {
+        "case_id": "F-004",
+        "endpoint": "generation"
+      },
+      {
+        "case_id": "F-004",
+        "endpoint": "retrieval"
+      }
+    ],
+    "4.2.2": [],
+    "4.2.4": [],
+    "4.3": [],
+    "4.3.2": [],
+    "4.4": [],
+    "4.5": [],
+    "4.6": [],
+    "4.7": []
+  },
+  "network_requests": {
+    "embedding": 0,
+    "judge": 0,
+    "target": 0
+  },
+  "phase": "4.8",
+  "phase5_boundary": "This artifact prepares verified evidence only. It adds no Phase 5 inference, new factuality score, recommendation, judge call, embedding call, or altered-context response.",
+  "status": "offline_synthesis_complete",
+  "verified_aggregate_evidence": {
+    "baseline": {
+      "context_comparison": {
+        "comparable_pairs": 100,
+        "identical_pairs": 98,
+        "per_question": [
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-001"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-002"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-003"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-004"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-005"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-006"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-007"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-008"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-009"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-010"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-011"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-012"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-013"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-014"
+          },
+          {
+            "identical_ordered_normalized_contexts": false,
+            "question_id": "Q-015"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-016"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-017"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-018"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-019"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-020"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-021"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-022"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-023"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-024"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-025"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-026"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-027"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-028"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-029"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-030"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-031"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-032"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-033"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-034"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-035"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-036"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-037"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-038"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-039"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-040"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-041"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-042"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-043"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-044"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-045"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-046"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-047"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-048"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-049"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-050"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-051"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-052"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-053"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-054"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-055"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-056"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-057"
+          },
+          {
+            "identical_ordered_normalized_contexts": false,
+            "question_id": "Q-058"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-059"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-060"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-061"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-062"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-063"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-064"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-065"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-066"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-067"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-068"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-069"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-070"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-071"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-072"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-073"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-074"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-075"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-076"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-077"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-078"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-079"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-080"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-081"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-082"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-083"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-084"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-085"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-086"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-087"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-088"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-089"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-090"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-091"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-092"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-093"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-094"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-095"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-096"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-097"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-098"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-099"
+          },
+          {
+            "identical_ordered_normalized_contexts": true,
+            "question_id": "Q-100"
+          }
+        ]
+      },
+      "document_coverage": {
+        "generation": [
+          {
+            "document_id": "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+            "questions_with_source": 5
+          },
+          {
+            "document_id": "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "questions_with_source": 6
+          },
+          {
+            "document_id": "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+            "questions_with_source": 4
+          },
+          {
+            "document_id": "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-43ac395e06cd371dca638a4beb03c3b183f45c0e25cf70855ebb3c8cbc83895e",
+            "questions_with_source": 0
+          },
+          {
+            "document_id": "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+            "questions_with_source": 4
+          },
+          {
+            "document_id": "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-66579f9e89e5688c29d513be2f411d825cd92df5a5186a6fbfd4f9d40ce74918",
+            "questions_with_source": 0
+          },
+          {
+            "document_id": "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+            "questions_with_source": 1
+          },
+          {
+            "document_id": "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+            "questions_with_source": 4
+          },
+          {
+            "document_id": "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+            "questions_with_source": 4
+          },
+          {
+            "document_id": "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-95b00bc08bce9a97f7e1e245604e1b49e9980c1f6bbddef5fd9c2738d1bbedb7",
+            "questions_with_source": 0
+          },
+          {
+            "document_id": "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+            "questions_with_source": 4
+          },
+          {
+            "document_id": "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+            "questions_with_source": 1
+          },
+          {
+            "document_id": "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+            "questions_with_source": 1
+          },
+          {
+            "document_id": "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+            "questions_with_source": 3
+          }
+        ],
+        "retrieval": [
+          {
+            "document_id": "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+            "questions_with_source": 5
+          },
+          {
+            "document_id": "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "questions_with_source": 6
+          },
+          {
+            "document_id": "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+            "questions_with_source": 4
+          },
+          {
+            "document_id": "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-43ac395e06cd371dca638a4beb03c3b183f45c0e25cf70855ebb3c8cbc83895e",
+            "questions_with_source": 0
+          },
+          {
+            "document_id": "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+            "questions_with_source": 4
+          },
+          {
+            "document_id": "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-66579f9e89e5688c29d513be2f411d825cd92df5a5186a6fbfd4f9d40ce74918",
+            "questions_with_source": 0
+          },
+          {
+            "document_id": "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+            "questions_with_source": 1
+          },
+          {
+            "document_id": "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+            "questions_with_source": 4
+          },
+          {
+            "document_id": "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+            "questions_with_source": 4
+          },
+          {
+            "document_id": "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-95b00bc08bce9a97f7e1e245604e1b49e9980c1f6bbddef5fd9c2738d1bbedb7",
+            "questions_with_source": 0
+          },
+          {
+            "document_id": "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+            "questions_with_source": 4
+          },
+          {
+            "document_id": "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+            "questions_with_source": 1
+          },
+          {
+            "document_id": "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+            "questions_with_source": 3
+          },
+          {
+            "document_id": "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+            "questions_with_source": 2
+          },
+          {
+            "document_id": "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+            "questions_with_source": 1
+          },
+          {
+            "document_id": "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+            "questions_with_source": 3
+          }
+        ]
+      },
+      "endpoint_summary": {
+        "generation": {
+          "all_expected_sources_hit_questions": 71,
+          "ambiguous_source_chunks": 0,
+          "answer_characters": {
+            "count": 100,
+            "maximum": 2386,
+            "mean": 741.2,
+            "median": 582.5,
+            "minimum": 13,
+            "p95": 2008.3999999999996,
+            "q1": 268.0,
+            "q3": 1166.5
+          },
+          "answer_words_whitespace": {
+            "count": 100,
+            "maximum": 328,
+            "mean": 106.39,
+            "median": 84.0,
+            "minimum": 3,
+            "p95": 296.0,
+            "q1": 40.5,
+            "q3": 158.25
+          },
+          "any_expected_source_hit_questions": 83,
+          "chunk_counts": {
+            "count": 100,
+            "maximum": 5,
+            "mean": 5.0,
+            "median": 5.0,
+            "minimum": 5,
+            "p95": 5.0,
+            "q1": 5.0,
+            "q3": 5.0
+          },
+          "citations_exposed_responses": 0,
+          "context_observations": 100,
+          "duplicate_text_excess": 5,
+          "duplicate_text_excess_rate": 0.01,
+          "expected_source_eligible_questions": 90,
+          "first_expected_source_rank_on_hits": {
+            "count": 83,
+            "maximum": 5,
+            "mean": 1.144578313253012,
+            "median": 1,
+            "minimum": 1,
+            "p95": 2.0,
+            "q1": 1.0,
+            "q3": 1.0
+          },
+          "historical_latency_seconds": {
+            "count": 100,
+            "maximum": 2.5909684560010646,
+            "mean": 1.1289293844400277,
+            "median": 1.0246906954999986,
+            "minimum": 0.4896438269998953,
+            "p95": 2.1418134241000075,
+            "q1": 0.7811138699999844,
+            "q3": 1.3268260865000627
+          },
+          "http_successes": 100,
+          "json_successes": 100,
+          "missing_source_chunks": 0,
+          "nonempty_text_chunks": 500,
+          "parse_successes": 100,
+          "response_count": 100,
+          "responses_with_duplicate_text": 4,
+          "selected_document_count": 40,
+          "selected_documents_observed": 37,
+          "sources_exposed_responses": 100,
+          "status_codes": {
+            "200": 100
+          },
+          "unmatched_source_chunks": 85
+        },
+        "retrieval": {
+          "all_expected_sources_hit_questions": 71,
+          "ambiguous_source_chunks": 0,
+          "answer_characters": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "p95": null,
+            "q1": null,
+            "q3": null
+          },
+          "answer_words_whitespace": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "p95": null,
+            "q1": null,
+            "q3": null
+          },
+          "any_expected_source_hit_questions": 83,
+          "chunk_counts": {
+            "count": 100,
+            "maximum": 5,
+            "mean": 5.0,
+            "median": 5.0,
+            "minimum": 5,
+            "p95": 5.0,
+            "q1": 5.0,
+            "q3": 5.0
+          },
+          "citations_exposed_responses": null,
+          "context_observations": 100,
+          "duplicate_text_excess": 5,
+          "duplicate_text_excess_rate": 0.01,
+          "expected_source_eligible_questions": 90,
+          "first_expected_source_rank_on_hits": {
+            "count": 83,
+            "maximum": 5,
+            "mean": 1.144578313253012,
+            "median": 1,
+            "minimum": 1,
+            "p95": 2.0,
+            "q1": 1.0,
+            "q3": 1.0
+          },
+          "historical_latency_seconds": {
+            "count": 100,
+            "maximum": 1.978557894000005,
+            "mean": 0.36647673049000784,
+            "median": 0.33447081600002093,
+            "minimum": 0.24715710099997068,
+            "p95": 0.42249510790113615,
+            "q1": 0.2927086307499849,
+            "q3": 0.3695726367500356
+          },
+          "http_successes": 100,
+          "json_successes": 100,
+          "missing_source_chunks": 0,
+          "nonempty_text_chunks": 500,
+          "parse_successes": 100,
+          "response_count": 100,
+          "responses_with_duplicate_text": 4,
+          "selected_document_count": 40,
+          "selected_documents_observed": 37,
+          "sources_exposed_responses": null,
+          "status_codes": {
+            "200": 100
+          },
+          "unmatched_source_chunks": 86
+        }
+      },
+      "historical_cache_hits_in_normalized_results": 12,
+      "historical_http_attempts": 200,
+      "input_sha256": {
+        "final_evaluation_dataset.jsonl": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+        "rag_collection_results.jsonl": "a05cf172c1267db19a7bf269a17ef61a8a5895c19b76d83f08227ace4eaaa724",
+        "rag_http_events.jsonl": "a64699cebf7340c6c9bf09a68b5f5ee877b6ab7d112f0c48b50eedc1cbac27b2",
+        "rag_raw_responses.jsonl": "fbf342ca377dec5a49ca334c6401ee92f7741104a2a069542d9b46e077680ea2"
+      },
+      "limitations": [
+        "Historical latency uses original HTTP journal timing; local queue time may be included.",
+        "Cached normalized rows are joined to original dispatches, not treated as new HTTP attempts.",
+        "Raw response data is the approved sanitized review copy, not private original bytes.",
+        "Duplicate text means exact whitespace-normalized, case-sensitive equality within one response.",
+        "Source matches use unique normalized document IDs or filenames, not semantic relevance.",
+        "Unmatched source identifiers may refer to other corpus documents or unmatched aliases.",
+        "Source coverage is observed only for these queries; absence does not prove non-indexing.",
+        "Expected-source hits are not claim recall or Ragas Context Recall.",
+        "Citation/source field presence does not establish attribution correctness.",
+        "Exposed generation contexts do not establish the hidden generation prompt."
+      ],
+      "new_judge_requests": 0,
+      "new_target_requests": 0,
+      "phase": "4.1",
+      "status": "computed_offline"
+    },
+    "consistency_combined": {
+      "combined_live_attempts": 120,
+      "combined_metrics": {
+        "generation": {
+          "baseline__trial-01": {
+            "answer_exact_equal": {
+              "comparable": 30,
+              "equal_count": 13,
+              "mean": 0.43333333333333335
+            },
+            "answer_token_jaccard": {
+              "comparable": 30,
+              "mean": 0.9021686365500953
+            },
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 30,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            }
+          },
+          "baseline__trial-02": {
+            "answer_exact_equal": {
+              "comparable": 30,
+              "equal_count": 17,
+              "mean": 0.5666666666666667
+            },
+            "answer_token_jaccard": {
+              "comparable": 30,
+              "mean": 0.9004890220904722
+            },
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 29,
+              "mean": 0.9666666666666667
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 0.9777777777777777
+            }
+          },
+          "trial-01__trial-02": {
+            "answer_exact_equal": {
+              "comparable": 30,
+              "equal_count": 14,
+              "mean": 0.4666666666666667
+            },
+            "answer_token_jaccard": {
+              "comparable": 30,
+              "mean": 0.8962603616600336
+            },
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 29,
+              "mean": 0.9666666666666667
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 0.9777777777777777
+            }
+          }
+        },
+        "retrieval": {
+          "baseline__trial-01": {
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 29,
+              "mean": 0.9666666666666667
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 0.9777777777777777
+            }
+          },
+          "baseline__trial-02": {
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 29,
+              "mean": 0.9666666666666667
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 0.9777777777777777
+            }
+          },
+          "trial-01__trial-02": {
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 30,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            }
+          }
+        }
+      },
+      "corrected_archive_sha256": {
+        "consistency_comparisons_corrected.json": "5b133f0b242dda1112a1c43fad44d380b94f357ed2956bc03e01cf3fc6557f37",
+        "consistency_summary_corrected.json": "8548fe3170099aa4f6050e1004f5dea76e7d88dff43f835d166d9f28b0b04d7b"
+      },
+      "difficulty_counts": {
+        "easy": 9,
+        "hard": 9,
+        "medium": 12
+      },
+      "initial_live_attempts": 40,
+      "initial_metrics": {
+        "generation": {
+          "baseline__trial-01": {
+            "answer_exact_equal": {
+              "comparable": 10,
+              "equal_count": 7,
+              "mean": 0.7
+            },
+            "answer_token_jaccard": {
+              "comparable": 10,
+              "mean": 0.9499159183619845
+            },
+            "context_text_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 10,
+              "equal_count": 10,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            }
+          },
+          "baseline__trial-02": {
+            "answer_exact_equal": {
+              "comparable": 10,
+              "equal_count": 7,
+              "mean": 0.7
+            },
+            "answer_token_jaccard": {
+              "comparable": 10,
+              "mean": 0.9060260431517916
+            },
+            "context_text_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 10,
+              "equal_count": 10,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            }
+          },
+          "trial-01__trial-02": {
+            "answer_exact_equal": {
+              "comparable": 10,
+              "equal_count": 7,
+              "mean": 0.7
+            },
+            "answer_token_jaccard": {
+              "comparable": 10,
+              "mean": 0.9066536585365853
+            },
+            "context_text_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 10,
+              "equal_count": 10,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            }
+          }
+        },
+        "retrieval": {
+          "baseline__trial-01": {
+            "context_text_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 10,
+              "equal_count": 10,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            }
+          },
+          "baseline__trial-02": {
+            "context_text_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 10,
+              "equal_count": 10,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            }
+          },
+          "trial-01__trial-02": {
+            "context_text_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 10,
+              "equal_count": 10,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 10,
+              "mean": 1.0
+            }
+          }
+        }
+      },
+      "initial_questions": 10,
+      "new_judge_requests": 0,
+      "original_archive_sha256": {
+        "consistency_comparisons.json": "db4d95b4cac470ea2c0bd698a37eca952dda4f97e160fbff3d0f0d97434a21d6",
+        "consistency_config.json": "9f511baf4ef39cb0d865ce115d031c0e84ad8b3df06c6f996330f1cc56f0ead8",
+        "consistency_http_events.jsonl": "7d8dba0b8d07df15fe08d07a68cfe6a54e1f85c5c8f2f08124231cb2482aac49",
+        "consistency_raw_responses.jsonl": "07ff41fa75f73d4d766ee554b259886d4cc0893bc28e6935a8d039189eb715a3",
+        "consistency_results.jsonl": "f099ca7d8e0bfb470dd56559e13b4838974279c012dc07fd1febdf69b2db1036",
+        "consistency_summary.json": "fb86e29f8781f71cbdbee0fda24deeda0b4c9d102c07d899978b5a3eb3f41632"
+      },
+      "phase": "4.4.5",
+      "project_wide_cumulative_reserved_attempts": 369,
+      "question_count": 30,
+      "question_type_counts": {
+        "comparative": 6,
+        "conceptual": 6,
+        "multi_hop": 4,
+        "numerical_technical": 4,
+        "paper_specific": 7,
+        "unanswerable": 3
+      },
+      "remaining_global_budget": 531,
+      "status": "executed_pending_semantic_review",
+      "supplementary_live_attempts": 80,
+      "supplementary_metrics": {
+        "generation": {
+          "baseline__trial-01": {
+            "answer_exact_equal": {
+              "comparable": 20,
+              "equal_count": 6,
+              "mean": 0.3
+            },
+            "answer_token_jaccard": {
+              "comparable": 20,
+              "mean": 0.8782949956441506
+            },
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 20,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 1.0
+            }
+          },
+          "baseline__trial-02": {
+            "answer_exact_equal": {
+              "comparable": 20,
+              "equal_count": 10,
+              "mean": 0.5
+            },
+            "answer_token_jaccard": {
+              "comparable": 20,
+              "mean": 0.8977205115598125
+            },
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 19,
+              "mean": 0.95
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.9666666666666668
+            }
+          },
+          "trial-01__trial-02": {
+            "answer_exact_equal": {
+              "comparable": 20,
+              "equal_count": 7,
+              "mean": 0.35
+            },
+            "answer_token_jaccard": {
+              "comparable": 20,
+              "mean": 0.8910637132217577
+            },
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 19,
+              "mean": 0.95
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.9666666666666668
+            }
+          }
+        },
+        "retrieval": {
+          "baseline__trial-01": {
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 19,
+              "mean": 0.95
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.9666666666666668
+            }
+          },
+          "baseline__trial-02": {
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 19,
+              "mean": 0.95
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.9666666666666668
+            }
+          },
+          "trial-01__trial-02": {
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 20,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 1.0
+            }
+          }
+        }
+      },
+      "supplementary_protocol_sha256": "eab59699a7916fbef17f3346f67ed46b3bd8f1d46fcd11d85931b172a1d99365",
+      "supplementary_questions": 20
+    },
+    "multilingual": {
+      "by_language": {
+        "fa": {
+          "baseline_any_source_hit_rate": 1.0,
+          "comparable_expected_source_pairs": 36,
+          "generation_response_language": {
+            "classifications": {
+              "other": 6,
+              "persian_script": 14
+            },
+            "expected_language_matches": 14,
+            "explicit_mismatches": 6,
+            "method_limitation": "conservative script/marker heuristic; undetermined is not counted as a language failure",
+            "not_established": 0,
+            "observed": 20
+          },
+          "paired_observed_latency_delta_seconds": {
+            "count": 40,
+            "maximum": 2.8978471200006197,
+            "mean": 0.4710511647750167,
+            "median": 0.022829805999379005,
+            "minimum": -1.5848029329993096,
+            "p95": 2.4855870475472033,
+            "q1": -0.0640824805010709,
+            "q3": 0.9069315312498247
+          },
+          "question_count": 20,
+          "translated_any_source_hit_rate": 0.7222222222222222
+        },
+        "fi": {
+          "baseline_any_source_hit_rate": 1.0,
+          "comparable_expected_source_pairs": 36,
+          "generation_response_language": {
+            "classifications": {
+              "likely_finnish": 12,
+              "other_or_undetermined": 8
+            },
+            "expected_language_matches": 12,
+            "explicit_mismatches": 0,
+            "method_limitation": "conservative script/marker heuristic; undetermined is not counted as a language failure",
+            "not_established": 8,
+            "observed": 20
+          },
+          "paired_observed_latency_delta_seconds": {
+            "count": 40,
+            "maximum": 2.9034741109990136,
+            "mean": 0.3404066401002268,
+            "median": 0.018495068501408696,
+            "minimum": -1.564949341997135,
+            "p95": 2.7665504342023266,
+            "q1": -0.028879946000216705,
+            "q3": 0.17833444200101667
+          },
+          "question_count": 20,
+          "translated_any_source_hit_rate": 0.6666666666666666
+        }
+      },
+      "execution_status": "executed_pending_review",
+      "experiment_denominator": {
+        "endpoints": 2,
+        "languages": 2,
+        "planned_requests": 80,
+        "questions": 20
+      },
+      "lexical_comparisons": {
+        "generation": {
+          "baseline__finnish-01": {
+            "answer_exact_equal": {
+              "comparable": 20,
+              "equal_count": 0,
+              "mean": 0.0
+            },
+            "answer_token_jaccard": {
+              "comparable": 20,
+              "mean": 0.06306016907846557
+            },
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 0.2259920634920635
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 0,
+              "mean": 0.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.4885714285714286
+            }
+          },
+          "baseline__persian-01": {
+            "answer_exact_equal": {
+              "comparable": 20,
+              "equal_count": 0,
+              "mean": 0.0
+            },
+            "answer_token_jaccard": {
+              "comparable": 20,
+              "mean": 0.06498269593279338
+            },
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 0.2448412698412698
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 0,
+              "mean": 0.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.6004761904761904
+            }
+          },
+          "finnish-01__persian-01": {
+            "answer_exact_equal": {
+              "comparable": 20,
+              "equal_count": 0,
+              "mean": 0.0
+            },
+            "answer_token_jaccard": {
+              "comparable": 20,
+              "mean": 0.06129852475275864
+            },
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 0.2117063492063492
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 0,
+              "mean": 0.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.4729166666666667
+            }
+          }
+        },
+        "retrieval": {
+          "baseline__finnish-01": {
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 0.2259920634920635
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 0,
+              "mean": 0.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.4885714285714286
+            }
+          },
+          "baseline__persian-01": {
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 0.2448412698412698
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 0,
+              "mean": 0.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.6004761904761904
+            }
+          },
+          "finnish-01__persian-01": {
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 0.2117063492063492
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 0,
+              "mean": 0.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.4729166666666667
+            }
+          }
+        }
+      },
+      "lexical_interpretation": "Cross-language answer exact match and token Jaccard are descriptive diagnostics only; they do not measure semantic answer equivalence. Context/source comparisons remain separate.",
+      "missing_responses": [],
+      "new_judge_requests": 0,
+      "phase": "4.6",
+      "protocol_sha256": "8f21e8b800ef040c1ce80f04d74132f261915e51818f43f20178dd12bd33698a"
+    },
+    "paraphrase": {
+      "execution_status": "executed_pending_review",
+      "new_judge_requests": 0,
+      "ordinary_repeat_comparisons": {
+        "generation": {
+          "baseline__trial-01": {
+            "answer_exact_equal": {
+              "comparable": 30,
+              "equal_count": 13,
+              "mean": 0.43333333333333335
+            },
+            "answer_token_jaccard": {
+              "comparable": 30,
+              "mean": 0.9021686365500953
+            },
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 30,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            }
+          },
+          "baseline__trial-02": {
+            "answer_exact_equal": {
+              "comparable": 30,
+              "equal_count": 17,
+              "mean": 0.5666666666666667
+            },
+            "answer_token_jaccard": {
+              "comparable": 30,
+              "mean": 0.9004890220904722
+            },
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 29,
+              "mean": 0.9666666666666667
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 0.9777777777777777
+            }
+          },
+          "trial-01__trial-02": {
+            "answer_exact_equal": {
+              "comparable": 30,
+              "equal_count": 14,
+              "mean": 0.4666666666666667
+            },
+            "answer_token_jaccard": {
+              "comparable": 30,
+              "mean": 0.8962603616600336
+            },
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 29,
+              "mean": 0.9666666666666667
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 0.9777777777777777
+            }
+          }
+        },
+        "retrieval": {
+          "baseline__trial-01": {
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 29,
+              "mean": 0.9666666666666667
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 0.9777777777777777
+            }
+          },
+          "baseline__trial-02": {
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 29,
+              "mean": 0.9666666666666667
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 0.9777777777777777
+            }
+          },
+          "trial-01__trial-02": {
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 30,
+              "mean": 1.0
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 1.0
+            }
+          }
+        }
+      },
+      "ordinary_repeat_summary_sha256": "8b756fa6e596aab480c7dfa27a61b190080b5ae4e0368cab901f8fb7919cb3d3",
+      "paired_metrics": {
+        "generation": {
+          "answerable_pairs": 27,
+          "any_expected_source_transitions": {
+            "baseline_only": 0,
+            "both_hit": 23,
+            "neither_hit": 4,
+            "paraphrase_only": 0
+          },
+          "baseline_all_hit_rate": 0.7037037037037037,
+          "baseline_any_hit_rate": 0.8518518518518519,
+          "baseline_mrr": 0.8518518518518519,
+          "comparable_expected_source_pairs": 27,
+          "paired_observed_latency_delta_seconds": {
+            "count": 30,
+            "maximum": 0.7874454139996487,
+            "mean": -0.05508778093371802,
+            "median": -0.08313484500160939,
+            "minimum": -0.6319404239995947,
+            "p95": 0.4774397455995138,
+            "q1": -0.16464341975236607,
+            "q3": 0.036273823998556054
+          },
+          "paraphrase_all_hit_rate": 0.7407407407407407,
+          "paraphrase_any_hit_rate": 0.8518518518518519,
+          "paraphrase_mrr": 0.8518518518518519,
+          "planned_pairs": 30
+        },
+        "retrieval": {
+          "answerable_pairs": 27,
+          "any_expected_source_transitions": {
+            "baseline_only": 0,
+            "both_hit": 23,
+            "neither_hit": 4,
+            "paraphrase_only": 0
+          },
+          "baseline_all_hit_rate": 0.7037037037037037,
+          "baseline_any_hit_rate": 0.8518518518518519,
+          "baseline_mrr": 0.8518518518518519,
+          "comparable_expected_source_pairs": 27,
+          "paired_observed_latency_delta_seconds": {
+            "count": 30,
+            "maximum": 0.058115692999535895,
+            "mean": -0.0862429973669767,
+            "median": -0.0475969790006161,
+            "minimum": -1.5393020650028575,
+            "p95": 0.044022879751440716,
+            "q1": -0.0664105457501023,
+            "q3": -0.002975956752180764
+          },
+          "paraphrase_all_hit_rate": 0.7407407407407407,
+          "paraphrase_any_hit_rate": 0.8518518518518519,
+          "paraphrase_mrr": 0.8518518518518519,
+          "planned_pairs": 30
+        }
+      },
+      "paraphrase_comparisons": {
+        "generation": {
+          "baseline__paraphrase-01": {
+            "answer_exact_equal": {
+              "comparable": 30,
+              "equal_count": 5,
+              "mean": 0.16666666666666666
+            },
+            "answer_token_jaccard": {
+              "comparable": 30,
+              "mean": 0.5020138541869371
+            },
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 0.6737566137566137
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 6,
+              "mean": 0.2
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 0.8416666666666667
+            }
+          }
+        },
+        "retrieval": {
+          "baseline__paraphrase-01": {
+            "context_text_jaccard": {
+              "comparable": 30,
+              "mean": 0.6737566137566137
+            },
+            "ordered_text_source_equal": {
+              "comparable": 30,
+              "equal_count": 6,
+              "mean": 0.2
+            },
+            "source_identifier_jaccard": {
+              "comparable": 30,
+              "mean": 0.8416666666666667
+            }
+          }
+        }
+      },
+      "phase": "4.5",
+      "protocol_sha256": "f9117a0867fa71733a0e1a0126e488e0429e26fa6e7cf501d5d2fa099b5cca92",
+      "semantic_review_status": "pending_reference_review"
+    },
+    "retrievability_combined": {
+      "combined_probe_metrics": {
+        "hit_rate_all_planned": 0.8916666666666667,
+        "hit_rate_valid": 0.8916666666666667,
+        "hits": 107,
+        "mean_reciprocal_rank_valid": 0.8652777777777777,
+        "misses_among_valid": 13,
+        "observed_document_ids": [
+          "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+          "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+          "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+          "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+          "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+          "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+          "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+          "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+          "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+          "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+          "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+          "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+          "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+          "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+          "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+          "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+          "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+          "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+          "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+          "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+          "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+          "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+          "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+          "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+          "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+          "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+          "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+          "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+          "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+          "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+          "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+          "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+          "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+          "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+          "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+          "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+          "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+        ],
+        "planned": 120,
+        "recorded": 120,
+        "target_documents_hit": [
+          "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+          "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+          "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+          "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+          "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+          "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+          "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+          "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+          "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+          "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+          "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+          "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+          "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+          "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+          "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+          "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+          "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+          "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+          "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+          "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+          "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+          "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+          "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+          "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+          "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+          "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+          "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+          "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+          "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+          "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+          "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+          "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+          "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+          "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+          "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+          "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+          "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+        ],
+        "valid_responses": 120
+      },
+      "combined_with_baseline_observed_count": 37,
+      "documents_never_hit_by_targeted_probe": [
+        "sha256-43ac395e06cd371dca638a4beb03c3b183f45c0e25cf70855ebb3c8cbc83895e",
+        "sha256-66579f9e89e5688c29d513be2f411d825cd92df5a5186a6fbfd4f9d40ce74918",
+        "sha256-95b00bc08bce9a97f7e1e245604e1b49e9980c1f6bbddef5fd9c2738d1bbedb7"
+      ],
+      "execution_status": "executed_pending_review",
+      "new_judge_requests": 0,
+      "per_document": [
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "063 - Towards a Science of Scaling Agent Systems.pdf",
+          "document_id": "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+          "document_id": "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "125 - Autodata An agentic data scientist to create high quality synthetic data.pdf",
+          "document_id": "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "005 - AI Agents That Matter.pdf",
+          "document_id": "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "029 - Sufficient Context.pdf",
+          "document_id": "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "061 - Stop Wasting Your Tokens Towards Efficient Runtime Multi-Agent Systems.pdf",
+          "document_id": "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+          "document_id": "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 3,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+          "document_id": "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": false,
+          "canonical_pdf_path": "114 - EduAgentQG A Multi-Agent Workflow Framework for Personalized Question Generation.pdf",
+          "document_id": "sha256-43ac395e06cd371dca638a4beb03c3b183f45c0e25cf70855ebb3c8cbc83895e",
+          "filename_title": {
+            "first_rank": null,
+            "status": "miss"
+          },
+          "metadata": {
+            "first_rank": null,
+            "status": "miss"
+          },
+          "topic": {
+            "first_rank": null,
+            "status": "miss"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+          "document_id": "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 2,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "099 - Democratizing AI scientists using ToolUniverse.pdf",
+          "document_id": "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "013 - The Value of Prompting Skills.pdf",
+          "document_id": "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+          "document_id": "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+          "document_id": "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+          "document_id": "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "169 - Ctrl-Z Controlling AI Agents via Resampling.pdf",
+          "document_id": "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "164 - AI Agent Traps.pdf",
+          "document_id": "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+          "document_id": "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": false,
+          "canonical_pdf_path": "082 - The Anatomy of a Personal Health Agent.pdf",
+          "document_id": "sha256-66579f9e89e5688c29d513be2f411d825cd92df5a5186a6fbfd4f9d40ce74918",
+          "filename_title": {
+            "first_rank": null,
+            "status": "miss"
+          },
+          "metadata": {
+            "first_rank": null,
+            "status": "miss"
+          },
+          "topic": {
+            "first_rank": null,
+            "status": "miss"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "022 - Re-examining Whether, Why, and How Human-AI Interaction Is Uniquely Difficult to Design.pdf",
+          "document_id": "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "121 - Context Engineering for AI Agents in Open-Source Software.pdf",
+          "document_id": "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": null,
+            "status": "miss"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "118 - RedAgent.pdf",
+          "document_id": "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+          "document_id": "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+          "document_id": "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 2,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf",
+          "document_id": "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+          "document_id": "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+          "document_id": "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "175 - WOLF.pdf",
+          "document_id": "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+          "document_id": "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": false,
+          "canonical_pdf_path": "072 - AgentSociety 2 An Integrated Research Environment for Executable Social Science.pdf",
+          "document_id": "sha256-95b00bc08bce9a97f7e1e245604e1b49e9980c1f6bbddef5fd9c2738d1bbedb7",
+          "filename_title": {
+            "first_rank": null,
+            "status": "miss"
+          },
+          "metadata": {
+            "first_rank": null,
+            "status": "miss"
+          },
+          "topic": {
+            "first_rank": null,
+            "status": "miss"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "129 - The potential existential threat of large language models to online survey research.pdf",
+          "document_id": "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "144 - Agents' Last Exam.pdf",
+          "document_id": "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": null,
+            "status": "miss"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "126 - ChoiceMates Supporting Unfamiliar Online Decision-Making with Multi-Agent Conversational Interactions.pdf",
+          "document_id": "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "105 - Exploring the role of large language models in the scientiﬁc method from hypothesis to discovery.pdf",
+          "document_id": "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+          "document_id": "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 2,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "021 - Guidelines for Human-AI Interaction.pdf",
+          "document_id": "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+          "document_id": "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 1,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+          "document_id": "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": null,
+            "status": "miss"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "183 - We need a new ethics for a world of AI agents.pdf",
+          "document_id": "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": null,
+            "status": "miss"
+          },
+          "topic": {
+            "first_rank": 2,
+            "status": "hit"
+          }
+        },
+        {
+          "baseline_observed": true,
+          "canonical_pdf_path": "177 - Emergent Abilities of Large Language Models.pdf",
+          "document_id": "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+          "filename_title": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "metadata": {
+            "first_rank": 1,
+            "status": "hit"
+          },
+          "topic": {
+            "first_rank": 2,
+            "status": "hit"
+          }
+        }
+      ],
+      "phase": "4.3.3",
+      "previously_unobserved_seen_any_probe": [],
+      "previously_unobserved_target_hits": [],
+      "project_wide_cumulative_reserved_attempts": 465,
+      "selected_documents_observed_any_probe": 37,
+      "strategies": {
+        "filename_title": {
+          "hit_rate_all_planned": 0.925,
+          "hit_rate_valid": 0.925,
+          "hits": 37,
+          "mean_reciprocal_rank_valid": 0.925,
+          "misses_among_valid": 3,
+          "observed_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+            "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+            "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+            "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+            "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+            "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+            "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+            "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+            "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+            "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+            "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+            "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+            "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+            "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+            "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+            "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+            "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+            "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+            "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+            "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+          ],
+          "planned": 40,
+          "recorded": 40,
+          "target_documents_hit": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+            "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+            "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+            "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+            "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+            "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+            "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+            "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+            "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+            "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+            "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+            "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+            "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+            "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+            "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+            "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+            "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+            "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+            "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+            "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+          ],
+          "valid_responses": 40
+        },
+        "metadata": {
+          "hit_rate_all_planned": 0.9,
+          "hit_rate_valid": 0.9,
+          "hits": 36,
+          "mean_reciprocal_rank_valid": 0.875,
+          "misses_among_valid": 4,
+          "observed_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+            "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+            "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+            "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+            "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+            "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+            "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+            "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+            "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+            "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+            "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+            "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+            "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+            "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+            "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+            "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+            "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+            "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+            "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+            "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+          ],
+          "planned": 40,
+          "recorded": 40,
+          "target_documents_hit": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+            "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+            "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+            "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+            "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+            "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+            "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+            "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+            "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+            "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+            "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+            "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+            "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+            "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+            "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+            "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+            "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+            "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+            "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+          ],
+          "valid_responses": 40
+        },
+        "topic": {
+          "hit_rate_all_planned": 0.85,
+          "hit_rate_valid": 0.85,
+          "hits": 34,
+          "mean_reciprocal_rank_valid": 0.7958333333333334,
+          "misses_among_valid": 6,
+          "observed_document_ids": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+            "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+            "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+            "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+            "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+            "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+            "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+            "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+            "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+            "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+            "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+            "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+            "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+            "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+            "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+            "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+            "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+          ],
+          "planned": 40,
+          "recorded": 40,
+          "target_documents_hit": [
+            "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+            "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+            "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+            "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+            "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+            "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+            "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+            "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+            "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+            "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+            "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+            "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+            "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+            "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+            "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+            "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+            "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+            "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+            "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+            "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+            "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+            "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+            "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+            "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+            "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+            "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+            "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+            "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+            "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+            "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+            "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+            "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+            "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+            "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+          ],
+          "valid_responses": 40
+        }
+      },
+      "supplementary_protocol_sha256": "3be892750fb2d20ce75a2bf9e2adf68a56b88077dbf05c7cf203ccf8aa3f539c",
+      "unique_documents_hit_by_any_targeted_probe": 37
+    },
+    "source_explicit": {
+      "baseline_comparisons": {
+        "generation": {
+          "baseline__source-explicit-01": {
+            "answer_exact_equal": {
+              "comparable": 20,
+              "equal_count": 4,
+              "mean": 0.2
+            },
+            "answer_token_jaccard": {
+              "comparable": 20,
+              "mean": 0.5565343196065047
+            },
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 0.5246031746031746
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 1,
+              "mean": 0.05
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.8321428571428571
+            }
+          }
+        },
+        "retrieval": {
+          "baseline__source-explicit-01": {
+            "context_text_jaccard": {
+              "comparable": 20,
+              "mean": 0.5246031746031746
+            },
+            "ordered_text_source_equal": {
+              "comparable": 20,
+              "equal_count": 1,
+              "mean": 0.05
+            },
+            "source_identifier_jaccard": {
+              "comparable": 20,
+              "mean": 0.8321428571428571
+            }
+          }
+        }
+      },
+      "causal_limitation": "Source naming is a wording intervention; observed differences do not prove why retrieval or answers changed.",
+      "execution_status": "executed_pending_review",
+      "experiment_denominator": {
+        "endpoints": 2,
+        "planned_requests": 40,
+        "questions": 20
+      },
+      "missing_responses": [],
+      "new_judge_requests": 0,
+      "paired_metrics": {
+        "generation": {
+          "baseline_all_source_hit_rate": 0.75,
+          "baseline_any_source_hit_rate": 0.9,
+          "comparable_expected_source_pairs": 20,
+          "paired_observed_latency_delta_seconds": {
+            "count": 20,
+            "maximum": 0.3943452930005833,
+            "mean": -0.17022082664972232,
+            "median": -0.10842626600077665,
+            "minimum": -1.140810186997669,
+            "p95": 0.14613690725003625,
+            "q1": -0.2944621364971738,
+            "q3": 0.030673604249500386
+          },
+          "planned_pairs": 20,
+          "source_explicit_all_source_hit_rate": 0.8,
+          "source_explicit_any_source_hit_rate": 0.95
+        },
+        "retrieval": {
+          "baseline_all_source_hit_rate": 0.75,
+          "baseline_any_source_hit_rate": 0.9,
+          "comparable_expected_source_pairs": 20,
+          "paired_observed_latency_delta_seconds": {
+            "count": 20,
+            "maximum": 0.11599453199880827,
+            "mean": -0.07746461239985933,
+            "median": -0.007115160001148979,
+            "minimum": -1.6423201719974259,
+            "p95": 0.11057354035251024,
+            "q1": -0.03461453050027785,
+            "q3": 0.03743068274874872
+          },
+          "planned_pairs": 20,
+          "source_explicit_all_source_hit_rate": 0.8,
+          "source_explicit_any_source_hit_rate": 0.95
+        }
+      },
+      "phase": "4.7",
+      "protocol_sha256": "7e7c9d9d558e7f2abf9e69ae5a5a76bec8c4e424143620597443fc89d9b86c0a"
+    }
+  }
+}
