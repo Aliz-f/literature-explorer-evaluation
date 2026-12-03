@@ -38,20 +38,14 @@ from literature_eval.system_consistency import (
 from literature_eval.system_consistency_expansion import build_expansion, verify_pins
 from literature_eval.system_functionality import fingerprint, verify_inputs
 from literature_eval.system_functionality_continuation import TARGET_ID
-from literature_eval.system_retrievability_expansion import (
-    EXPERIMENT as RETRIEVAL_EXPERIMENT,
-)
+from literature_eval.system_retrievability_expansion import EXPERIMENT as RETRIEVAL_EXPERIMENT
 from literature_eval.system_retrievability_expansion import (
     combined_report,
     load_expansion,
     original_records,
 )
-from literature_eval.system_retrievability_expansion import (
-    plan as retrieval_plan,
-)
-from literature_eval.system_retrievability_expansion import (
-    verify_previous as verify_earlier,
-)
+from literature_eval.system_retrievability_expansion import plan as retrieval_plan
+from literature_eval.system_retrievability_expansion import verify_previous as verify_earlier
 
 START = 465
 STOP = 545
@@ -59,7 +53,7 @@ EXPERIMENT = "phase4.5-paraphrase-v1"
 TRIALS = ("paraphrase-01",)
 DIRECTORY = ROOT / "data/private/experiments/phase4.5/paraphrase-v1"
 CASE_FILE = "docs/phase4-paraphrase-cases.json"
-CASE_SHA256 = "48229976b5be7a6fabd3ee3366b134fded46137bf45878470de7a3c5befba675"
+CASE_SHA256 = "c62b505cee963952da1e1c11de8512d2e00cc84fcdf489b90ae1c7242722cf7f"
 PRIOR_PROTOCOL = "3be892750fb2d20ce75a2bf9e2adf68a56b88077dbf05c7cf203ccf8aa3f539c"
 PREFIX = "expansion_retrievability_"
 PRIOR_PINS = {
@@ -187,7 +181,9 @@ def verify_previous(root: Path = ROOT):
 def load_design(root: Path = ROOT):
     artifacts = read_pinned(root)
     dataset = rows(artifacts["final_evaluation_dataset.jsonl"])
-    selected = sorted(build_cases(dataset) + build_expansion(dataset), key=lambda q: q["question_id"])
+    selected = sorted(
+        build_cases(dataset) + build_expansion(dataset), key=lambda q: q["question_id"]
+    )
     data = (root / CASE_FILE).read_bytes()
     require(hashlib.sha256(data).hexdigest() == CASE_SHA256, "Paraphrase case file changed")
     cases = json.loads(data)
@@ -216,7 +212,7 @@ def plan(cases):
         "case_file_sha256": CASE_SHA256,
         "dispatch_order": "ascending question ID, generation then retrieval",
         "dispatched_query_field": "paraphrase",
-        "selection_rule": "reuse the 30-question Phase 4.4 fixed quota cohort; no outcome selection",
+        "selection_rule": "reuse the 30-question Phase 4.4 quota cohort; no outcome selection",
         "prior_protocol_sha256": PRIOR_PROTOCOL,
         "prior_archive_sha256": PRIOR_PINS,
         "ordinary_repeat_summary_sha256": REPEAT_SUMMARY_PIN,
@@ -229,7 +225,7 @@ def plan(cases):
         "use_cache": False,
         "resume": False,
         "metrics": (
-            "paired lexical answer and context metrics, source overlap, expected source hits/ranks, "
+            "paired lexical answer/context metrics, source overlap, expected source hits/ranks, "
             "observed latency; reference-based semantic inspection offline, no judge calls"
         ),
     }
@@ -262,10 +258,14 @@ def paired_metrics(comparisons):
         transitions = {"both_hit": 0, "baseline_only": 0, "paraphrase_only": 0, "neither_hit": 0}
         for a, b in paired:
             before, after = bool(a["expected_document_hits"]), bool(b["expected_document_hits"])
-            key = (
-                "both_hit" if before and after else "baseline_only" if before
-                else "paraphrase_only" if after else "neither_hit"
-            )
+            if before and after:
+                key = "both_hit"
+            elif before:
+                key = "baseline_only"
+            elif after:
+                key = "paraphrase_only"
+            else:
+                key = "neither_hit"
             transitions[key] += 1
         result[route] = {
             "planned_pairs": len(items),
@@ -287,13 +287,19 @@ def paired_metrics(comparisons):
                 len(paired),
             ),
             "baseline_mrr": ratio(
-                sum(1 / a["first_expected_source_rank"] for a, _ in paired
-                    if a["first_expected_source_rank"] is not None),
+                sum(
+                    1 / a["first_expected_source_rank"]
+                    for a, _ in paired
+                    if a["first_expected_source_rank"] is not None
+                ),
                 len(paired),
             ),
             "paraphrase_mrr": ratio(
-                sum(1 / b["first_expected_source_rank"] for _, b in paired
-                    if b["first_expected_source_rank"] is not None),
+                sum(
+                    1 / b["first_expected_source_rank"]
+                    for _, b in paired
+                    if b["first_expected_source_rank"] is not None
+                ),
                 len(paired),
             ),
             "paired_observed_latency_delta_seconds": distribution(latency),
