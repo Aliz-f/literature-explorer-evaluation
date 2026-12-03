@@ -16,9 +16,10 @@ reviewed. [Combined consistency](phase4-consistency-review.md) is complete for 3
 [Phase 4.5](phase4-paraphrase-review.md),
 [Phase 4.6](phase4-multilingual-review.md), and
 [Phase 4.7](phase4-source-explicit-review.md) are complete and independently reviewed.
-Phase 4.8 synthesis is generated and its corrected CSV verified. Total target accounting is 645;
-no further live experiments are required. The Phase 4.8.1 offline supplement and final approval
-remain pending local checks and explicit pinning. This plan
+The Phase 4.8 primary synthesis and Phase 4.8.1 offline supplement are generated, verified and
+explicitly pinned. Total target accounting is 645; no further live experiments are required.
+Phase 4 is closed for its agreed experimental and evidence scope; the
+[closure record](phase4-closure.md) documents unconfirmed final local software regression sign-off. This plan
 extends [the evaluation plan](evaluation-plan.md) and follows
 [assignment constraints](assignment-constraints.md).
 
@@ -30,7 +31,7 @@ experiment identities. Reconcile the existing persistent ledger before live work
 it. H4 and H7 remain deferred for the historical implementation; use pinned verification
 and actual command results.
 
-## Proposed experiment sequence and budget
+## Historical experiment sequence and planned budget
 
 | Subphase | Design | Planned target attempts | Maximum including retries |
 | --- | --- | ---: | ---: |
@@ -169,11 +170,12 @@ retries, ending at 605. Preserve cross-language lexical and causal limitations.
 [verified review](phase4-source-explicit-review.md) complete. All 40 requests completed without
 retries, ending at 645. Wording is a possible contributor, not causal proof.
 
-4.8: [offline synthesis](phase4-synthesis.md) generated. The separate Phase 4.8.1 supplement
-adds source-hit/MRR transitions and the missing functionality aggregate without changing existing
-archives. Phase 5/6 remain outside scope. Final approval awaits local checks, export and pinning.
+4.8: [offline synthesis](phase4-synthesis.md) and separate Phase 4.8.1 supplement are complete,
+independently verified and explicitly pinned, with source-hit/MRR transitions and the missing
+functionality aggregate preserved without changing existing archives. Phase 5/6 remain outside
+scope. See the [closure record](phase4-closure.md) for the final evidence and local verification caveat.
 
-## Sequential archive approval gate
+## Historical sequential archive approval gate (completed)
 
 Future archive hashes are not predeclared. After each live phase, stage direct byte-identical
 copies in `results/private`, export with the existing exporter, inspect the manifest and content,
