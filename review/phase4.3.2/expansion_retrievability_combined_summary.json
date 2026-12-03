@@ -1,0 +1,1046 @@
+{
+  "combined_probe_metrics": {
+    "hit_rate_all_planned": 0.8916666666666667,
+    "hit_rate_valid": 0.8916666666666667,
+    "hits": 107,
+    "mean_reciprocal_rank_valid": 0.8652777777777777,
+    "misses_among_valid": 13,
+    "observed_document_ids": [
+      "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+      "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+      "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+      "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+      "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+      "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+      "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+      "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+      "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+      "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+      "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+      "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+      "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+      "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+      "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+      "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+      "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+      "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+      "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+      "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+      "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+      "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+      "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+      "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+      "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+      "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+      "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+      "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+      "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+      "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+      "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+      "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+      "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+      "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+      "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+      "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+      "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+    ],
+    "planned": 120,
+    "recorded": 120,
+    "target_documents_hit": [
+      "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+      "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+      "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+      "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+      "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+      "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+      "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+      "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+      "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+      "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+      "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+      "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+      "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+      "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+      "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+      "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+      "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+      "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+      "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+      "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+      "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+      "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+      "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+      "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+      "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+      "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+      "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+      "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+      "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+      "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+      "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+      "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+      "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+      "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+      "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+      "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+      "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+    ],
+    "valid_responses": 120
+  },
+  "combined_with_baseline_observed_count": 37,
+  "documents_never_hit_by_targeted_probe": [
+    "sha256-43ac395e06cd371dca638a4beb03c3b183f45c0e25cf70855ebb3c8cbc83895e",
+    "sha256-66579f9e89e5688c29d513be2f411d825cd92df5a5186a6fbfd4f9d40ce74918",
+    "sha256-95b00bc08bce9a97f7e1e245604e1b49e9980c1f6bbddef5fd9c2738d1bbedb7"
+  ],
+  "execution_status": "executed_pending_review",
+  "new_judge_requests": 0,
+  "per_document": [
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "063 - Towards a Science of Scaling Agent Systems.pdf",
+      "document_id": "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+      "document_id": "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "125 - Autodata An agentic data scientist to create high quality synthetic data.pdf",
+      "document_id": "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "005 - AI Agents That Matter.pdf",
+      "document_id": "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "029 - Sufficient Context.pdf",
+      "document_id": "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "061 - Stop Wasting Your Tokens Towards Efficient Runtime Multi-Agent Systems.pdf",
+      "document_id": "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+      "document_id": "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 3,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+      "document_id": "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": false,
+      "canonical_pdf_path": "114 - EduAgentQG A Multi-Agent Workflow Framework for Personalized Question Generation.pdf",
+      "document_id": "sha256-43ac395e06cd371dca638a4beb03c3b183f45c0e25cf70855ebb3c8cbc83895e",
+      "filename_title": {
+        "first_rank": null,
+        "status": "miss"
+      },
+      "metadata": {
+        "first_rank": null,
+        "status": "miss"
+      },
+      "topic": {
+        "first_rank": null,
+        "status": "miss"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+      "document_id": "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 2,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "099 - Democratizing AI scientists using ToolUniverse.pdf",
+      "document_id": "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "013 - The Value of Prompting Skills.pdf",
+      "document_id": "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+      "document_id": "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+      "document_id": "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+      "document_id": "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "169 - Ctrl-Z Controlling AI Agents via Resampling.pdf",
+      "document_id": "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "164 - AI Agent Traps.pdf",
+      "document_id": "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+      "document_id": "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": false,
+      "canonical_pdf_path": "082 - The Anatomy of a Personal Health Agent.pdf",
+      "document_id": "sha256-66579f9e89e5688c29d513be2f411d825cd92df5a5186a6fbfd4f9d40ce74918",
+      "filename_title": {
+        "first_rank": null,
+        "status": "miss"
+      },
+      "metadata": {
+        "first_rank": null,
+        "status": "miss"
+      },
+      "topic": {
+        "first_rank": null,
+        "status": "miss"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "022 - Re-examining Whether, Why, and How Human-AI Interaction Is Uniquely Difficult to Design.pdf",
+      "document_id": "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "121 - Context Engineering for AI Agents in Open-Source Software.pdf",
+      "document_id": "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": null,
+        "status": "miss"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "118 - RedAgent.pdf",
+      "document_id": "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+      "document_id": "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+      "document_id": "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 2,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf",
+      "document_id": "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "document_id": "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+      "document_id": "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "175 - WOLF.pdf",
+      "document_id": "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+      "document_id": "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": false,
+      "canonical_pdf_path": "072 - AgentSociety 2 An Integrated Research Environment for Executable Social Science.pdf",
+      "document_id": "sha256-95b00bc08bce9a97f7e1e245604e1b49e9980c1f6bbddef5fd9c2738d1bbedb7",
+      "filename_title": {
+        "first_rank": null,
+        "status": "miss"
+      },
+      "metadata": {
+        "first_rank": null,
+        "status": "miss"
+      },
+      "topic": {
+        "first_rank": null,
+        "status": "miss"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "129 - The potential existential threat of large language models to online survey research.pdf",
+      "document_id": "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "144 - Agents' Last Exam.pdf",
+      "document_id": "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": null,
+        "status": "miss"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "126 - ChoiceMates Supporting Unfamiliar Online Decision-Making with Multi-Agent Conversational Interactions.pdf",
+      "document_id": "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "105 - Exploring the role of large language models in the scientiﬁc method from hypothesis to discovery.pdf",
+      "document_id": "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+      "document_id": "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 2,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "021 - Guidelines for Human-AI Interaction.pdf",
+      "document_id": "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+      "document_id": "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 1,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "document_id": "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": null,
+        "status": "miss"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "183 - We need a new ethics for a world of AI agents.pdf",
+      "document_id": "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": null,
+        "status": "miss"
+      },
+      "topic": {
+        "first_rank": 2,
+        "status": "hit"
+      }
+    },
+    {
+      "baseline_observed": true,
+      "canonical_pdf_path": "177 - Emergent Abilities of Large Language Models.pdf",
+      "document_id": "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+      "filename_title": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "metadata": {
+        "first_rank": 1,
+        "status": "hit"
+      },
+      "topic": {
+        "first_rank": 2,
+        "status": "hit"
+      }
+    }
+  ],
+  "phase": "4.3.3",
+  "previously_unobserved_seen_any_probe": [],
+  "previously_unobserved_target_hits": [],
+  "project_wide_cumulative_reserved_attempts": 465,
+  "selected_documents_observed_any_probe": 37,
+  "strategies": {
+    "filename_title": {
+      "hit_rate_all_planned": 0.925,
+      "hit_rate_valid": 0.925,
+      "hits": 37,
+      "mean_reciprocal_rank_valid": 0.925,
+      "misses_among_valid": 3,
+      "observed_document_ids": [
+        "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+        "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+        "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+        "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+        "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+        "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+        "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+        "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+        "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+        "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+        "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+        "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+        "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+        "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+        "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+        "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+        "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+        "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+        "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+        "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+        "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+        "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+        "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+        "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+        "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+        "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+        "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+        "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+        "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+        "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+        "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+        "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+        "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+        "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+        "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+        "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+        "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+      ],
+      "planned": 40,
+      "recorded": 40,
+      "target_documents_hit": [
+        "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+        "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+        "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+        "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+        "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+        "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+        "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+        "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+        "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+        "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+        "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+        "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+        "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+        "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+        "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+        "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+        "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+        "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+        "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+        "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+        "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+        "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+        "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+        "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+        "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+        "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+        "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+        "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+        "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+        "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+        "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+        "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+        "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+        "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+        "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+        "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+        "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+      ],
+      "valid_responses": 40
+    },
+    "metadata": {
+      "hit_rate_all_planned": 0.9,
+      "hit_rate_valid": 0.9,
+      "hits": 36,
+      "mean_reciprocal_rank_valid": 0.875,
+      "misses_among_valid": 4,
+      "observed_document_ids": [
+        "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+        "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+        "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+        "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+        "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+        "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+        "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+        "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+        "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+        "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+        "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+        "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+        "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+        "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+        "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+        "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+        "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+        "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+        "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+        "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+        "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+        "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+        "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+        "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+        "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+        "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+        "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+        "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+        "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+        "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+        "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+        "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+        "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+        "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+        "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+        "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+        "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+      ],
+      "planned": 40,
+      "recorded": 40,
+      "target_documents_hit": [
+        "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+        "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+        "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+        "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+        "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+        "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+        "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+        "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+        "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+        "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+        "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+        "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+        "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+        "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+        "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+        "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+        "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+        "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+        "sha256-6afb63bde8f820ace894e933e7514de2d44b0f43148b5bc5f38935647f3c818d",
+        "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+        "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+        "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+        "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+        "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+        "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+        "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+        "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+        "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+        "sha256-9e1bebfa46ecd62d3228da6decca5f157595af7d5e4c8332168e9228ee6f916a",
+        "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+        "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+        "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+        "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+        "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+        "sha256-f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+        "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+      ],
+      "valid_responses": 40
+    },
+    "topic": {
+      "hit_rate_all_planned": 0.85,
+      "hit_rate_valid": 0.85,
+      "hits": 34,
+      "mean_reciprocal_rank_valid": 0.7958333333333334,
+      "misses_among_valid": 6,
+      "observed_document_ids": [
+        "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+        "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+        "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+        "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+        "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+        "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+        "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+        "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+        "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+        "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+        "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+        "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+        "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+        "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+        "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+        "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+        "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+        "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+        "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+        "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+        "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+        "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+        "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+        "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+        "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+        "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+        "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+        "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+        "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+        "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+        "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+        "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+        "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+        "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+      ],
+      "planned": 40,
+      "recorded": 40,
+      "target_documents_hit": [
+        "sha256-028f329010d95143915db8db6ce1ad26a4e844b66e4abd6b36fdb39651aff7fd",
+        "sha256-046a94c2ac71044e02eeecf22c9e35df62ba6374e5e965832594df1690460687",
+        "sha256-0e8782675b521c75c298cf9f5cb6b50271f39c32a507d41b19fc23cf1e9e75e0",
+        "sha256-1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+        "sha256-1d48ccb637e44694bf41fbef81d087c60aa2e38a31bb9641554b422c47de8f3e",
+        "sha256-1f5e13701531bcbcdf33131da06118dfc6a8c24b85fdedb9f6dc038451ad7556",
+        "sha256-27a9f25e781a68e9be98415167feadc03fefcfe8418f7fbbc1fbfefcf91dc654",
+        "sha256-2b169d02b7ae4d3f9c88cc29d2248cbfdee05affd4eff03b1cdc5f23e8b91304",
+        "sha256-4430e04a507b2442bb7b24a88899b750948fa0a6b3bbc33a8d541d6d4debcc1e",
+        "sha256-4a7b4d1ca03c5f7cf9cbb50cdf2bfaa2e05c289652536fd1b7cb165f95297e32",
+        "sha256-4f319800c9b9999d11329d1663b787cbfb5c3e182c5f8a2c72e97a0a6ed53fd3",
+        "sha256-51b896e44c2ec0b9277f3c462a1c9a468fa791410fd3f79ba454c091b77c999f",
+        "sha256-53db30cab55614cbb39860c4a3149eb720de78c03cf56cf1f7767c51e29d20ff",
+        "sha256-5487f97d53d31fd9e1171670ac34ef6641350f33885ca4927843ee2e57e6c386",
+        "sha256-5f802d679344fe5e15d1edd50e96245f3bdc054e69d1ff0880b077d173549211",
+        "sha256-603f0cae8cd8ab944f3e700a169d325120db42239075350d07c8183da71a527c",
+        "sha256-64abdca2551d0f3b8c9876360621d47cc7ceb4e00b3f535d777193416f0f780a",
+        "sha256-6ab1d133860b4a5d893e0d422b6454db4ccb1ca8863d41eda24f2d5e4ed3f842",
+        "sha256-6dc396cec4e2ab836e7d3fb32bd2d84dae8e2b9e4970384e4e94464937034732",
+        "sha256-6ed2f1773435185fd48c6c0b41bb3b35c2dae8f26f37bf7954b92ec72781fb53",
+        "sha256-769a4e33ddeeb73870849232eece49afe882c2d146362e33917ccb432ba0efb8",
+        "sha256-7a84b55e72e0bd3aa35694832ee1e8ea16ec197b9e415350f255e0d0b8c067a5",
+        "sha256-812bc110e71aba537a17365a8daf07ebfd6814ee0c4b16ef3ae9ff29966b9569",
+        "sha256-859570aa22270af5203be6042595cce1add19dcef2976db748550462ceb2709e",
+        "sha256-8e8191d8b9e5d07659d45cf3a1fcde23c6228c97c717308b760931bc1bbc35cd",
+        "sha256-920c2c812ed6fafed19ac13d3eda75ba907ac56161309587e3418afb8d15b632",
+        "sha256-97cef9e0ead2066ad7f550e033661a53975a67be13831aa9f47a591b22ff2428",
+        "sha256-adb3094251345efb27cfeb99f0786d64a8c041a0107c214feacacba7e88583c8",
+        "sha256-b4fdd7ee948d222e8303330feeb67e3766f492efcf266e0589b0085980476ddd",
+        "sha256-b513b01d890f1e358e10d09d1ce4ca5da360c0211531cb922f00e733dc129572",
+        "sha256-d81e459bfc5f4047df2143b12ef1e0f5a8eb7c179db669d9f878d3a443f93b35",
+        "sha256-de813c3b793a0fb903ff55871c3155f25a7025b0cade42caf1f02761f1453e9c",
+        "sha256-f3e02eeac8617ddc09d15756a34067b023154242b390ec5a1d17b76da28387c6",
+        "sha256-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+      ],
+      "valid_responses": 40
+    }
+  },
+  "supplementary_protocol_sha256": "3be892750fb2d20ce75a2bf9e2adf68a56b88077dbf05c7cf203ccf8aa3f539c",
+  "unique_documents_hit_by_any_targeted_probe": 37
+}

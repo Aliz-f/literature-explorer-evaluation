@@ -292,14 +292,36 @@ async def run(
 ):
     prior = verify_previous()
     design = load_design()
-    return await _run_probes(directory, settings, budget, prior, design, plan(design[0]), DIRECTORY,
-                             transport=transport, sleep=sleep)
+    return await _run_probes(
+        directory,
+        settings,
+        budget,
+        prior,
+        design,
+        plan(design[0]),
+        DIRECTORY,
+        transport=transport,
+        sleep=sleep,
+    )
 
 
-async def _run_probes(directory, settings, budget, prior, design, spec, expected_directory, *, transport=None, sleep=asyncio.sleep):
+async def _run_probes(
+    directory,
+    settings,
+    budget,
+    prior,
+    design,
+    spec,
+    expected_directory,
+    *,
+    transport=None,
+    sleep=asyncio.sleep,
+):
     cases, aliases, baseline = design
     start, stop = spec["required_ledger_at_start"], spec["cumulative_attempt_stop"]
-    require(spec["cases"] == cases and spec["planned_requests"] == len(cases), "Probe design mismatch")
+    require(
+        spec["cases"] == cases and spec["planned_requests"] == len(cases), "Probe design mismatch"
+    )
     from literature_eval.system_consistency import check_start as check_ledger
 
     if not isinstance(transport, httpx.MockTransport):

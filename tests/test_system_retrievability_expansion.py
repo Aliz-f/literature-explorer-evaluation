@@ -12,7 +12,13 @@ import httpx
 from literature_eval.config import RAGSettings
 from literature_eval.rag_client import CumulativeRequestBudget
 from literature_eval.system_retrievability_expansion import (
-    START, STOP, combined_report, load_expansion, original_records, run, verify_previous,
+    START,
+    STOP,
+    combined_report,
+    load_expansion,
+    original_records,
+    run,
+    verify_previous,
 )
 
 
@@ -33,7 +39,9 @@ class ExpansionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.cases), 80)
         self.assertEqual(len({r["question"] for r in self.cases}), 80)
         for strategy in ("metadata", "topic"):
-            self.assertEqual(len({r["document_id"] for r in self.cases if r["strategy"] == strategy}), 40)
+            self.assertEqual(
+                len({r["document_id"] for r in self.cases if r["strategy"] == strategy}), 40
+            )
         self.assertEqual(len(verify_previous()), 185)
 
     def test_unrecorded_not_counted_as_valid_misses(self):
@@ -44,7 +52,13 @@ class ExpansionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(summary["combined_probe_metrics"]["planned"], 120)
 
     async def execute(self, handler):
-        return await run(self.directory, self.settings, self.budget, transport=httpx.MockTransport(handler), sleep=no_wait)
+        return await run(
+            self.directory,
+            self.settings,
+            self.budget,
+            transport=httpx.MockTransport(handler),
+            sleep=no_wait,
+        )
 
     async def test_complete_run_and_strategy_metrics(self):
         seen = []
@@ -54,7 +68,9 @@ class ExpansionTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(request.url.path.endswith("/v1/context"))
             self.assertEqual(json.loads(request.content), {"query": case["question"]})
             seen.append(case)
-            return httpx.Response(200, json={"contexts": [{"text": "first", "source": case["canonical_pdf_path"]}]})
+            return httpx.Response(
+                200, json={"contexts": [{"text": "first", "source": case["canonical_pdf_path"]}]}
+            )
 
         result = await self.execute(handler)
         self.assertEqual(len(seen), 80)
