@@ -1,6 +1,7 @@
 # Phase 4.4 — Response consistency protocol
 
-Implementation prepared; local checks and explicit execution pending.
+**Historical live protocol:** all 40 calls completed. Do not execute again.
+See [offline correction](phase4-consistency-correction.md) for current steps.
 Ten frozen questions, selected without inspecting baseline outcomes: take the
 lower median question ID of each fixed type/difficulty stratum. Strata chosen
 to cover all six types and three difficulty levels: conceptual easy/medium,

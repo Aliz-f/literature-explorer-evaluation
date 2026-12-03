@@ -8,8 +8,9 @@ See [the evaluation log](evaluation-log.md) for measurements and verification pr
 The archive is independently verified. Phase 4.2 is complete, including both
 stages and the [combined semantic review](phase4-functionality-review.md).
 [Phase 4.3 retrievability](phase4-retrievability-review.md) is complete and independently
-verified. [Phase 4.4 consistency](phase4-consistency.md) is implemented, pending
-local verification and explicit execution. No further live
+verified. [Phase 4.4 consistency](phase4-consistency.md) executed all 40 live calls; the
+[offline correction](phase4-consistency-correction.md) is implemented, pending local
+reanalysis and archive verification. No further live
 experiments are authorized by this plan alone. Exact cases, trial identities, expected
 behavior and acceptance criteria must be approved before each live subphase. This plan
 extends [the evaluation plan](evaluation-plan.md) and follows
@@ -37,9 +38,11 @@ and actual command results.
 | 4.8 Synthesis | Offline comparisons and evidence preparation for Phase 5 | 0 | 0 |
 | Total | | 158 | 200 |
 
-The last verified target accounting shows 249/900 used, 651 remaining. Phase 4.2
-consumed nine attempts and Phase 4.3 consumed 40. Phase 4.4 may reserve at most 50
-additional attempts, cumulative stop 299. The Phase 4 working ceiling remains 400 cumulative.
+The last locally reported target accounting shows 289/900 used, 611 remaining. Phase 4.2
+consumed nine attempts, Phase 4.3 consumed 40, and Phase 4.4 consumed 40. The Phase 4
+working ceiling of 400 cumulative is a revisable project planning allocation, not a
+course quota. The separate 900 hard cap remains in force. Any sample expansion needs
+its own documented design and budget; no repeats of collected cases for this correction.
 The 42-attempt retry allowance is a maximum, not a goal. 500 additional attempts remain
 unallocated. Stop before any subphase would exceed its approved cumulative threshold; count
 all reservations including failures/interruption; never count cache hits as requests.
@@ -122,7 +125,7 @@ uv run --locked python scripts/export_review_artifacts.py --phase 4.1 \
 Inspect the resulting review/phase4.1/ files before committing to the private repository.
 Do not export credentials, original PDFs, or private caches.
 
-## Live subphases (4.2–4.3 complete; 4.4 implementation prepared)
+## Live subphases (4.2–4.3 complete; 4.4 executed, offline correction pending)
 
 4.2: complete; see [original functionality protocol](phase4-functionality.md),
 [bounded continuation](phase4-functionality-continuation.md) and
@@ -143,8 +146,8 @@ does not prove absence from the index. Execution and archival complete; see
 [ten literal questions](phase4-consistency-cases.json). Two fresh trials with distinct
 trial identities, compare each with baseline and each other. Measure exact answer
 and context agreement, lexical overlap, expected source hits and timing; inspect
-changed claims offline. Agreement alone does not establish correctness. Local
-verification and explicit execution pending.
+changed claims offline. Agreement alone does not establish correctness. Live execution
+complete; correct baseline-schema analysis offline before further live work.
 
 4.5: twelve paraphrases with unchanged source target, meaning and required claims; approve
 the variants before live calls. Compare paired outcomes against the frozen baseline.

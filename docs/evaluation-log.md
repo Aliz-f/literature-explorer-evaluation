@@ -22,7 +22,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | 4.1–4.3 complete; 4.4 implementation prepared, local verification pending |
+| 4 — Overall system tests | 4.1–4.3 complete; 4.4 executed, offline correction pending |
 | 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
 | 6 — Report and submission | Planned |
 
@@ -1043,3 +1043,20 @@ and observed latency. Lexical consistency is not factual equivalence; examine
 changed claims and abstention offline after execution. No new target/judge calls
 or independent Python test execution during implementation. Local checks and
 explicit execution remain pending.
+
+### Phase 4.4 — Live execution and offline analyzer correction
+
+Locally reported 249/249 offline tests passed and 79 artifacts/16 snapshots
+verified; Ruff flagged unused Any and ambiguous l. The 40 live calls completed
+with HTTP 200, no retries, reconciled ledger 289/900, no judge calls. Fresh trials
+showed 7/10 exact normalized answers, mean answer token Jaccard 0.906654 and
+10/10 ordered context agreement per route. All baseline comparison denominators
+were zero because the historical normalized schema lacks application_success.
+This is an analyzer defect, not target behavior. Fixed lint and historical
+validation in code, added two tests and an offline reanalysis runner that verifies
+original evidence and produces separate corrected artifacts; no new API calls.
+See [correction procedure](phase4-consistency-correction.md). Local correction
+and independent review still pending. No rerun of the initial live experiment.
+The 400 cumulative ceiling is a project planning allocation, not an assignment
+quota. Further consistency sampling may be a separately documented expansion
+after the corrected evidence is verified.

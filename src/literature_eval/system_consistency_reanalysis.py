@@ -146,7 +146,11 @@ def correct(cases, baseline, records, by_id, aliases, original, summary):
 
 def write_immutable(destination: Path, name: str, value):
     data = (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
-    artifact = VerifiedArtifact(name=name, data=data, sha256=hashlib.sha256(data).hexdigest())
+    artifact = VerifiedArtifact(
+        name=name, data=data, sha256=hashlib.sha256(data).hexdigest(),
+        source="offline Phase 4.4 correction", snapshot="phase4.4.2",
+        sanitized_review_copy=False,
+    )
     restore_artifact(artifact, destination)
 
 
