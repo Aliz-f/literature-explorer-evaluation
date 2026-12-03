@@ -12,6 +12,7 @@ import httpx
 
 from literature_eval.config import RAGSettings
 from literature_eval.rag_client import (
+    APPROVED_HISTORICAL_SHA256,
     GLOBAL_REQUEST_CAP,
     AttemptLedgerError,
     AuthenticationFailure,
@@ -24,12 +25,19 @@ from literature_eval.rag_client import (
     ResponseCache,
     RetryPolicy,
     count_historical_attempts,
+    load_jsonl,
     redact_secrets,
 )
 
 
 def _consume_persistent(path: str, maximum: int, count: int, queue) -> None:
-    budget = PersistentRequestBudget(Path(path), maximum)
+    journal = Path(path).with_name("historical.jsonl")
+    budget = PersistentRequestBudget(
+        Path(path),
+        maximum,
+        expected_historical_attempts=2,
+        expected_journal_sha256=hashlib.sha256(journal.read_bytes()).hexdigest(),
+    )
     successes = 0
     for _ in range(count):
         try:
@@ -368,6 +376,146 @@ class RAGClientTests(unittest.IsolatedAsyncioTestCase):
             [row["event_kind"] for row in events], ["http_attempt_started", "http_attempt_finished"]
         )
 
+    async def test_cancel_before_dispatch_reserves_nothing(self) -> None:
+        client = self.client(
+            lambda request: self.fail("HTTP must not dispatch"),
+            maximum_concurrent_requests=1,
+        )
+        async with client:
+            await client._semaphore.acquire()
+            try:
+                task = asyncio.create_task(
+                    client.request(endpoint="retrieval", question_id="Q-001", question="x")
+                )
+                await asyncio.sleep(0)
+                task.cancel()
+                with self.assertRaises(asyncio.CancelledError):
+                    await task
+            finally:
+                client._semaphore.release()
+        self.assertEqual(client.budget.used, 0)
+        events = load_jsonl(self.root / "events.jsonl")
+        self.assertEqual(
+            [row["event_kind"] for row in events], ["request_cancelled_before_dispatch"]
+        )
+
+    async def test_cancel_active_attempt_records_single_interruption(self) -> None:
+        entered = asyncio.Event()
+        raw = []
+
+        async def handler(request):
+            entered.set()
+            await asyncio.Event().wait()
+
+        client = self.client(handler, raw=raw)
+        async with client:
+            task = asyncio.create_task(
+                client.request(endpoint="retrieval", question_id="Q-001", question="x")
+            )
+            await asyncio.wait_for(entered.wait(), 2)
+            task.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await task
+        events = load_jsonl(self.root / "events.jsonl")
+        self.assertEqual(client.budget.used, 1)
+        self.assertEqual(
+            [row["event_kind"] for row in events],
+            ["http_attempt_started", "http_attempt_finished"],
+        )
+        self.assertEqual(events[0]["event_id"], events[1]["event_id"])
+        self.assertEqual(events[1]["status"], "interrupted")
+        self.assertEqual(len(raw), 1)
+
+    async def test_cancel_during_retry_backoff_does_not_finish_twice(self) -> None:
+        for transport_failure in (False, True):
+            with self.subTest(transport_failure=transport_failure):
+                (self.root / "events.jsonl").unlink(missing_ok=True)
+                sleeping = asyncio.Event()
+                raw = []
+
+                async def sleep(delay):
+                    sleeping.set()
+                    await asyncio.Event().wait()
+
+                def handler(request):
+                    if transport_failure:
+                        raise httpx.ConnectError("offline test", request=request)
+                    return httpx.Response(502)
+
+                client = self.client(
+                    handler, raw=raw, sleep=sleep, retry_policy=RetryPolicy(maximum_retries=1)
+                )
+                async with client:
+                    task = asyncio.create_task(
+                        client.request(endpoint="retrieval", question_id="Q-001", question="x")
+                    )
+                    await asyncio.wait_for(sleeping.wait(), 2)
+                    task.cancel()
+                    with self.assertRaises(asyncio.CancelledError):
+                        await task
+                self.assertEqual(client.budget.used, 1)
+                events = load_jsonl(self.root / "events.jsonl")
+                self.assertEqual(
+                    [row["event_kind"] for row in events],
+                    [
+                        "http_attempt_started",
+                        "http_attempt_finished",
+                        "request_cancelled_during_backoff",
+                    ],
+                )
+                self.assertEqual(len(raw), 1)
+
+    async def test_malformed_contexts_are_never_successful_checkpoints(self) -> None:
+        bodies = (
+            ("generation", {"choices": [{"message": {"content": "ok", "contexts": {}}}]}),
+            (
+                "generation",
+                {"choices": [{"message": {"content": "ok"}}], "contexts": [{"text": 4}]},
+            ),
+            ("retrieval", {"contexts": [{"text": 4, "content": "ok"}]}),
+            ("retrieval", {"contexts": [{"text": "ok", "content": 4}]}),
+        )
+        for index, (endpoint, body) in enumerate(bodies):
+            client = self.client(lambda request: httpx.Response(200, json=body))
+            async with client:
+                result = await client.request(
+                    endpoint=endpoint, question_id=str(index), question=str(index)
+                )
+            self.assertFalse(result.application_success)
+            self.assertIsNone(client.cache.load(result.cache_key))
+        self.assertEqual(list((self.root / "cache").glob("*.json")), [])
+
+    def test_pinned_ledger_identity_and_live_budget_requirement(self) -> None:
+        ledger = self.root / "ledger.jsonl"
+        header = {
+            "event_kind": "historical_initialization",
+            "global_cap": GLOBAL_REQUEST_CAP,
+            "historical_attempts": 200,
+            "historical_journal_sha256": APPROVED_HISTORICAL_SHA256,
+            "schema_version": 1,
+        }
+        ledger.write_text(json.dumps(header) + "\n", encoding="utf-8")
+        budget = PersistentRequestBudget(ledger)
+        self.assertEqual(budget.used, 200)
+        for key, wrong in (
+            ("historical_attempts", 199),
+            ("historical_journal_sha256", "0" * 64),
+        ):
+            ledger.write_text(json.dumps({**header, key: wrong}) + "\n", encoding="utf-8")
+            with self.assertRaises(AttemptLedgerError):
+                _ = budget.used
+            with self.assertRaises(AttemptLedgerError):
+                budget.consume()
+        ledger.write_text(json.dumps(header) + "\n", encoding="utf-8")
+        for invalid_budget in (budget, CumulativeRequestBudget(900)):
+            with self.assertRaises(AttemptLedgerError):
+                LiteratureExplorerClient(
+                    self.settings,
+                    ResponseCache(self.root / "cache"),
+                    invalid_budget,
+                    dataset_fingerprint="a" * 64,
+                )
+
     def test_credential_redaction(self) -> None:
         source = (
             "https://private.example.invalid Authorization: Bearer top-secret "
@@ -417,7 +565,21 @@ class RAGClientTests(unittest.IsolatedAsyncioTestCase):
             process.join(10)
             self.assertEqual(process.exitcode, 0)
         self.assertEqual(sum(queue.get(timeout=2) for _ in processes), 4)
-        self.assertEqual(PersistentRequestBudget(ledger, 6).used, 6)
+        resumed = PersistentRequestBudget.initialize(
+            ledger,
+            journal,
+            expected_journal_sha256=hashlib.sha256(journal.read_bytes()).hexdigest(),
+            expected_historical_attempts=2,
+        )
+        self.assertEqual(resumed.used, 6)
+        ledger.write_text("", encoding="utf-8")
+        with self.assertRaises(AttemptLedgerError):
+            PersistentRequestBudget.initialize(
+                ledger,
+                journal,
+                expected_journal_sha256=hashlib.sha256(journal.read_bytes()).hexdigest(),
+                expected_historical_attempts=2,
+            )
 
 
 async def _no_sleep() -> None:
