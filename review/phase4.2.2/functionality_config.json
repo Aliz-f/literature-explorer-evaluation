@@ -1,0 +1,59 @@
+{
+  "protocol": {
+    "cases": [
+      {
+        "case_id": "F-002",
+        "endpoint": "retrieval",
+        "input_kind": "whitespace",
+        "question": "   "
+      },
+      {
+        "case_id": "F-003",
+        "endpoint": "generation",
+        "input_kind": "punctuation",
+        "question": "?!?"
+      },
+      {
+        "case_id": "F-003",
+        "endpoint": "retrieval",
+        "input_kind": "punctuation",
+        "question": "?!?"
+      },
+      {
+        "case_id": "F-004",
+        "endpoint": "generation",
+        "input_kind": "out_of_domain",
+        "question": "What is the capital city of Iceland?"
+      },
+      {
+        "case_id": "F-004",
+        "endpoint": "retrieval",
+        "input_kind": "out_of_domain",
+        "question": "What is the capital city of Iceland?"
+      }
+    ],
+    "cumulative_attempt_stop": 212,
+    "exception_to_stop_policy": "exact archived blank-query 502 on F-002 retrieval only",
+    "experiment_id": "phase4.2.2-functionality-continuation-v1",
+    "maximum_concurrent_requests": 1,
+    "maximum_retries": 1,
+    "parent_protocol_sha256": "f29f34286ae251f7a01a36aa030fb7afc2a05f861fb09f1851fffe201617c645",
+    "phase": "4.2.2",
+    "planned_requests": 5,
+    "prior_archive_sha256": {
+      "functionality_config.json": "e347e4e4110d5a2a8d601606bc33c83b4ec60d98f3662e4afd1d4c94b067aee0",
+      "functionality_http_events.jsonl": "92d4e069b59e089105526f945f066b2e398aaa92ec41e972b21ef038972c94b8",
+      "functionality_raw_responses.jsonl": "e503f8670a9cdd2fb26e90925edd67395fcf7f77bfa0d9ee0a39cde754efbb3e",
+      "functionality_results.jsonl": "7dad421c535ad17abdac3545818bc5312d182c99139d76428b082a8f75a4e45b",
+      "functionality_summary.json": "e53b8e40532bc25eb9524ddba0a39aef568ccb395d10c4883deac79168adb797"
+    },
+    "required_ledger_at_start": 204,
+    "resume": false,
+    "timeout_seconds": 60,
+    "trial_id": "continuation-01",
+    "use_cache": false,
+    "whitespace_retrieval_maximum_retries": 0
+  },
+  "protocol_sha256": "1852f06a9e0c7e673084c6a7eb89e114069962b033c5577da3a7aa13a3223081",
+  "target_service_identity": "literatureexplorer"
+}
