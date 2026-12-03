@@ -1,10 +1,10 @@
 # Phase 4 — Closure and verification record
 
 **Date:** 2026-12-04  
-**Status:** All agreed experiments, evidence reviews, offline syntheses and archive approvals complete. Final local software regression sign-off remains unconfirmed.  
+**Status:** All agreed experiments, evidence reviews, offline syntheses and archive approvals complete. Local offline tests, freeze, both synthesis verifiers and approval pins passed as reported by the student; final lint recheck after a focused fix remains pending.  
 **Reviewed evidence commit:** `cbcb10337ee306d01e8154b050e4d155a46d8fd5` (branch `phase4`).
 
-Phase 4 is closed for its agreed experimental and evidence scope; no further live dispatch is required. This is not a claim that the latest Python/Ruff checks or remote CI passed. Use the approved evidence for Phase 5, subject to the final local offline check below.
+Phase 4 is closed for its agreed experimental and evidence scope; no further live dispatch is required. This is not a claim that the latest Python/Ruff checks or remote CI passed. Use the approved evidence for Phase 5, subject to the final post-fix offline lint/regression check below.
 
 ## Evidence integrity
 
@@ -83,3 +83,7 @@ uv run --locked python -c "from literature_eval.phase4_archive import load_appro
 ```
 
 Record actual local outcomes, including any failure. Expected test count is 284 if all earlier 282 plus two new supplementary regression tests are present; do not record a pass without execution evidence. Both analyzers should return 645 cumulative attempts and zero new requests. A failure is an offline verification issue; preserve the data and investigate without rerunning the experiments. Phase 5 (comprehensive analysis) and Phase 6 (report/submission) have not been implemented here.
+
+## Local verification addendum — 2026-12-04
+
+The student supplied actual local terminal output after pulling closure commit `e707178`: 284/284 offline tests passed (8.816 s), 122 Python files already formatted, 79 frozen artifacts across 16 snapshots verified, primary synthesis verified 10 experiments and 645 cumulative attempts, supplementary synthesis verified 645 attempts, both reported zero new requests, and all four approval pins (4.6, 4.7, 4.8, 4.8.1) verified. Ruff lint reported exactly one B023 warning in the supplementary metrics helper. Commit `3539932` passes the paired observations explicitly as a function argument instead of closing over a loop variable; the same data and calculation are retained. The fix was committed via the repository connector. No existing result or archive changed. The previous paragraph records the historical state of the connector-only review; the student output now supplies the missing local execution evidence at the pre-fix commit. Final post-fix Ruff and offline test execution remain to be reported; remote CI status is not inferred from local results. The historical four unfinished judge attempts remain frozen, not new target requests. Mocked collection output at 202 attempts is not the actual project ledger.
