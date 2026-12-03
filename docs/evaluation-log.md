@@ -22,7 +22,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | 4.1 and 4.4 complete; initial 4.2–4.3 complete, supplementary functionality prepared |
+| 4 — Overall system tests | 4.1, 4.2 and 4.4 complete; supplementary retrievability prepared |
 | 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
 | 6 — Report and submission | Planned |
 
@@ -1120,3 +1120,38 @@ reservations. Seven mock-only tests. Start 369, 16 planned calls, 24 maximum
 dispatch yet. See [protocol](phase4-functionality-expansion.md).
 Supplementary retrievability planned: 40 metadata/title and 40 topic probes
 with exact evidence-supported query wording to be reviewed before dispatch.
+
+### Phase 4.2.4 — Supplementary execution and semantic review
+
+Locally reported 263/263 tests, 99 formatted files; unused import initially
+flagged, removed in archive commit ef3ee64 (final local lint output not supplied).
+Five artifacts and five parts independently SHA-256 verified. Exact protocol,
+16 request/response identities and payloads, starts/finishes and sequence 370–385
+verified. Four HTTP 502 blank-only cases returned the exact known upstream error;
+12 HTTP 200 cases parsed. No retries, cumulative 385/900, no judge calls. Combined
+24 endpoint cases and 25 attempts. All six nonempty whitespace cases returned
+502; both empty strings returned 400. AI-assisted response inspection found
+appropriate abstentions, relevant agent overview, greeting response and an
+ambiguous-query response assuming a Sony headphone referent visible in context
+but not requested. Retrieved chunks often had no clear useful grounding for
+underspecified queries. See [review](phase4-functionality-expansion-review.md).
+Do not conflate nearest-neighbor return behavior with schema failure. Phase 4.2
+closed for expanded scope. No independent local test execution, remote CI unresolved.
+
+### Phase 4.3.2 — Supplementary retrievability implementation
+
+Prepared 80 new retrieval-only probes across all 40 papers. Metadata/title
+queries use the full title field in frozen supporting evidence and catalog
+categories (not verified author/year). Topic phrases authored from answerable
+single-source questions and reference answers, no full reference answer or
+evidence passage dispatched. Exact evidence mapping and literal queries
+committed; title/category/source identities checked at runtime. Shared original
+runner parameterized without changing its original protocol. Six mock-only
+tests. Separate combined per-strategy and per-document report, preserve initial
+40 probes and all baseline artifacts. Verify previous five functionality pins
+and all 185 post-baseline ledger IDs. Start 385, 80 nominal calls, 100 maximum,
+stop 485. No new target/judge calls; local tests and explicit execution pending.
+See [protocol](phase4-retrievability-expansion.md). Upcoming sample sizes approved
+in principle: 30 paraphrases, 20 questions in each of Finnish/Persian, 20
+source-explicit probes. Exact variants and per-phase execution still require
+review. Expected nominal final cumulative 645; future maxima 715.
