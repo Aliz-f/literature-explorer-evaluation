@@ -808,9 +808,7 @@ def enforce_embedding_limit(payload: Mapping[str, Any], maximum_tokens: int = 51
     return "verified_tiktoken_model_encoding" if tokenizer is not None else "conservative_guard"
 
 
-def _q020_embedding_recovery(
-    payload: Mapping[str, Any], job: Mapping[str, Any]
-) -> dict[str, Any]:
+def _q020_embedding_recovery(payload: Mapping[str, Any], job: Mapping[str, Any]) -> dict[str, Any]:
     """Permit only the exact frozen Q-020 question after two conservative estimates."""
     inputs = _embedding_inputs(payload)
     question = job.get("q020_recovery_question")
