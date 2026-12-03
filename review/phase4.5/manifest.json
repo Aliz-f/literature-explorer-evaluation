@@ -1,0 +1,127 @@
+{
+  "phase": "4.5",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "paraphrase_comparisons.json",
+      "source": "results/private/paraphrase_comparisons.json",
+      "bytes": 187632,
+      "sha256": "5fa0a83fbf429203bc2a31f4066579e84b4b77eb79df19ffb9800e525aebf556",
+      "parts": [
+        {
+          "file": "paraphrase_comparisons.json",
+          "bytes": 187632,
+          "sha256": "5fa0a83fbf429203bc2a31f4066579e84b4b77eb79df19ffb9800e525aebf556"
+        }
+      ]
+    },
+    {
+      "artifact": "paraphrase_config.json",
+      "source": "results/private/paraphrase_config.json",
+      "bytes": 20235,
+      "sha256": "d132e5f3d54cff6d1990bf15ae99b74c1b6fe58584478a970a4a729ecfa2aff0",
+      "parts": [
+        {
+          "file": "paraphrase_config.json",
+          "bytes": 20235,
+          "sha256": "d132e5f3d54cff6d1990bf15ae99b74c1b6fe58584478a970a4a729ecfa2aff0"
+        }
+      ]
+    },
+    {
+      "artifact": "paraphrase_http_events.jsonl",
+      "source": "results/private/paraphrase_http_events.jsonl",
+      "bytes": 87360,
+      "sha256": "dc5a45b7965c7b40666ccbb6258fc955286ee44e8eee508a4aba23349fc2c7dd",
+      "parts": [
+        {
+          "file": "paraphrase_http_events.jsonl",
+          "bytes": 87360,
+          "sha256": "dc5a45b7965c7b40666ccbb6258fc955286ee44e8eee508a4aba23349fc2c7dd"
+        }
+      ]
+    },
+    {
+      "artifact": "paraphrase_paired_summary.json",
+      "source": "results/private/paraphrase_paired_summary.json",
+      "bytes": 6469,
+      "sha256": "3dd90332ba5ca96ad19e7ed1f98d3c5da4c2e14ebb5c70012e69ff55d2a59134",
+      "parts": [
+        {
+          "file": "paraphrase_paired_summary.json",
+          "bytes": 6469,
+          "sha256": "3dd90332ba5ca96ad19e7ed1f98d3c5da4c2e14ebb5c70012e69ff55d2a59134"
+        }
+      ]
+    },
+    {
+      "artifact": "paraphrase_raw_responses.jsonl",
+      "source": "results/private/paraphrase_raw_responses.jsonl",
+      "bytes": 1214815,
+      "sha256": "2abb188f2d2242106cc8dea648e7c5217d2458f67dfe08ec5df1e28b694c4a40",
+      "parts": [
+        {
+          "file": "paraphrase_raw_responses.part001.jsonl",
+          "bytes": 260631,
+          "sha256": "14578321a76811d21c14b09c294e2103d20783f84e956d8eee79adbcacd0da8e"
+        },
+        {
+          "file": "paraphrase_raw_responses.part002.jsonl",
+          "bytes": 251382,
+          "sha256": "b11c8a37f819c04107752dc66e25e204e5ef41e612798e2bd4eb16c8c060aa83"
+        },
+        {
+          "file": "paraphrase_raw_responses.part003.jsonl",
+          "bytes": 249419,
+          "sha256": "7b1c6c890c147380432dd2fa22d0831125210fe40b302cb4e958e550a70c691d"
+        },
+        {
+          "file": "paraphrase_raw_responses.part004.jsonl",
+          "bytes": 251710,
+          "sha256": "81e3daf4f4cd433cfee8dfc9e6cc473912b9430071fcacc03742627b5bca25c8"
+        },
+        {
+          "file": "paraphrase_raw_responses.part005.jsonl",
+          "bytes": 201673,
+          "sha256": "94e7d72fe624abaf03fbdf3e60c85cd6b322e7f5155733331abae977a980ada0"
+        }
+      ]
+    },
+    {
+      "artifact": "paraphrase_results.jsonl",
+      "source": "results/private/paraphrase_results.jsonl",
+      "bytes": 571773,
+      "sha256": "67f9280c243ca0ccb44bffa10ee8110d6c4fe687c26d3ae04df81a20ac6d8a3e",
+      "parts": [
+        {
+          "file": "paraphrase_results.part001.jsonl",
+          "bytes": 259967,
+          "sha256": "aa2ab2f8593dfef787c06c890ee95223d0e6a05d0088a9f4152220ee15ef8e59"
+        },
+        {
+          "file": "paraphrase_results.part002.jsonl",
+          "bytes": 261821,
+          "sha256": "0ce2889ee9f8c2bef73d0d8559ccfab9783ecd0a52ee5231a549bc6ec61acedb"
+        },
+        {
+          "file": "paraphrase_results.part003.jsonl",
+          "bytes": 49985,
+          "sha256": "dc0bc701fdba81498b43a37afdf4ddc0614a1c618f3ba0f648bac4aa12feae6d"
+        }
+      ]
+    },
+    {
+      "artifact": "paraphrase_summary.json",
+      "source": "results/private/paraphrase_summary.json",
+      "bytes": 2483,
+      "sha256": "fbeb7cd74b4148357e5d3074d16104a3f0fdf5f6f9b776a9dbe49e8e999785ca",
+      "parts": [
+        {
+          "file": "paraphrase_summary.json",
+          "bytes": 2483,
+          "sha256": "fbeb7cd74b4148357e5d3074d16104a3f0fdf5f6f9b776a9dbe49e8e999785ca"
+        }
+      ]
+    }
+  ]
+}

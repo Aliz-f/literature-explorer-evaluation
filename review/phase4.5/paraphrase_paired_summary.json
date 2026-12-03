@@ -1,0 +1,232 @@
+{
+  "execution_status": "executed_pending_review",
+  "new_judge_requests": 0,
+  "ordinary_repeat_comparisons": {
+    "generation": {
+      "baseline__trial-01": {
+        "answer_exact_equal": {
+          "comparable": 30,
+          "equal_count": 13,
+          "mean": 0.43333333333333335
+        },
+        "answer_token_jaccard": {
+          "comparable": 30,
+          "mean": 0.9021686365500953
+        },
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 30,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        }
+      },
+      "baseline__trial-02": {
+        "answer_exact_equal": {
+          "comparable": 30,
+          "equal_count": 17,
+          "mean": 0.5666666666666667
+        },
+        "answer_token_jaccard": {
+          "comparable": 30,
+          "mean": 0.9004890220904722
+        },
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 29,
+          "mean": 0.9666666666666667
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 0.9777777777777777
+        }
+      },
+      "trial-01__trial-02": {
+        "answer_exact_equal": {
+          "comparable": 30,
+          "equal_count": 14,
+          "mean": 0.4666666666666667
+        },
+        "answer_token_jaccard": {
+          "comparable": 30,
+          "mean": 0.8962603616600336
+        },
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 29,
+          "mean": 0.9666666666666667
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 0.9777777777777777
+        }
+      }
+    },
+    "retrieval": {
+      "baseline__trial-01": {
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 29,
+          "mean": 0.9666666666666667
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 0.9777777777777777
+        }
+      },
+      "baseline__trial-02": {
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 29,
+          "mean": 0.9666666666666667
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 0.9777777777777777
+        }
+      },
+      "trial-01__trial-02": {
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 30,
+          "mean": 1.0
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 1.0
+        }
+      }
+    }
+  },
+  "ordinary_repeat_summary_sha256": "8b756fa6e596aab480c7dfa27a61b190080b5ae4e0368cab901f8fb7919cb3d3",
+  "paired_metrics": {
+    "generation": {
+      "answerable_pairs": 27,
+      "any_expected_source_transitions": {
+        "baseline_only": 0,
+        "both_hit": 23,
+        "neither_hit": 4,
+        "paraphrase_only": 0
+      },
+      "baseline_all_hit_rate": 0.7037037037037037,
+      "baseline_any_hit_rate": 0.8518518518518519,
+      "baseline_mrr": 0.8518518518518519,
+      "comparable_expected_source_pairs": 27,
+      "paired_observed_latency_delta_seconds": {
+        "count": 30,
+        "maximum": 0.7874454139996487,
+        "mean": -0.05508778093371802,
+        "median": -0.08313484500160939,
+        "minimum": -0.6319404239995947,
+        "p95": 0.4774397455995138,
+        "q1": -0.16464341975236607,
+        "q3": 0.036273823998556054
+      },
+      "paraphrase_all_hit_rate": 0.7407407407407407,
+      "paraphrase_any_hit_rate": 0.8518518518518519,
+      "paraphrase_mrr": 0.8518518518518519,
+      "planned_pairs": 30
+    },
+    "retrieval": {
+      "answerable_pairs": 27,
+      "any_expected_source_transitions": {
+        "baseline_only": 0,
+        "both_hit": 23,
+        "neither_hit": 4,
+        "paraphrase_only": 0
+      },
+      "baseline_all_hit_rate": 0.7037037037037037,
+      "baseline_any_hit_rate": 0.8518518518518519,
+      "baseline_mrr": 0.8518518518518519,
+      "comparable_expected_source_pairs": 27,
+      "paired_observed_latency_delta_seconds": {
+        "count": 30,
+        "maximum": 0.058115692999535895,
+        "mean": -0.0862429973669767,
+        "median": -0.0475969790006161,
+        "minimum": -1.5393020650028575,
+        "p95": 0.044022879751440716,
+        "q1": -0.0664105457501023,
+        "q3": -0.002975956752180764
+      },
+      "paraphrase_all_hit_rate": 0.7407407407407407,
+      "paraphrase_any_hit_rate": 0.8518518518518519,
+      "paraphrase_mrr": 0.8518518518518519,
+      "planned_pairs": 30
+    }
+  },
+  "paraphrase_comparisons": {
+    "generation": {
+      "baseline__paraphrase-01": {
+        "answer_exact_equal": {
+          "comparable": 30,
+          "equal_count": 5,
+          "mean": 0.16666666666666666
+        },
+        "answer_token_jaccard": {
+          "comparable": 30,
+          "mean": 0.5020138541869371
+        },
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 0.6737566137566137
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 6,
+          "mean": 0.2
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 0.8416666666666667
+        }
+      }
+    },
+    "retrieval": {
+      "baseline__paraphrase-01": {
+        "context_text_jaccard": {
+          "comparable": 30,
+          "mean": 0.6737566137566137
+        },
+        "ordered_text_source_equal": {
+          "comparable": 30,
+          "equal_count": 6,
+          "mean": 0.2
+        },
+        "source_identifier_jaccard": {
+          "comparable": 30,
+          "mean": 0.8416666666666667
+        }
+      }
+    }
+  },
+  "phase": "4.5",
+  "protocol_sha256": "f9117a0867fa71733a0e1a0126e488e0429e26fa6e7cf501d5d2fa099b5cca92",
+  "semantic_review_status": "pending_reference_review"
+}
