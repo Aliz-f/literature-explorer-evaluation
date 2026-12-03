@@ -18,6 +18,7 @@ import uuid
 from collections import Counter
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from contextvars import ContextVar
+from copy import deepcopy
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -67,6 +68,9 @@ ALL_METRICS = (*REFERENCE_METRICS, "faithfulness", "answer_relevancy")
 TRANSIENT_STATUS_CODES = frozenset({408, 425, 429, 500, 502, 503, 504})
 SENSITIVE_FIELDS = {"api_key", "authorization", "base_url", "access_token", "password"}
 SECRET_NAMES = ("RAG_BASE_URL", "RAG_API_KEY", "LEHMUS_BASE_URL", "LEHMUS_API_KEY")
+RAGAS_VERSION = "0.4.4"
+LEGACY_JUDGE_MAX_TOKENS = 1024
+DEFAULT_JUDGE_MAX_TOKENS = 4096
 
 
 class EvaluationError(RuntimeError):
@@ -86,6 +90,14 @@ class EmbeddingInputLimitError(EvaluationError):
 
 
 class EvaluationStopped(EvaluationError):
+    pass
+
+
+class LegacyConfigurationError(EvaluationError):
+    pass
+
+
+class TruncatedLLMResponseError(EvaluationError):
     pass
 
 
@@ -703,6 +715,14 @@ class HTTPResponseCache:
         except (OSError, json.JSONDecodeError):
             return None
         if isinstance(value, dict) and value.get("status") == "success":
+            try:
+                body = base64.b64decode(value["body_base64"], validate=True)
+            except (KeyError, TypeError, ValueError):
+                return None
+            # Old HTTP-200 cache entries may contain an output cut off at the
+            # model limit. They remain on disk as evidence, but are never reused.
+            if response_was_truncated(body):
+                return None
             return value
         return None
 
@@ -804,6 +824,100 @@ def response_token_usage(body: bytes) -> dict[str, int]:
     }
 
 
+def requested_output_token_metadata(payload: Mapping[str, Any]) -> dict[str, int | str]:
+    """Return only the requested output limit, without logging request content."""
+    for parameter in ("max_completion_tokens", "max_tokens"):
+        value = payload.get(parameter)
+        if type(value) is int and value >= 0:
+            return {
+                "requested_output_token_parameter": parameter,
+                "requested_output_tokens": value,
+                f"requested_{parameter}": value,
+            }
+    return {}
+
+
+def response_finish_reason(body: bytes) -> str | None:
+    """Extract one safe finish reason from OpenAI-compatible response shapes."""
+    try:
+        value = json.loads(body)
+    except (ValueError, UnicodeError):
+        return None
+    if not isinstance(value, dict):
+        return None
+    choices = value.get("choices")
+    if isinstance(choices, list):
+        for choice in choices:
+            if not isinstance(choice, dict):
+                continue
+            for key in ("finish_reason", "stop_reason"):
+                reason = choice.get(key)
+                if isinstance(reason, str) and reason:
+                    return reason
+            details = choice.get("finish_details")
+            if isinstance(details, dict):
+                reason = details.get("type") or details.get("reason")
+                if isinstance(reason, str) and reason:
+                    return reason
+    for key in ("finish_reason", "stop_reason"):
+        reason = value.get(key)
+        if isinstance(reason, str) and reason:
+            return reason
+    details = value.get("incomplete_details")
+    if isinstance(details, dict):
+        reason = details.get("reason")
+        if isinstance(reason, str) and reason:
+            return reason
+    if value.get("status") == "incomplete":
+        return "incomplete"
+    return None
+
+
+def response_was_truncated(body: bytes) -> bool:
+    reason = response_finish_reason(body)
+    if reason is None:
+        return False
+    normalized = re.sub(r"[^a-z0-9]+", "_", reason.casefold()).strip("_")
+    return (
+        normalized
+        in {
+            "length",
+            "max_tokens",
+            "max_token",
+            "max_output_tokens",
+            "max_completion_tokens",
+            "max_length",
+            "length_limit",
+            "output_limit",
+            "token_limit",
+            "incomplete",
+        }
+        or "max_token" in normalized
+        or "token_limit" in normalized
+    )
+
+
+def response_diagnostics(body: bytes) -> dict[str, Any]:
+    usage = response_token_usage(body)
+    return {
+        "finish_reason": response_finish_reason(body),
+        "completion_tokens": usage.get("completion_tokens"),
+        "truncated": response_was_truncated(body),
+    }
+
+
+def _record_job_response(job: dict[str, Any], metadata: Mapping[str, Any]) -> None:
+    if metadata:
+        job.setdefault("llm_response_diagnostics", []).append(dict(metadata))
+
+
+def _job_response_diagnostics(job: Mapping[str, Any] | None) -> dict[str, Any]:
+    responses = list((job or {}).get("llm_response_diagnostics") or [])
+    if not responses:
+        return {"finish_reason": None, "completion_tokens": None, "truncated": False}
+    return dict(next((row for row in reversed(responses) if row.get("truncated")), responses[-1]))
+
+
 class RestrictedCachingTransport(httpx.AsyncBaseTransport):
     """The only Lehmus HTTP boundary: restricted, cached, retried and accounted."""
 
@@ -881,6 +995,7 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
         if not isinstance(payload, dict):
             raise EvaluationError("Lehmus request body was not a JSON object")
         route_kind = "embedding" if path.endswith("/embeddings") else "llm"
+        output_limit = requested_output_token_metadata(payload) if route_kind == "llm" else {}
         token_guard = None
         if route_kind == "embedding":
             try:
@@ -907,6 +1022,10 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
         cache_key = fingerprint(identity)
         cached = None if job.get("refresh_failed") else self.cache.load(cache_key)
         if cached is not None:
+            cached_body = base64.b64decode(cached["body_base64"])
+            diagnostics = response_diagnostics(cached_body) if route_kind == "llm" else {}
+            if route_kind == "llm":
+                _record_job_response(job, {**output_limit, **diagnostics, "cache_hit": True})
             self.event_journal.append(
                 {
                     **provenance,
@@ -914,12 +1033,14 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                     "route_kind": route_kind,
                     "cache_key": cache_key,
                     "model_requested": str(payload.get("model")),
+                    **output_limit,
+                    **diagnostics,
                 }
             )
             return httpx.Response(
                 int(cached["status_code"]),
                 headers=cached.get("headers") or {},
-                content=base64.b64decode(cached["body_base64"]),
+                content=cached_body,
                 request=request,
             )
 
@@ -940,6 +1061,7 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                     "model_requested": str(payload.get("model")),
                     "retry_index": retry_index,
                     "cumulative_attempt_number": cumulative,
+                    **output_limit,
                 }
                 if token_guard:
                     common["embedding_token_guard"] = token_guard
@@ -964,12 +1086,18 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                     finally:
                         await response.aclose()
                     usage = response_token_usage(response_body)
+                    diagnostics = response_diagnostics(response_body) if route_kind == "llm" else {}
+                    if route_kind == "llm":
+                        _record_job_response(
+                            job, {**output_limit, **diagnostics, "cache_hit": False}
+                        )
                     self.event_journal.append(
                         {
                             **common,
                             "event_kind": "http_attempt_finished",
                             "status_code": status,
                             "token_usage": usage,
+                            **diagnostics,
                             "elapsed_seconds": time.monotonic() - started,
                             "request_id": response_headers.get("x-request-id")
                             or response_headers.get("request-id"),
@@ -982,10 +1110,11 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                         request=request,
                     )
                     if 200 <= status < 300:
+                        cache_status = "truncated" if diagnostics.get("truncated") else "success"
                         self.cache.store(
                             cache_key,
                             {
-                                "status": "success",
+                                "status": cache_status,
                                 "status_code": status,
                                 "headers": {
                                     key: value
@@ -996,6 +1125,8 @@ class RestrictedCachingTransport(httpx.AsyncBaseTransport):
                                 "route_kind": route_kind,
                                 "model_requested": str(payload.get("model")),
                                 "provenance": self.cache_provenance,
+                                **output_limit,
+                                **diagnostics,
                             },
                         )
                         return rebuilt
@@ -1164,6 +1295,8 @@ def _score_record(
     score: float | None,
     elapsed: float,
     error_type: str | None = None,
+    judge_max_tokens: int = DEFAULT_JUDGE_MAX_TOKENS,
+    response_metadata: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     record_id = fingerprint(
         {
@@ -1173,7 +1306,7 @@ def _score_record(
             "config_fingerprint": config_fingerprint,
         }
     )
-    return {
+    output = {
         "record_id": record_id,
         "question_id": record["question_id"],
         "metric": decision["metric"],
@@ -1189,7 +1322,21 @@ def _score_record(
         "context_source": decision.get("context_source"),
         "error_type": error_type,
         "not_applicable_reason": decision.get("reason") if status == "not_applicable" else None,
+        "result_origin": "not_applicable" if status == "not_applicable" else "executed",
+        "execution_config_fingerprint": config_fingerprint,
+        "execution_requested_max_tokens": (
+            None if status == "not_applicable" else judge_max_tokens
+        ),
     }
+    if response_metadata:
+        output.update(
+            {
+                "finish_reason": response_metadata.get("finish_reason"),
+                "completion_tokens": response_metadata.get("completion_tokens"),
+                "truncated": bool(response_metadata.get("truncated")),
+            }
+        )
+    return output
 
 
 def _validate_abstention_judgment(value: Any) -> dict[str, Any]:
@@ -1347,10 +1494,11 @@ def evaluation_semantic_configuration(
     judge_model: str,
     embedding_model: str,
     input_fingerprint: str,
+    judge_max_tokens: int = DEFAULT_JUDGE_MAX_TOKENS,
 ) -> dict[str, Any]:
     """Return standard/abstention identity; optional metrics must not alter this value."""
     return {
-        "ragas_version": "0.4.4",
+        "ragas_version": RAGAS_VERSION,
         "judge_role": judge_role,
         "judge_model": judge_model,
         "embedding_model": embedding_model,
@@ -1365,7 +1513,110 @@ def evaluation_semantic_configuration(
         "abstention_schema_version": str(ABSTENTION_RUBRIC_VERSION),
         "abstention_rubric_fingerprint": ABSTENTION_RUBRIC_FINGERPRINT,
         "embedding_max_tokens": 512,
+        "judge_max_tokens": judge_max_tokens,
     }
+
+
+def legacy_semantic_configuration(
+    active_configuration: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Reconstruct the exact pre-3.4.4 configuration (Ragas default was 1024)."""
+    legacy = deepcopy(dict(active_configuration))
+    legacy.pop("judge_max_tokens", None)
+    return legacy
+
+
+def validate_legacy_configuration(
+    legacy_configuration: Mapping[str, Any],
+    active_configuration: Mapping[str, Any],
+) -> None:
+    """Require output budget to be the sole execution-relevant difference."""
+    legacy = deepcopy(dict(legacy_configuration))
+    active = deepcopy(dict(active_configuration))
+    legacy_limit = legacy.pop("judge_max_tokens", LEGACY_JUDGE_MAX_TOKENS)
+    active_limit = active.pop("judge_max_tokens", None)
+    if legacy_limit != LEGACY_JUDGE_MAX_TOKENS:
+        raise LegacyConfigurationError("Legacy judge output limit is not 1024")
+    if type(active_limit) is not int or active_limit <= legacy_limit:
+        raise LegacyConfigurationError("Active judge output limit must exceed the legacy limit")
+    if legacy != active:
+        raise LegacyConfigurationError(
+            "Legacy evaluation configuration differs in more than the judge output limit"
+        )
+
+
+def _adopt_legacy_row(
+    row: Mapping[str, Any],
+    *,
+    active_config_fingerprint: str,
+    active_judge_max_tokens: int,
+    execution_requested_max_tokens: int,
+) -> dict[str, Any]:
+    adopted = dict(row)
+    original_config = str(row["config_fingerprint"])
+    original_record = str(row.get("record_id") or "")
+    adopted.update(
+        {
+            "config_fingerprint": active_config_fingerprint,
+            "record_id": fingerprint(
+                {
+                    "question_id": row["question_id"],
+                    "metric": row["metric"],
+                    "judge_role": row["judge_role"],
+                    "config_fingerprint": active_config_fingerprint,
+                }
+            ),
+            "result_origin": "adopted_legacy_success",
+            "adopted_legacy_success": True,
+            "adopted_from_record_id": original_record or None,
+            "execution_config_fingerprint": original_config,
+            "execution_requested_max_tokens": execution_requested_max_tokens,
+            "active_judge_max_tokens": active_judge_max_tokens,
+        }
+    )
+    return adopted
+
+
+def adopt_legacy_successes(
+    store: CheckpointStore,
+    *,
+    selected_question_ids: set[str],
+    judge_role: str,
+    input_fingerprint: str,
+    legacy_configuration: Mapping[str, Any],
+    active_configuration: Mapping[str, Any],
+    active_config_fingerprint: str,
+    active_judge_max_tokens: int,
+    execution_requested_max_tokens: int = LEGACY_JUDGE_MAX_TOKENS,
+) -> int:
+    """Copy compatible successes under the active key while retaining execution identity."""
+    validate_legacy_configuration(legacy_configuration, active_configuration)
+    legacy_fingerprint = fingerprint(legacy_configuration)
+    adopted = 0
+    for row in list(store.records()):
+        if (
+            row.get("status") != "success"
+            or row.get("config_fingerprint") != legacy_fingerprint
+            or row.get("judge_role") != judge_role
+            or row.get("judge_model") != active_configuration.get("judge_model")
+            or row.get("input_fingerprint") != input_fingerprint
+            or str(row.get("question_id")) not in selected_question_ids
+        ):
+            continue
+        active_key = list(store.key(row))
+        active_key[store.key_fields.index("config_fingerprint")] = active_config_fingerprint
+        if store.get(tuple(active_key)) is not None:
+            continue
+        store.upsert(
+            _adopt_legacy_row(
+                row,
+                active_config_fingerprint=active_config_fingerprint,
+                active_judge_max_tokens=active_judge_max_tokens,
+                execution_requested_max_tokens=execution_requested_max_tokens,
+            )
+        )
+        adopted += 1
+    return adopted
 
 
 def direct_relevancy_configuration(*, judge_model: str, input_fingerprint: str) -> dict[str, Any]:
@@ -1419,6 +1670,7 @@ def _summary_counts(
     ]
     planned = [decision for row in selected for decision in metric_plan(row)]
     counts = Counter(str(row.get("status")) for row in relevant)
+    origins = Counter(str(row.get("result_origin") or "legacy_unlabeled") for row in relevant)
     per_metric: dict[str, Any] = {}
     for metric in ALL_METRICS:
         decisions = [row for row in planned if row["metric"] == metric]
@@ -1472,7 +1724,7 @@ def _summary_counts(
     direct_status = Counter(str(row.get("status")) for row in direct_relevant)
     direct_applicable = sum(bool(row["applicable"]) for row in direct_planned)
     return {
-        "phase": "3.4.1.1",
+        "phase": "3.4.4",
         "selected_question_ids": [row["question_id"] for row in selected],
         "judge_role": judge_role,
         "config_fingerprint": config_fingerprint,
@@ -1488,6 +1740,7 @@ def _summary_counts(
             - counts["failure"]
             - counts["undefined"],
         },
+        "result_origin_counts": dict(origins),
         "metrics": per_metric,
         "abstention": {
             "applicable": sum(row["question_type"] == "unanswerable" for row in selected),
@@ -1578,6 +1831,7 @@ async def evaluate(args: argparse.Namespace) -> int:
         judge_model=judge_model,
         embedding_model=settings.embedding_model,
         input_fingerprint=preparation["input_fingerprint"],
+        judge_max_tokens=args.judge_max_tokens,
     )
     config_fingerprint = fingerprint(semantic_config)
     direct_config = (
@@ -1590,7 +1844,7 @@ async def evaluate(args: argparse.Namespace) -> int:
     )
     direct_config_fingerprint = fingerprint(direct_config) if direct_config is not None else None
     invocation_config = {
-        "phase": "3.4.1.1",
+        "phase": "3.4.4",
         "mode": "pilot" if args.pilot else "full_evaluation",
         "selected_question_ids": [row["question_id"] for row in selected],
         "judge_role": args.judge,
@@ -1603,8 +1857,10 @@ async def evaluate(args: argparse.Namespace) -> int:
         "timeout_seconds": args.timeout_seconds,
         "maximum_retries": args.maximum_retries,
         "metric_timeout_seconds": args.metric_timeout_seconds,
+        "judge_max_tokens": args.judge_max_tokens,
         "refresh_failed": args.refresh_failed,
         "resume": args.resume,
+        "adopt_legacy_successes": args.adopt_legacy_successes,
         "transport_retries_disabled": True,
         "allowed_route_kinds": ["chat/completions", "embeddings"],
         "semantic_configuration": semantic_config,
@@ -1632,6 +1888,39 @@ async def evaluate(args: argparse.Namespace) -> int:
         ("config_fingerprint", "judge_role", "question_id", "metric"),
     )
 
+    adoption_counts = {"standard_ragas": 0, "structured_abstention": 0}
+    if args.adopt_legacy_successes:
+        legacy_config = legacy_semantic_configuration(semantic_config)
+        selected_ids = {str(row["question_id"]) for row in selected}
+        adoption_counts["standard_ragas"] = adopt_legacy_successes(
+            scores,
+            selected_question_ids=selected_ids,
+            judge_role=args.judge,
+            input_fingerprint=preparation["input_fingerprint"],
+            legacy_configuration=legacy_config,
+            active_configuration=semantic_config,
+            active_config_fingerprint=config_fingerprint,
+            active_judge_max_tokens=args.judge_max_tokens,
+        )
+        adoption_counts["structured_abstention"] = adopt_legacy_successes(
+            abstentions,
+            selected_question_ids=selected_ids,
+            judge_role=args.judge,
+            input_fingerprint=preparation["input_fingerprint"],
+            legacy_configuration=legacy_config,
+            active_configuration=semantic_config,
+            active_config_fingerprint=config_fingerprint,
+            active_judge_max_tokens=args.judge_max_tokens,
+            execution_requested_max_tokens=800,
+        )
+        invocation_config["legacy_success_adoption"] = {
+            "source_config_fingerprint": fingerprint(legacy_config),
+            "source_judge_max_tokens": LEGACY_JUDGE_MAX_TOKENS,
+            "only_configuration_difference": "judge_max_tokens",
+            "adopted": adoption_counts,
+        }
+        atomic_write(EVALUATION_CONFIG, invocation_config)
+
     # Materialize explicit N/A checkpoints before any network call.
     for record in selected:
         for decision in metric_plan(record):
@@ -1648,6 +1937,7 @@ async def evaluate(args: argparse.Namespace) -> int:
                     status="not_applicable",
                     score=None,
                     elapsed=0.0,
+                    judge_max_tokens=args.judge_max_tokens,
                 )
             )
         direct_decision = direct_relevancy_plan(record)
@@ -1741,6 +2031,7 @@ async def evaluate(args: argparse.Namespace) -> int:
         provider="openai",
         client=client,
         mode=instructor.Mode.JSON,
+        max_tokens=args.judge_max_tokens,
     )
     embeddings = embedding_factory(
         provider="openai",
@@ -1792,18 +2083,17 @@ async def evaluate(args: argparse.Namespace) -> int:
                         }
                     ):
                         continue
-                    job_token = REQUEST_JOB.set(
-                        {
-                            "question_id": record["question_id"],
-                            "metric": decision["metric"],
-                            "judge_role": args.judge,
-                            "refresh_failed": bool(
-                                args.refresh_failed
-                                and existing
-                                and existing.get("status") in {"failure", "undefined"}
-                            ),
-                        }
-                    )
+                    job_metadata = {
+                        "question_id": record["question_id"],
+                        "metric": decision["metric"],
+                        "judge_role": args.judge,
+                        "refresh_failed": bool(
+                            args.refresh_failed
+                            and existing
+                            and existing.get("status") in {"failure", "undefined"}
+                        ),
+                    }
+                    job_token = REQUEST_JOB.set(job_metadata)
                     started = time.monotonic()
                     try:
                         result = await asyncio.wait_for(
@@ -1823,6 +2113,7 @@ async def evaluate(args: argparse.Namespace) -> int:
                             status, score, error_type = "success", float(value), None
                     except Exception as error:  # noqa: BLE001 - checkpoint every metric failure
                         status, score, error_type = "failure", None, type(error).__name__
+                        diagnostics = _job_response_diagnostics(job_metadata)
                         issues.append(
                             {
                                 "question_id": record["question_id"],
@@ -1831,10 +2122,29 @@ async def evaluate(args: argparse.Namespace) -> int:
                                 "error_type": error_type,
                                 "input_fingerprint": preparation["input_fingerprint"],
                                 "config_fingerprint": config_fingerprint,
+                                **diagnostics,
                             }
                         )
                         if _has_request_cap(error):
                             transport.stop("request_cap")
+                    diagnostics = _job_response_diagnostics(job_metadata)
+                    if diagnostics.get("truncated") and status != "failure":
+                        status, score, error_type = (
+                            "failure",
+                            None,
+                            TruncatedLLMResponseError.__name__,
+                        )
+                        issues.append(
+                            {
+                                "question_id": record["question_id"],
+                                "metric": decision["metric"],
+                                "judge_role": args.judge,
+                                "error_type": error_type,
+                                "input_fingerprint": preparation["input_fingerprint"],
+                                "config_fingerprint": config_fingerprint,
+                                **diagnostics,
+                            }
+                        )
                     scores.upsert(
                         _score_record(
                             record=record,
@@ -1847,6 +2157,8 @@ async def evaluate(args: argparse.Namespace) -> int:
                             score=score,
                             elapsed=time.monotonic() - started,
                             error_type=error_type,
+                            judge_max_tokens=args.judge_max_tokens,
+                            response_metadata=diagnostics,
                         )
                     )
                 elif kind == "abstention":
@@ -1882,6 +2194,9 @@ async def evaluate(args: argparse.Namespace) -> int:
                         "judge_model": judge_model,
                         "input_fingerprint": preparation["input_fingerprint"],
                         "config_fingerprint": config_fingerprint,
+                        "result_origin": "executed",
+                        "execution_config_fingerprint": config_fingerprint,
+                        "execution_requested_max_tokens": 800,
                         "expected_response_behavior": record["expected_response_behavior"],
                         "sensitivity_exception": (
                             record["question_id"] in SENSITIVITY_EXCEPTION_IDS
@@ -1968,6 +2283,9 @@ async def evaluate(args: argparse.Namespace) -> int:
                         "applicable": True,
                         "input_fingerprint": preparation["input_fingerprint"],
                         "config_fingerprint": direct_config_fingerprint,
+                        "result_origin": "executed",
+                        "execution_config_fingerprint": direct_config_fingerprint,
+                        "execution_requested_max_tokens": 500,
                         "rubric_version": DIRECT_RELEVANCY_RUBRIC_VERSION,
                         "rubric_fingerprint": DIRECT_RELEVANCY_RUBRIC_FINGERPRINT,
                     }
@@ -2039,6 +2357,8 @@ async def evaluate(args: argparse.Namespace) -> int:
     summary["maximum_total_api_attempts"] = args.maximum_total_api_attempts
     summary["historical_attempts_at_run_start"] = historical
     summary["new_attempts"] = budget.new
+    summary["judge_max_tokens"] = args.judge_max_tokens
+    summary["legacy_success_adoption"] = adoption_counts
     atomic_write(EVALUATION_SUMMARY, summary)
     return 2 if stop.is_set() else 0
 
@@ -2051,6 +2371,14 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--full-evaluation", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="Verify and plan without live calls")
     parser.add_argument("--resume", action="store_true", help="Reuse successful checkpoints/cache")
+    parser.add_argument(
+        "--adopt-legacy-successes",
+        action="store_true",
+        help=(
+            "With --resume, adopt compatible successful 1024-token pilot checkpoints while "
+            "retaining their original execution provenance"
+        ),
+    )
     parser.add_argument(
         "--refresh-failed",
         action="store_true",
@@ -2067,6 +2395,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--maximum-total-api-attempts", type=int, default=2000)
     parser.add_argument("--timeout-seconds", type=float, default=90.0)
     parser.add_argument("--metric-timeout-seconds", type=float, default=300.0)
+    parser.add_argument(
+        "--judge-max-tokens",
+        type=int,
+        default=DEFAULT_JUDGE_MAX_TOKENS,
+        help="Maximum completion tokens for each standard Ragas judge request",
+    )
     parser.add_argument("--maximum-retries", type=int, default=2)
     return parser
 
@@ -2081,13 +2415,23 @@ def main() -> None:
         raise SystemExit("--timeout-seconds must be positive")
     if args.metric_timeout_seconds <= 0 or not math.isfinite(args.metric_timeout_seconds):
         raise SystemExit("--metric-timeout-seconds must be positive and finite")
+    if args.judge_max_tokens <= 0:
+        raise SystemExit("--judge-max-tokens must be positive")
     if args.refresh_failed and not args.resume:
         raise SystemExit("--refresh-failed requires --resume")
+    if args.adopt_legacy_successes and not args.resume:
+        raise SystemExit("--adopt-legacy-successes requires --resume")
     if args.prepare_only:
-        if args.question_id or args.judge or args.resume or args.include_direct_relevancy:
+        if (
+            args.question_id
+            or args.judge
+            or args.resume
+            or args.adopt_legacy_successes
+            or args.include_direct_relevancy
+        ):
             raise SystemExit(
-                "Preparation does not accept --question-id, --judge, --resume, or "
-                "--include-direct-relevancy"
+                "Preparation does not accept --question-id, --judge, --resume, "
+                "--adopt-legacy-successes, or --include-direct-relevancy"
             )
         records, summary = prepare_evaluation_inputs(write=not args.dry_run)
         action = "verified" if args.dry_run else "written"

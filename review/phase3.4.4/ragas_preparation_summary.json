@@ -1,0 +1,38 @@
+{
+  "answerable_records": 90,
+  "conditional_unanswerable_metric_records": 3,
+  "context_policy": {
+    "faithfulness": "generation_associated_context_texts",
+    "order_and_duplicates_preserved": true,
+    "retrieval_metrics": "independent_retrieval_context_texts"
+  },
+  "dataset_sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+  "input_fingerprint": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
+  "phase": "3.2",
+  "record_count": 100,
+  "request_dataset_sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060",
+  "response_correspondence": {
+    "normalized_records": 100,
+    "raw_records": 200,
+    "raw_to_normalized_comparisons": 200
+  },
+  "response_fingerprints": {
+    "rag_collection_results.jsonl": {
+      "approved_review_sha256": "a05cf172c1267db19a7bf269a17ef61a8a5895c19b76d83f08227ace4eaaa724",
+      "local_sha256": "a05cf172c1267db19a7bf269a17ef61a8a5895c19b76d83f08227ace4eaaa724",
+      "verification_mode": "exact_approved_bytes"
+    },
+    "rag_raw_responses.jsonl": {
+      "approved_review_sha256": "fbf342ca377dec5a49ca334c6401ee92f7741104a2a069542d9b46e077680ea2",
+      "local_sha256": "fbf342ca377dec5a49ca334c6401ee92f7741104a2a069542d9b46e077680ea2",
+      "verification_mode": "exact_approved_bytes"
+    }
+  },
+  "sensitivity_exception_question_ids": [
+    "Q-092",
+    "Q-096"
+  ],
+  "status": "prepared",
+  "unanswerable_records": 10,
+  "unanswerable_reference_policy": "null_reference_preserved_no_fabrication"
+}

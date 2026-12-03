@@ -65,13 +65,14 @@ PHASE32_REQUIRED = (
 PHASE34_REQUIRED = (
     "ragas_scores.jsonl",
     "ragas_abstention_results.jsonl",
+    "ragas_direct_relevancy_results.jsonl",
     "ragas_evaluation_summary.json",
     "ragas_evaluation_config.json",
     "ragas_http_events.jsonl",
     "ragas_evaluation_issues.jsonl",
 )
+PHASE344_REQUIRED = PHASE34_REQUIRED
 PHASE3411_OPTIONAL = (
-    "ragas_direct_relevancy_results.jsonl",
     "ragas_methodology_calibration_summary.json",
     "ragas_methodology_calibration_http_events.jsonl",
     "ragas_methodology_calibration_results_v2.jsonl",
@@ -350,9 +351,10 @@ def main() -> None:
         paths = [PRIVATE / name for name in PHASE22_REQUIRED]
     elif args.phase == "3.2":
         paths = [ROOT / "results/private" / name for name in PHASE32_REQUIRED]
-    elif args.phase in {"3.4", "3.4.1.1"}:
+    elif args.phase in {"3.4", "3.4.1.1", "3.4.4"}:
         results_private = ROOT / "results/private"
-        paths = [results_private / name for name in (*PHASE32_REQUIRED, *PHASE34_REQUIRED)]
+        phase_required = PHASE344_REQUIRED if args.phase == "3.4.4" else PHASE34_REQUIRED
+        paths = [results_private / name for name in (*PHASE32_REQUIRED, *phase_required)]
         if args.phase == "3.4.1.1":
             paths += [
                 results_private / name

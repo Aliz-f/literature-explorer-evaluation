@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import gzip
 import hashlib
 import io
@@ -288,6 +289,7 @@ class MethodologyCorrectionTests(unittest.TestCase):
             judge_model="judge", input_fingerprint="input"
         )
         self.assertEqual(standard["abstention_schema_version"], "2")
+        self.assertEqual(standard["judge_max_tokens"], 4096)
         self.assertEqual(
             standard["abstention_rubric_fingerprint"],
             evaluation.fingerprint(evaluation.ABSTENTION_PROMPT_SPECIFICATION),
@@ -301,6 +303,166 @@ class MethodologyCorrectionTests(unittest.TestCase):
         self.assertNotEqual(calibration.HTTP_EVENTS, evaluation.HTTP_EVENTS)
         self.assertIn("v2", calibration.CACHE.name)
         self.assertIn("v2", calibration.CHECKPOINT.name)
+
+    def test_judge_output_budget_is_configurable_and_fingerprinted(self) -> None:
+        parser = evaluation.build_parser()
+        defaults = parser.parse_args(["--pilot", "--judge", "primary"])
+        configured = parser.parse_args(
+            ["--pilot", "--judge", "primary", "--judge-max-tokens", "6144"]
+        )
+        self.assertEqual(defaults.judge_max_tokens, 4096)
+        self.assertEqual(configured.judge_max_tokens, 6144)
+        base = {
+            "judge_role": "primary",
+            "judge_model": "judge",
+            "embedding_model": "embedding",
+            "input_fingerprint": "input",
+        }
+        default_config = evaluation.evaluation_semantic_configuration(**base)
+        larger_config = evaluation.evaluation_semantic_configuration(
+            **base, judge_max_tokens=configured.judge_max_tokens
+        )
+        self.assertNotEqual(
+            evaluation.fingerprint(default_config), evaluation.fingerprint(larger_config)
+        )
+
+    def test_legacy_success_adoption_preserves_execution_provenance(self) -> None:
+        active = evaluation.evaluation_semantic_configuration(
+            judge_role="primary",
+            judge_model="judge",
+            embedding_model="embedding",
+            input_fingerprint="input",
+        )
+        legacy = evaluation.legacy_semantic_configuration(active)
+        with tempfile.TemporaryDirectory() as temporary:
+            store = evaluation.CheckpointStore(
+                Path(temporary) / "scores.jsonl",
+                ("config_fingerprint", "judge_role", "question_id", "metric"),
+            )
+            original = {
+                "record_id": "original-record",
+                "question_id": "Q-001",
+                "metric": "faithfulness",
+                "judge_role": "primary",
+                "judge_model": "judge",
+                "input_fingerprint": "input",
+                "config_fingerprint": evaluation.fingerprint(legacy),
+                "status": "success",
+                "score": 0.75,
+            }
+            store.upsert(original)
+            adopted = evaluation.adopt_legacy_successes(
+                store,
+                selected_question_ids={"Q-001"},
+                judge_role="primary",
+                input_fingerprint="input",
+                legacy_configuration=legacy,
+                active_configuration=active,
+                active_config_fingerprint=evaluation.fingerprint(active),
+                active_judge_max_tokens=4096,
+            )
+            rows = store.records()
+        self.assertEqual(adopted, 1)
+        self.assertEqual(len(rows), 2)
+        current = next(
+            row for row in rows if row["config_fingerprint"] == evaluation.fingerprint(active)
+        )
+        self.assertEqual(current["result_origin"], "adopted_legacy_success")
+        self.assertEqual(current["execution_config_fingerprint"], evaluation.fingerprint(legacy))
+        self.assertEqual(current["execution_requested_max_tokens"], 1024)
+        self.assertEqual(current["active_judge_max_tokens"], 4096)
+        self.assertEqual(
+            next(row for row in rows if row["record_id"] == "original-record"), original
+        )
+
+    def test_incompatible_legacy_configuration_is_rejected(self) -> None:
+        active = evaluation.evaluation_semantic_configuration(
+            judge_role="primary",
+            judge_model="judge",
+            embedding_model="embedding",
+            input_fingerprint="input",
+        )
+        incompatible = evaluation.legacy_semantic_configuration(active)
+        incompatible["metrics"]["answer_relevancy"]["strictness"] = 2
+        with self.assertRaises(evaluation.LegacyConfigurationError):
+            evaluation.validate_legacy_configuration(incompatible, active)
+
+    def test_resume_adoption_does_not_replace_active_success(self) -> None:
+        active = evaluation.evaluation_semantic_configuration(
+            judge_role="primary",
+            judge_model="judge",
+            embedding_model="embedding",
+            input_fingerprint="input",
+        )
+        legacy = evaluation.legacy_semantic_configuration(active)
+        with tempfile.TemporaryDirectory() as temporary:
+            store = evaluation.CheckpointStore(
+                Path(temporary) / "scores.jsonl",
+                ("config_fingerprint", "judge_role", "question_id", "metric"),
+            )
+            common = {
+                "question_id": "Q-001",
+                "metric": "faithfulness",
+                "judge_role": "primary",
+                "judge_model": "judge",
+                "input_fingerprint": "input",
+                "status": "success",
+            }
+            store.upsert(
+                {
+                    **common,
+                    "record_id": "legacy",
+                    "config_fingerprint": evaluation.fingerprint(legacy),
+                    "score": 0.5,
+                }
+            )
+            store.upsert(
+                {
+                    **common,
+                    "record_id": "active",
+                    "config_fingerprint": evaluation.fingerprint(active),
+                    "score": 0.9,
+                }
+            )
+            adopted = evaluation.adopt_legacy_successes(
+                store,
+                selected_question_ids={"Q-001"},
+                judge_role="primary",
+                input_fingerprint="input",
+                legacy_configuration=legacy,
+                active_configuration=active,
+                active_config_fingerprint=evaluation.fingerprint(active),
+                active_judge_max_tokens=4096,
+            )
+            current = store.get(
+                (evaluation.fingerprint(active), "primary", "Q-001", "faithfulness")
+            )
+        self.assertEqual(adopted, 0)
+        self.assertEqual(current["record_id"], "active")
+        self.assertEqual(current["score"], 0.9)
+
+    def test_summary_filters_historical_and_active_duplicate_scores(self) -> None:
+        record = prepared_record()
+        rows = [
+            {
+                "question_id": "Q-001",
+                "metric": "faithfulness",
+                "judge_role": "primary",
+                "config_fingerprint": config,
+                "status": "success",
+                "score": score,
+                "result_origin": origin,
+            }
+            for config, score, origin in (
+                ("legacy", 0.5, "executed"),
+                ("active", 0.5, "adopted_legacy_success"),
+            )
+        ]
+        summary = evaluation._summary_counts(
+            [record], rows, [], judge_role="primary", config_fingerprint="active", events=[]
+        )
+        self.assertEqual(summary["metric_status_counts"]["successful"], 1)
+        self.assertEqual(summary["result_origin_counts"], {"adopted_legacy_success": 1})
 
     def test_offline_calibration_prints_fixed_plan_without_loading_settings(self) -> None:
         output = io.StringIO()
@@ -382,6 +544,68 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
         events = load_jsonl(self.root / "events.jsonl")
         self.assertEqual(sum(row["event_kind"] == "http_attempt_started" for row in events), 1)
         self.assertEqual(sum(row["event_kind"] == "cache_hit" for row in events), 1)
+
+    async def test_finish_reason_is_extracted_and_truncated_response_is_not_reused(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.calls += 1
+            return httpx.Response(
+                200,
+                json={
+                    "choices": [{"finish_reason": "length", "message": {"content": "x"}}],
+                    "usage": {"completion_tokens": 4096, "total_tokens": 4100},
+                },
+            )
+
+        transport = self.transport(handler)
+        request = httpx.Request(
+            "POST",
+            "https://private.invalid/v1/chat/completions",
+            json={"model": "judge", "messages": [], "max_tokens": 4096},
+        )
+        token = evaluation.REQUEST_JOB.set(
+            {"question_id": "Q-001", "metric": "faithfulness", "judge_role": "primary"}
+        )
+        try:
+            await transport.handle_async_request(request)
+            await transport.handle_async_request(request)
+        finally:
+            evaluation.REQUEST_JOB.reset(token)
+        self.assertEqual(self.calls, 2)
+        events = load_jsonl(self.root / "events.jsonl")
+        finishes = [row for row in events if row["event_kind"] == "http_attempt_finished"]
+        self.assertEqual([row["finish_reason"] for row in finishes], ["length", "length"])
+        self.assertTrue(all(row["truncated"] for row in finishes))
+        self.assertTrue(all(row["completion_tokens"] == 4096 for row in finishes))
+        self.assertTrue(all(row["requested_max_tokens"] == 4096 for row in finishes))
+        cached = [json.loads(path.read_text()) for path in (self.root / "cache").glob("*.json")]
+        self.assertEqual(cached[0]["status"], "truncated")
+
+    def test_finish_reason_extraction_supports_equivalent_incomplete_shape(self) -> None:
+        body = json.dumps(
+            {"status": "incomplete", "incomplete_details": {"reason": "max_output_tokens"}}
+        ).encode()
+        self.assertEqual(evaluation.response_finish_reason(body), "max_output_tokens")
+        self.assertTrue(evaluation.response_was_truncated(body))
+
+    def test_existing_success_labeled_cache_entry_is_rejected_if_truncated(self) -> None:
+        cache = evaluation.HTTPResponseCache(self.root / "legacy-cache")
+        body = json.dumps(
+            {
+                "choices": [{"finish_reason": "length"}],
+                "usage": {"completion_tokens": 1024},
+            }
+        ).encode()
+        cache.store(
+            "legacy",
+            {
+                "status": "success",
+                "status_code": 200,
+                "headers": {},
+                "body_base64": base64.b64encode(body).decode(),
+            },
+        )
+        self.assertIsNone(cache.load("legacy"))
+        self.assertTrue((self.root / "legacy-cache/legacy.json").is_file())
 
     async def test_request_cap_is_enforced_at_http_boundary(self) -> None:
         def handler(request: httpx.Request) -> httpx.Response:

@@ -1,4 +1,4 @@
-# Ragas evaluation — Phases 3.2 through 3.4.1.1
+# Ragas evaluation — Phases 3.2 through 3.4.4
 
 Phase 3.2 is an offline, fail-closed preparation step. It reuses the approved frozen-input verifier
 for the 100-record dataset and request hashes, verifies the local normalized and raw response files
@@ -103,6 +103,34 @@ provider-reported token counts when present; cache hits do not add consumed toke
 contains no prompts or credentials. Accounting in the summary is cumulative across both judges
 for the Phase 3 runner only; the earlier 16 compatibility requests are documented separately.
 
+Ragas 0.4.4's installed `InstructorLLM` defaults `max_tokens` to 1024. Phase 3.4.4 explicitly passes
+`max_tokens` through `llm_factory`; `--judge-max-tokens` defaults to 4096 and participates in the
+semantic configuration fingerprint, checkpoint identity, HTTP-cache provenance, and exported
+configuration. The transport records the requested output-token parameter/value, finish reason,
+completion-token count, question ID, metric, and judge role without recording prompts. A response
+with `finish_reason=length`, an incomplete/max-token equivalent, or another recognized token-limit
+indicator is retained as diagnostic evidence but is not a reusable successful cache entry. A
+4096-token truncation remains a failed checkpoint with a null score and explicit diagnostics; the
+runner does not fall back to an unlimited output length.
+
+The original primary pilot used the implicit 1024-token limit. To recover only failed/missing work
+while preserving completed work, run the corrected pilot with:
+
+```bash
+uv run python -m literature_eval.ragas_evaluation --pilot --judge primary \
+  --include-direct-relevancy --resume --adopt-legacy-successes
+```
+
+Legacy adoption accepts successful 1024-token pilot checkpoints only when input fingerprint,
+judge, Ragas version, five metric definitions, and rubric fingerprints match and the sole semantic
+configuration difference is the standard-judge output limit. Original rows remain unchanged.
+Adopted active rows are labeled `adopted_legacy_success` and retain the original execution
+fingerprint and 1024-token budget; newly run scores are labeled `executed` with the active budget.
+Summaries select only the active configuration, so historical and adopted rows are not
+double-counted. The unchanged five direct-relevancy successes resume under their separate unchanged
+fingerprint, and the unchanged 800-token structured-abstention success is adopted without a new
+request. `--adopt-legacy-successes` is valid only with `--resume`.
+
 Embedding inputs are never truncated. A model-specific tiktoken encoding is used when available;
 otherwise UTF-8 byte length is recorded as a conservative upper-bound guard. Inputs over 512 are
 rejected and journaled before an HTTP attempt.
@@ -121,8 +149,27 @@ Live runs incrementally maintain these ignored private artifacts:
 Standard Ragas status is one of success, failure, undefined, or not applicable, and every
 non-success score is null. The supplementary checkpoint also uses an explicit `missing` status for
 planned work that has not completed. The Phase 3.2 and later Phase 3.4 private review presets are
-available through `scripts/export_review_artifacts.py`. No new live calibration, pilot, or full
-evaluation was run as part of this correction.
+available through `scripts/export_review_artifacts.py`; Phase 3.4.4 has its own corrected-pilot
+preset, while `review/phase3.4` remains the original pilot snapshot. No new live calibration,
+pilot, or full evaluation was run as part of this correction.
+
+## Original primary pilot and Phase 3.4.4 diagnosis
+
+The six-question primary pilot produced 17 successful standard Ragas scores out of 25 applicable
+scores, eight failures, and five not-applicable records. All eight failures were
+`IncompleteOutputException`. Cached response metadata confirmed `completion_tokens=1024` and
+`finish_reason=length` for Q-001 factual correctness and faithfulness; Q-021 faithfulness; Q-046
+factual correctness and faithfulness; and Q-066 context recall, factual correctness, and
+faithfulness. These responses were truncated at the installed Ragas default. The pilot also
+completed five supplementary direct-response-relevancy assessments and one structured abstention
+assessment. All 73 actual Lehmus requests returned HTTP 200, demonstrating why transport success
+must be reported separately from successful structured metric parsing.
+
+Ragas `AnswerRelevancy(strictness=3)` generates multiple samples. Persistent cache reuse of an
+identical judge request can reduce effective sampling diversity, so cache-hit accounting must be
+retained when interpreting it. The custom direct-response-relevancy assessment remains separately
+reported supplementary evidence; it is not standard Ragas and does not replace AnswerRelevancy or
+any other standard metric.
 
 ## Phase 3.4.1 calibration correction
 

@@ -664,3 +664,45 @@ new calibration artifacts when present.
 No live calibration, pilot, full evaluation, LiteratureExplorer request, dependency change, data
 regeneration, commit, or push was performed for this correction. Offline verification results for
 the new implementation are recorded at handoff rather than predeclared here.
+
+
+### Phase 3.4.4 — Pilot reliability correction (2026-12-03)
+
+The six-question primary-judge pilot recorded 17 successful standard Ragas scores out of 25
+applicable scores, eight `IncompleteOutputException` failures, and five not-applicable scores. It
+also completed five custom direct-response-relevancy assessments and one structured abstention
+assessment. The HTTP journal contains 73 actual Lehmus requests, all HTTP 200; HTTP success did not
+guarantee that Instructor could parse a complete structured metric response.
+
+Metadata-only inspection of the eight corresponding local cache entries confirmed truncation. Each
+reported exactly 1024 completion tokens and `finish_reason=length`: Q-001 factual correctness and
+faithfulness; Q-021 faithfulness; Q-046 factual correctness and faithfulness; and Q-066 context
+recall, factual correctness, and faithfulness. No prompt or response content was needed for this
+diagnosis. Offline inspection of installed Ragas 0.4.4 confirmed that `InstructorModelArgs` defaults
+`max_tokens` to 1024 and that `llm_factory` forwards keyword model arguments to `InstructorLLM`.
+
+The evaluator now passes an explicit configurable `max_tokens` through `llm_factory`.
+`--judge-max-tokens` defaults to 4096 and is included in semantic configuration, fingerprints,
+cache provenance, checkpoints, summaries, and exportable invocation configuration. Safe HTTP
+diagnostics now include the requested limit, finish reason, completion tokens, question ID, metric,
+and judge role. Token-limit/incomplete responses are not reusable successful cache entries. If a
+4096-token call still truncates, its metric remains a null-score failure with explicit diagnostics;
+there is no automatic unlimited retry.
+
+`--resume --adopt-legacy-successes` preserves the original 1024-token successes only after exact
+input, judge, Ragas-version, metric, and rubric compatibility checks establish that the output
+limit is the sole relevant difference. Original success and failure rows remain; adopted active
+rows retain their original execution fingerprint and 1024-token budget and are distinguished from
+new execution. Active-configuration summary filtering prevents double counting. The five successful
+supplementary relevancy rows reuse their unchanged separate configuration, and the successful
+800-token abstention row is adopted because its rubric and request configuration did not change.
+Only failed or missing work is eligible for new requests.
+
+The Phase 3.4 export preset now includes `ragas_direct_relevancy_results.jsonl`; a Phase 3.4.4
+preset includes inputs, current score/configuration/summary/issues, abstention and supplementary
+relevancy results, and the safe HTTP journal. `review/phase3.4` is not regenerated and remains the
+original failed-pilot snapshot. Raw judge-cache directories, `.env`, credentials, and endpoint URLs
+are excluded. Ragas AnswerRelevancy cache reuse can reduce effective sampling diversity. The custom
+direct-response-relevancy result remains supplementary and separately reported, not a replacement
+for standard Ragas. This correction performs no live calibration, pilot, full evaluation, or
+LiteratureExplorer request and changes no frozen data or dependencies.

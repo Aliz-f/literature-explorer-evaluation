@@ -45,7 +45,9 @@ class ReviewExportTests(unittest.TestCase):
         )
         self.assertIn("ragas_scores.jsonl", exporter.PHASE34_REQUIRED)
         self.assertIn("ragas_http_events.jsonl", exporter.PHASE34_REQUIRED)
-        self.assertIn("ragas_direct_relevancy_results.jsonl", exporter.PHASE3411_OPTIONAL)
+        self.assertIn("ragas_direct_relevancy_results.jsonl", exporter.PHASE34_REQUIRED)
+        self.assertIn("ragas_direct_relevancy_results.jsonl", exporter.PHASE344_REQUIRED)
+        self.assertEqual(exporter.PHASE344_REQUIRED, exporter.PHASE34_REQUIRED)
         self.assertIn("ragas_methodology_calibration_summary.json", exporter.PHASE3411_OPTIONAL)
         self.assertIn(
             "ragas_methodology_calibration_http_events.jsonl",
