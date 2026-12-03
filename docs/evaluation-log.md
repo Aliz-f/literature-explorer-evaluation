@@ -1155,3 +1155,19 @@ See [protocol](phase4-retrievability-expansion.md). Upcoming sample sizes approv
 in principle: 30 paraphrases, 20 questions in each of Finnish/Persian, 20
 source-explicit probes. Exact variants and per-phase execution still require
 review. Expected nominal final cumulative 645; future maxima 715.
+
+### Phase 4.3.2–4.3.3 — Execution and independent archive review
+
+Local checks reported 269 passing tests, 103 formatted files and completed
+80 new retrieval-only probes. Archive at cbf7084: six reconstructed artifacts,
+13 parts and byte counts independently verified; protocol hash and case file
+matched. 80 starts/finishes, raw records and normalized records; sequence
+386–465, no retries. Raw response context texts and source identifiers agree
+with normalized records. Recomputed target hits/ranks: original 37/40 (MRR .925),
+metadata 36/40 (.875), topic 34/40 (.795833); combined 107/120 (.865278).
+Coverage 37/40, no recovery of papers 072, 082, 114. Ten supplementary misses
+reviewed; broad topic wording and competing relevant documents limit causal
+interpretation. See [review](phase4-retrievability-expansion-review.md) for all
+six pins. Phase 4.3 closed. Cumulative 465/900, 435 remaining. No new requests
+in review, no independent Python suite or authoritative local ledger execution;
+remote CI unresolved.
