@@ -83,13 +83,15 @@ def build_cases(dataset: list[dict[str, Any]]) -> list[dict[str, str]]:
         match = re.fullmatch(r"\d{3} - (.+)\.pdf", path)
         require(match is not None, "Unexpected canonical filename")
         title = match.group(1)
-        cases.append({
-            "case_id": f"R-{number:03d}",
-            "document_id": identity,
-            "canonical_pdf_path": path,
-            "question": f'What is the main contribution of the paper "{title}"?',
-            "endpoint": "retrieval",
-        })
+        cases.append(
+            {
+                "case_id": f"R-{number:03d}",
+                "document_id": identity,
+                "canonical_pdf_path": path,
+                "question": f'What is the main contribution of the paper "{title}"?',
+                "endpoint": "retrieval",
+            }
+        )
     require(len({case["question"] for case in cases}) == 40, "Duplicate query")
     return cases
 
@@ -131,8 +133,10 @@ def verify_previous(root: Path = ROOT) -> dict[str, int]:
 def load_design(root: Path = ROOT):
     dataset = rows(read_pinned(root)["final_evaluation_dataset.jsonl"])
     cases = build_cases(dataset)
-    require(json.loads((root / CASE_FILE).read_text(encoding="utf-8")) == cases,
-            "Frozen query file differs from deterministic design")
+    require(
+        json.loads((root / CASE_FILE).read_text(encoding="utf-8")) == cases,
+        "Frozen query file differs from deterministic design",
+    )
     aliases, selected = source_index(dataset)
     artifact = verify_snapshot(root / "review/phase4.1")["baseline_system_analysis.json"]
     require(artifact.sha256 == BASELINE_REPORT_SHA256, "Baseline report fingerprint mismatch")
@@ -168,10 +172,13 @@ def plan(cases: list[dict[str, str]]) -> dict[str, Any]:
 
 
 def check_start(budget, prior: dict[str, int]) -> None:
-    require(budget.used == START and budget.maximum_attempts == STOP,
-            "Expected ledger 209 and cap 259")
-    require(len(prior) == 9 and set(prior.values()) == set(range(201, 210)),
-            "Prior reservations incomplete")
+    require(
+        budget.used == START and budget.maximum_attempts == STOP, "Expected ledger 209 and cap 259"
+    )
+    require(
+        len(prior) == 9 and set(prior.values()) == set(range(201, 210)),
+        "Prior reservations incomplete",
+    )
     if isinstance(budget, PersistentRequestBudget):
         require(ledger_reservations(budget) == prior, "Ledger IDs differ from archived attempts")
 
@@ -198,13 +205,15 @@ def summarize(directory, config, budget, prior, results, reason, baseline):
     valid = [row for row in results if row["source_diagnostic"] is not None]
     hits = [row for row in valid if row["source_diagnostic"]["expected_document_hits"] == 1]
     observed = {
-        doc for row in valid
-        for doc in row["source_diagnostic"]["matched_selected_document_ids"]
+        doc for row in valid for doc in row["source_diagnostic"]["matched_selected_document_ids"]
     }
     targeted_hits = {row["document_id"] for row in hits}
     complete = (
-        reason is None and reconciled and finish_ids == start_ids.keys()
-        and attempted == recorded == selected and len(results) == 40
+        reason is None
+        and reconciled
+        and finish_ids == start_ids.keys()
+        and attempted == recorded == selected
+        and len(results) == 40
     )
     return {
         "phase": "4.3",
@@ -218,21 +227,34 @@ def summarize(directory, config, budget, prior, results, reason, baseline):
         "target_source_misses_among_valid": len(valid) - len(hits),
         "target_hit_rate_valid_responses": ratio(len(hits), len(valid)),
         "target_hit_rate_all_planned": ratio(len(hits), 40),
-        "first_target_rank_counts": dict(sorted(Counter(
-            row["source_diagnostic"]["first_expected_source_rank"] for row in hits
-        ).items())),
-        "mean_reciprocal_rank_valid": ratio(sum(
-            1 / row["source_diagnostic"]["first_expected_source_rank"] for row in hits
-        ), len(valid)),
+        "first_target_rank_counts": dict(
+            sorted(
+                Counter(
+                    row["source_diagnostic"]["first_expected_source_rank"] for row in hits
+                ).items()
+            )
+        ),
+        "mean_reciprocal_rank_valid": ratio(
+            sum(1 / row["source_diagnostic"]["first_expected_source_rank"] for row in hits),
+            len(valid),
+        ),
         "selected_documents_observed_any_query": len(observed),
         "baseline_selected_documents_observed": len(baseline),
         "baseline_unobserved_target_hits": sorted(targeted_hits - baseline),
         "baseline_unobserved_seen_any_query": sorted(observed - baseline),
         "combined_selected_document_coverage": len(observed | baseline),
-        "missing_source_chunks": sum(row["source_diagnostic"]["missing_source_chunks"] for row in valid),
-        "unmatched_source_chunks": sum(row["source_diagnostic"]["unmatched_source_chunks"] for row in valid),
-        "ambiguous_source_chunks": sum(row["source_diagnostic"]["ambiguous_source_chunks"] for row in valid),
-        "duplicate_text_excess": sum(row["source_diagnostic"]["duplicate_text_excess"] for row in valid),
+        "missing_source_chunks": sum(
+            row["source_diagnostic"]["missing_source_chunks"] for row in valid
+        ),
+        "unmatched_source_chunks": sum(
+            row["source_diagnostic"]["unmatched_source_chunks"] for row in valid
+        ),
+        "ambiguous_source_chunks": sum(
+            row["source_diagnostic"]["ambiguous_source_chunks"] for row in valid
+        ),
+        "duplicate_text_excess": sum(
+            row["source_diagnostic"]["duplicate_text_excess"] for row in valid
+        ),
         "valid_response_chunk_counts": distribution(
             [row["source_diagnostic"]["chunk_count"] for row in valid]
         ),
@@ -241,7 +263,9 @@ def summarize(directory, config, budget, prior, results, reason, baseline):
         ),
         "unexecuted_case_ids": sorted(selected - attempted),
         "attempted_without_result": sorted(attempted - recorded),
-        "http_status_counts": dict(sorted(Counter(str(row["status_code"]) for row in results).items())),
+        "http_status_counts": dict(
+            sorted(Counter(str(row["status_code"]) for row in results).items())
+        ),
         "experiment_reserved_attempts": budget.new_attempts,
         "journal_started_attempts": len(starts),
         "journal_finished_attempts": len(finishes),
@@ -256,29 +280,40 @@ def summarize(directory, config, budget, prior, results, reason, baseline):
 
 
 async def run(
-    directory: Path, settings: RAGSettings,
+    directory: Path,
+    settings: RAGSettings,
     budget: CumulativeRequestBudget | PersistentRequestBudget,
-    *, transport=None, sleep=asyncio.sleep,
+    *,
+    transport=None,
+    sleep=asyncio.sleep,
 ):
     prior = verify_previous()
     cases, aliases, baseline = load_design()
     if not isinstance(transport, httpx.MockTransport):
         require(
-            directory == DIRECTORY and isinstance(budget, PersistentRequestBudget)
+            directory == DIRECTORY
+            and isinstance(budget, PersistentRequestBudget)
             and budget.path == DEFAULT_ATTEMPT_LEDGER.absolute(),
             "Live execution requires fixed workspace and authoritative ledger",
         )
     check_start(budget, prior)
     require(settings.service_identity == TARGET_ID, "Target identity changed")
-    require(not any(path.is_symlink() for path in (directory, *directory.parents)),
-            "Unsafe experiment directory ancestry")
+    require(
+        not any(path.is_symlink() for path in (directory, *directory.parents)),
+        "Unsafe experiment directory ancestry",
+    )
     with experiment_output_lock(directory):
         check_start(budget, prior)
-        require(not any(path.name != ".experiment.lock" for path in directory.iterdir()),
-                "Retrievability output already exists; preserve and reconcile it")
+        require(
+            not any(path.name != ".experiment.lock" for path in directory.iterdir()),
+            "Retrievability output already exists; preserve and reconcile it",
+        )
         spec = plan(cases)
-        config = {"protocol": spec, "protocol_sha256": fingerprint(spec),
-                  "target_service_identity": settings.service_identity}
+        config = {
+            "protocol": spec,
+            "protocol_sha256": fingerprint(spec),
+            "target_service_identity": settings.service_identity,
+        }
         atomic_write(directory / "retrievability_config.json", config)
         events = directory / "retrievability_http_events.jsonl"
         raw = directory / "retrievability_raw_responses.jsonl"
@@ -289,14 +324,19 @@ async def run(
         results = []
         reason = None
         client = LiteratureExplorerClient(
-            settings, ResponseCache(directory / ".rag_response_cache"), budget,
+            settings,
+            ResponseCache(directory / ".rag_response_cache"),
+            budget,
             dataset_fingerprint=config["protocol_sha256"],
-            maximum_concurrent_requests=1, timeout_seconds=60,
+            maximum_concurrent_requests=1,
+            timeout_seconds=60,
             retry_policy=RetryPolicy(maximum_retries=1),
             event_journal=RequestEventJournal(events),
             raw_recorder=AppendOnlyJsonl(raw).append,
-            experiment_id=EXPERIMENT, trial_id=TRIAL,
-            transport=transport, sleep=sleep,
+            experiment_id=EXPERIMENT,
+            trial_id=TRIAL,
+            transport=transport,
+            sleep=sleep,
         )
         try:
             async with client:
@@ -306,8 +346,10 @@ async def run(
                         break
                     try:
                         response = await client.request(
-                            endpoint="retrieval", question_id=case["case_id"],
-                            question=case["question"], logical_test_case_id=case["case_id"],
+                            endpoint="retrieval",
+                            question_id=case["case_id"],
+                            question=case["question"],
+                            logical_test_case_id=case["case_id"],
                             use_cache=False,
                         )
                     except FATAL as error:
@@ -322,13 +364,19 @@ async def run(
                         and isinstance(contexts, list)
                         else None
                     )
-                    row = {**case, **normalized, "source_diagnostic": diagnostic,
-                           "baseline_document_observed": case["document_id"] in baseline}
+                    row = {
+                        **case,
+                        **normalized,
+                        "source_diagnostic": diagnostic,
+                        "baseline_document_observed": case["document_id"] in baseline,
+                    }
                     writer.append(row)
                     results.append(row)
                     status = response.status_code
                     if (
-                        status is None or status in {408, 425, 429} or status >= 500
+                        status is None
+                        or status in {408, 425, 429}
+                        or status >= 500
                         or response.error_type == "RetryDelayExceeded"
                     ):
                         reason = "unresolved_transient_or_server_failure"
@@ -362,15 +410,21 @@ def main():
             require(not DIRECTORY.exists(), "Retrievability output already exists")
         except ValueError as error:
             blocker = str(error)
-        print(json.dumps({
-            "protocol": plan(cases),
-            "protocol_sha256": fingerprint(plan(cases)),
-            "ledger_used": budget.used,
-            "prior_archives_verified": True,
-            "eligible_for_live_run": blocker is None,
-            "blocker": blocker,
-            "new_requests": 0,
-        }, indent=2, ensure_ascii=False))
+        print(
+            json.dumps(
+                {
+                    "protocol": plan(cases),
+                    "protocol_sha256": fingerprint(plan(cases)),
+                    "ledger_used": budget.used,
+                    "prior_archives_verified": True,
+                    "eligible_for_live_run": blocker is None,
+                    "blocker": blocker,
+                    "new_requests": 0,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
         return
     check_start(budget, prior)
     require(not DIRECTORY.exists(), "Retrievability output already exists")

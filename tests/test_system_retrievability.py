@@ -54,8 +54,11 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
 
     async def execute(self, handler):
         return await run(
-            self.directory, self.settings, self.budget,
-            transport=httpx.MockTransport(handler), sleep=no_wait,
+            self.directory,
+            self.settings,
+            self.budget,
+            transport=httpx.MockTransport(handler),
+            sleep=no_wait,
         )
 
     async def test_complete_run_exact_payload_and_document_hits(self):
@@ -67,10 +70,15 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
             case = self.cases[len(seen)]
             self.assertEqual(payload, {"query": case["question"]})
             seen.append(payload)
-            return httpx.Response(200, json={"contexts": [
-                {"text": "First", "source": "not-selected.pdf"},
-                {"text": "Second", "source": case["canonical_pdf_path"]},
-            ]})
+            return httpx.Response(
+                200,
+                json={
+                    "contexts": [
+                        {"text": "First", "source": "not-selected.pdf"},
+                        {"text": "Second", "source": case["canonical_pdf_path"]},
+                    ]
+                },
+            )
 
         result = await self.execute(handler)
         self.assertEqual(len(seen), 40)
