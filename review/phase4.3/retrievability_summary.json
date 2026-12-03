@@ -1,0 +1,61 @@
+{
+  "accounting_reconciled": true,
+  "ambiguous_source_chunks": 0,
+  "attempted_cases": 40,
+  "attempted_without_result": [],
+  "baseline_selected_documents_observed": 37,
+  "baseline_unobserved_seen_any_query": [],
+  "baseline_unobserved_target_hits": [],
+  "combined_selected_document_coverage": 37,
+  "cumulative_attempt_stop": 259,
+  "duplicate_text_excess": 2,
+  "experiment_reserved_attempts": 40,
+  "first_target_rank_counts": {
+    "1": 37
+  },
+  "http_status_counts": {
+    "200": 40
+  },
+  "journal_finished_attempts": 40,
+  "journal_started_attempts": 40,
+  "mean_reciprocal_rank_valid": 0.925,
+  "missing_source_chunks": 0,
+  "new_judge_requests": 0,
+  "observed_response_latency_seconds": {
+    "count": 40,
+    "maximum": 1.1676473449988407,
+    "mean": 0.37057120532508636,
+    "median": 0.3505416200005129,
+    "minimum": 0.27978043899929617,
+    "p95": 0.46410391370172854,
+    "q1": 0.32461819624950294,
+    "q3": 0.36689700599890784
+  },
+  "phase": "4.3",
+  "planned_cases": 40,
+  "project_wide_cumulative_reserved_attempts": 249,
+  "protocol_sha256": "8da55b986d68ed90c61854dfba650b94d5c36666caa694220f225ddd166c7283",
+  "recorded_cases": 40,
+  "remaining_global_budget": 651,
+  "selected_documents_observed_any_query": 37,
+  "status": "executed_pending_review",
+  "stop_reason": null,
+  "target_hit_rate_all_planned": 0.925,
+  "target_hit_rate_valid_responses": 0.925,
+  "target_source_hits": 37,
+  "target_source_misses_among_valid": 3,
+  "unexecuted_case_ids": [],
+  "unmatched_source_chunks": 29,
+  "unmatched_started_attempt_ids": [],
+  "valid_response_chunk_counts": {
+    "count": 40,
+    "maximum": 5,
+    "mean": 5.0,
+    "median": 5.0,
+    "minimum": 5,
+    "p95": 5.0,
+    "q1": 5.0,
+    "q3": 5.0
+  },
+  "valid_retrieval_responses": 40
+}

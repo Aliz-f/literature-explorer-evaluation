@@ -1,0 +1,86 @@
+{
+  "phase": "4.3",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "retrievability_config.json",
+      "source": "results/private/retrievability_config.json",
+      "bytes": 17772,
+      "sha256": "da1b43bf0d3c816060293bf824e62e42b88dda541fa56f10c0fb7b9b4df70448",
+      "parts": [
+        {
+          "file": "retrievability_config.json",
+          "bytes": 17772,
+          "sha256": "da1b43bf0d3c816060293bf824e62e42b88dda541fa56f10c0fb7b9b4df70448"
+        }
+      ]
+    },
+    {
+      "artifact": "retrievability_http_events.jsonl",
+      "source": "results/private/retrievability_http_events.jsonl",
+      "bytes": 58852,
+      "sha256": "2dfb315d2aacd07f7fe51377b965971021ce8610a2a4a0222401e57c4f91cf55",
+      "parts": [
+        {
+          "file": "retrievability_http_events.jsonl",
+          "bytes": 58852,
+          "sha256": "2dfb315d2aacd07f7fe51377b965971021ce8610a2a4a0222401e57c4f91cf55"
+        }
+      ]
+    },
+    {
+      "artifact": "retrievability_raw_responses.jsonl",
+      "source": "results/private/retrievability_raw_responses.jsonl",
+      "bytes": 746155,
+      "sha256": "8ff779092328b54392b2cbcf177780c5f39393b0223698042addace091e2983b",
+      "parts": [
+        {
+          "file": "retrievability_raw_responses.part001.jsonl",
+          "bytes": 242459,
+          "sha256": "c482d6a0ab1f2061e3227fb15ebb53977e87cedce9d1dd96a7e19fed4ca2c2ba"
+        },
+        {
+          "file": "retrievability_raw_responses.part002.jsonl",
+          "bytes": 248990,
+          "sha256": "4234316526dd9ba5f801d269f7a29016f491ec164a9e385681e7c0f97cfdbb61"
+        },
+        {
+          "file": "retrievability_raw_responses.part003.jsonl",
+          "bytes": 254706,
+          "sha256": "436b13ee25a4966dcbb35b693ff4438b220ec6137151d77221b8986296225374"
+        }
+      ]
+    },
+    {
+      "artifact": "retrievability_results.jsonl",
+      "source": "results/private/retrievability_results.jsonl",
+      "bytes": 381545,
+      "sha256": "8d32b3f865df15c2c5c34b0bec63ad6ff530fdcc7598cab4a42b9ca61f394e85",
+      "parts": [
+        {
+          "file": "retrievability_results.part001.jsonl",
+          "bytes": 259909,
+          "sha256": "1664d20b54d4fd54c3e8e645e22ad72221f6e4379696abd42ed607316f24049b"
+        },
+        {
+          "file": "retrievability_results.part002.jsonl",
+          "bytes": 121636,
+          "sha256": "f61774d07acf52cad2072d0f87ef99c78d7c16e4798d79b6487754a3e1613cf8"
+        }
+      ]
+    },
+    {
+      "artifact": "retrievability_summary.json",
+      "source": "results/private/retrievability_summary.json",
+      "bytes": 1770,
+      "sha256": "eee755c43500bb62fdc6f90d6ccacb865037431002205d40111c0f24732d751f",
+      "parts": [
+        {
+          "file": "retrievability_summary.json",
+          "bytes": 1770,
+          "sha256": "eee755c43500bb62fdc6f90d6ccacb865037431002205d40111c0f24732d751f"
+        }
+      ]
+    }
+  ]
+}
