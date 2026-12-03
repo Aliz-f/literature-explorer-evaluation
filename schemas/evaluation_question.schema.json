@@ -1,0 +1,397 @@
+{
+  "$defs": {
+    "metricApplicability": {
+      "additionalProperties": false,
+      "properties": {
+        "abstention_and_unsupported_claim_assessment": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "context_precision_reference": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "context_recall": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "factual_correctness": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "faithfulness": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "response_relevancy": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "context_precision_reference",
+        "context_recall",
+        "faithfulness",
+        "response_relevancy",
+        "factual_correctness",
+        "abstention_and_unsupported_claim_assessment"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://example.invalid/schemas/evaluation_question.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Maps to Ragas user_input/question, reference/reference_answer, response at execution time, and retrieved_contexts from observed retrieval. Target responses are never stored here.",
+  "properties": {
+    "answerability_status": {
+      "enum": [
+        "validated_answerable",
+        "validated_unanswerable",
+        "confirmed_contradiction",
+        "out_of_scope"
+      ]
+    },
+    "answerable": {
+      "type": "boolean"
+    },
+    "applicable_metrics": {
+      "$ref": "#/$defs/metricApplicability"
+    },
+    "categories": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "expected_behavior": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "generation_metadata": {
+      "type": "object"
+    },
+    "primary_category": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "question": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "question_id": {
+      "pattern": "^Q-[0-9]{3}$",
+      "type": "string"
+    },
+    "question_subtype": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "question_type": {
+      "enum": [
+        "conceptual",
+        "paper_specific",
+        "comparative",
+        "multi_hop",
+        "numerical_technical",
+        "unanswerable"
+      ]
+    },
+    "reasoning_requirements": {
+      "type": "object"
+    },
+    "reference_answer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reference_claims": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "pattern": "^CLAIM-[0-9]{3,}$",
+            "type": "string"
+          },
+          "claim_text": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "essential": {
+            "type": "boolean"
+          },
+          "evidence_ids": {
+            "items": {
+              "pattern": "^EVID-[0-9]{3,}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "numeric_details": {
+            "description": "Exact value, unit, conditions, and optional absolute/relative tolerance.",
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "claim_id",
+          "claim_text",
+          "essential",
+          "evidence_ids",
+          "numeric_details"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_document_ids": {
+      "items": {
+        "pattern": "^sha256-[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "source_evidence": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "canonical_pdf_relative_path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "catalog_record_reference": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "displayed_pdf_page_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "document_id": {
+            "pattern": "^sha256-[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "evidence_id": {
+            "pattern": "^EVID-[0-9]{3,}$",
+            "type": "string"
+          },
+          "paper_title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "pdf_page_index": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "physical_pdf_page_number": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "section": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "supported_reference_claim_ids": {
+            "items": {
+              "pattern": "^CLAIM-[0-9]{3,}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "supporting_text_passage": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "verification_status": {
+            "enum": [
+              "verified_against_original_pdf",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "evidence_id",
+          "document_id",
+          "sha256",
+          "canonical_pdf_relative_path",
+          "catalog_record_reference",
+          "paper_title",
+          "section",
+          "pdf_page_index",
+          "physical_pdf_page_number",
+          "displayed_pdf_page_label",
+          "supporting_text_passage",
+          "supported_reference_claim_ids",
+          "verification_status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "validation_notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "validation_status": {
+      "enum": [
+        "validated",
+        "rejected",
+        "needs_review"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "question_id",
+    "question_type",
+    "question_subtype",
+    "difficulty",
+    "question",
+    "answerable",
+    "answerability_status",
+    "reference_answer",
+    "reference_claims",
+    "source_document_ids",
+    "source_evidence",
+    "primary_category",
+    "categories",
+    "reasoning_requirements",
+    "expected_behavior",
+    "applicable_metrics",
+    "generation_metadata",
+    "validation_status",
+    "validation_notes"
+  ],
+  "allOf": [
+    {
+      "if": {"properties": {"answerable": {"const": true}}, "required": ["answerable"]},
+      "then": {
+        "properties": {
+          "answerability_status": {"const": "validated_answerable"},
+          "reference_answer": {"type": "string", "minLength": 1},
+          "reference_claims": {"minItems": 1},
+          "source_evidence": {"minItems": 1},
+          "validation_status": {"const": "validated"}
+        }
+      },
+      "else": {
+        "properties": {
+          "answerability_status": {"enum": ["validated_unanswerable", "confirmed_contradiction", "out_of_scope"]},
+          "reference_answer": {"type": "null"},
+          "reference_claims": {"maxItems": 0}
+        }
+      }
+    }
+  ],
+  "title": "LiteratureExplorer finalized evaluation question",
+  "type": "object"
+}

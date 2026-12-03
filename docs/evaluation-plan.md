@@ -4,7 +4,26 @@ The six phases below are the agreed workflow. Exact sample sizes, metrics, and t
 
 ## 1. Create a test dataset
 
-Inspect the supplied catalog and source papers. Select a diverse sample covering topics, paper-specific facts, conceptual questions, comparisons, multi-hop reasoning, and technical/numerical questions. Include separate unanswerable and out-of-scope cases. Record question IDs, categories, difficulty, independent reference answers and source identifiers/pages where applicable. Verify references against the papers, deduplicate and freeze the final set before target evaluation. Preserve test-set generation and filtering decisions. Initial target: around 100 questions, adjusted based on feasibility and coverage.
+The approved Phase 1.5 design fixes 100 planned slots: conceptual 20, paper-specific 25,
+comparative 20, multi-hop 15, numerical/technical 10, and unanswerable 10, with 30 easy, 40 medium,
+and 30 hard. Exactly 90 slots are planned answerable. The blueprint targets every frozen selected
+document and represented category, including at least ten cross-document comparative and eight
+cross-document multi-hop specifications. These are proposed specifications rather than generated
+questions: wording, evidence passages, structured reference claims, and reference answers are
+deferred to generation and validation.
+
+Generate questions independently of target-system behavior. Verify each essential claim against
+the original PDF; retain stable document, hash, catalog, and page provenance; deduplicate; and freeze
+the final set before endpoint testing. Numerical/table/formula evidence requires original-PDF
+inspection. Comparative results require compatible datasets, metrics, and conditions. Multi-hop
+items require multiple independent evidence passages. The supported-only identities for PDFs 029,
+172, and 179 require source-title corroboration before associated items are accepted.
+
+Unanswerable specifications require later full-corpus checks: failure to find information in the
+selected sample does not establish absence. Do not invent references to make metrics computable.
+Record expected abstention, qualification, contradiction, or premise correction separately.
+Preserve infeasible quotas or relationships as review findings rather than silently changing the
+design.
 
 ## 2. Send questions to the RAG system
 

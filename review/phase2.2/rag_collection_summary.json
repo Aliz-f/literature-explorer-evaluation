@@ -1,0 +1,103 @@
+{
+  "completed_question_results": 6,
+  "dataset_verification": {
+    "approved": true,
+    "dataset_sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+    "request_dataset_sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060",
+    "request_record_count": 100
+  },
+  "endpoints": {
+    "generation": {
+      "chunk_counts": {
+        "maximum": 5,
+        "median": 5.0,
+        "minimum": 5,
+        "observations": 6,
+        "total": 30
+      },
+      "http_success_rate": 1.0,
+      "http_successes": 6,
+      "latency_seconds": {
+        "count": 6,
+        "maximum": 2.5909684560010646,
+        "median": 1.094611274500494,
+        "minimum": 0.7156628199991246,
+        "p95": 2.390585524251037
+      },
+      "parse_success_rate": 1.0,
+      "parse_successes": 6,
+      "result_count": 6
+    },
+    "retrieval": {
+      "chunk_counts": {
+        "maximum": 5,
+        "median": 5.0,
+        "minimum": 5,
+        "observations": 6,
+        "total": 30
+      },
+      "http_success_rate": 1.0,
+      "http_successes": 6,
+      "latency_seconds": {
+        "count": 6,
+        "maximum": 0.42232475800119573,
+        "median": 0.3421696780005732,
+        "minimum": 0.2976534659992467,
+        "p95": 0.40278814475095714
+      },
+      "parse_success_rate": 1.0,
+      "parse_successes": 6,
+      "result_count": 6
+    }
+  },
+  "phase": "2.2",
+  "request_accounting": {
+    "actual_cumulative_http_attempts": 12,
+    "cache_hits_in_current_results": 12,
+    "maximum_total_api_attempts": 20,
+    "retries": 0
+  },
+  "response_schema_observations": {
+    "actual_generation_contexts_exposed": true,
+    "generation": {
+      "observed_response_shapes": [
+        {
+          "count": 6,
+          "error": null,
+          "keys": [
+            "choices",
+            "contexts",
+            "created",
+            "id",
+            "model",
+            "object",
+            "sources",
+            "usage"
+          ],
+          "root_type": "dict"
+        }
+      ],
+      "parse_status_counts": {
+        "parsed": 6
+      }
+    },
+    "retrieval": {
+      "observed_response_shapes": [
+        {
+          "count": 6,
+          "error": null,
+          "keys": [
+            "contexts",
+            "query"
+          ],
+          "root_type": "dict"
+        }
+      ],
+      "parse_status_counts": {
+        "parsed": 6
+      }
+    },
+    "retrieval_context_provenance": "independent_retrieval_endpoint"
+  },
+  "selected_question_count": 6
+}

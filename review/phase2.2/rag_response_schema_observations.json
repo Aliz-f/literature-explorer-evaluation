@@ -1,0 +1,42 @@
+{
+  "actual_generation_contexts_exposed": true,
+  "generation": {
+    "observed_response_shapes": [
+      {
+        "count": 6,
+        "error": null,
+        "keys": [
+          "choices",
+          "contexts",
+          "created",
+          "id",
+          "model",
+          "object",
+          "sources",
+          "usage"
+        ],
+        "root_type": "dict"
+      }
+    ],
+    "parse_status_counts": {
+      "parsed": 6
+    }
+  },
+  "retrieval": {
+    "observed_response_shapes": [
+      {
+        "count": 6,
+        "error": null,
+        "keys": [
+          "contexts",
+          "query"
+        ],
+        "root_type": "dict"
+      }
+    ],
+    "parse_status_counts": {
+      "parsed": 6
+    }
+  },
+  "retrieval_context_provenance": "independent_retrieval_endpoint"
+}

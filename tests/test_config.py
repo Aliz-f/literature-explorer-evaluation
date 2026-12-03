@@ -1,6 +1,6 @@
 import unittest
 
-from literature_eval.config import Settings
+from literature_eval.config import RAGSettings, Settings
 
 
 class ConfigTests(unittest.TestCase):
@@ -32,3 +32,15 @@ class ConfigTests(unittest.TestCase):
         representation = repr(Settings.from_env(self.env))
         for name in ("RAG_BASE_URL", "RAG_API_KEY", "LEHMUS_BASE_URL", "LEHMUS_API_KEY"):
             self.assertNotIn(self.env[name], representation)
+
+    def test_rag_settings_require_only_rag_credentials(self):
+        settings = RAGSettings.from_env(
+            {"RAG_BASE_URL": "https://rag.example.invalid/v1/", "RAG_API_KEY": "secret"}
+        )
+        self.assertEqual(settings.base_url, "https://rag.example.invalid/v1")
+        self.assertNotIn(settings.base_url, repr(settings))
+        self.assertNotIn(settings.api_key, repr(settings))
+
+    def test_rag_settings_do_not_require_lehmus_credentials(self):
+        with self.assertRaisesRegex(ValueError, "RAG_API_KEY"):
+            RAGSettings.from_env({"RAG_BASE_URL": "https://rag.example.invalid"})

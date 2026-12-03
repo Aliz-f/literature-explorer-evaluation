@@ -1,0 +1,53 @@
+dimension,value,count
+question_type,comparative,20
+question_type,conceptual,20
+question_type,multi_hop,15
+question_type,numerical_technical,10
+question_type,paper_specific,25
+question_type,unanswerable,10
+question_subtype,comparative,20
+question_subtype,conceptual,20
+question_subtype,false_premise,2
+question_subtype,multi_hop,15
+question_subtype,numerical_technical,10
+question_subtype,out_of_scope,2
+question_subtype,paper_specific,25
+question_subtype,unestablished_comparison,3
+question_subtype,unsupported_paper_detail,3
+difficulty,easy,30
+difficulty,hard,30
+difficulty,medium,40
+answerability_classification,candidate_answerable,90
+answerability_classification,confirmed_contradiction,2
+answerability_classification,no_sufficient_evidence_found,6
+answerability_classification,out_of_scope,2
+final_acceptance_status,automated_semantic_validation,98
+final_acceptance_status,source_reviewed_structured_output_exception,2
+category,(Design for) Human-AI Interaction,5
+category,AI Agent Frameworks,2
+category,Applications: Analytics,3
+category,Applications: Augmented Reality,5
+category,Applications: Computer Use,1
+category,Applications: Data Science,1
+category,Applications: Decision-Making,3
+category,Applications: Education,5
+category,Applications: Embodied Agents,4
+category,Applications: Games,4
+category,Applications: Healthcare,1
+category,Applications: Music,3
+category,Applications: Science,8
+category,Applications: Security,1
+category,Applications: Simulations,5
+category,Applications: Software Development,2
+category,Applications: Survey Research,4
+category,Applications: Synthetic Data,4
+category,Building Agents,7
+category,Challenges: Other,5
+category,Challenges: Safety and Security,4
+category,Emergent Abilities and World Models,5
+category,Ethics,1
+category,Evaluating Agents,7
+category,Fundamentals,4
+category,Prompt Engineering/Context Engineering,3
+category,Retrieval-Augmented Generation,5
+category,Self-improvement/Evolution,2

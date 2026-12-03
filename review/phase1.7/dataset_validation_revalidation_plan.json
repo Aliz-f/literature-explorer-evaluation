@@ -1,0 +1,41 @@
+{
+  "api_attempts_already_used": 239,
+  "api_requests_made_by_this_task": 0,
+  "current_invalid_response_ids": [
+    "Q-092",
+    "Q-096"
+  ],
+  "instructions": {
+    "command": "PYTHONPATH=src .venv/bin/python -m literature_eval.dataset_validation --resume --maximum-total-api-attempts 240 --question-id Q-092 --question-id Q-096",
+    "guardrail": "Run only after review. The command is bounded by the cumulative HTTP journal. Do not replay cached semantic responses for revised candidate fingerprints; preserve original request provenance and all validated candidates."
+  },
+  "maximum_total_api_attempts": 240,
+  "modified_candidates": [
+    {
+      "original_candidate_fingerprint": "d1b5f961cd9bd69fa06de6aef4a5ccd44597bbf33c8cda8f2f501b4fdbfb1100",
+      "question_id": "Q-092",
+      "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
+      "revised_candidate_fingerprint": "7d9015f457bda85e08c08a79687f0a9173e8d1095c8a8e356b047f257ae887fa"
+    },
+    {
+      "original_candidate_fingerprint": "6393c7ca657b28e9b414042fb5c7074020acb09d2259e3841bda257a1026612a",
+      "question_id": "Q-096",
+      "reason": "Rewrote or rechecked the unanswerable item and recorded a new 180-document investigation.",
+      "revised_candidate_fingerprint": "94f841428b8ad6a5b5d42aaf2b76e6afef05822053336bdaee4158b5ba4be842"
+    }
+  ],
+  "pending_numerical_reviews": [],
+  "pending_unanswerability_reviews": [],
+  "phase": "1.7",
+  "preserved_validated_candidates": 98,
+  "remaining_api_allowance": 1,
+  "request_accounting_source": "dataset_validation_http_events.jsonl http_attempt_started events",
+  "revalidation_reasons": {
+    "Q-092": "Cached structured response was rejected by the strict parser.",
+    "Q-096": "Cached structured response was rejected by the strict parser."
+  },
+  "semantic_revalidation_required_ids": [
+    "Q-092",
+    "Q-096"
+  ]
+}

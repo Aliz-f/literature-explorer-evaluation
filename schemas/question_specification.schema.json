@@ -1,0 +1,336 @@
+{
+  "$defs": {
+    "candidateLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "detection_method": {
+          "type": "string"
+        },
+        "displayed_pdf_page_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_id": {
+          "pattern": "^sha256-[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "pdf_page_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "physical_pdf_page_number": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "section_name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "suitability_type": {
+          "type": "string"
+        },
+        "supporting_text_passage": {
+          "type": "null"
+        },
+        "verification_status": {
+          "const": "preliminary_unverified"
+        }
+      },
+      "required": [
+        "document_id",
+        "section_name",
+        "pdf_page_index",
+        "physical_pdf_page_number",
+        "displayed_pdf_page_label",
+        "suitability_type",
+        "detection_method",
+        "verification_status",
+        "supporting_text_passage"
+      ],
+      "type": "object"
+    },
+    "metricApplicability": {
+      "additionalProperties": false,
+      "properties": {
+        "abstention_and_unsupported_claim_assessment": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "context_precision_reference": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "context_recall": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "factual_correctness": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "faithfulness": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "response_relevancy": {
+          "additionalProperties": false,
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "applicable",
+            "reason"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "context_precision_reference",
+        "context_recall",
+        "faithfulness",
+        "response_relevancy",
+        "factual_correctness",
+        "abstention_and_unsupported_claim_assessment"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://example.invalid/schemas/question_specification.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Phase 1.5 blueprint only; question and reference answer must remain null.",
+  "properties": {
+    "additional_source_verification_requirements": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "answerability_status": {
+      "enum": [
+        "planned_answerable_pending_validation",
+        "planned_unanswerable_pending_corpus_check",
+        "unresolved"
+      ]
+    },
+    "answerable": {
+      "type": "boolean"
+    },
+    "applicable_metrics": {
+      "$ref": "#/$defs/metricApplicability"
+    },
+    "candidate_evidence_locations": {
+      "items": {
+        "$ref": "#/$defs/candidateLocation"
+      },
+      "type": "array"
+    },
+    "categories": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "expected_behavior": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "feasibility_concerns": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "generation_metadata": {
+      "type": "object"
+    },
+    "generation_readiness_status": {
+      "enum": [
+        "candidate_evidence_identified_needs_manual_validation",
+        "blocked_infeasible",
+        "ready_for_generation"
+      ]
+    },
+    "information_target": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "minimum_evidence_requirements": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "primary_category": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "primary_source_document_id": {
+      "pattern": "^sha256-[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "question": {
+      "type": "null"
+    },
+    "question_id": {
+      "pattern": "^QSPEC-[0-9]{3}$",
+      "type": "string"
+    },
+    "question_subtype": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "question_type": {
+      "enum": [
+        "conceptual",
+        "paper_specific",
+        "comparative",
+        "multi_hop",
+        "numerical_technical",
+        "unanswerable"
+      ]
+    },
+    "reasoning_requirements": {
+      "type": "object"
+    },
+    "reference_answer": {
+      "type": "null"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_document_ids": {
+      "items": {
+        "pattern": "^sha256-[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "validation_notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "validation_status": {
+      "const": "planned_unvalidated"
+    }
+  },
+  "required": [
+    "schema_version",
+    "question_id",
+    "question_type",
+    "question_subtype",
+    "difficulty",
+    "question",
+    "reference_answer",
+    "answerable",
+    "answerability_status",
+    "source_document_ids",
+    "primary_source_document_id",
+    "primary_category",
+    "categories",
+    "candidate_evidence_locations",
+    "information_target",
+    "reasoning_requirements",
+    "minimum_evidence_requirements",
+    "applicable_metrics",
+    "expected_behavior",
+    "additional_source_verification_requirements",
+    "generation_readiness_status",
+    "feasibility_concerns",
+    "generation_metadata",
+    "validation_status",
+    "validation_notes"
+  ],
+  "title": "LiteratureExplorer planned question specification",
+  "type": "object"
+}

@@ -1,0 +1,99 @@
+{
+  "phase": "1.8",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "final_dataset_distribution.csv",
+      "source": "data/private/final_dataset_distribution.csv",
+      "bytes": 1947,
+      "sha256": "d400eb4da5b8958c09fb8acb5f23f9c2ec1e406fb1daf7735b2ff5d178cfa144",
+      "parts": [
+        {
+          "file": "final_dataset_distribution.csv",
+          "bytes": 1947,
+          "sha256": "d400eb4da5b8958c09fb8acb5f23f9c2ec1e406fb1daf7735b2ff5d178cfa144"
+        }
+      ]
+    },
+    {
+      "artifact": "final_dataset_exceptions.jsonl",
+      "source": "data/private/final_dataset_exceptions.jsonl",
+      "bytes": 17007,
+      "sha256": "c3097f2df9c731d7be4cdaeb6c4576154edb329f7bb47eea0daaf98a48d2bd12",
+      "parts": [
+        {
+          "file": "final_dataset_exceptions.jsonl",
+          "bytes": 17007,
+          "sha256": "c3097f2df9c731d7be4cdaeb6c4576154edb329f7bb47eea0daaf98a48d2bd12"
+        }
+      ]
+    },
+    {
+      "artifact": "final_dataset_manifest.json",
+      "source": "data/private/final_dataset_manifest.json",
+      "bytes": 2909,
+      "sha256": "e3253231c60bb25cb3c6e6249e1a1785724e31e824904ef6aeec9f8b2485a6e8",
+      "parts": [
+        {
+          "file": "final_dataset_manifest.json",
+          "bytes": 2909,
+          "sha256": "e3253231c60bb25cb3c6e6249e1a1785724e31e824904ef6aeec9f8b2485a6e8"
+        }
+      ]
+    },
+    {
+      "artifact": "final_dataset_summary.json",
+      "source": "data/private/final_dataset_summary.json",
+      "bytes": 3641,
+      "sha256": "56f92cab8dc651114b8fb53116922b5fe9e1a9257e1f4a8f445c8dc9e178d799",
+      "parts": [
+        {
+          "file": "final_dataset_summary.json",
+          "bytes": 3641,
+          "sha256": "56f92cab8dc651114b8fb53116922b5fe9e1a9257e1f4a8f445c8dc9e178d799"
+        }
+      ]
+    },
+    {
+      "artifact": "final_evaluation_dataset.jsonl",
+      "source": "data/private/final_evaluation_dataset.jsonl",
+      "bytes": 911600,
+      "sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+      "parts": [
+        {
+          "file": "final_evaluation_dataset.part001.jsonl",
+          "bytes": 262051,
+          "sha256": "2e9ef94da932c883632b9fc3a2908d595f9ce0f608907f241ea60e6e78a4206c"
+        },
+        {
+          "file": "final_evaluation_dataset.part002.jsonl",
+          "bytes": 260375,
+          "sha256": "ab4ad0660d405fa8701b4eba106a60bbd902a01e72d7552f536d0b32349373e6"
+        },
+        {
+          "file": "final_evaluation_dataset.part003.jsonl",
+          "bytes": 252002,
+          "sha256": "42838b90d8d9e86c296bc18ac0bf4ee1cf2a2febbd6239d3eaf19eecc6dc7152"
+        },
+        {
+          "file": "final_evaluation_dataset.part004.jsonl",
+          "bytes": 137172,
+          "sha256": "e13e4a9fb185166e6462640fd31dd14e37d6cb1b93ccfe2055f8c003a011f7b2"
+        }
+      ]
+    },
+    {
+      "artifact": "final_rag_requests.jsonl",
+      "source": "data/private/final_rag_requests.jsonl",
+      "bytes": 26520,
+      "sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060",
+      "parts": [
+        {
+          "file": "final_rag_requests.jsonl",
+          "bytes": 26520,
+          "sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060"
+        }
+      ]
+    }
+  ]
+}

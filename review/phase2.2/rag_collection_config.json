@@ -1,0 +1,27 @@
+{
+  "credentials_loaded": true,
+  "cumulative_literature_explorer_attempts_at_current_run_start": 12,
+  "dataset_sha256": "af55cf52a887a9a8153a271dc6c47fa1a10de9f74ef6b6e1d4cb227ed2dc18d0",
+  "endpoints": [
+    "/v1/chat/completions",
+    "/v1/context"
+  ],
+  "historical_literature_explorer_attempts_before_phase_2_2": 0,
+  "maximum_concurrent_requests": 2,
+  "maximum_retries": 2,
+  "maximum_total_api_attempts": 20,
+  "mode": "pilot",
+  "phase": "2.2",
+  "private_base_url_recorded": false,
+  "request_dataset_sha256": "9bc14b298d81db54711693c7e4b94000d00215874e3d58ffa8f78018dca2a060",
+  "resume": true,
+  "selected_question_ids": [
+    "Q-001",
+    "Q-021",
+    "Q-046",
+    "Q-066",
+    "Q-081",
+    "Q-091"
+  ],
+  "timeout_seconds": 60.0
+}

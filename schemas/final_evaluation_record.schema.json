@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/final_evaluation_record.schema.json",
+  "title": "LiteratureExplorer final evaluation record",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "required": ["claim_id", "claim_text", "essential", "evidence_ids", "numeric_details"],
+      "properties": {
+        "claim_id": {"type": "string", "pattern": "^CLAIM-[0-9]{3,}$"},
+        "claim_text": {"type": "string", "minLength": 1},
+        "essential": {"const": true},
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^EVID-[0-9]{3,}$"}
+        },
+        "numeric_details": {"type": ["object", "null"]}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applicable", "mode", "reason"],
+      "properties": {
+        "applicable": {"type": "boolean"},
+        "mode": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "source_document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "sha256",
+        "canonical_pdf_path",
+        "catalog_record_references",
+        "original_catalog_identifiers",
+        "categories"
+      ],
+      "properties": {
+        "document_id": {"type": "string", "pattern": "^sha256-[0-9a-f]{64}$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "canonical_pdf_path": {"type": "string", "minLength": 1},
+        "catalog_record_references": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "original_catalog_identifiers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "automated_validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural_status",
+        "semantic_status",
+        "validation_status",
+        "error_type",
+        "provenance_fingerprint",
+        "provenance",
+        "essential_claim_verdicts",
+        "automated_pass"
+      ],
+      "properties": {
+        "structural_status": {"const": "pass"},
+        "semantic_status": {"enum": ["complete", "invalid_response"]},
+        "validation_status": {"enum": ["validated", "pending_review"]},
+        "error_type": {"type": ["string", "null"]},
+        "provenance_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "provenance": {"type": "object"},
+        "essential_claim_verdicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["claim_id", "verdict", "evidence_ids"],
+            "properties": {
+              "claim_id": {"type": "string"},
+              "verdict": {"type": "string"},
+              "evidence_ids": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "automated_pass": {"type": "boolean"}
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "question_id",
+    "question",
+    "question_type",
+    "question_subtype",
+    "difficulty",
+    "answerability_classification",
+    "reference_answer",
+    "essential_reference_claims",
+    "expected_response_behavior",
+    "source_document_ids",
+    "categories",
+    "source_documents",
+    "supporting_evidence",
+    "answerability_evidence",
+    "numerical_answer_tolerances",
+    "numerical_pdf_reviews",
+    "metric_applicability",
+    "automated_validation",
+    "final_acceptance_status",
+    "acceptance_reason",
+    "original_candidate_fingerprint"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "question_id": {"type": "string", "pattern": "^Q-[0-9]{3}$"},
+    "question": {"type": "string", "minLength": 1},
+    "question_type": {
+      "enum": [
+        "conceptual",
+        "paper_specific",
+        "comparative",
+        "multi_hop",
+        "numerical_technical",
+        "unanswerable"
+      ]
+    },
+    "question_subtype": {"type": "string", "minLength": 1},
+    "difficulty": {"enum": ["easy", "medium", "hard"]},
+    "answerability_classification": {
+      "enum": [
+        "candidate_answerable",
+        "no_sufficient_evidence_found",
+        "confirmed_contradiction",
+        "out_of_scope"
+      ]
+    },
+    "reference_answer": {"type": ["string", "null"]},
+    "essential_reference_claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "expected_response_behavior": {"type": "string", "minLength": 1},
+    "source_document_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^sha256-[0-9a-f]{64}$"}
+    },
+    "categories": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "source_documents": {"type": "array", "items": {"$ref": "#/$defs/source_document"}},
+    "supporting_evidence": {"type": "array", "items": {"type": "object"}},
+    "answerability_evidence": {"type": ["object", "null"]},
+    "numerical_answer_tolerances": {"type": "array", "items": {"type": "object"}},
+    "numerical_pdf_reviews": {"type": "array", "items": {"type": "object"}},
+    "metric_applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "context_precision_reference",
+        "context_recall",
+        "factual_correctness",
+        "faithfulness",
+        "response_relevancy",
+        "abstention_evaluation",
+        "latency",
+        "request_success"
+      ],
+      "properties": {
+        "context_precision_reference": {"$ref": "#/$defs/metric"},
+        "context_recall": {"$ref": "#/$defs/metric"},
+        "factual_correctness": {"$ref": "#/$defs/metric"},
+        "faithfulness": {"$ref": "#/$defs/metric"},
+        "response_relevancy": {"$ref": "#/$defs/metric"},
+        "abstention_evaluation": {"$ref": "#/$defs/metric"},
+        "latency": {"$ref": "#/$defs/metric"},
+        "request_success": {"$ref": "#/$defs/metric"}
+      }
+    },
+    "automated_validation": {"$ref": "#/$defs/automated_validation"},
+    "final_acceptance_status": {
+      "enum": [
+        "automated_semantic_validation",
+        "source_reviewed_structured_output_exception"
+      ]
+    },
+    "acceptance_reason": {"type": "string", "minLength": 1},
+    "original_candidate_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"answerability_classification": {"const": "candidate_answerable"}},
+        "required": ["answerability_classification"]
+      },
+      "then": {
+        "properties": {
+          "reference_answer": {"type": "string", "minLength": 1},
+          "essential_reference_claims": {"minItems": 1},
+          "supporting_evidence": {"minItems": 1},
+          "answerability_evidence": {"type": "null"},
+          "source_document_ids": {"minItems": 1},
+          "source_documents": {"minItems": 1}
+        }
+      },
+      "else": {
+        "properties": {
+          "reference_answer": {"type": "null"},
+          "essential_reference_claims": {"maxItems": 0}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "final_acceptance_status": {"const": "source_reviewed_structured_output_exception"}
+        },
+        "required": ["final_acceptance_status"]
+      },
+      "then": {
+        "properties": {
+          "question_id": {"enum": ["Q-092", "Q-096"]},
+          "automated_validation": {
+            "properties": {
+              "semantic_status": {"const": "invalid_response"},
+              "validation_status": {"const": "pending_review"},
+              "automated_pass": {"const": false}
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "automated_validation": {
+            "properties": {
+              "semantic_status": {"const": "complete"},
+              "validation_status": {"const": "validated"},
+              "automated_pass": {"const": true}
+            }
+          }
+        }
+      }
+    }
+  ]
+}
