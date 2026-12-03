@@ -1,0 +1,67 @@
+{
+  "allowed_route_kinds": [
+    "chat/completions",
+    "embeddings"
+  ],
+  "config_fingerprint": "0d2395dde670c119487ff4f11bda5da93b6fdace2f1a7d523ce2a10f6689a285",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "input_fingerprint": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
+  "judge_model": "azsydsttjnlbfjbgqnwd",
+  "judge_role": "primary",
+  "maximum_concurrent_requests": 2,
+  "maximum_retries": 2,
+  "maximum_total_api_attempts": 120,
+  "metric_timeout_seconds": 300.0,
+  "mode": "pilot",
+  "phase": "3.4.1.1",
+  "refresh_failed": false,
+  "resume": true,
+  "selected_question_ids": [
+    "Q-001",
+    "Q-021",
+    "Q-046",
+    "Q-066",
+    "Q-081",
+    "Q-091"
+  ],
+  "semantic_configuration": {
+    "abstention_rubric_fingerprint": "4dd8737d6aed9d682c9e0ae7ba21f256a57c5f913d931d3ea5b4bda07e21c006",
+    "abstention_schema_version": "2",
+    "embedding_max_tokens": 512,
+    "embedding_model": "sxnzyzvwqxurdogkfxoe",
+    "input_fingerprint": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
+    "judge_model": "azsydsttjnlbfjbgqnwd",
+    "judge_role": "primary",
+    "metrics": {
+      "answer_relevancy": {
+        "strictness": 3
+      },
+      "context_precision_with_reference": {},
+      "context_recall": {},
+      "factual_correctness": {
+        "mode": "f1"
+      },
+      "faithfulness": {
+        "contexts": "generation_associated"
+      }
+    },
+    "ragas_version": "0.4.4"
+  },
+  "supplementary_direct_response_relevancy": {
+    "checkpoint": "results/private/ragas_direct_relevancy_results.jsonl",
+    "config_fingerprint": "a8ace91b535d7ec40bc9a0d3b8f36dbba4fc4dae661fdaf66c4e2c9781bfd1fc",
+    "configuration": {
+      "input_fingerprint": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
+      "judge_model": "azsydsttjnlbfjbgqnwd",
+      "judge_role": "primary",
+      "metric": "direct_response_relevancy",
+      "reference_free": true,
+      "rubric_fingerprint": "5a9f6ac14d52114a644c2392d142e4f3eff29f1d89b16c736ad996302cacd75b",
+      "rubric_version": 1,
+      "temperature": 0
+    },
+    "enabled": true
+  },
+  "timeout_seconds": 90.0,
+  "transport_retries_disabled": true
+}
