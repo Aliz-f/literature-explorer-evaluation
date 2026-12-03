@@ -1171,3 +1171,22 @@ interpretation. See [review](phase4-retrievability-expansion-review.md) for all
 six pins. Phase 4.3 closed. Cumulative 465/900, 435 remaining. No new requests
 in review, no independent Python suite or authoritative local ledger execution;
 remote CI unresolved.
+
+### Phase 4.5 — Paraphrase robustness implementation
+
+Reuse the 30-question Phase 4.4 cohort (six types, all 16 strata, 9/12/9
+difficulty, 27 answerable and three unanswerable). Selection not based on
+quality outcomes; same-cohort ordinary variation available for comparison.
+AI-authored paraphrases preserve originals; four drafts tightened before
+live execution. Pin final case file c62b505... and all six Phase 4.3.2
+artifacts. Independent connector review also recomputed all 80 payload and
+cache identities with zero mismatches. Reuse shared sequential trial runner
+with optional trial IDs, query field and output prefix; original defaults
+preserved. New runner verifies previous archives, raw reparsing, combined
+retrievability recalculation, 265 post-baseline reservations and authoritative
+ledger. Seven mock-only tests added. 60 nominal requests, at most 80, start
+465, expected 525, stop 545; no cache reads, no automatic resume, no judges.
+Paired lexical/context/expected-source/latency metrics, ordinary-repeat
+comparison, reference review pending. See [protocol](phase4-paraphrase.md).
+No independent Python/Ruff execution or target calls; local gates and wording
+review remain pending; remote CI unresolved.
