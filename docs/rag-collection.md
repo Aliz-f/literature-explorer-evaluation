@@ -79,3 +79,34 @@ contexts are available for this pilot. Retrieval objects contained `query` and a
 `contexts` list; each observed list had five chunks with `text`, `source`, `score`, and `page`
 fields. These observations describe only the six pilot responses. The independent retrieval
 contexts are retained separately and are not assumed to be the contexts used for generation.
+
+## Pre-Phase-4 follow-up safeguards
+
+The supported live client requires the default persistent ledger, with exactly the approved
+200 historical attempts and pinned journal SHA-256. Test-only budget identities are available
+for offline fixtures using mock HTTP transport. An existing empty ledger is invalid; never
+delete the ledger to reset the cap. Deleting a ledger or starting from another clone requires
+explicit reconciliation of all previous target attempts before any live dispatch. The cap is
+local to cooperating processes sharing that ledger, not a cross-machine guarantee.
+
+Each experiment directory is bound to the experiment ID, trial ID, non-secret target-service
+identity, selected case IDs, frozen input fingerprints, endpoints, timeout, retry policy and
+concurrency. A process lock is held for the duration of collection. Resume requires the same
+binding; an existing directory without a valid binding is refused. Completed successful
+normalized rows are retained rather than sent again. Use a distinct service identity when
+changing targets and a fresh directory when changing an experimental condition.
+
+The initial config is retained on resume. The per-run cumulative stop may be adjusted within
+the fixed global cap. New summaries distinguish experiment HTTP starts and cache events from
+the global reserved attempts, historical baseline and remaining global budget. Interrupted
+attempts and experiment starts without matching completion IDs are reported separately.
+A global reservation can exist without an experiment start event if the process crashes;
+the global ledger, not the experiment journal, remains authoritative for the cap.
+
+Cancellation before dispatch does not reserve an attempt; interruption of an already
+reserved HTTP request retains the reservation. Retry backoff cancellation does not finish
+the previous attempt a second time. Generation-associated context fields, when present,
+must be arrays of valid chunks; malformed text fields are rejected consistently across
+cache validation and parsing. Valid empty retrieval remains a successful result.
+
+Historical collection summaries and review artifacts retain their original semantics.
