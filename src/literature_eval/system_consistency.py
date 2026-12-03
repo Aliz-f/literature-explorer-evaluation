@@ -7,6 +7,7 @@ import asyncio
 import json
 import re
 from collections import Counter
+from itertools import combinations
 from pathlib import Path
 
 import httpx
@@ -287,7 +288,7 @@ def compare(left, right, route):
     return output
 
 
-def observations(cases, baseline, records, by_id, aliases):
+def observations(cases, baseline, records, by_id, aliases, *, trials=TRIALS):
     index = unique_index(records, lambda r: (r["trial_id"], r["question_id"], r["endpoint"]))
     result = []
     for case in cases:
@@ -300,7 +301,7 @@ def observations(cases, baseline, records, by_id, aliases):
         for route in ROUTES:
             versions = {
                 "baseline": baseline[qid][route],
-                **{t: index.get((t, qid, route)) for t in TRIALS},
+                **{t: index.get((t, qid, route)) for t in trials},
             }
             details = {}
             for trial, row in versions.items():
@@ -324,7 +325,7 @@ def observations(cases, baseline, records, by_id, aliases):
                     else None,
                 }
             pairs = {}
-            for left, right in (("baseline", TRIALS[0]), ("baseline", TRIALS[1]), TRIALS):
+            for left, right in combinations(versions, 2):
                 pairs[f"{left}__{right}"] = compare(versions[left], versions[right], route)
             result.append({**case, "endpoint": route, "versions": details, "comparisons": pairs})
     return result
@@ -334,7 +335,7 @@ def comparison_metrics(comparisons):
     metrics = {}
     for route in ROUTES:
         metrics[route] = {}
-        for pair in ("baseline__trial-01", "baseline__trial-02", "trial-01__trial-02"):
+        for pair in comparisons[0]["comparisons"]:
             selected = [r["comparisons"][pair] for r in comparisons if r["endpoint"] == route]
             metrics[route][pair] = {}
             for key in selected[0]:
@@ -347,9 +348,20 @@ def comparison_metrics(comparisons):
     return metrics
 
 
-def summarize(directory, spec, budget, prior, records, reason, comparisons):
+def summarize(
+    directory,
+    spec,
+    budget,
+    prior,
+    records,
+    reason,
+    comparisons,
+    *,
+    trials=TRIALS,
+    artifact_prefix="consistency",
+):
     start = spec["required_ledger_at_start"]
-    ev = load_jsonl(directory / "consistency_http_events.jsonl")
+    ev = load_jsonl(directory / f"{artifact_prefix}_http_events.jsonl")
     starts = [r for r in ev if r["event_kind"] == "http_attempt_started"]
     finishes = [r for r in ev if r["event_kind"] == "http_attempt_finished"]
     start_ids = {r["event_id"]: r["cumulative_attempt_number"] for r in starts}
@@ -369,7 +381,7 @@ def summarize(directory, spec, budget, prior, records, reason, comparisons):
         return r["trial_id"], r["question_id"], r["endpoint"]
 
     planned = {
-        (t, c["question_id"], route) for t in TRIALS for c in spec["cases"] for route in ROUTES
+        (t, c["question_id"], route) for t in trials for c in spec["cases"] for route in ROUTES
     }
     attempted = {identity(r) for r in starts}
     recorded = {identity(r) for r in records}
@@ -453,11 +465,21 @@ async def _run_trials(
     *,
     transport=None,
     sleep=asyncio.sleep,
+    trials=TRIALS,
+    artifact_prefix="consistency",
+    query_field="question",
 ):
     cases, baseline, by_id, aliases = design
     start, stop = spec["required_ledger_at_start"], spec["cumulative_attempt_stop"]
     require(
-        spec["cases"] == cases and spec["planned_requests"] == len(cases) * 4,
+        spec["cases"] == cases
+        and spec["trials"] == list(trials)
+        and spec["endpoints"] == list(ROUTES)
+        and spec["planned_requests"] == len(cases) * len(trials) * len(ROUTES)
+        and len(trials) == len(set(trials)) > 0
+        and "baseline" not in trials
+        and query_field in {"question", "paraphrase"}
+        and all(isinstance(c.get(query_field), str) and c[query_field].strip() for c in cases),
         "Trial design mismatch",
     )
     if not isinstance(transport, httpx.MockTransport):
@@ -477,23 +499,23 @@ async def _run_trials(
             "Consistency output already exists",
         )
         atomic_write(
-            directory / "consistency_config.json",
+            directory / f"{artifact_prefix}_config.json",
             {
                 "protocol": spec,
                 "protocol_sha256": fingerprint(spec),
                 "target_service_identity": settings.service_identity,
             },
         )
-        events = directory / "consistency_http_events.jsonl"
-        raw = directory / "consistency_raw_responses.jsonl"
-        path = directory / "consistency_results.jsonl"
+        events = directory / f"{artifact_prefix}_http_events.jsonl"
+        raw = directory / f"{artifact_prefix}_raw_responses.jsonl"
+        path = directory / f"{artifact_prefix}_results.jsonl"
         for p in (events, raw, path):
             p.touch(mode=0o600, exist_ok=False)
         writer = AppendOnlyJsonl(path)
         records = []
         reason = None
         try:
-            for trial in TRIALS:
+            for trial in trials:
                 client = LiteratureExplorerClient(
                     settings,
                     ResponseCache(directory / ".rag_response_cache"),
@@ -519,7 +541,7 @@ async def _run_trials(
                                 response = await client.request(
                                     endpoint=route,
                                     question_id=case["question_id"],
-                                    question=case["question"],
+                                    question=case[query_field],
                                     logical_test_case_id=case["question_id"],
                                     use_cache=False,
                                 )
@@ -549,10 +571,20 @@ async def _run_trials(
             reason = type(error).__name__
             raise
         finally:
-            comparisons = observations(cases, baseline, records, by_id, aliases)
-            atomic_write(directory / "consistency_comparisons.json", comparisons)
-            summary = summarize(directory, spec, budget, prior, records, reason, comparisons)
-            atomic_write(directory / "consistency_summary.json", summary)
+            comparisons = observations(cases, baseline, records, by_id, aliases, trials=trials)
+            atomic_write(directory / f"{artifact_prefix}_comparisons.json", comparisons)
+            summary = summarize(
+                directory,
+                spec,
+                budget,
+                prior,
+                records,
+                reason,
+                comparisons,
+                trials=trials,
+                artifact_prefix=artifact_prefix,
+            )
+            atomic_write(directory / f"{artifact_prefix}_summary.json", summary)
         return summary
 
 
