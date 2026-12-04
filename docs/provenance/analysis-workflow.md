@@ -1,7 +1,7 @@
-# Phase 5 — Comprehensive results analysis
+# Comprehensive analysis — Comprehensive results analysis
 
-Phase 4 is complete, approved, and locally verified. Work on branch `phase5` is entirely offline.
-Reuse the frozen 100-question dataset, canonical Ragas scores, raw responses and verified Phase 4
+Black-box system evaluation is complete, approved, and locally verified. Work on branch `phase5` is entirely offline.
+Reuse the frozen 100-question dataset, canonical Ragas scores, raw responses and verified Black-box system evaluation
 archives. Do not change any approved data, scores, case selections or approval pins. No new target,
 judge or embedding requests are planned. The total LiteratureExplorer accounting remains 645.
 
@@ -11,7 +11,7 @@ judge or embedding requests are planned. The total LiteratureExplorer accounting
 | 5.2 | Overall Ragas descriptive statistics | Separate judge-level metric summaries |
 | 5.3 | Question-type and difficulty analysis | Stratified summaries with explicit denominators |
 | 5.4 | Judge agreement and metric reliability | Paired differences, correlations and calibration limitations |
-| 5.5 | System performance and robustness | Linked Phase 4 comparisons and latency analysis |
+| 5.5 | System performance and robustness | Linked Black-box system evaluation comparisons and latency analysis |
 | 5.6 | Representative failure analysis | Evidence-linked qualitative taxonomy; no unsupported causal claims |
 | 5.7 | Visualization | Reproducible report-ready figures and tables |
 | 5.8 | Verdict and recommendations | Prioritized UI-readiness assessment and future verification tests |
@@ -19,7 +19,7 @@ judge or embedding requests are planned. The total LiteratureExplorer accounting
 All eight subphases are complete. All three archives are independently integrity-checked; the
 five final artifacts at `239589c` match their hashes, byte lengths and earlier evidence.
 The [successful clean-checkout run 47298891964](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298891964) at `0074e97` passed 302 tests, Ruff, all 36 review snapshots and fresh export
-comparisons for Phase 5.1, 5.2–5.4 and 5.5–5.8. The visualization regression rendered and
+comparisons for Consolidated evidence, 5.2–5.4 and 5.5–5.8. The visualization regression rendered and
 verified temporary figure outputs; local report binaries remain separate and must be inspected
 before report use. See the [closure record](analysis-verification.md) and [integrated results review](../results/evaluation-report.md).
 The following implementation and export commands are historical reproduction instructions, not
@@ -27,10 +27,10 @@ instructions to replace approved archives or rerun live experiments.
 
 ## 5.1 — Evidence preparation
 
-The runner `literature_eval.phase5_evidence` verifies the 16 frozen Phase 1–3 snapshots (79
-artifacts) against the exact freeze pin, all 14 Phase 4 manifest pins (69 artifacts), and the four
+The runner `literature_eval.evidence_consolidation` verifies the 16 frozen Benchmark, collection and Ragas evaluation snapshots (79
+artifacts) against the exact freeze pin, all 14 Black-box system evaluation manifest pins (69 artifacts), and the four
 existing archive approvals. It reuses the approved canonical score loader, baseline analysis,
-historical response adapter, existing paired-comparison functions and both Phase 4 synthesis
+historical response adapter, existing paired-comparison functions and both Black-box system evaluation synthesis
 builders. It compares rebuilt summaries with archived results, checks all 445 post-baseline
 reservations and response references, and reconciles cumulative accounting to 645.
 
@@ -74,17 +74,17 @@ caches, local attempt ledger or historical live runner are needed for this prepa
 Run on `phase5` after pulling the implementation:
 
 ```bash
-uv run --locked ruff format src/literature_eval/phase5_evidence.py tests/test_phase5_evidence.py
+uv run --locked ruff format src/literature_eval/evidence_consolidation.py tests/test_evidence_consolidation.py
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked python scripts/run_offline_tests.py -q
-uv run --locked python -m literature_eval.phase5_evidence --verify-only
-uv run --locked python -m literature_eval.phase5_evidence
+uv run --locked python -m literature_eval.evidence_consolidation --verify-only
+uv run --locked python -m literature_eval.evidence_consolidation
 ```
 
 The expected test count is 288 (284 prior plus four new tests). The expected status is
 `offline_evidence_prepared`, with exactly the table counts above, 645 cumulative attempts and
-zero new requests. The output directory is `results/private/phase5/5.1/`. The verify-only command
+zero new requests. The output directory is `results/private/consolidated-evidence/`. The verify-only command
 does not write outputs. Stop on any error; fix offline rather than modifying approved archives.
 
 ### Export and verification
@@ -96,7 +96,7 @@ of the seven generated files there, refusing to overwrite conflicting files:
 (
   set -e
   files=()
-  for src in results/private/phase5/5.1/*.json*; do
+  for src in results/private/consolidated-evidence/*.json*; do
     dst="results/private/${src##*/}"
     if [ -e "$dst" ]; then
       cmp "$src" "$dst"
@@ -105,8 +105,8 @@ of the seven generated files there, refusing to overwrite conflicting files:
     fi
     files+=(--file "$dst")
   done
-  uv run --locked python scripts/export_review_artifacts.py --phase 5.1 "${files[@]}"
-  uv run --locked python -m literature_eval.phase5_evidence --verify-export
+  uv run --locked python scripts/export_review_artifacts.py --Consolidated evidence "${files[@]}"
+  uv run --locked python -m literature_eval.evidence_consolidation --verify-export
 )
 ```
 
@@ -115,12 +115,12 @@ the freshly derived tables and manifest. If the sanitizer changes bytes, stop an
 do not weaken the secret-screening boundary or edit prior archives. Inspect the new private
 archive before committing. After successful export verification, the seven staging copies
 may be removed if identical to the retained files. Keep the actual output and archive.
-The reviewer verified the Phase 5.1 archive at `ea72e1d`. Its exact manifest SHA-256 is
+The reviewer verified the Consolidated evidence archive at `ea72e1d`. Its exact manifest SHA-256 is
 `6ab856faba65991c7ccbbfdbd973258aa82a9a583748c583f93f9d806783e549` and is pinned by
-`phase5_statistics.py`. All 2,057 data rows, unique identities and cross-table links were checked;
+`metric_statistics.py`. All 2,057 data rows, unique identities and cross-table links were checked;
 100 frozen question records matched and all ten overall answerable Ragas means matched. The
 full individual-score comparison is enforced by the new runner against the canonical loader.
-The subsequent locally reported 295-test run included the Phase 5.1 regressions and passed.
+The subsequent locally reported 295-test run included the Consolidated evidence regressions and passed.
 
 ## Analysis guardrails
 
@@ -132,10 +132,10 @@ retrieval differences establish internal causes. Qualitative failure examples re
 and response evidence, with overlap permitted between failure categories. The scientific report is maintained separately from the numerical artifacts.
 
 
-## Phases 5.2–5.4 — Offline statistical analysis
+## Metric statistics and judge agreement — Offline statistical analysis
 
-Run `literature_eval.phase5_statistics` against the immutable Phase 5.1 archive. It verifies all
-seven artifacts, the inner evidence manifest, the frozen Phase 3 fingerprint, the Phase 4 manifest
+Run `literature_eval.metric_statistics` against the immutable Consolidated evidence archive. It verifies all
+seven artifacts, the inner evidence manifest, the frozen Ragas evaluation fingerprint, the Black-box system evaluation manifest
 pins and 645-attempt accounting; it rebuilds canonical scores from the original approved
 records and requires exact equality. No new target, judge or embedding requests are made.
 
@@ -183,21 +183,21 @@ records and requires exact equality. No new target, judge or embedding requests 
 | phase5_judge_agreement.jsonl | 8 |
 | phase5_statistics_summary.json | manifest, calibration, sensitivity, limitations |
 
-The output directory is `results/private/phase5/5.2-5.4/`. Outputs are deterministic UTF-8/LF,
-with inner hashes and safe conflict refusal. The combined archive identity is `review/phase5.2.4`
-for the three subphases, not a new experiment or a change to Phase 5.1.
+The output directory is `results/private/metric-statistics/`. Outputs are deterministic UTF-8/LF,
+with inner hashes and safe conflict refusal. The combined archive identity is `review/metric-statistics`
+for the three subphases, not a new experiment or a change to Consolidated evidence.
 
 ### Local execution and export
 
 ```bash
 git switch phase5
 git pull --ff-only origin phase5
-uv run --locked ruff format src/literature_eval/phase5_statistics.py tests/test_phase5_statistics.py
+uv run --locked ruff format src/literature_eval/metric_statistics.py tests/test_metric_statistics.py
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked python scripts/run_offline_tests.py -q
-uv run --locked python -m literature_eval.phase5_statistics --verify-only
-uv run --locked python -m literature_eval.phase5_statistics
+uv run --locked python -m literature_eval.metric_statistics --verify-only
+uv run --locked python -m literature_eval.metric_statistics
 ```
 
 Expected 295 tests (288 prior + seven new); actual execution is required. The verification status
@@ -208,7 +208,7 @@ requests. The existing exporter accepts direct children of `results/private/` on
 (
   set -e
   files=()
-  for src in results/private/phase5/5.2-5.4/*.json*; do
+  for src in results/private/metric-statistics/*.json*; do
     dst="results/private/${src##*/}"
     if [ -e "$dst" ]; then
       cmp "$src" "$dst"
@@ -217,8 +217,8 @@ requests. The existing exporter accepts direct children of `results/private/` on
     fi
     files+=(--file "$dst")
   done
-  uv run --locked python scripts/export_review_artifacts.py --phase 5.2.4 "${files[@]}"
-  uv run --locked python -m literature_eval.phase5_statistics --verify-export
+  uv run --locked python scripts/export_review_artifacts.py --Metric statistics "${files[@]}"
+  uv run --locked python -m literature_eval.metric_statistics --verify-export
 )
 ```
 
@@ -226,18 +226,18 @@ Expect five verified export artifacts. Stop on any failure rather than changing 
 approved archives or secret-screening policy. Inspect and commit the new private archive and
 formatted source/tests only. The archive was independently verified at `a2d2796`. All five artifacts and six physical parts
 matched SHA-256 and byte lengths; 346 descriptive rows, 466 judge pairs and eight agreement
-summaries were recalculated from Phase 5.1 without discrepancies (bootstrap random sequences
+summaries were recalculated from Consolidated evidence without discrepancies (bootstrap random sequences
 were not independently repeated). The operator reported 295 passing tests and successful local
 statistics generation. The one unused import was removed at `a425d36`. The combined archive
 manifest SHA-256 is `6130446de50fbab09b8439386c6453002ed98931bca7bad78648ec13fb06891c`.
 The final analysis module pins it directly.
 
 
-## Phases 5.5–5.8 — Final offline analysis
+## Integrated analysis — Final offline analysis
 
-The runner `literature_eval.phase5_final_analysis` verifies the Phase 5.1 and combined 5.2–5.4
+The runner `literature_eval.integrated_analysis` verifies the Consolidated evidence and combined 5.2–5.4
 manifests, their complete artifacts, inner hashes and canonical score equality. It uses
-the frozen Phase 3 supplementary diagnostic and pinned baseline/source-explicit normalized
+the frozen Ragas evaluation supplementary diagnostic and pinned baseline/source-explicit normalized
 response archives for selected literal context checks. No target, judge or embedding requests.
 
 ### 5.5 System analysis
@@ -269,7 +269,7 @@ purposefully chosen, so its counts cannot estimate failure frequency.
 
 ### 5.7 Figures
 
-The renderer `literature_eval.phase5_visualization` uses installed Matplotlib and NumPy, without
+The renderer `literature_eval.evaluation_visualization` uses installed Matplotlib and NumPy, without
 new dependencies, to generate ten figures: overall means with conditional bootstrap intervals,
 metric distributions, subgroup heatmaps, recall/correctness scatter, within-judge correlation
 heatmaps, paired judge scores, observed latency, matched expected-source robustness,
@@ -277,7 +277,7 @@ ordinary-repeat/paraphrase lexical agreement, and separate failure diagnostic de
 
 Each figure is rendered to PNG (220 dpi) and PDF. The chart data are included in the deterministic
 JSON archive. The twenty rendered binary files and a local `figure_manifest.json` are written
-to `results/private/phase5/5.5-5.8/figures/`. The existing private exporter accepts only
+to `results/private/integrated-analysis/figures/`. The existing private exporter accepts only
 JSON/JSONL/CSV, so the binaries remain local for analytical presentation.
 The local manifest records chart-data SHA-256, versions, binary sizes and hashes. Verify exact
 rendered bytes locally; do not assume cross-platform binary determinism. No existing figures
@@ -302,22 +302,22 @@ certification, or completed system fixes. Scientific reporting is maintained sep
 | phase5_chart_data.json | Reproducible figure inputs |
 | phase5_final_analysis_manifest.json | Input pins, counts, output hashes, request accounting |
 
-Output directory: `results/private/phase5/5.5-5.8/`. Combined private archive:
-`review/phase5.5.8/`. The five generated JSON/JSONL artifacts are deterministic and must be
+Output directory: `results/private/integrated-analysis/`. Combined private archive:
+`review/integrated-analysis/`. The five generated JSON/JSONL artifacts are deterministic and must be
 verified against the fresh derivation after export. Figures are separately verified as above.
 
 ```bash
 git switch phase5
 git pull --ff-only origin phase5
-uv run --locked ruff check --fix src/literature_eval/phase5_final_analysis.py src/literature_eval/phase5_visualization.py tests/test_phase5_final_analysis.py
-uv run --locked ruff format src/literature_eval/phase5_final_analysis.py src/literature_eval/phase5_visualization.py tests/test_phase5_final_analysis.py
+uv run --locked ruff check --fix src/literature_eval/integrated_analysis.py src/literature_eval/evaluation_visualization.py tests/test_integrated_analysis.py
+uv run --locked ruff format src/literature_eval/integrated_analysis.py src/literature_eval/evaluation_visualization.py tests/test_integrated_analysis.py
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked python scripts/run_offline_tests.py -q
-uv run --locked python -m literature_eval.phase5_final_analysis --verify-only
-uv run --locked python -m literature_eval.phase5_final_analysis
-uv run --locked python -m literature_eval.phase5_visualization
-uv run --locked python -m literature_eval.phase5_visualization --verify-only
+uv run --locked python -m literature_eval.integrated_analysis --verify-only
+uv run --locked python -m literature_eval.integrated_analysis
+uv run --locked python -m literature_eval.evaluation_visualization
+uv run --locked python -m literature_eval.evaluation_visualization --verify-only
 ```
 
 Confirmed by the successful CI run: 302 passing tests, 13 selected cases, 645 cumulative target
@@ -328,7 +328,7 @@ and visually inspect the local report figures separately. Preserve the existing 
 (
   set -e
   files=()
-  for src in results/private/phase5/5.5-5.8/*.json*; do
+  for src in results/private/integrated-analysis/*.json*; do
     dst="results/private/${src##*/}"
     if [ -e "$dst" ]; then
       cmp "$src" "$dst"
@@ -337,13 +337,13 @@ and visually inspect the local report figures separately. Preserve the existing 
     fi
     files+=(--file "$dst")
   done
-  uv run --locked python scripts/export_review_artifacts.py --phase 5.5.8 "${files[@]}"
-  uv run --locked python -m literature_eval.phase5_final_analysis --verify-export
+  uv run --locked python scripts/export_review_artifacts.py --Integrated analysis "${files[@]}"
+  uv run --locked python -m literature_eval.integrated_analysis --verify-export
 )
 ```
 
 All five final archive artifacts were independently checked at `239589c` and reproduced exactly
-in the successful clean-checkout CI run. Phase 5 is closed for its agreed scope. Retain the local
+in the successful clean-checkout CI run. Comprehensive analysis is closed for its agreed scope. Retain the local
 figures and their manifest, verify their bytes and inspect them visually before report use.
 Do not modify prior archives or run live experiments. Stop on any failure and investigate offline.
 Use the [closure record](analysis-verification.md) and `bash scripts/verify_offline.sh` for repeatable

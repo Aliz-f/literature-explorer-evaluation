@@ -1,4 +1,4 @@
-# Phase 5 — Closure and verification record
+# Comprehensive analysis — Closure and verification record
 
 **Date:** 2026-12-04  
 **Status:** Complete — all eight subphases, independent archive review and successful full
@@ -25,7 +25,7 @@ is unchanged; see the integrated scientific evaluation report.
 
 The final archive at commit [239589c](https://github.com/Aliz-f/literature-explorer-evaluation/commit/239589cad648f2aa26ab1472b1573083d4fa52c8)
 contains five logical artifacts and five physical parts plus its outer manifest. Independent
-SHA-256 and length checks matched all five. Both earlier Phase 5 manifest hashes match their pins.
+SHA-256 and length checks matched all five. Both earlier Comprehensive analysis manifest hashes match their pins.
 The earlier verified evidence is documented in the [roadmap](analysis-workflow.md).
 
 | Final artifact | Bytes | SHA-256 |
@@ -46,9 +46,9 @@ probes and 24 functionality endpoint cases. These independent evidence checks we
 neither constitutes independent human grading. The [integrated results review](../results/evaluation-report.md)
 retains the interpretation, limitations and recommendations.
 
-Archives: [5.1](../../review/phase5.1/manifest.json),
-[5.2–5.4](../../review/phase5.2.4/manifest.json),
-[5.5–5.8](../../review/phase5.5.8/manifest.json).
+Archives: [5.1](../../review/consolidated-evidence/manifest.json),
+[5.2–5.4](../../review/metric-statistics/manifest.json),
+[5.5–5.8](../../review/integrated-analysis/manifest.json).
 
 ## Repository consistency audit
 
@@ -64,7 +64,7 @@ All 36 review manifests enumerate 195 logical artifacts and 416 physical parts. 
 inventory checks found all declared parts, matching Git byte sizes, valid digest syntax, matching
 logical length totals, no duplicate part declarations and no undeclared entries. The successful
 CI job additionally verified actual SHA-256 digests and reconstructed bytes of every declared
-artifact and part, including all historical snapshots. Comparison with approved Phase 4 closure
+artifact and part, including all historical snapshots. Comparison with approved Black-box system evaluation closure
 `5e1b489` confirmed that earlier archives, frozen inputs, score bytes, approval pins and dependency
 lock were unchanged. Git attributes protect archived bytes against checkout newline conversion.
 
@@ -76,16 +76,16 @@ lock were unchanged. Git attributes protect archived bytes against checkout newl
 | Ruff lint | All checks passed |
 | Ruff formatting | 132 files already formatted |
 | Offline regression tests | 302 passed, 0 failures, 0 skips (16.097 s) |
-| Phase 3 freeze | 16 snapshots, 79 artifacts verified |
+| Ragas evaluation freeze | 16 snapshots, 79 artifacts verified |
 | Frozen restoration | 38 artifacts verified |
 | Canonical score rows | 1,113 |
 | Entire review inventory and hashes | 36 snapshots, 195 artifacts, 416 parts |
-| Phase 5.1 fresh export comparison | 7 artifacts verified |
-| Phase 5.2–5.4 fresh export comparison | 5 artifacts verified |
-| Phase 5.5–5.8 fresh export comparison | 5 artifacts verified |
-| Phase 5 visualization regression | Passed, including temporary PNG/PDF rendering and verification |
+| Consolidated evidence fresh export comparison | 7 artifacts verified |
+| Metric statistics and judge agreement fresh export comparison | 5 artifacts verified |
+| Integrated analysis fresh export comparison | 5 artifacts verified |
+| Comprehensive analysis visualization regression | Passed, including temporary PNG/PDF rendering and verification |
 | Cumulative target attempts | 645 |
-| New Phase 5 target/judge/embedding requests | 0 |
+| New Comprehensive analysis target/judge/embedding requests | 0 |
 
 ## CI remediation
 
@@ -98,8 +98,8 @@ Ruff checks, but four collection tests errored because the ignored local frozen 
 and one Ragas integration test skipped because its private inputs were unavailable.
 
 Commit `0074e97` fixed these clean-checkout dependencies: collection tests restore verified
-Phase 1.8 files into isolated temporary directories and supply explicit input paths; the Ragas
-integration test restores the approved Phase 1.8 and 2.3 archive fixtures instead of skipping.
+Frozen benchmark files into isolated temporary directories and supply explicit input paths; the Ragas
+integration test restores the approved Frozen benchmark and 2.3 archive fixtures instead of skipping.
 The original fingerprints and assertions remain active. All 302 tests subsequently passed.
 No live code, data, scores or lockfile were changed to make the tests pass. No credentials,
 billing, runner policies or repository visibility were changed. The workflow retains read-only
@@ -122,7 +122,7 @@ bash scripts/verify_offline.sh
 ```
 
 This is the same verification entrypoint used by CI. It verifies all archives and regenerates
-the deterministic Phase 5 analysis for comparison without overwriting approved snapshots.
+the deterministic Comprehensive analysis analysis for comparison without overwriting approved snapshots.
 Do not rerun live experiments or export replacement archives.
 
 The 20 local report PNG/PDF files are intentionally ignored by Git. CI verified temporary
@@ -130,11 +130,11 @@ rendered figures; the operator's existing local figure files were not directly i
 Check generated figures locally before use:
 
 ```bash
-uv run --locked python -m literature_eval.phase5_visualization --verify-only
+uv run --locked python -m literature_eval.evaluation_visualization --verify-only
 ```
 
 If absent, generate the figures first using
-`uv run --locked python -m literature_eval.phase5_visualization`.
+`uv run --locked python -m literature_eval.evaluation_visualization`.
 Expect `phase5_figures_verified` and 20 figure files. Preserve the local manifest and inspect
 the figures visually. Binary hashes can differ across rendering environments.
 

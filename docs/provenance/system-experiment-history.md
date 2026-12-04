@@ -1,24 +1,24 @@
-# Phase 4 — Overall black-box system evaluation
+# Black-box system evaluation — Overall black-box system evaluation
 
 ## Status and scope
 
-Approved for incremental development after the frozen Phases 1–3 and pre-Phase-4 hardening.
-Phase 4.1 is complete based on locally reported checks and reviewed aggregate results.
+Approved for incremental development after the frozen Benchmark, collection and Ragas evaluation and pre-Phase-4 hardening.
+Baseline system analysis is complete based on locally reported checks and reviewed aggregate results.
 See [the evaluation log](README.md) for measurements and verification provenance.
-The archive is independently verified. Initial Phase 4.2 is complete, including both
+The archive is independently verified. Initial Functionality and input validation is complete, including both
 stages and the [combined semantic review](../experiments/functionality-review.md).
-Initial [Phase 4.3 retrievability](../experiments/retrievability-review.md) is complete and independently
-verified. [Phase 4.4 consistency](../experiments/consistency.md) executed all 40 live calls; the
+Initial [Retrievability filename title retrievability](../experiments/retrievability-review.md) is complete and independently
+verified. [Response repeatability consistency](../experiments/consistency.md) executed all 40 live calls; the
 [offline correction](../experiments/consistency-correction.md) is complete and independently
 reviewed. [Combined consistency](../experiments/consistency-review.md) is complete for 30 questions.
 [Supplementary functionality](../experiments/functionality-expansion-review.md) is complete.
 [Supplementary retrievability](../experiments/retrievability-expansion-review.md) is complete and independently reviewed.
-[Phase 4.5](../experiments/paraphrase-review.md),
-[Phase 4.6](../experiments/multilingual-review.md), and
-[Phase 4.7](../experiments/source-explicit-review.md) are complete and independently reviewed.
-The Phase 4.8 primary synthesis and Phase 4.8.1 offline supplement are generated, verified and
+[Paraphrase robustness](../experiments/paraphrase-review.md),
+[Multilingual robustness](../experiments/multilingual-review.md), and
+[Source explicit robustness](../experiments/source-explicit-review.md) are complete and independently reviewed.
+The System synthesis primary synthesis and Supplementary system synthesis offline supplement are generated, verified and
 explicitly pinned. Total target accounting is 645; no further live experiments are required.
-Phase 4 is closed for its agreed experimental and evidence scope; the
+Black-box system evaluation is closed for its agreed experimental and evidence scope; the
 [closure record](system-verification.md) documents successful final local software regression sign-off (remote CI unresolved). This plan
 extends [the evaluation plan](../guides/experimental-pipeline.md) and follows
 [operating constraints](../guides/operating-constraints.md).
@@ -45,17 +45,17 @@ and actual command results.
 | 4.5 Paraphrases | Thirty meaning-preserving variants, both endpoints | 60 | 80 |
 | 4.6 Multilingual | Twenty questions, Finnish and Persian variants, both endpoints | 80 | 100 |
 | 4.7 Source-explicit probes | Twenty questions with source-explicit variants, both endpoints | 40 | 50 |
-| 4.8 Synthesis | Offline comparisons and evidence preparation for Phase 5 | 0 | 0 |
+| 4.8 Synthesis | Offline comparisons and evidence preparation for Comprehensive analysis | 0 | 0 |
 | Total | | 444 | 566 |
 
-Final verified target accounting is 645: 200 baseline, 25 Phase 4.2, 120 Phase 4.3,
-120 Phase 4.4, 60 Phase 4.5, 80 Phase 4.6 and 40 Phase 4.7. All remaining work is offline.
+Final verified target accounting is 645: 200 baseline, 25 Functionality and input validation, 120 Retrievability filename title,
+120 Response repeatability, 60 Paraphrase robustness, 80 Multilingual robustness and 40 Source explicit robustness. All remaining work is offline.
 The 900-request cap was a self-imposed safeguard rather than an external quota. Do not dispatch
 additional target, judge or embedding requests or repeat completed experiments.
 
 ## 4.1 — Offline baseline analysis
 
-Inputs: approved Phase 1.8 finalized dataset and Phase 2.3 normalized responses, sanitized raw
+Inputs: approved Frozen benchmark finalized dataset and Baseline responses normalized responses, sanitized raw
 review copies, and HTTP event journal. Read tracked snapshots without restoring into
 data/private. Verify all snapshot parts and independently pin the selected artifact hashes.
 Run the separate full freeze verifier as well. Join ordered question IDs/text, endpoint and
@@ -68,7 +68,7 @@ within a response (whitespace-normalized, case-sensitive; blank excluded); selec
 coverage; any/all expected source hits and first matching rank on hits; generation answer
 character and whitespace-word counts; citation and source field exposure. Compare ordered
 normalized generation-associated and independent retrieval context arrays. Keep per-question
-observations with type/difficulty for Phase 5. All 200 original dispatches are counted,
+observations with type/difficulty for Comprehensive analysis. All 200 original dispatches are counted,
 including the 12 normalized cached results; cache reuse does not create new latency samples.
 Historical timing may include queue wait and must not be relabeled as pure server latency.
 
@@ -85,12 +85,12 @@ Run from repository root:
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked python scripts/run_offline_tests.py -q
-uv run --locked python scripts/analyze_phase3.py --verify-freeze \
+uv run --locked python scripts/analyze_judge_results.py --verify-freeze \
   --output results/private/phase4/phase3_freeze_verification.json
 uv run --locked python -m literature_eval.system_analysis
 ```
 
-Output: results/private/phase4/4.1/baseline_system_analysis.json (ignored; deterministic;
+Output: results/private/baseline-system-analysis/baseline_system_analysis.json (ignored; deterministic;
 identical output is idempotent and conflicting content is refused). The report contains
 aggregate results, selected-document coverage and per-question observations, not raw texts
 or credentials. Use --verify-only to compute without writing.
@@ -106,8 +106,8 @@ Review the derived output and confirm ledger unchanged before closing 4.1.
 Full freeze verification passed (79 artifacts, 16 snapshots). The analyzer completed with
 zero target/judge requests, 100 responses per route, 98/100 identical context pairs and the
 expected source denominators. Ledger remained 200/900. The reported aggregate output
-satisfies the Phase 4.1 acceptance gate. The full report has since been archived in
-review/phase4.1 at f160229, reconstructed and independently hash-verified.
+satisfies the Baseline system analysis acceptance gate. The full report has since been archived in
+review/baseline-system-analysis at f160229, reconstructed and independently hash-verified.
 The GitHub formatting-only commit was inspected; the test suite was not independently
 executed by the reviewer. Remote CI remains unresolved.
 
@@ -116,15 +116,15 @@ with an explicit new snapshot identity. The exporter only accepts direct files i
 results/private or data/private, so stage an identical copy in results/private first:
 
 ```bash
-cp results/private/phase4/4.1/baseline_system_analysis.json \
+cp results/private/baseline-system-analysis/baseline_system_analysis.json \
   results/private/baseline_system_analysis.json
-cmp results/private/phase4/4.1/baseline_system_analysis.json \
+cmp results/private/baseline-system-analysis/baseline_system_analysis.json \
   results/private/baseline_system_analysis.json
-uv run --locked python scripts/export_review_artifacts.py --phase 4.1 \
+uv run --locked python scripts/export_review_artifacts.py --Baseline system analysis \
   --file results/private/baseline_system_analysis.json
 ```
 
-Inspect the resulting review/phase4.1/ files before committing to the private repository.
+Inspect the resulting review/baseline-system-analysis/ files before committing to the private repository.
 Do not export credentials, original PDFs, or private caches.
 
 ## Live subphases (4.2–4.4 complete)
@@ -140,7 +140,7 @@ contains the eight additional inputs and validation policy. Completed and indepe
 reviewed; see [supplementary review](../experiments/functionality-expansion-review.md).
 
 4.3: see [fixed retrievability protocol](../experiments/retrievability.md) and
-[40 literal queries](../phase4-retrievability-cases.json). Source-specific query per selected
+[40 literal queries](../retrievability-filename-title-cases.json). Source-specific query per selected
 document; only the independent retrieval route. Record exact unique source matches,
 first rank, missing and ambiguous aliases, and observed coverage. Absence from a response
 does not prove absence from the index. Execution and archival complete; see
@@ -149,12 +149,12 @@ implements 40 evidence-supported metadata/title queries and 40 topic queries, re
 Completed: see [combined review](../experiments/retrievability-expansion-review.md). No further retrievability calls.
 
 4.4: see [fixed consistency protocol](../experiments/consistency.md) and
-[ten literal questions](../phase4-consistency-cases.json). Two fresh trials with distinct
+[ten literal questions](../repeatability-initial-cases.json). Two fresh trials with distinct
 trial identities, compare each with baseline and each other. Measure exact answer
 and context agreement, lexical overlap, expected source hits and timing; inspect
 changed claims offline. Agreement alone does not establish correctness. Initial live
 execution and offline correction complete. See [supplementary protocol](../experiments/consistency-expansion.md)
-and [20 additional literal questions](../phase4-consistency-expansion-cases.json).
+and [20 additional literal questions](../repeatability-expanded-cases.json).
 Complete, see [combined review](../experiments/consistency-review.md); preserve initial cohorts separately.
 
 4.5: [fixed paraphrase protocol](../experiments/paraphrase.md) and
@@ -170,16 +170,16 @@ retries, ending at 605. Preserve cross-language lexical and causal limitations.
 [verified review](../experiments/source-explicit-review.md) complete. All 40 requests completed without
 retries, ending at 645. Wording is a possible contributor, not causal proof.
 
-4.8: [offline synthesis](../results/system-synthesis.md) and separate Phase 4.8.1 supplement are complete,
+4.8: [offline synthesis](../results/system-synthesis.md) and separate Supplementary system synthesis supplement are complete,
 independently verified and explicitly pinned, with source-hit/MRR transitions and the missing
-functionality aggregate preserved without changing existing archives. Phase 5/6 remain outside
+functionality aggregate preserved without changing existing archives. Comprehensive analysis/6 remain outside
 scope. See the [closure record](system-verification.md) for the final evidence and local verification caveat.
 
 ## Historical sequential archive approval gate (completed)
 
 Future archive hashes are not predeclared. After each live phase, stage direct byte-identical
 copies in `results/private`, export with the existing exporter, inspect the manifest and content,
-then run `python -m literature_eval.phase4_archive --phase 4.6 --inspect`. Approval requires
+then run `python -m literature_eval.archive_approval --Multilingual robustness --inspect`. Approval requires
 rerunning with `--approve --expected-manifest-sha256` and the exact inspected hash. Repeat for
 4.7, 4.8 and 4.8.1. Downstream verification fails closed if the pin is
 missing, the manifest changes or any reconstructed artifact hash differs.

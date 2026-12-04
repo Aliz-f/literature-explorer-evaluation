@@ -146,7 +146,7 @@ class Phase5FinalAnalysisTests(unittest.TestCase):
             root = Path(temporary)
             manifest = render_figures(root, self.charts, chart_pin)
             self.assertEqual(len(manifest["artifacts"]), 2 * len(FIGURES))
-            directory = root / "results/private/phase5/5.5-5.8/figures"
+            directory = root / "results/private/integrated-analysis/figures"
             self.assertEqual(verify_figures(directory, chart_pin), manifest)
             self.assertEqual(render_figures(root, self.charts, chart_pin), manifest)
             target = directory / manifest["artifacts"][0]["file"]

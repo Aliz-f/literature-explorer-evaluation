@@ -138,7 +138,7 @@ def verify_evidence(root):
         else:
             phase4[phase] = verify_snapshot(directory)
     require(sum(map(len, phase4.values())) == 69, "Phase 4 artifact scope changed")
-    primary = read_json(phase4["4.8"]["system_experiment_synthesis.json"])
+    primary = read_json(phase4["4.8"]["phase4_synthesis.json"])
     supplementary = read_json(phase4["4.8.1"]["phase4_supplementary_synthesis.json"])
     require(build_synthesis(root)[0] == primary, "Primary synthesis differs from approval")
     require(build_supplementary(root) == supplementary, "Supplement differs from approval")
