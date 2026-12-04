@@ -100,7 +100,11 @@ def stage_files(source, stage):
     copy_file(source / "docs/guides/evidence-export.md", stage / "README.md")
     for folder, suffix in (("src", ".py"), ("schemas", ".json"), ("prompts", ".md")):
         for relative in sorted(tracked):
-            if relative.parts[0] == folder and relative.suffix == suffix:
+            if (
+                relative.parts[0] == folder
+                and relative.suffix == suffix
+                and relative.name != "README.md"
+            ):
                 copy_file(source / relative, stage / relative)
     for relative in sorted(tracked):
         if relative.parent == Path("docs") and relative.suffix == ".json":

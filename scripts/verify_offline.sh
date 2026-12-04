@@ -39,7 +39,11 @@ from pathlib import Path
 
 from literature_eval.artifact_integrity import verify_snapshot
 
-snapshots = sorted(Path("review").iterdir())
+entries = sorted(Path("review").iterdir())
+readme = Path("review/README.md")
+if not readme.is_file() or readme.is_symlink():
+    raise ValueError("Missing or unsafe review README")
+snapshots = [entry for entry in entries if entry != readme]
 if not snapshots:
     raise ValueError("No review snapshots found")
 artifact_count = part_count = 0
