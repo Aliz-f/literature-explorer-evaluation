@@ -1275,3 +1275,28 @@ verification reconstructs the new private snapshot and checks exact derived byte
 regressions were added. See [Phase 5 plan](phase5-plan.md). Implementation and static repository
 review only: local Python/Ruff execution and artifact generation/export remain pending. No new
 target, judge or embedding requests; no edits to historical archives, inputs, pins or scores.
+
+### 2026-12-04 — Phase 5.1 evidence review and Phases 5.2–5.4 implementation
+
+Reviewed the Phase 5.1 archive at `ea72e1d`: all seven reconstructed artifacts and 16 parts
+matched byte counts and SHA-256; both manifests agreed. All 2,057 analysis rows matched expected
+denominators with unique identities and consistent score/pair links. All 100 baseline question
+metadata records matched frozen dataset fields. The ten answerable Ragas means, 88 null standard
+scores, 186 corrected relevancy records, 107/120 retrievability hits and 25 functionality
+reservations matched previously approved results. Total target accounting remained 645.
+The archive is pinned by the new statistics runner; the previous individual-score source check
+was limited by connector call limits, so exact canonical-source equality is enforced at execution.
+
+Implemented `literature_eval.phase5_statistics` for 5.2–5.4, with seven regression tests.
+The runner preserves judge roles and applicability, calculates descriptive summaries and fixed-seed
+exploratory bootstrap intervals, records 18 type/difficulty strata (16 populated), separates
+unanswerable and conditional cases, computes matched paired differences, tied-rank Spearman,
+Pearson and binary abstention agreement, and carries pinned calibration and corrected-relevancy
+sensitivity evidence. Expected outputs: 24 overall summaries, 322 subgroup summaries, 466
+individual judge pairs, eight agreement summaries and a manifest. Independent connector-side
+recalculation of individual scores reproduced all ten means, five MAEs and large-disagreement
+counts (precision 23, recall 7, faithfulness 13, relevancy 4, correctness 11 of 90). Primary
+and secondary abstention passes were 8/10 and 10/10. No new requests or changes to prior archives,
+frozen inputs, approval pins or dependencies. Local Ruff, 295-test suite and new archive
+generation/verification remain pending; remote CI has historically failed without job details.
+See [Phase 5 plan](phase5-plan.md) for reproduction and export commands.
