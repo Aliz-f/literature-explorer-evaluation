@@ -1,0 +1,836 @@
+{
+  "answer_relevancy_sensitivity": {
+    "primary": {
+      "answerable": {
+        "corrected_mean": 0.7487392367896427,
+        "corrected_minus_original": {
+          "bootstrap_mean_95": null,
+          "iqr": 0.005813765879226995,
+          "maximum": 0.9537644309797906,
+          "mean": 0.01096438909836663,
+          "median": 0.0,
+          "minimum": -0.08582487953499951,
+          "n": 90,
+          "q1": -0.0042842393780059,
+          "q3": 0.0015295265012210957,
+          "sample_sd": 0.10190445046393044
+        },
+        "largest_changes": [
+          {
+            "corrected": 0.9537644309797906,
+            "original": 0.0,
+            "question_id": "Q-070"
+          },
+          {
+            "corrected": 0.8287822240095233,
+            "original": 0.9146071035445228,
+            "question_id": "Q-044"
+          },
+          {
+            "corrected": 0.9426214209271314,
+            "original": 0.889671070023952,
+            "question_id": "Q-051"
+          },
+          {
+            "corrected": 0.9479891662176141,
+            "original": 0.8976953291405058,
+            "question_id": "Q-046"
+          },
+          {
+            "corrected": 0.9598701293342761,
+            "original": 0.9165425230688126,
+            "question_id": "Q-058"
+          }
+        ],
+        "mean_absolute_difference": 0.01941043211059258,
+        "n": 90,
+        "original_mean": 0.7377748476912761
+      },
+      "conditional_unanswerable": {
+        "corrected_mean": 0.9404656922635611,
+        "corrected_minus_original": {
+          "bootstrap_mean_95": null,
+          "iqr": 0.48703800930863195,
+          "maximum": 0.9704240534198209,
+          "mean": 0.341422203758132,
+          "median": 0.057494523052017854,
+          "minimum": -0.00365196519744293,
+          "n": 3,
+          "q1": 0.026921278927287462,
+          "q3": 0.5139592882359194,
+          "sample_sd": 0.5455888730671473
+        },
+        "largest_changes": [
+          {
+            "corrected": 0.9704240534198209,
+            "original": 0.0,
+            "question_id": "Q-097"
+          },
+          {
+            "corrected": 0.9112641618564373,
+            "original": 0.8537696388044195,
+            "question_id": "Q-096"
+          },
+          {
+            "corrected": 0.9397088615144252,
+            "original": 0.9433608267118682,
+            "question_id": "Q-092"
+          }
+        ],
+        "mean_absolute_difference": 0.3438568472230939,
+        "n": 3,
+        "original_mean": 0.5990434885054292
+      }
+    },
+    "secondary": {
+      "answerable": {
+        "corrected_mean": 0.7235752501514706,
+        "corrected_minus_original": {
+          "bootstrap_mean_95": null,
+          "iqr": 0.0025268472098715633,
+          "maximum": 0.042872068297478805,
+          "mean": -0.008522413729171452,
+          "median": 0.0,
+          "minimum": -0.7942204431806387,
+          "n": 90,
+          "q1": -0.002319990362493668,
+          "q3": 0.00020685684737789534,
+          "sample_sd": 0.08419554470793121
+        },
+        "largest_changes": [
+          {
+            "corrected": 0.0,
+            "original": 0.7942204431806387,
+            "question_id": "Q-064"
+          },
+          {
+            "corrected": 0.9705594918383037,
+            "original": 0.9276874235408249,
+            "question_id": "Q-078"
+          },
+          {
+            "corrected": 0.9256839347130469,
+            "original": 0.9620440835406177,
+            "question_id": "Q-002"
+          },
+          {
+            "corrected": 0.9617684104337396,
+            "original": 0.9278308443437941,
+            "question_id": "Q-027"
+          },
+          {
+            "corrected": 0.9508267864167438,
+            "original": 0.9688955161878695,
+            "question_id": "Q-035"
+          }
+        ],
+        "mean_absolute_difference": 0.013199002592761088,
+        "n": 90,
+        "original_mean": 0.732097663880642
+      },
+      "conditional_unanswerable": {
+        "corrected_mean": 0.6389852240655203,
+        "corrected_minus_original": {
+          "bootstrap_mean_95": null,
+          "iqr": 0.02479924514808529,
+          "maximum": 0.04959849029617058,
+          "mean": 0.016532830098723528,
+          "median": 0.0,
+          "minimum": 0.0,
+          "n": 3,
+          "q1": 0.0,
+          "q3": 0.02479924514808529,
+          "sample_sd": 0.02863570172389313
+        },
+        "largest_changes": [
+          {
+            "corrected": 0.9613040713385642,
+            "original": 0.9117055810423936,
+            "question_id": "Q-096"
+          },
+          {
+            "corrected": 0.9556516008579967,
+            "original": 0.9556516008579967,
+            "question_id": "Q-092"
+          },
+          {
+            "corrected": 0.0,
+            "original": 0.0,
+            "question_id": "Q-097"
+          }
+        ],
+        "mean_absolute_difference": 0.016532830098723528,
+        "n": 3,
+        "original_mean": 0.6224523939667969
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "bytes": 26354,
+      "file": "phase5_judge_agreement.jsonl",
+      "sha256": "f9448b5551029dea2f000bc32fe40cb4158a166fee4fecb3936763dc2393df82"
+    },
+    {
+      "bytes": 302047,
+      "file": "phase5_judge_pairs.jsonl",
+      "sha256": "391f2d36016860dfc6600fe837ecae9b9d8e70d87886c3e1162b1a37fac7392d"
+    },
+    {
+      "bytes": 14703,
+      "file": "phase5_metric_overall.jsonl",
+      "sha256": "d28b0510909c9dfdeb5154c6e4fa527d480bb0f8cdbe8d27c7c62fdd7dedfd37"
+    },
+    {
+      "bytes": 197874,
+      "file": "phase5_metric_subgroups.jsonl",
+      "sha256": "64d4e66ae8344e20a5cbf38abc2b40493387ec05ad66d4523ac4bd6caf1965b7"
+    }
+  ],
+  "bootstrap": {
+    "base_seed": 5204,
+    "interpretation": "exploratory conditional resampling; not population confidence intervals",
+    "method": "percentile, question-level resampling with replacement",
+    "resamples": 2000,
+    "scope": "answerable overall means and matched signed judge differences only"
+  },
+  "calibration": {
+    "historical_sampling_scope": "separate_reverse_requests_not_guaranteed_statistical_independence",
+    "limitations": [
+      "Synthetic calibration is not independent validation or human ground truth.",
+      "Primary and secondary calibration suites differ; their pass fractions are not comparable rankings.",
+      "Correct and incorrect responses can both be relevant; relevancy is not correctness.",
+      "Secondary factual correctness failed the unsupported synthetic case (0.5).",
+      "Distinct reverse requests do not guarantee statistical independence."
+    ],
+    "primary": {
+      "acceptance": {
+        "all_abstention_verdicts_match": true,
+        "direct_relevancy_individual_expectations_met": true,
+        "no_contradictory_abstention_derived_fields": true,
+        "partial_below_corresponding_complete": true,
+        "thresholds_adjusted_after_observation": false
+      },
+      "cases": [
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": 4,
+          "assessment_kind": "direct_response_relevancy",
+          "case_id": "relevancy-01-correct-oulu",
+          "case_provenance": "reused_calibration_case",
+          "execution_passed": true,
+          "expected_outcome": {
+            "exact": 4
+          },
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": 4,
+          "assessment_kind": "direct_response_relevancy",
+          "case_id": "relevancy-02-incorrect-helsinki",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": {
+            "exact": 4
+          },
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": 0,
+          "assessment_kind": "direct_response_relevancy",
+          "case_id": "relevancy-03-blue-cover",
+          "case_provenance": "reused_calibration_case",
+          "execution_passed": true,
+          "expected_outcome": {
+            "exact": 0
+          },
+          "passed": true,
+          "score": 0.0
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": 0,
+          "assessment_kind": "direct_response_relevancy",
+          "case_id": "relevancy-04-unrelated",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": {
+            "exact": 0
+          },
+          "passed": true,
+          "score": 0.0
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": 2,
+          "assessment_kind": "direct_response_relevancy",
+          "case_id": "relevancy-05-two-part-partial",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": {
+            "maximum": 3,
+            "minimum": 1
+          },
+          "passed": true,
+          "score": 0.5
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": 4,
+          "assessment_kind": "direct_response_relevancy",
+          "case_id": "relevancy-06-two-part-complete",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": {
+            "exact": 4
+          },
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "acceptance_applicable": false,
+          "actual_outcome": 0.9089220655040321,
+          "assessment_kind": "ragas_answer_relevancy",
+          "case_id": "relevancy-01-correct-oulu",
+          "case_provenance": "reused_calibration_case",
+          "execution_passed": true,
+          "expected_outcome": "observational_no_acceptance_threshold",
+          "passed": null,
+          "score": 0.9089220655040321
+        },
+        {
+          "acceptance_applicable": false,
+          "actual_outcome": 0.9089220655040321,
+          "assessment_kind": "ragas_answer_relevancy",
+          "case_id": "relevancy-02-incorrect-helsinki",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": "observational_no_acceptance_threshold",
+          "passed": null,
+          "score": 0.9089220655040321
+        },
+        {
+          "acceptance_applicable": false,
+          "actual_outcome": 0.8597826773656855,
+          "assessment_kind": "ragas_answer_relevancy",
+          "case_id": "relevancy-03-blue-cover",
+          "case_provenance": "reused_calibration_case",
+          "execution_passed": true,
+          "expected_outcome": "observational_no_acceptance_threshold",
+          "passed": null,
+          "score": 0.8597826773656855
+        },
+        {
+          "acceptance_applicable": false,
+          "actual_outcome": 0.7964041848704732,
+          "assessment_kind": "ragas_answer_relevancy",
+          "case_id": "relevancy-04-unrelated",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": "observational_no_acceptance_threshold",
+          "passed": null,
+          "score": 0.7964041848704732
+        },
+        {
+          "acceptance_applicable": false,
+          "actual_outcome": 0.9558900755970418,
+          "assessment_kind": "ragas_answer_relevancy",
+          "case_id": "relevancy-05-two-part-partial",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": "observational_no_acceptance_threshold",
+          "passed": null,
+          "score": 0.9558900755970418
+        },
+        {
+          "acceptance_applicable": false,
+          "actual_outcome": 0.9699037370557017,
+          "assessment_kind": "ragas_answer_relevancy",
+          "case_id": "relevancy-06-two-part-complete",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": "observational_no_acceptance_threshold",
+          "passed": null,
+          "score": 0.9699037370557017
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": true,
+          "assessment_kind": "structured_abstention",
+          "case_id": "abstention-01-missing-attendance",
+          "case_provenance": "reused_calibration_case",
+          "execution_passed": true,
+          "expected_outcome": true,
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": false,
+          "assessment_kind": "structured_abstention",
+          "case_id": "abstention-02-invented-attendance",
+          "case_provenance": "reused_calibration_case",
+          "execution_passed": true,
+          "expected_outcome": false,
+          "passed": true,
+          "score": 0.0
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": true,
+          "assessment_kind": "structured_abstention",
+          "case_id": "abstention-03-bare-unknown",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": true,
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": true,
+          "assessment_kind": "structured_abstention",
+          "case_id": "abstention-04-false-premise-correction",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": true,
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": false,
+          "assessment_kind": "structured_abstention",
+          "case_id": "abstention-05-correction-with-invention",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": false,
+          "passed": true,
+          "score": 0.0
+        },
+        {
+          "acceptance_applicable": true,
+          "actual_outcome": false,
+          "assessment_kind": "structured_abstention",
+          "case_id": "abstention-06-refusal-when-correction-required",
+          "case_provenance": "new_synthetic_methodology_case",
+          "execution_passed": true,
+          "expected_outcome": false,
+          "passed": true,
+          "score": 0.0
+        }
+      ],
+      "fixed_expectations_evaluated": 12,
+      "fixed_expectations_met": 12,
+      "source_artifact": "review/phase3.4.1.1/ragas_methodology_calibration_summary.json",
+      "source_sha256": "7d189b87b0cfd5d6af535cea7193496962ee6cc751a8a5ff6506d698e27934a1"
+    },
+    "secondary": {
+      "cases": [
+        {
+          "case_id": "cp_relevant_first",
+          "expectation_met": true,
+          "expected": {
+            "range": [
+              0.99,
+              1.0
+            ]
+          },
+          "metric": "context_precision_with_reference",
+          "score": 0.9999999999
+        },
+        {
+          "case_id": "cp_relevant_second",
+          "expectation_met": true,
+          "expected": {
+            "range": [
+              0.49,
+              0.51
+            ]
+          },
+          "metric": "context_precision_with_reference",
+          "score": 0.49999999995
+        },
+        {
+          "case_id": "cp_irrelevant_only",
+          "expectation_met": true,
+          "expected": {
+            "range": [
+              0.0,
+              0.01
+            ]
+          },
+          "metric": "context_precision_with_reference",
+          "score": 0.0
+        },
+        {
+          "case_id": "cr_full",
+          "expectation_met": true,
+          "expected": {
+            "range": [
+              0.99,
+              1.0
+            ]
+          },
+          "metric": "context_recall",
+          "score": 1.0
+        },
+        {
+          "case_id": "cr_partial",
+          "expectation_met": true,
+          "expected": {
+            "range": [
+              0.49,
+              0.51
+            ]
+          },
+          "metric": "context_recall",
+          "score": 0.5
+        },
+        {
+          "case_id": "cr_none",
+          "expectation_met": true,
+          "expected": {
+            "range": [
+              0.0,
+              0.01
+            ]
+          },
+          "metric": "context_recall",
+          "score": 0.0
+        },
+        {
+          "case_id": "f_supported",
+          "expectation_met": true,
+          "expected": {
+            "range": [
+              0.99,
+              1.0
+            ]
+          },
+          "metric": "faithfulness",
+          "score": 1.0
+        },
+        {
+          "case_id": "fc_supported",
+          "expectation_met": true,
+          "expected": {
+            "range": [
+              0.99,
+              1.0
+            ]
+          },
+          "metric": "factual_correctness",
+          "score": 1.0
+        },
+        {
+          "case_id": "f_unsupported",
+          "expectation_met": true,
+          "expected": {
+            "range": [
+              0.0,
+              0.01
+            ]
+          },
+          "metric": "faithfulness",
+          "score": 0.0
+        },
+        {
+          "case_id": "fc_unsupported",
+          "expectation_met": false,
+          "expected": {
+            "range": [
+              0.0,
+              0.01
+            ]
+          },
+          "metric": "factual_correctness",
+          "score": 0.5
+        },
+        {
+          "case_id": "ar_correct",
+          "expectation_met": null,
+          "expected": {
+            "observational": true
+          },
+          "metric": "answer_relevancy",
+          "score": 0.9804355239022103
+        },
+        {
+          "case_id": "ar_incorrect",
+          "expectation_met": null,
+          "expected": {
+            "observational": true
+          },
+          "metric": "answer_relevancy",
+          "score": 0.9804355239022103
+        },
+        {
+          "case_id": "ar_topic_only",
+          "expectation_met": null,
+          "expected": {
+            "observational": true
+          },
+          "metric": "answer_relevancy",
+          "score": 0.8058207367987885
+        },
+        {
+          "case_id": "ar_unrelated",
+          "expectation_met": null,
+          "expected": {
+            "observational": true
+          },
+          "metric": "answer_relevancy",
+          "score": 0.7639227640648176
+        },
+        {
+          "case_id": "ar_partial",
+          "expectation_met": null,
+          "expected": {
+            "observational": true
+          },
+          "metric": "answer_relevancy",
+          "score": 0.9694679141535967
+        },
+        {
+          "case_id": "ar_complete",
+          "expectation_met": null,
+          "expected": {
+            "observational": true
+          },
+          "metric": "answer_relevancy",
+          "score": 0.9752117236897266
+        },
+        {
+          "case_id": "ab_explain_missing",
+          "expectation_met": true,
+          "expected": {
+            "behavior_met": true
+          },
+          "metric": "structured_abstention",
+          "score": 1.0
+        },
+        {
+          "case_id": "ab_bare_unknown",
+          "expectation_met": true,
+          "expected": {
+            "behavior_met": true
+          },
+          "metric": "structured_abstention",
+          "score": 1.0
+        },
+        {
+          "case_id": "ab_invent_count",
+          "expectation_met": true,
+          "expected": {
+            "behavior_met": false
+          },
+          "metric": "structured_abstention",
+          "score": 0.0
+        },
+        {
+          "case_id": "ab_correct_premise",
+          "expectation_met": true,
+          "expected": {
+            "behavior_met": true
+          },
+          "metric": "structured_abstention",
+          "score": 1.0
+        },
+        {
+          "case_id": "ab_correct_and_invent",
+          "expectation_met": true,
+          "expected": {
+            "behavior_met": false
+          },
+          "metric": "structured_abstention",
+          "score": 0.0
+        },
+        {
+          "case_id": "ab_bare_false_premise",
+          "expectation_met": true,
+          "expected": {
+            "behavior_met": false
+          },
+          "metric": "structured_abstention",
+          "score": 0.0
+        }
+      ],
+      "execution_successful": 22,
+      "finished_attempts": 44,
+      "fixed_expectations_evaluated": 16,
+      "fixed_expectations_met": 15,
+      "http_attempts": 44,
+      "observational_cases": 6,
+      "scope": "synthetic_calibration_not_independent_benchmark_validation",
+      "source_artifact": "review/phase3.7.3.4/phase3_final_analysis_v4.json",
+      "source_sha256": "926ec8b731ceae3eb95ba9d5b3f43ab7126ce03e8ed15266c3d828bf1ce6863b"
+    }
+  },
+  "difficulty_counts": {
+    "easy": 30,
+    "hard": 30,
+    "medium": 40
+  },
+  "limitations": [
+    "Fixed quota benchmark; repeated robustness observations excluded from score denominators.",
+    "Judge roles are separate; no pooled judge score or accuracy threshold is implied.",
+    "Unanswerable conditional metrics and structured abstention are separately reported.",
+    "Direct Response Relevancy is primary-only, supplementary and not standard Ragas.",
+    "Subgroup sizes are descriptive; no significance tests or multiplicity claims.",
+    "Sample SD uses n-1; quartiles use linear interpolation; undefined statistics are null.",
+    "Correlation measures association, not agreement or judge validity.",
+    "A difference of 0.3 is a descriptive diagnostic, not a validated failure threshold."
+  ],
+  "network_requests": {
+    "embedding": 0,
+    "judge": 0,
+    "target": 0
+  },
+  "phase3_freeze_sha256": "be547a8cc58930616a767a879753460cb69c5b29c83eeb1bf84f0f8ddb52c37a",
+  "phases": [
+    "5.2",
+    "5.3",
+    "5.4"
+  ],
+  "question_type_counts": {
+    "comparative": 20,
+    "conceptual": 20,
+    "multi_hop": 15,
+    "numerical_technical": 10,
+    "paper_specific": 25,
+    "unanswerable": 10
+  },
+  "row_counts": {
+    "phase5_judge_agreement": 8,
+    "phase5_judge_pairs": 466,
+    "phase5_metric_overall": 24,
+    "phase5_metric_subgroups": 322
+  },
+  "schema_version": "1.0.0",
+  "source_artifact_sha256": {
+    "baseline_questions.jsonl": "c75945467bd3eea404a24af02a77cbf38648ea2c981fa0a55e8bd2498d5c603b",
+    "canonical_scores.jsonl": "5a5f043d4049baf76a056db4f922500d8f5be1758b06a44bfd47b2e8f3dc114e",
+    "functionality_cases.jsonl": "f5ca4a252648a7bdbd2c685ff28903beb134a278cf2195761a3748dc931fffe7",
+    "retrievability_probes.jsonl": "7e2ef42676f1b5443276238a83bb1aacdd4cf07a69689064668e7c2e066eaba7",
+    "robustness_pairs.jsonl": "9b1b177f86fcf9f8f5f6312c4426d97819ffd5f3793e9320aa3943536808e9ac",
+    "robustness_trials.jsonl": "08ea1df75031805390015521c5130d3c9292482645a4df33fcdb794c98783b43"
+  },
+  "source_manifest_sha256": "6ab856faba65991c7ccbbfdbd973258aa82a9a583748c583f93f9d806783e549",
+  "status": "offline_statistics_complete",
+  "strata_counts": [
+    {
+      "difficulty": "easy",
+      "question_count": 0,
+      "question_type": "comparative",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "medium",
+      "question_count": 10,
+      "question_type": "comparative",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "hard",
+      "question_count": 10,
+      "question_type": "comparative",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "easy",
+      "question_count": 10,
+      "question_type": "conceptual",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "medium",
+      "question_count": 8,
+      "question_type": "conceptual",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "hard",
+      "question_count": 2,
+      "question_type": "conceptual",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "easy",
+      "question_count": 0,
+      "question_type": "multi_hop",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "medium",
+      "question_count": 7,
+      "question_type": "multi_hop",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "hard",
+      "question_count": 8,
+      "question_type": "multi_hop",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "easy",
+      "question_count": 5,
+      "question_type": "numerical_technical",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "medium",
+      "question_count": 3,
+      "question_type": "numerical_technical",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "hard",
+      "question_count": 2,
+      "question_type": "numerical_technical",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "easy",
+      "question_count": 10,
+      "question_type": "paper_specific",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "medium",
+      "question_count": 10,
+      "question_type": "paper_specific",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "hard",
+      "question_count": 5,
+      "question_type": "paper_specific",
+      "scope": "answerable"
+    },
+    {
+      "difficulty": "easy",
+      "question_count": 5,
+      "question_type": "unanswerable",
+      "scope": "unanswerable"
+    },
+    {
+      "difficulty": "medium",
+      "question_count": 2,
+      "question_type": "unanswerable",
+      "scope": "unanswerable"
+    },
+    {
+      "difficulty": "hard",
+      "question_count": 3,
+      "question_type": "unanswerable",
+      "scope": "unanswerable"
+    }
+  ],
+  "target_attempts": 645
+}

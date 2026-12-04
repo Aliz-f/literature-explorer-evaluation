@@ -1,0 +1,76 @@
+{
+  "phase": "5.2.4",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "phase5_judge_agreement.jsonl",
+      "source": "results/private/phase5_judge_agreement.jsonl",
+      "bytes": 26354,
+      "sha256": "f9448b5551029dea2f000bc32fe40cb4158a166fee4fecb3936763dc2393df82",
+      "parts": [
+        {
+          "file": "phase5_judge_agreement.jsonl",
+          "bytes": 26354,
+          "sha256": "f9448b5551029dea2f000bc32fe40cb4158a166fee4fecb3936763dc2393df82"
+        }
+      ]
+    },
+    {
+      "artifact": "phase5_judge_pairs.jsonl",
+      "source": "results/private/phase5_judge_pairs.jsonl",
+      "bytes": 302047,
+      "sha256": "391f2d36016860dfc6600fe837ecae9b9d8e70d87886c3e1162b1a37fac7392d",
+      "parts": [
+        {
+          "file": "phase5_judge_pairs.part001.jsonl",
+          "bytes": 261938,
+          "sha256": "05706624e206e8f2a95ef66b30d5f7b851cb54fbecdb6fe11cca2bcee1e7f957"
+        },
+        {
+          "file": "phase5_judge_pairs.part002.jsonl",
+          "bytes": 40109,
+          "sha256": "f7515b099a597b095555f17455c7f18c909d582729b48ea450f5ee8163d26692"
+        }
+      ]
+    },
+    {
+      "artifact": "phase5_metric_overall.jsonl",
+      "source": "results/private/phase5_metric_overall.jsonl",
+      "bytes": 14703,
+      "sha256": "d28b0510909c9dfdeb5154c6e4fa527d480bb0f8cdbe8d27c7c62fdd7dedfd37",
+      "parts": [
+        {
+          "file": "phase5_metric_overall.jsonl",
+          "bytes": 14703,
+          "sha256": "d28b0510909c9dfdeb5154c6e4fa527d480bb0f8cdbe8d27c7c62fdd7dedfd37"
+        }
+      ]
+    },
+    {
+      "artifact": "phase5_metric_subgroups.jsonl",
+      "source": "results/private/phase5_metric_subgroups.jsonl",
+      "bytes": 197874,
+      "sha256": "64d4e66ae8344e20a5cbf38abc2b40493387ec05ad66d4523ac4bd6caf1965b7",
+      "parts": [
+        {
+          "file": "phase5_metric_subgroups.jsonl",
+          "bytes": 197874,
+          "sha256": "64d4e66ae8344e20a5cbf38abc2b40493387ec05ad66d4523ac4bd6caf1965b7"
+        }
+      ]
+    },
+    {
+      "artifact": "phase5_statistics_summary.json",
+      "source": "results/private/phase5_statistics_summary.json",
+      "bytes": 25584,
+      "sha256": "2f8713bf62c2481f28106ddebd150843e42dd87fb808d84967843a22c37b6438",
+      "parts": [
+        {
+          "file": "phase5_statistics_summary.json",
+          "bytes": 25584,
+          "sha256": "2f8713bf62c2481f28106ddebd150843e42dd87fb808d84967843a22c37b6438"
+        }
+      ]
+    }
+  ]
+}

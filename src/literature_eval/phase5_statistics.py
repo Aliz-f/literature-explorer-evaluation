@@ -11,7 +11,11 @@ from collections import Counter
 from pathlib import Path
 
 from literature_eval.artifact_integrity import VerifiedArtifact, restore_artifact, verify_snapshot
-from literature_eval.canonical_results import CONDITIONAL_IDS, STANDARD_METRICS, load_canonical_results
+from literature_eval.canonical_results import (
+    CONDITIONAL_IDS,
+    STANDARD_METRICS,
+    load_canonical_results,
+)
 from literature_eval.phase5_evidence import FREEZE_PIN, PHASE4_PINS, TABLE_COUNTS, digest
 from literature_eval.system_analysis import ROOT, percentile, require, rows, unique_index
 
@@ -83,8 +87,7 @@ def bootstrap_mean(values, key):
     seed = int(digest(f"{BOOTSTRAP_SEED}:{key}".encode())[:16], 16)
     rng = random.Random(seed)
     means = [
-        statistics.fmean(rng.choices(values, k=len(values)))
-        for _ in range(BOOTSTRAP_RESAMPLES)
+        statistics.fmean(rng.choices(values, k=len(values))) for _ in range(BOOTSTRAP_RESAMPLES)
     ]
     return {"lower": percentile(means, 0.025), "upper": percentile(means, 0.975)}
 
@@ -105,13 +108,13 @@ def describe(values, *, interval_key=None):
         "iqr": q3 - q1 if n else None,
         "maximum": max(values) if n else None,
         "bootstrap_mean_95": bootstrap_mean(values, interval_key)
-        if interval_key is not None else None,
+        if interval_key is not None
+        else None,
     }
 
 
 def histogram(values):
-    bins = {"negative": 0, "[0,.2)": 0, "[.2,.4)": 0, "[.4,.6)": 0,
-            "[.6,.8)": 0, "[.8,1]": 0}
+    bins = {"negative": 0, "[0,.2)": 0, "[.2,.4)": 0, "[.4,.6)": 0, "[.6,.8)": 0, "[.8,1]": 0}
     for value in values:
         require(-1.000000001 <= value <= 1.000000001, "Score outside supported range")
         if value < 0:
@@ -137,16 +140,18 @@ def score_index(questions, scores):
         q = qindex[s["question_id"]]
         require(
             all(s[field] == q[field] for field in ("question_type", "difficulty", "answerable"))
-            and q["scores"][f'{s["judge_role"]}_{s["metric"]}'] == s["score"],
+            and q["scores"][f"{s['judge_role']}_{s['metric']}"] == s["score"],
             "Score/question linkage mismatch",
         )
     return index
 
 
 def metric_specs(answerable):
-    return [
-        (role, metric) for role in ROLES for metric in STANDARD_METRICS
-    ] + [("primary", DIRECT)] + ([] if answerable else [(role, ABSTENTION) for role in ROLES])
+    return (
+        [(role, metric) for role in ROLES for metric in STANDARD_METRICS]
+        + [("primary", DIRECT)]
+        + ([] if answerable else [(role, ABSTENTION) for role in ROLES])
+    )
 
 
 def expected_applicable(q, metric):
@@ -154,7 +159,11 @@ def expected_applicable(q, metric):
         return not q["answerable"]
     if q["answerable"]:
         return True
-    return q["question_id"] in CONDITIONAL_IDS and metric in {"faithfulness", "answer_relevancy", DIRECT}
+    return q["question_id"] in CONDITIONAL_IDS and metric in {
+        "faithfulness",
+        "answer_relevancy",
+        DIRECT,
+    }
 
 
 def metric_summary(group, index, role, metric, *, interval_key=None):
@@ -179,8 +188,10 @@ def metric_summary(group, index, role, metric, *, interval_key=None):
         "judge_role": role,
         "metric": metric,
         "metric_family": (
-            "standard_ragas" if metric in STANDARD_METRICS
-            else "structured_abstention" if metric == ABSTENTION
+            "standard_ragas"
+            if metric in STANDARD_METRICS
+            else "structured_abstention"
+            if metric == ABSTENTION
             else "supplementary_direct_relevancy"
         ),
         "question_count": len(group),
@@ -202,13 +213,15 @@ def group_rows(group, index, *, grouping, question_type=None, difficulty=None, i
     output = []
     for role, metric in metric_specs(answerable):
         interval_key = f"{scope}:{role}:{metric}" if intervals and answerable else None
-        output.append({
-            "grouping": grouping,
-            "scope": scope,
-            "question_type": question_type,
-            "difficulty": difficulty,
-            **metric_summary(group, index, role, metric, interval_key=interval_key),
-        })
+        output.append(
+            {
+                "grouping": grouping,
+                "scope": scope,
+                "question_type": question_type,
+                "difficulty": difficulty,
+                **metric_summary(group, index, role, metric, interval_key=interval_key),
+            }
+        )
     return output
 
 
@@ -220,20 +233,33 @@ def descriptive_tables(questions, index):
         types = sorted({q["question_type"] for q in group})
         for kind in types:
             selected = [q for q in group if q["question_type"] == kind]
-            subgroups.extend(group_rows(selected, index, grouping="question_type", question_type=kind))
+            subgroups.extend(
+                group_rows(selected, index, grouping="question_type", question_type=kind)
+            )
             for difficulty in ("easy", "medium", "hard"):
                 subset = [q for q in selected if q["difficulty"] == difficulty]
-                strata.append({
-                    "scope": "answerable" if answerable else "unanswerable",
-                    "question_type": kind, "difficulty": difficulty, "question_count": len(subset),
-                })
-                subgroups.extend(group_rows(
-                    subset, index, grouping="type_by_difficulty",
-                    question_type=kind, difficulty=difficulty,
-                ))
+                strata.append(
+                    {
+                        "scope": "answerable" if answerable else "unanswerable",
+                        "question_type": kind,
+                        "difficulty": difficulty,
+                        "question_count": len(subset),
+                    }
+                )
+                subgroups.extend(
+                    group_rows(
+                        subset,
+                        index,
+                        grouping="type_by_difficulty",
+                        question_type=kind,
+                        difficulty=difficulty,
+                    )
+                )
         for difficulty in ("easy", "medium", "hard"):
             subset = [q for q in group if q["difficulty"] == difficulty]
-            subgroups.extend(group_rows(subset, index, grouping="difficulty", difficulty=difficulty))
+            subgroups.extend(
+                group_rows(subset, index, grouping="difficulty", difficulty=difficulty)
+            )
     return overall, subgroups, strata
 
 
@@ -299,7 +325,8 @@ def abstention_agreement(pairs):
         "neither_met": cells[0, 0],
         "observed_agreement": observed,
         "cohen_kappa": (observed - chance) / (1 - chance)
-        if chance is not None and chance != 1 else None,
+        if chance is not None and chance != 1
+        else None,
     }
 
 
@@ -312,7 +339,8 @@ def judge_tables(questions, index):
         ("unanswerable", ABSTENTION),
     ]:
         eligible = [
-            q for q in questions
+            q
+            for q in questions
             if (scope == "answerable" and q["answerable"])
             or (scope == "conditional_unanswerable" and q["question_id"] in CONDITIONAL_IDS)
             or (scope == "unanswerable" and not q["answerable"])
@@ -321,14 +349,23 @@ def judge_tables(questions, index):
         for q in sorted(eligible, key=lambda row: row["question_id"]):
             qid = q["question_id"]
             selected = [index.get((role, qid, metric)) for role in ROLES]
-            if any(row is None or not row["applicable"] or row["score"] is None
-                   or row["status"] != "success" for row in selected):
+            if any(
+                row is None
+                or not row["applicable"]
+                or row["score"] is None
+                or row["status"] != "success"
+                for row in selected
+            ):
                 continue
             primary, secondary = selected
             item = {
-                "scope": scope, "metric": metric, "question_id": qid,
-                "question_type": q["question_type"], "difficulty": q["difficulty"],
-                "primary": primary["score"], "secondary": secondary["score"],
+                "scope": scope,
+                "metric": metric,
+                "question_id": qid,
+                "question_type": q["question_type"],
+                "difficulty": q["difficulty"],
+                "primary": primary["score"],
+                "secondary": secondary["score"],
                 "difference": secondary["score"] - primary["score"],
                 "absolute_difference": abs(secondary["score"] - primary["score"]),
                 "primary_source_record_id": primary["source_record_id"],
@@ -339,13 +376,21 @@ def judge_tables(questions, index):
             matched.append(item)
         pairs.extend(matched)
         summary = (
-            abstention_agreement(matched) if metric == ABSTENTION
-            else paired_summary(matched, key=f"paired:{scope}:{metric}", interval=scope == "answerable")
+            abstention_agreement(matched)
+            if metric == ABSTENTION
+            else paired_summary(
+                matched, key=f"paired:{scope}:{metric}", interval=scope == "answerable"
+            )
         )
-        summaries.append({
-            "scope": scope, "metric": metric, "eligible_n": len(eligible),
-            "missing_pairs": len(eligible) - len(matched), **summary,
-        })
+        summaries.append(
+            {
+                "scope": scope,
+                "metric": metric,
+                "eligible_n": len(eligible),
+                "missing_pairs": len(eligible) - len(matched),
+                **summary,
+            }
+        )
     return pairs, summaries
 
 
@@ -355,18 +400,28 @@ def sensitivity(questions, index):
         output[role] = {}
         for scope in ("answerable", "conditional_unanswerable"):
             qids = sorted(
-                q["question_id"] for q in questions
-                if (q["answerable"] if scope == "answerable"
-                    else q["question_id"] in CONDITIONAL_IDS)
+                q["question_id"]
+                for q in questions
+                if (
+                    q["answerable"]
+                    if scope == "answerable"
+                    else q["question_id"] in CONDITIONAL_IDS
+                )
             )
             selected = []
             for qid in qids:
                 row = index[role, qid, "answer_relevancy"]
-                require(row["reporting_policy"] == "corrected_separate_reverse_requests",
-                        "Corrected relevancy policy changed")
-                selected.append({
-                    "question_id": qid, "original": row["original_score"], "corrected": row["score"],
-                })
+                require(
+                    row["reporting_policy"] == "corrected_separate_reverse_requests",
+                    "Corrected relevancy policy changed",
+                )
+                selected.append(
+                    {
+                        "question_id": qid,
+                        "original": row["original_score"],
+                        "corrected": row["score"],
+                    }
+                )
             differences = [row["corrected"] - row["original"] for row in selected]
             output[role][scope] = {
                 "n": len(selected),
@@ -375,22 +430,34 @@ def sensitivity(questions, index):
                 "corrected_minus_original": describe(differences),
                 "mean_absolute_difference": statistics.fmean(map(abs, differences)),
                 "largest_changes": sorted(
-                    selected, key=lambda row: (-abs(row["corrected"] - row["original"]), row["question_id"])
+                    selected,
+                    key=lambda row: (-abs(row["corrected"] - row["original"]), row["question_id"]),
                 )[:5],
             }
     return output
 
 
 def calibration(root):
-    primary = pinned_json(root, "phase3.4.1.1",
-                          "ragas_methodology_calibration_summary.json", PRIMARY_CALIBRATION_PIN)
+    primary = pinned_json(
+        root, "phase3.4.1.1", "ragas_methodology_calibration_summary.json", PRIMARY_CALIBRATION_PIN
+    )
     final = pinned_json(root, "phase3.7.3.4", "phase3_final_analysis_v4.json", FINAL_ANALYSIS_PIN)
     secondary = final["secondary_calibration"]
-    relevant = ("case_id", "assessment_kind", "actual_outcome", "expected_outcome",
-                "passed", "execution_passed", "acceptance_applicable", "score", "case_provenance")
+    relevant = (
+        "case_id",
+        "assessment_kind",
+        "actual_outcome",
+        "expected_outcome",
+        "passed",
+        "execution_passed",
+        "acceptance_applicable",
+        "score",
+        "case_provenance",
+    )
     primary_cases = [{key: row.get(key) for key in relevant} for row in primary["results"]]
-    require(len(primary_cases) == 18 and len(secondary["cases"]) == 22,
-            "Calibration coverage changed")
+    require(
+        len(primary_cases) == 18 and len(secondary["cases"]) == 22, "Calibration coverage changed"
+    )
     return {
         "primary": {
             "source_artifact": "review/phase3.4.1.1/ragas_methodology_calibration_summary.json",
@@ -402,7 +469,8 @@ def calibration(root):
         },
         "secondary": {
             "source_artifact": "review/phase3.7.3.4/phase3_final_analysis_v4.json",
-            "source_sha256": FINAL_ANALYSIS_PIN, **secondary,
+            "source_sha256": FINAL_ANALYSIS_PIN,
+            **secondary,
         },
         "historical_sampling_scope": final["answer_relevancy_sampling_sensitivity"]["scope"],
         "limitations": [
@@ -420,17 +488,24 @@ def build_statistics(root=ROOT):
     index = score_index(questions, scores)
     overall, subgroups, strata = descriptive_tables(questions, index)
     pairs, agreement = judge_tables(questions, index)
-    require(len(overall) == 24 and len(subgroups) == 322 and len(pairs) == 466 and len(agreement) == 8,
-            "Statistics denominator changed")
-    require(all(row["missing_count"] == 0 for row in overall + subgroups)
-            and all(row["missing_pairs"] == 0 for row in agreement), "Missing approved observations")
+    require(
+        len(overall) == 24 and len(subgroups) == 322 and len(pairs) == 466 and len(agreement) == 8,
+        "Statistics denominator changed",
+    )
+    require(
+        all(row["missing_count"] == 0 for row in overall + subgroups)
+        and all(row["missing_pairs"] == 0 for row in agreement),
+        "Missing approved observations",
+    )
     for row in overall:
         if row["scope"] == "answerable" and row["metric"] in STANDARD_METRICS:
-            expected = manifest["canonical_score_summary"]["answerable_means"][
-                row["judge_role"]
-            ][row["metric"]]
-            require(row["n"] == 90 and math.isclose(row["mean"], expected, abs_tol=1e-12),
-                    "Overall mean differs from approved canonical result")
+            expected = manifest["canonical_score_summary"]["answerable_means"][row["judge_role"]][
+                row["metric"]
+            ]
+            require(
+                row["n"] == 90 and math.isclose(row["mean"], expected, abs_tol=1e-12),
+                "Overall mean differs from approved canonical result",
+            )
     tables = {
         "phase5_metric_overall": overall,
         "phase5_metric_subgroups": subgroups,
@@ -443,17 +518,18 @@ def build_statistics(root=ROOT):
         "schema_version": "1.0.0",
         "row_counts": {name: len(table) for name, table in tables.items()},
         "source_manifest_sha256": EVIDENCE_PIN,
-        "source_artifact_sha256": {
-            item["file"]: item["sha256"] for item in manifest["artifacts"]
-        },
+        "source_artifact_sha256": {item["file"]: item["sha256"] for item in manifest["artifacts"]},
         "phase3_freeze_sha256": FREEZE_PIN,
-        "question_type_counts": dict(sorted(Counter(q["question_type"] for q in questions).items())),
+        "question_type_counts": dict(
+            sorted(Counter(q["question_type"] for q in questions).items())
+        ),
         "difficulty_counts": dict(sorted(Counter(q["difficulty"] for q in questions).items())),
         "strata_counts": strata,
         "answer_relevancy_sensitivity": sensitivity(questions, index),
         "calibration": calibration(root),
         "bootstrap": {
-            "resamples": BOOTSTRAP_RESAMPLES, "base_seed": BOOTSTRAP_SEED,
+            "resamples": BOOTSTRAP_RESAMPLES,
+            "base_seed": BOOTSTRAP_SEED,
             "method": "percentile, question-level resampling with replacement",
             "scope": "answerable overall means and matched signed judge differences only",
             "interpretation": "exploratory conditional resampling; not population confidence intervals",
@@ -497,8 +573,10 @@ def serialized_outputs(tables, summary):
 
 def write_outputs(root, tables, summary):
     destination = root / OUTPUT
-    require(not any(p.is_symlink() for p in (destination, *destination.parents)),
-            "Unsafe statistics output ancestry")
+    require(
+        not any(p.is_symlink() for p in (destination, *destination.parents)),
+        "Unsafe statistics output ancestry",
+    )
     artifacts = [
         VerifiedArtifact(name, data, digest(data), "offline Phases 5.2-5.4", "phase5.2.4", False)
         for name, data in serialized_outputs(tables, summary).items()
@@ -527,12 +605,25 @@ def main():
     args = parser.parse_args()
     tables, summary = build_statistics()
     count = verify_export(ROOT, tables, summary) if args.verify_export else None
-    destination = None if args.verify_only or args.verify_export else str(write_outputs(ROOT, tables, summary))
-    print(json.dumps({
-        "status": summary["status"], "row_counts": summary["row_counts"],
-        "target_attempts": summary["target_attempts"], "new_requests": 0,
-        "verified_export_artifacts": count, "output": destination,
-    }, indent=2, sort_keys=True))
+    destination = (
+        None
+        if args.verify_only or args.verify_export
+        else str(write_outputs(ROOT, tables, summary))
+    )
+    print(
+        json.dumps(
+            {
+                "status": summary["status"],
+                "row_counts": summary["row_counts"],
+                "target_attempts": summary["target_attempts"],
+                "new_requests": 0,
+                "verified_export_artifacts": count,
+                "output": destination,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

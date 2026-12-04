@@ -27,17 +27,22 @@ class Phase5StatisticsTests(unittest.TestCase):
         cls.tables, cls.summary = build_statistics()
 
     def test_denominators_and_applicability(self):
-        self.assertEqual(self.summary["row_counts"], {
-            "phase5_metric_overall": 24,
-            "phase5_metric_subgroups": 322,
-            "phase5_judge_pairs": 466,
-            "phase5_judge_agreement": 8,
-        })
+        self.assertEqual(
+            self.summary["row_counts"],
+            {
+                "phase5_metric_overall": 24,
+                "phase5_metric_subgroups": 322,
+                "phase5_judge_pairs": 466,
+                "phase5_judge_agreement": 8,
+            },
+        )
         overall = self.tables["phase5_metric_overall"]
         for row in overall:
             self.assertEqual(row["missing_count"], 0)
             self.assertEqual(row["n"], row["observed_count"])
-            self.assertEqual(row["question_count"], row["applicable_count"] + row["not_applicable_count"])
+            self.assertEqual(
+                row["question_count"], row["applicable_count"] + row["not_applicable_count"]
+            )
             self.assertEqual(sum(row["histogram"].values()), row["n"])
             if row["scope"] == "answerable":
                 self.assertEqual(row["n"], 90)
@@ -45,18 +50,29 @@ class Phase5StatisticsTests(unittest.TestCase):
                 self.assertEqual(row["n"], 0)
                 self.assertIsNone(row["mean"])
         self.assertEqual(self.summary["target_attempts"], 645)
-        self.assertEqual(self.summary["network_requests"], {"target": 0, "judge": 0, "embedding": 0})
+        self.assertEqual(
+            self.summary["network_requests"], {"target": 0, "judge": 0, "embedding": 0}
+        )
 
     def test_descriptive_edge_cases(self):
         self.assertIsNone(describe([])["mean"])
         self.assertIsNone(describe([1])["sample_sd"])
         self.assertEqual(describe([0, 0.5, 1])["median"], 0.5)
         self.assertEqual(describe([0, 0.5, 1])["iqr"], 0.5)
-        self.assertEqual(histogram([-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1]), {
-            "negative": 1, "[0,.2)": 1, "[.2,.4)": 1, "[.4,.6)": 1, "[.6,.8)": 1, "[.8,1]": 2,
-        })
-        self.assertEqual(describe([0, 0.5, 1], interval_key="test"),
-                         describe([0, 0.5, 1], interval_key="test"))
+        self.assertEqual(
+            histogram([-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1]),
+            {
+                "negative": 1,
+                "[0,.2)": 1,
+                "[.2,.4)": 1,
+                "[.4,.6)": 1,
+                "[.6,.8)": 1,
+                "[.8,1]": 2,
+            },
+        )
+        self.assertEqual(
+            describe([0, 0.5, 1], interval_key="test"), describe([0, 0.5, 1], interval_key="test")
+        )
 
     def test_missing_is_not_zero_or_not_applicable(self):
         questions = [{"question_id": "Q-001", "answerable": True}]
@@ -102,8 +118,9 @@ class Phase5StatisticsTests(unittest.TestCase):
     def test_abstention_calibration_and_sensitivity(self):
         summaries = {(r["scope"], r["metric"]): r for r in self.tables["phase5_judge_agreement"]}
         a = summaries["unanswerable", "structured_abstention"]
-        self.assertEqual((a["both_met"], a["primary_only"], a["secondary_only"], a["neither_met"]),
-                         (8, 0, 2, 0))
+        self.assertEqual(
+            (a["both_met"], a["primary_only"], a["secondary_only"], a["neither_met"]), (8, 0, 2, 0)
+        )
         self.assertAlmostEqual(a["observed_agreement"], 0.8)
         self.assertAlmostEqual(a["cohen_kappa"], 0)
         self.assertIsNone(abstention_agreement([{"primary": 1, "secondary": 1}])["cohen_kappa"])
@@ -112,9 +129,12 @@ class Phase5StatisticsTests(unittest.TestCase):
         self.assertEqual(c["secondary"]["fixed_expectations_met"], 15)
         self.assertEqual(c["secondary"]["fixed_expectations_evaluated"], 16)
         for role in ("primary", "secondary"):
-            self.assertEqual(self.summary["answer_relevancy_sensitivity"][role]["answerable"]["n"], 90)
             self.assertEqual(
-                self.summary["answer_relevancy_sensitivity"][role]["conditional_unanswerable"]["n"], 3
+                self.summary["answer_relevancy_sensitivity"][role]["answerable"]["n"], 90
+            )
+            self.assertEqual(
+                self.summary["answer_relevancy_sensitivity"][role]["conditional_unanswerable"]["n"],
+                3,
             )
 
     def test_serialization_and_conflict_protection(self):
