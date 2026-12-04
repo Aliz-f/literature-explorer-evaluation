@@ -1,6 +1,6 @@
 # Evaluation plan — Phases 1–4 experimental scope complete
 
-The six phases below describe the agreed workflow. Phases 1–3 are frozen and approved. Phase 4.1–4.7 experiments are complete and independently reviewed; see the [multilingual](phase4-multilingual-review.md) and [source-explicit](phase4-source-explicit-review.md) reviews for the final live subphases. Phase 4.8 synthesis and Phase 4.8.1 supplement are complete, independently verified and explicitly pinned without modifying earlier archives. Final target accounting is 645 requests, with no further live experiments required. The [Phase 4 closure record](phase4-closure.md) documents verification scope, final evidence, approvals and successful final local regression sign-off (284 tests and Ruff checks; remote CI unresolved). Phase 4 is closed for its agreed experimental and evidence scope. Phases 5–6 remain planned and are not implemented.
+The six phases below describe the agreed workflow. Phases 1–3 are frozen and approved. Phase 4.1–4.7 experiments are complete and independently reviewed; see the [multilingual](phase4-multilingual-review.md) and [source-explicit](phase4-source-explicit-review.md) reviews for the final live subphases. Phase 4.8 synthesis and Phase 4.8.1 supplement are complete, independently verified and explicitly pinned without modifying earlier archives. Final target accounting is 645 requests, with no further live experiments required. The [Phase 4 closure record](phase4-closure.md) documents verification scope, final evidence, approvals and successful final local regression sign-off (284 tests and Ruff checks; remote CI unresolved). Phase 4 is closed for its agreed experimental and evidence scope. Phase 5.1 evidence preparation is implemented on branch `phase5`; local verification and private export remain pending. See the [Phase 5 roadmap](phase5-plan.md). Phases 5.2–5.8 and 6 remain planned.
 
 ## 1. Create a test dataset
 
@@ -45,6 +45,8 @@ and Phase 4.1 offline implementation and verification commands.
 Candidate tests: API functionality and schema, latency (both routes), error handling and input validation, sampled document retrievability, repeated-question consistency, paraphrase robustness, multi-hop and numerical accuracy, citation attribution if exposed, hallucinations and appropriate abstention, multilingual robustness, and benign task-boundary probes if relevant to the intended product. Do not stress test or perform invasive security testing. Define expected behaviour, document any assumptions and record raw results. Reuse evidence from phase 2 where possible.
 
 ## 5. Analyze the results
+
+See [Phase 5 roadmap and evidence preparation](phase5-plan.md) for the linked-table design, approval gates and offline implementation commands.
 
 Aggregate scores by question type and difficulty with sample sizes and missing-score counts. Analyze latency median/spread/tails, document hit rates, consistency, paraphrase robustness and judge disagreement. Review representative concrete failures, including misleading metric scores. Distinguish observed behaviour from suspected retrieval, indexing or generation causes. Discuss uncertainty, sampling limitations and judge limitations. Produce prioritized recommendations supported by evidence and suggest verification tests.
 
