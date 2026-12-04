@@ -80,6 +80,7 @@ def verify(root):
     from literature_eval.evidence_layout import (
         EXPERIMENT_PATHS,
         PROTOCOLS,
+        RESULT_PATHS,
         SOURCES,
         experiment_files,
     )
@@ -136,7 +137,7 @@ def verify(root):
     for phase in ("phase5.1", "phase5.2.4", "phase5.5.8"):
         for name, artifact in verify_snapshot(root / "review" / phase).items():
             require(
-                (root / "results/evidence" / name).read_bytes() == artifact.data,
+                (root / "results/evidence" / RESULT_PATHS[name]).read_bytes() == artifact.data,
                 f"Evidence export mismatch: {name}",
             )
     tables, summary = phase5_evidence.build_evidence(root)
@@ -146,7 +147,7 @@ def verify(root):
     analysis = phase5_final_analysis.build_analysis(root)
     final = phase5_final_analysis.verify_export(root, analysis)
     require((evidence, metrics, final) == (7, 5, 5), "Unexpected analysis export counts")
-    chart = (root / "results/evidence/phase5_chart_data.json").read_bytes()
+    chart = (root / "results/evidence/chart-data.json").read_bytes()
     manifest = verify_figures(root / "figures", digest(chart))
     return {
         "status": "evidence_reproduction_passed",

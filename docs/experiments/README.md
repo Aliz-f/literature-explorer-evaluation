@@ -51,3 +51,5 @@ what was actually sent. No data are regenerated from a model.
 
 [Scientific report](../results/evaluation-report.md) interprets these measurements; [provenance](../provenance/README.md)
 describes integrity and limitations.
+
+The named results include `metric-overall.jsonl`, `metric-subgroups.jsonl`, `judge-agreement.jsonl`, `judge-pairs.jsonl`, `linked-baseline.jsonl`, `robustness-pairs.jsonl`, `system-analysis.json`, `failure-cases.jsonl`, `readiness.json` and `chart-data.json` under `results/evidence/`. All map one-to-one to their original archived bytes; embedded historical provenance paths remain unchanged.

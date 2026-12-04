@@ -17,7 +17,13 @@ from pathlib import Path
 from dotenv import dotenv_values
 
 from literature_eval.artifact_integrity import verify_snapshot
-from literature_eval.evidence_layout import EXPERIMENT_PATHS, PROTOCOLS, SOURCES, experiment_files
+from literature_eval.evidence_layout import (
+    EXPERIMENT_PATHS,
+    PROTOCOLS,
+    RESULT_PATHS,
+    SOURCES,
+    experiment_files,
+)
 from literature_eval.phase5_evidence import PHASE4_PINS
 from literature_eval.phase5_final_analysis import OUTPUT, build_analysis, serialized_outputs
 from literature_eval.phase5_visualization import FIGURES, render_figures
@@ -148,7 +154,7 @@ def stage_files(source, stage):
     )
     for phase in ("phase5.1", "phase5.2.4", "phase5.5.8"):
         for name, artifact in verified[phase].items():
-            write_artifact(stage / "results/evidence", name, artifact)
+            write_artifact(stage / "results/evidence", RESULT_PATHS[name], artifact)
     return len(snapshots)
 
 

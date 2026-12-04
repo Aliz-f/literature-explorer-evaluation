@@ -35,6 +35,27 @@ PROTOCOLS = {
 }
 
 
+RESULT_PATHS = {
+    "baseline_questions.jsonl": "linked-baseline.jsonl",
+    "canonical_scores.jsonl": "canonical-scores.jsonl",
+    "functionality_cases.jsonl": "functionality-cases.jsonl",
+    "retrievability_probes.jsonl": "retrievability-probes.jsonl",
+    "robustness_pairs.jsonl": "robustness-pairs.jsonl",
+    "robustness_trials.jsonl": "robustness-trials.jsonl",
+    "phase5_evidence_manifest.json": "evidence-manifest.json",
+    "phase5_judge_agreement.jsonl": "judge-agreement.jsonl",
+    "phase5_judge_pairs.jsonl": "judge-pairs.jsonl",
+    "phase5_metric_overall.jsonl": "metric-overall.jsonl",
+    "phase5_metric_subgroups.jsonl": "metric-subgroups.jsonl",
+    "phase5_statistics_summary.json": "statistics-summary.json",
+    "phase5_chart_data.json": "chart-data.json",
+    "phase5_failure_cases.jsonl": "failure-cases.jsonl",
+    "phase5_final_analysis_manifest.json": "analysis-manifest.json",
+    "phase5_readiness.json": "readiness.json",
+    "phase5_system_analysis.json": "system-analysis.json",
+}
+
+
 def rows(data):
     return [json.loads(line) for line in data.decode("utf-8").split("\n") if line.strip()]
 

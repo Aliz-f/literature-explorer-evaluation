@@ -33,7 +33,7 @@ in the authorized project's main documentation.
 - experiments/multilingual/ — 80 attempts.
 - experiments/source-explicit/ — 40 attempts.
 - evaluation/inputs.jsonl and canonical_scores.jsonl — prepared Ragas data and 1,113 canonical rows.
-- results/evidence/ — all 17 approved analytical artifacts, including statistics, linked cases and verdict.
+- results/evidence/ — all 17 approved analytical artifacts under descriptive names, including metric-overall.jsonl, metric-subgroups.jsonl, judge-agreement.jsonl, system-analysis.json, failure-cases.jsonl, readiness.json and chart-data.json.
 - figures/ — ten reproducible PNG/PDF figure pairs and figure manifest.
 - review/ — immutable complete snapshot groups required for original offline computations.
 - manifest.json — size and SHA-256 of every staged file; audit.json records audit scope.
