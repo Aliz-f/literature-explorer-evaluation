@@ -67,12 +67,12 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
 | 4. Test the overall system | Black-box test results | Complete; evidence approved and final local checks passed |
-| 5. Analyze the results | Statistics, failure analysis and recommendations | 5.1 archive verified; 5.2–5.4 implemented, local verification pending |
+| 5. Analyze the results | Statistics, failure analysis and recommendations | 5.1–5.4 verified; 5.5–5.8 implemented, final local verification pending |
 | 6. Write a report | Report and reproducible submission | Not started |
 
 See [evaluation plan](docs/evaluation-plan.md), [Phase 4 experiment plan](docs/phase4-plan.md) and [assignment constraints](docs/assignment-constraints.md) for scope and operating rules.
 
-Phase 5 is now in development on branch `phase5`. See the [Phase 5 roadmap and evidence preparation protocol](docs/phase5-plan.md). Phase 5.1 evidence archive is independently verified. Phases 5.2–5.4 compute descriptive statistics, subgroup breakdowns and matched judge agreement from that pinned evidence without live requests. Local tests and statistics export verification remain pending.
+Phase 5 is now in development on branch `phase5`. See the [Phase 5 roadmap and evidence preparation protocol](docs/phase5-plan.md). Phase 5.1 and 5.2–5.4 archives are independently verified, with 295 passing local tests reported. Phases 5.5–5.8 implement integrated system diagnostics, selected failure studies, reproducible figures and a conditional UI-readiness verdict. See the [integrated results review](docs/phase5-results-review.md). Final local execution, figure rendering and private archive verification remain pending; no new live requests.
 
 ## Local setup
 
