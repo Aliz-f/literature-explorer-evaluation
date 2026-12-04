@@ -10,9 +10,9 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from literature_eval.archive_approval import verify_trial_archive
 from literature_eval.artifact_integrity import verify_snapshot
 from literature_eval.config import RAGSettings
-from literature_eval.archive_approval import verify_trial_archive
 from literature_eval.rag_client import DEFAULT_ATTEMPT_LEDGER, PersistentRequestBudget
 from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import (
@@ -46,7 +46,7 @@ EXPERIMENT = "phase4.6-multilingual-v1"
 TRIALS = ("finnish-01", "persian-01")
 QUERY_FIELDS = {"finnish-01": "finnish", "persian-01": "persian"}
 DIRECTORY = ROOT / "data/private/experiments/phase4.6/multilingual-v1"
-CASE_FILE = "docs/phase4-multilingual-cases.json"
+CASE_FILE = "docs/multilingual-cases.json"
 CASE_SHA256 = "f66c1f6e00036da240611f576676e0b6d747f25e2648358db480ab2512ca86c3"
 PARAPHRASE_PINS = {
     "paraphrase_comparisons.json": "5fa0a83fbf429203bc2a31f4066579e84b4b77eb79df19ffb9800e525aebf556",

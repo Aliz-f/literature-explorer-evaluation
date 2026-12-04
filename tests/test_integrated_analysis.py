@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from literature_eval.evaluation_visualization import FIGURES, render_figures, verify_figures
 from literature_eval.evidence_consolidation import digest
 from literature_eval.integrated_analysis import (
     build_analysis,
@@ -15,7 +16,6 @@ from literature_eval.integrated_analysis import (
     transitions,
     write_outputs,
 )
-from literature_eval.evaluation_visualization import FIGURES, render_figures, verify_figures
 
 
 class Phase5FinalAnalysisTests(unittest.TestCase):

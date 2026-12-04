@@ -28,8 +28,8 @@ START = 385
 STOP = 485
 EXPERIMENT = "phase4.3.2-retrievability-expansion-v1"
 DIRECTORY = ROOT / "data/private/experiments/phase4.3/retrievability-expansion-v1"
-CASE_FILE = "docs/phase4-retrievability-expansion-cases.json"
-TOPIC_FILE = "docs/phase4-retrievability-topic-evidence.json"
+CASE_FILE = "docs/retrievability-metadata-topic-cases.json"
+TOPIC_FILE = "docs/retrievability-topic-evidence.json"
 PRIOR_PROTOCOL = "f456b20d4c6a91f9cda588c8ab27a60e99f162758c1e5ca15804ca089120f53c"
 PRIOR_PINS = {
     "expansion_functionality_config.json": "f4e69d2607000316484d7966ba6f51985d29c935b72713db57ac775f3ae6002c",

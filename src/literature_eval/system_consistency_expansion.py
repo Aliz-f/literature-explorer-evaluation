@@ -30,7 +30,7 @@ START = 289
 STOP = 389
 EXPERIMENT = "phase4.4-consistency-expansion-v1"
 DIRECTORY = ROOT / "data/private/experiments/phase4.4/consistency-expansion-v1"
-CASE_FILE = "docs/phase4-consistency-expansion-cases.json"
+CASE_FILE = "docs/repeatability-expanded-cases.json"
 ORIGINAL_PINS = {
     "consistency_comparisons.json": "db4d95b4cac470ea2c0bd698a37eca952dda4f97e160fbff3d0f0d97434a21d6",
     "consistency_config.json": "9f511baf4ef39cb0d865ce115d031c0e84ad8b3df06c6f996330f1cc56f0ead8",

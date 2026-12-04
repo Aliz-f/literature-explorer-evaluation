@@ -58,7 +58,7 @@ STOP = 259
 EXPERIMENT = "phase4.3-document-retrievability-v1"
 TRIAL = "trial-01"
 DIRECTORY = ROOT / "data/private/experiments/phase4.3/retrievability-v1"
-CASE_FILE = "docs/phase4-retrievability-cases.json"
+CASE_FILE = "docs/retrievability-filename-title-cases.json"
 CONTINUATION_PROTOCOL = "1852f06a9e0c7e673084c6a7eb89e114069962b033c5577da3a7aa13a3223081"
 CONTINUATION_PINS = {
     "functionality_config.json": "bf4f807305d6263bfbd0b81246f909985a39b7ad48f3c5cf2d69705a12a0fa3a",

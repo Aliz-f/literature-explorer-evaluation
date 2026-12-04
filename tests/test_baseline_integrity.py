@@ -13,8 +13,8 @@ from scripts import export_review_artifacts as exporter
 from scripts.verify_historical_provenance import verify as verify_history
 
 from literature_eval.artifact_integrity import restore_artifact, verify_snapshot
-from literature_eval.canonical_results import load_canonical_results
 from literature_eval.baseline_integrity_audit import audit_frozen_dataset
+from literature_eval.canonical_results import load_canonical_results
 
 ROOT = Path(__file__).resolve().parents[1]
 

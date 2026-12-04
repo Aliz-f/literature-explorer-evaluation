@@ -38,12 +38,12 @@ from literature_eval.system_consistency import (
 from literature_eval.system_consistency_expansion import build_expansion, verify_pins
 from literature_eval.system_functionality import fingerprint, verify_inputs
 from literature_eval.system_functionality_continuation import TARGET_ID
-from literature_eval.system_retrievability_expansion import EXPERIMENT as RETRIEVAL_EXPERIMENT
 from literature_eval.system_retrievability_expansion import (
     combined_report,
     load_expansion,
     original_records,
 )
+from literature_eval.system_retrievability_expansion import EXPERIMENT as RETRIEVAL_EXPERIMENT
 from literature_eval.system_retrievability_expansion import plan as retrieval_plan
 from literature_eval.system_retrievability_expansion import verify_previous as verify_earlier
 
@@ -52,7 +52,7 @@ STOP = 545
 EXPERIMENT = "phase4.5-paraphrase-v1"
 TRIALS = ("paraphrase-01",)
 DIRECTORY = ROOT / "data/private/experiments/phase4.5/paraphrase-v1"
-CASE_FILE = "docs/phase4-paraphrase-cases.json"
+CASE_FILE = "docs/paraphrase-cases.json"
 CASE_SHA256 = "c62b505cee963952da1e1c11de8512d2e00cc84fcdf489b90ae1c7242722cf7f"
 PRIOR_PROTOCOL = "3be892750fb2d20ce75a2bf9e2adf68a56b88077dbf05c7cf203ccf8aa3f539c"
 PREFIX = "expansion_retrievability_"

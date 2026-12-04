@@ -57,7 +57,7 @@ STOP = 299
 EXPERIMENT = "phase4.4-response-consistency-v1"
 TRIALS = ("trial-01", "trial-02")
 DIRECTORY = ROOT / "data/private/experiments/phase4.4/consistency-v1"
-CASE_FILE = "docs/phase4-consistency-cases.json"
+CASE_FILE = "docs/repeatability-initial-cases.json"
 PRIOR_PROTOCOL = "8da55b986d68ed90c61854dfba650b94d5c36666caa694220f225ddd166c7283"
 PRIOR_PINS = {
     "retrievability_config.json": "da1b43bf0d3c816060293bf824e62e42b88dda541fa56f10c0fb7b9b4df70448",

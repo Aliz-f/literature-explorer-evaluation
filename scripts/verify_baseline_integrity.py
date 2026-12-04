@@ -6,8 +6,8 @@ import argparse
 import json
 from pathlib import Path
 
-from literature_eval.canonical_results import load_canonical_results
 from literature_eval.baseline_integrity_audit import audit_frozen_dataset
+from literature_eval.canonical_results import load_canonical_results
 
 ROOT = Path(__file__).resolve().parents[1]
 

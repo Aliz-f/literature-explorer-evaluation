@@ -9,8 +9,8 @@ import json
 import re
 from pathlib import Path
 
-from literature_eval.config import RAGSettings
 from literature_eval.archive_approval import load_approved_archive, verify_trial_archive
+from literature_eval.config import RAGSettings
 from literature_eval.rag_client import (
     DEFAULT_ATTEMPT_LEDGER,
     GLOBAL_REQUEST_CAP,
@@ -31,13 +31,13 @@ from literature_eval.system_consistency import _run_trials, check_start, load_se
 from literature_eval.system_consistency_expansion import build_expansion
 from literature_eval.system_functionality import fingerprint, verify_inputs
 from literature_eval.system_multilingual import (
-    QUERY_FIELDS as MULTILINGUAL_QUERY_FIELDS,
-)
-from literature_eval.system_multilingual import (
     load_design as load_multilingual_design,
 )
 from literature_eval.system_multilingual import (
     plan as multilingual_plan,
+)
+from literature_eval.system_multilingual import (
+    QUERY_FIELDS as MULTILINGUAL_QUERY_FIELDS,
 )
 from literature_eval.system_multilingual import (
     verify_previous as verify_pre_multilingual,
@@ -46,7 +46,7 @@ from literature_eval.system_multilingual import (
 EXPERIMENT = "phase4.7-source-explicit-v1"
 TRIALS = ("source-explicit-01",)
 DIRECTORY = ROOT / "data/private/experiments/phase4.7/source-explicit-v1"
-CASE_FILE = "docs/phase4-source-explicit-cases.json"
+CASE_FILE = "docs/source-explicit-cases.json"
 CASE_SHA256 = "41cd4c0095e098248ad9c75000620c2863e5c1b3e5b0000972ee9a4f721e64eb"
 MANDATORY_IDS = {"Q-053", "Q-060", "Q-063", "Q-082", "Q-083", "Q-089", "Q-090"}
 
