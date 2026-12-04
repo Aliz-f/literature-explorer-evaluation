@@ -16,10 +16,10 @@ judge or embedding requests are planned. The total LiteratureExplorer accounting
 | 5.7 | Visualization | Reproducible report-ready figures and tables |
 | 5.8 | Verdict and recommendations | Prioritized UI-readiness assessment and future verification tests |
 
-Phase 5.1 is implemented and its seven exported artifacts (16 physical parts) were independently
-verified at commit `ea72e1d`; all six table counts and links matched. The latest local test output
-was not supplied. Phases 5.2–5.4 are implemented in a single offline statistics runner; local
-verification and export remain pending. Phases 5.5–5.8 remain planned.
+Phase 5.1 and 5.2–5.4 archives are independently verified, with local 295/295 tests reported
+successful. The unused import was removed at `a425d36`. Phases 5.5–5.8 are implemented in the
+final analysis and visualization modules; local execution, figure rendering and export approval
+remain pending. See the [integrated results review](phase5-results-review.md).
 
 ## 5.1 — Evidence preparation
 
@@ -116,7 +116,7 @@ The reviewer verified the Phase 5.1 archive at `ea72e1d`. Its exact manifest SHA
 `phase5_statistics.py`. All 2,057 data rows, unique identities and cross-table links were checked;
 100 frozen question records matched and all ten overall answerable Ragas means matched. The
 full individual-score comparison is enforced by the new runner against the canonical loader.
-Local execution evidence for the 288-test run has not yet been supplied.
+The subsequent student-reported 295-test run included the Phase 5.1 regressions and passed.
 
 ## Analysis guardrails
 
@@ -221,5 +221,126 @@ requests. The existing exporter accepts direct children of `results/private/` on
 
 Expect five verified export artifacts. Stop on any failure rather than changing frozen data,
 approved archives or secret-screening policy. Inspect and commit the new private archive and
-formatted source/tests only. The reviewer will independently verify the new archive before
-closing these subphases. No final Phase 5 verdict or visualization is implemented here.
+formatted source/tests only. The archive was independently verified at `a2d2796`. All five artifacts and six physical parts
+matched SHA-256 and byte lengths; 346 descriptive rows, 466 judge pairs and eight agreement
+summaries were recalculated from Phase 5.1 without discrepancies (bootstrap random sequences
+were not independently repeated). The student reported 295 passing tests and successful local
+statistics generation. The one unused import was removed at `a425d36`. The combined archive
+manifest SHA-256 is `6130446de50fbab09b8439386c6453002ed98931bca7bad78648ec13fb06891c`.
+The final analysis module pins it directly.
+
+
+## Phases 5.5–5.8 — Final offline analysis
+
+The runner `literature_eval.phase5_final_analysis` verifies the Phase 5.1 and combined 5.2–5.4
+manifests, their complete artifacts, inner hashes and canonical score equality. It uses
+the frozen Phase 3 supplementary diagnostic and pinned baseline/source-explicit normalized
+response archives for selected literal context checks. No target, judge or embedding requests.
+
+### 5.5 System analysis
+
+Preserve separate observation units: 100 baseline questions × two endpoints, 24 functionality
+endpoint cases, 120 document probes, 300 fresh robustness observations and 400 paired
+comparisons. Summarize status, error categories, observed latency distributions/p95,
+chunk duplication, expected-document any/all hits, MRR and observed document coverage.
+For each experiment, route and trial, compare source diagnostics and latency against its matched
+baseline. Include any-hit transition counts and each pair's lexical/context similarities.
+Report factual correctness by source-hit group and within-judge Pearson/Spearman associations
+of precision, recall and faithfulness with factual correctness. These are exploratory
+observations, not causal estimates. Do not mix the conditional unanswerable scores into
+answerable factuality or treat historical latency as server-only performance.
+
+### 5.6 Selected failure studies
+
+Eleven purposively selected question IDs and two functionality case groups include
+source misses, passage-coverage limitations, inappropriate answerable abstention, incomplete
+and incorrect numerical responses, language sensitivity, formatting variation, ambiguity,
+judge disagreement, and positive counterexamples. Retain the frozen reference, expected
+response behavior, exact generated response, source diagnostics and original record links.
+All quoted response/reference anchors are verified. Eight selected baseline/source-explicit
+context records include whitespace-normalized literal term hits with ranks, filenames and
+short excerpts. Absence of a literal match is not semantic proof. The prior 12 bare answerable
+abstentions and 3/4/3 numerical requested-field classifications are retained as frozen post-hoc
+diagnostics, not newly scored prevalence estimates. Case labels overlap and the sample is
+purposefully chosen, so its counts cannot estimate failure frequency.
+
+### 5.7 Figures
+
+The renderer `literature_eval.phase5_visualization` uses installed Matplotlib and NumPy, without
+new dependencies, to generate ten figures: overall means with conditional bootstrap intervals,
+metric distributions, subgroup heatmaps, recall/correctness scatter, within-judge correlation
+heatmaps, paired judge scores, observed latency, matched expected-source robustness,
+ordinary-repeat/paraphrase lexical agreement, and separate failure diagnostic denominators.
+
+Each figure is rendered to PNG (220 dpi) and PDF. The chart data are included in the deterministic
+JSON archive. The twenty rendered binary files and a local `figure_manifest.json` are written
+to `results/private/phase5/5.5-5.8/figures/`. The existing private exporter accepts only
+JSON/JSONL/CSV, so the binaries remain local for Phase 6 report/appendix preparation.
+The local manifest records chart-data SHA-256, versions, binary sizes and hashes. Verify exact
+rendered bytes locally; do not assume cross-platform binary determinism. No existing figures
+are overwritten. Figures use matched denominators and retain separate judges; cross-language
+lexical similarity is not plotted as semantic correctness.
+
+### 5.8 Verdict
+
+The [integrated review](phase5-results-review.md) records independently derived findings and
+the conditional guarded-prototype verdict. The generated readiness artifact links priorities
+and proposed future checks to actual case IDs. It does not impose invented assignment release
+thresholds or claim UI/human evaluation, internal root-cause identification, production
+certification, or completed system fixes. Phase 6 report writing is separate.
+
+### Final output and verification
+
+| Logical file | Content |
+| --- | --- |
+| phase5_system_analysis.json | System diagnostics, matched robustness, associations and limitations |
+| phase5_failure_cases.jsonl | 13 selected cases, source and response provenance |
+| phase5_readiness.json | Conditional verdict and prioritized future checks |
+| phase5_chart_data.json | Reproducible figure inputs |
+| phase5_final_analysis_manifest.json | Input pins, counts, output hashes, request accounting |
+
+Output directory: `results/private/phase5/5.5-5.8/`. Combined private archive:
+`review/phase5.5.8/`. The five generated JSON/JSONL artifacts are deterministic and must be
+verified against the fresh derivation after export. Figures are separately verified as above.
+
+```bash
+git switch phase5
+git pull --ff-only origin phase5
+uv run --locked ruff check --fix src/literature_eval/phase5_final_analysis.py src/literature_eval/phase5_visualization.py tests/test_phase5_final_analysis.py
+uv run --locked ruff format src/literature_eval/phase5_final_analysis.py src/literature_eval/phase5_visualization.py tests/test_phase5_final_analysis.py
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python scripts/run_offline_tests.py -q
+uv run --locked python -m literature_eval.phase5_final_analysis --verify-only
+uv run --locked python -m literature_eval.phase5_final_analysis
+uv run --locked python -m literature_eval.phase5_visualization
+uv run --locked python -m literature_eval.phase5_visualization --verify-only
+```
+
+Expected 302 offline tests (295 prior plus seven new), 13 selected cases, 20 verified figure files,
+645 target attempts and zero new requests. Actual execution is required; the connector review
+does not claim these new tests or rendered figures have passed yet.
+
+```bash
+(
+  set -e
+  files=()
+  for src in results/private/phase5/5.5-5.8/*.json*; do
+    dst="results/private/${src##*/}"
+    if [ -e "$dst" ]; then
+      cmp "$src" "$dst"
+    else
+      cp "$src" "$dst"
+    fi
+    files+=(--file "$dst")
+  done
+  uv run --locked python scripts/export_review_artifacts.py --phase 5.5.8 "${files[@]}"
+  uv run --locked python -m literature_eval.phase5_final_analysis --verify-export
+)
+```
+
+Expect five verified final archive artifacts. Inspect figures visually before using them in
+the report. Commit only formatted new source/tests and the new private JSON archive. Retain
+local figures and their manifest; report local figure verification output for closure.
+Do not modify prior archives or run live experiments. Stop on any local error and fix offline.
+Phase 5 closure requires successful local execution and independent archive verification.
