@@ -1,0 +1,293 @@
+# Corpus preparation and sampling
+
+Historical input and output definitions. These steps require separately obtained original PDFs and catalog; they are not prerequisites for reproducing the cached study. The input filename is retained because it is a historical configuration default. Use a separate workspace for new corpus experiments.
+
+## Document inventory
+
+Place the extracted source documents under `data/source_papers/`. The supplied original catalog is
+`data/private/AI Engineering Literature.xlsx`: it contains one worksheet, a title row, the columns
+`Num`, `Title`, `URL`, and `Category`, 183 populated catalog entries, and 182 unique identifiers.
+These private inputs are ignored by Git.
+
+Create the inventory from the repository root:
+
+```bash
+uv run python -m literature_eval.document_inventory
+```
+
+The default command recursively reads `data/source_papers/` and writes these unreviewed, ignored
+artifacts:
+
+- `data/private/document_inventory.jsonl`: one deterministic JSON record per file, including its
+  relative path, size, SHA-256 hash, readability, errors, duplicate relationship, and PDF page and
+  metadata fields.
+- `data/private/document_inventory_summary.json`: collection counts, bytes, formats, PDF
+  readability and pages, exact duplicates, missing PDF metadata, and discovery errors.
+
+Paths and processing settings are configurable. Output paths should remain outside the source tree:
+
+```bash
+uv run python -m literature_eval.document_inventory \
+  --source-dir data/source_papers \
+  --inventory-output data/private/document_inventory.jsonl \
+  --summary-output data/private/document_inventory_summary.json \
+  --progress-every 10
+```
+
+The command resolves output and atomic temporary paths before document discovery. It rejects paths
+inside the source tree (including paths reached through symbolic links), identical inventory and
+summary destinations, and any collision between requested and temporary outputs.
+
+Run `uv run python -m literature_eval.document_inventory --help` for all options. Hashing is
+streamed in 1 MiB chunks by default; files are processed individually and in sorted relative-path
+order. A PDF is readable when PyMuPDF can open it without a password and load every page. The
+missing-metadata count includes PDFs lacking either an embedded title or author value. Duplicate
+file counts exclude the first (canonical) path in each exact SHA-256 group.
+
+## Catalog analysis
+
+catalog reconciliation normalizes the original Excel catalog, reports catalog and category quality, and
+reconciles catalog rows with the inventory inventory. It requires these ignored local inputs:
+
+- `data/private/AI Engineering Literature.xlsx`
+- `data/private/document_inventory.jsonl`
+- `data/source_papers/` (protected source root; PDF contents are not read by this phase)
+
+Run the analysis from the repository root:
+
+```bash
+uv run python -m literature_eval.catalog_analysis --source-dir data/source_papers
+```
+
+The command writes six unreviewed, Git-ignored artifacts under `data/private/`:
+
+- `catalog_normalized.jsonl`: one record per populated catalog row.
+- `catalog_summary.json`: workbook structure, quality findings, duplicate candidates, and category
+  statistics.
+- `category_distribution.csv`: category counts and percentages.
+- `category_distribution.png`: horizontal frequency chart.
+- `catalog_document_mapping.jsonl`: one deterministic catalog-to-PDF mapping record per catalog
+  row.
+- `catalog_reconciliation_summary.json`: aggregate match, inconsistency, unmatched-file, and exact
+  content-duplicate findings.
+
+Use `uv run python -m literature_eval.catalog_analysis --help` to see all configurable input and
+per-artifact output arguments. All inputs, outputs, and atomic temporary paths are resolved before
+loading the workbook. `--source-dir` configures the protected original-PDF root and defaults to
+`data/source_papers/`. Input aliases, output collisions, directories, temporary-output symlinks,
+and final or temporary outputs inside that source tree are rejected after symbolic-link resolution.
+
+### Catalog normalization and counting
+
+Header detection scans each worksheet for the required case-insensitive columns `Num`, `Title`,
+`URL`, and `Category`, allowing introductory and empty rows. Each JSONL record retains workbook,
+worksheet, header-row and Excel-row provenance. The `original` object preserves formulas and cell
+values, cached display values, and hyperlink destinations; `normalized` stores a positive-integer
+identifier, punctuation-insensitive title, offline-validated HTTP(S) URL, and whitespace-normalized
+category. Validation errors remain on malformed records rather than causing rows to be dropped.
+
+Each populated Category cell is preserved and counted as one label. No delimiter is assumed or
+split because the inspected workbook uses one label per cell. Percentages use the number of
+non-empty category assignments as the denominator. The summary reports the largest-to-smallest
+count ratio and range without assigning an arbitrary imbalance threshold. Repeated normalized
+titles or URLs are potential duplicates; only rows identical across normalized identifier, title,
+URL, and category are reported as confirmed catalog duplicates.
+
+### Document matching
+
+Matching first compares normalized catalog identifiers with numeric PDF filename prefixes, then
+compares normalized catalog titles with filename titles. Exact embedded PDF titles are supporting
+evidence. Deliberately shortened filenames may match a leading title prefix of at least two words,
+or a single token of at least four characters. For filenames at least 80 normalized characters
+long, the last token may be a prefix of at least three characters. The output records this evidence
+as a prefix method rather than silently treating it as an exact title.
+
+A unique identifier/title agreement is `confirmed`. A unique title pointing somewhere other than
+the identifier is retained as `matched_with_inconsistency`, with the identifier candidate preserved
+as an alternative. Identifier-only, title-only, and embedded-title-only evidence is
+`potential_match`; multiple viable title candidates are `ambiguous`. No edit-distance, semantic,
+network, or AI matching is used.
+
+Known limitations: URL validation is syntactic and offline; no catalog link is fetched. The catalog
+has no publication-year column, so years are not inferred from identifiers, URLs, filenames, or PDF
+metadata. Filename-prefix evidence does not establish that different paper versions are identical,
+and embedded metadata can be incomplete. catalog reconciliation does not inspect full PDF text.
+
+### Verified catalog findings
+
+The workbook contains 183 populated catalog entries but only 182 unique identifiers because
+identifier `92` appears twice. The first `92` aligns with PDF prefix `092`; the second aligns by
+title with prefix `093`. From that second row through catalog identifier `182`, 91 catalog entries
+have a PDF filename prefix one greater than the catalog identifier. The reconciliation preserves
+both the original identifiers and filenames and records these rows as matches with inconsistencies.
+
+All 183 catalog rows select distinct PDF paths, and all 183 PDFs are represented. Three redundant
+byte-identical PDF copies leave 180 distinct PDF contents, all represented by the catalog. Numeric
+catalog identifiers are therefore not sufficient for reliable document identity; downstream work
+must also retain the unique catalog row reference, PDF relative path, normalized title evidence,
+and SHA-256 content hash.
+
+## Document validation
+
+corpus validation establishes a trustworthy, content-addressed corpus for later question generation. It
+validates inventory state, extracts page text from each distinct PDF content, corroborates catalog
+mappings against PDF content, conservatively enriches bibliographic metadata, consolidates exact
+duplicates, and assigns automatic eligibility. It does not sample papers, generate questions,
+perform OCR, create embeddings, or contact any network service.
+
+Required ignored inputs are `data/source_papers/`, `data/private/document_inventory.jsonl`,
+`data/private/catalog_normalized.jsonl`, and `data/private/catalog_document_mapping.jsonl`. Run:
+
+```bash
+uv run python -m literature_eval.document_validation
+```
+
+The command accepts `--source-dir`, `--inventory`, `--catalog`, `--mapping`, and `--output-dir`.
+Quality controls include `--text-bearing-chars`, `--sparse-chars`,
+`--minimum-document-words`, `--minimum-text-bearing-ratio`,
+`--ocr-text-bearing-ratio`, and `--maximum-replacement-ratio`.
+`--initial-pages` controls identity inspection, `--progress-every 0` disables intermediate progress,
+and `--verify-hashes` recalculates source hashes. By default every source file is checked for
+existence and inventory-size agreement without needlessly rehashing about 1.1 GB of data.
+For a complete integrity audit, run:
+
+```bash
+uv run python -m literature_eval.document_validation --verify-hashes
+```
+
+The ignored outputs are:
+
+- `page_validation.jsonl`: extraction measurements and errors for every page of each distinct
+  content.
+- `extracted_text/`: one content-ID JSONL file per document, with page index, displayed PDF page
+  label, and extracted text.
+- `document_validation.jsonl`: one record per original PDF, including source state, catalog reconciliation
+  associations, identity evidence, shared extraction results, metadata, warnings, and eligibility.
+- `validated_document_manifest.jsonl`: one record per distinct SHA-256 content; this is the primary
+  sampling input.
+- `document_validation_summary.json`: aggregate counts with original-file and distinct-content
+  denominators.
+- `document_validation_issues.jsonl`: deterministic review items with evidence and follow-up.
+
+### Extraction and quality rules
+
+PyMuPDF opens one document at a time and extracts one page at a time. Page boundaries are retained.
+With defaults, an empty page has zero non-whitespace characters, a sparse or limited page has fewer
+than 50, and a text-bearing page has at least 50. Sparse cover, figure, and intentionally blank pages
+are observations, not automatic failures. A document is flagged for possible OCR only when its
+text-bearing ratio is below 0.2 and at least one page contains an image. Other review indicators are
+page errors, fewer than 200 extracted words, a text-bearing ratio below 0.5, replacement characters
+above 1% of extracted characters, or median page text above 20,000 characters. These thresholds are
+configurable heuristics. Recoverable MuPDF parser warnings are recorded separately from extraction
+failures. None of these signals claims that reading order, columns, formulas, or tables are correct.
+
+### Identity, metadata, deduplication, and eligibility
+
+Comparison normalizes Unicode compatibility characters and ligatures, punctuation, whitespace, and
+case. Plausible titles are built from adjacent first-page text blocks of at least 13.5-point font,
+retaining bounding boxes, page labels, font sizes, matching methods, and short snippets. This
+supports multiline titles without treating abstract, introduction, or reference occurrences as the
+paper title. `verified` requires an exact layout-title match or a catalog DOI/arXiv value matching an
+explicitly self-identifying PDF header. Strong layout or embedded-title similarity is only
+`supported_but_not_fully_verified`; filename evidence and raw identifier substrings cannot verify a
+document. Every catalog association is evaluated separately, and the content-group status retains
+the least certain association so one match cannot hide a conflict. `--initial-pages` is honored
+without an internal five-page cap. The original catalog reconciliation status and all evidence remain separate,
+especially for the 91 numbering inconsistencies.
+
+Enriched values use only the original catalog, embedded metadata, and local initial-page layout.
+Candidates are retained separately from accepted values. DOI and arXiv values require a
+self-identifying PDF header corroborated by the catalog URL; citations do not qualify. Explicit
+first-page publication, copyright, and revision statements populate separate fields, while a
+corroborated arXiv identifier supplies only `preprint_year`. Conflicts such as a template publication
+year preceding the paper's preprint year are flagged and left null. Embedded PDF subjects are
+preserved as candidates but are not accepted as venues because they often contain classifications,
+topics, or full citations. Provenance includes page numbers and short snippets. PDF creation
+timestamps and unrelated reference years are never publication-year evidence.
+
+Exact byte duplicates are grouped by inventory SHA-256. Their stable ID is `sha256-` plus the full
+digest, the lexicographically first relative path is canonical, all original paths/catalog rows/
+identifiers/categories are preserved, and content is extracted once. Similar titles alone never
+merge files.
+
+Automatic eligibility is `ineligible` for unavailable/changed files, unreadable PDFs, or no
+successfully processed pages; `requires_review` for unresolved identity, extraction errors, likely
+OCR needs, too little text, or low text-bearing coverage; `eligible_with_warnings` for otherwise
+usable documents with non-blocking warnings; and `eligible` when none apply. Missing bibliographic
+metadata alone does not exclude or warn a usable document. Manual review remains separate, and all
+documents stay in the manifest.
+
+Known limitations: PyMuPDF text success does not establish correct multi-column order, formula or
+table fidelity. Embedded metadata may be stale, large-font title detection remains heuristic, DOI
+and arXiv extraction is pattern-based, and no OCR, table reconstruction, near-duplicate merging, or
+external bibliographic lookup is performed. Inventory paths must be relative, traversal-free, and
+free of source-tree symbolic-link aliases. Output artifacts are checked for ancestor/descendant
+overlap with the source and inputs. Each run uses a unique staging directory, publishes only after
+successful processing, validates an ownership marker (or the complete legacy artifact set), refuses
+unknown files in `extracted_text/`, and removes only owned generated artifacts. Prior valid outputs
+are restored if publication fails where practical.
+
+## Document sampling
+
+sampling deterministically selects distinct, validated PDF contents for later dataset construction.
+Its primary input is the ignored `data/private/validated_document_manifest.jsonl`; it cross-checks
+`document_validation_summary.json`, source-file provenance, and every extracted-text reference.
+Only `eligible` and `eligible_with_warnings` documents enter the population. `requires_review` and
+`ineligible` records remain reported as exclusions. Missing bibliographic metadata, recoverable
+warnings, catalog-number inconsistencies, and supported-but-not-fully-verified identity do not by
+themselves exclude a document. Supported-only selections carry a requirement to corroborate source
+evidence before accepting later questions or reference answers.
+
+Run the default 40-document, seed-42 sample from the repository root:
+
+```bash
+uv run python -m literature_eval.document_sampling --sample-size 40 --seed 42
+```
+
+The CLI accepts `--manifest`, `--validation-summary`, `--source-dir`, `--output-dir`,
+`--sample-size`, `--seed`, and `--minimum-category-coverage`. The minimum defaults to one selected
+document per eligible category. If the population or requested size cannot satisfy the configured
+coverage, the command fails instead of weakening the constraint.
+
+The algorithm first performs adaptive coverage selection. At each step it chooses a document that
+covers still-deficient categories, prioritizing inverse category population, then the number of
+categories covered; seeded random ranks break substantive ties. Remaining slots are allocated in
+proportion to eligible category-assignment counts using the largest-remainder method. Allocation
+tokens and candidate choices use Python's seeded `random.Random` over sorted inputs. An exhausted
+category's unused allocation is recorded and redistributed to a category with remaining candidates.
+No catalog number, publication metadata, target-system response, expected difficulty, popularity,
+or seed search influences selection.
+
+A multi-category content group is selected at most once but contributes coverage and descriptive
+counts to every associated category. Category proportions use unique eligible or selected document
+counts as their denominators; because assignments overlap, those proportions need not sum to one.
+The sample improves topic coverage deliberately and is not an unbiased or statistically
+representative estimate of whole-corpus performance. The sequential coverage and redistribution
+steps also mean no simple closed-form inclusion probability is claimed.
+
+Generated ignored artifacts under `data/private/` are:
+
+- `selected_documents.jsonl`: selected content groups in selection order with document/catalog
+  provenance, metadata, extraction statistics, selection rationale, and source-verification needs.
+- `document_sampling_summary.json`: population exclusions, coverage, allocations, distribution
+  comparisons, identity/eligibility mix, page/word distributions, metadata availability, and
+  limitations.
+- `sampling_category_distribution.csv` and `.png`: eligible-population versus sample category
+  counts and proportions.
+- `document_sampling_config.json`: algorithm version, configuration, exact input-manifest SHA-256,
+  and ordered selected document IDs.
+
+Identical manifest bytes and configuration produce identical ordered selections and artifacts.
+Changing the seed can produce another valid sample where candidates permit it. Input IDs and hashes
+must be unique and content-derived; categories must be nonempty; original/canonical PDFs and
+content-named extracted-text files must exist without symbolic-link escapes. Output names are
+checked against protected inputs and source paths. Publication uses a unique staging directory and
+an ownership marker, refuses unrelated existing files, and restores prior owned outputs on a failed
+publish where practical.
+
+Known limitations: category labels and eligibility inherit corpus validation judgments; category imbalance
+and overlap create unequal, coupled inclusion chances; minimum coverage intentionally oversamples
+small categories; and sampling does not establish that LiteratureExplorer indexed or can retrieve a
+selected paper. sampling does not inspect endpoint behavior, generate questions, or validate the
+semantic correctness of extracted text.
+
