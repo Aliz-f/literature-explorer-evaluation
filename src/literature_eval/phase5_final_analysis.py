@@ -8,7 +8,7 @@ import statistics
 from collections import Counter
 
 from literature_eval.artifact_integrity import VerifiedArtifact, restore_artifact, verify_snapshot
-from literature_eval.phase5_evidence import TABLE_COUNTS, digest
+from literature_eval.phase5_evidence import PHASE4_PINS, TABLE_COUNTS, digest
 from literature_eval.phase5_statistics import (
     EVIDENCE_PIN,
     FINAL_ANALYSIS_PIN,
@@ -19,7 +19,7 @@ from literature_eval.phase5_statistics import (
     pinned_json,
     tied_ranks,
 )
-from literature_eval.system_analysis import ROOT, ROUTES, percentile, require, rows, unique_index
+from literature_eval.system_analysis import ROOT, ROUTES, percentile, read_pinned, require, rows, unique_index
 
 STATISTICS_PIN = "6130446de50fbab09b8439386c6453002ed98931bca7bad78648ec13fb06891c"
 OUTPUT = "results/private/phase5/5.5-5.8"
@@ -290,7 +290,7 @@ CASE_SPECS = (
      (("baseline", "Linear R²"), ("finnish-01", "I don't know"), ("persian-01", "I don't know."))),
     ("Q-033", "Expected paper present but answer unavailable",
      ("answerable_abstention", "evidence_insufficiency_possible"),
-     "The expected document is returned, yet the response abstains. Document identity alone cannot establish that the returned chunks contain the required WPM evidence.",
+     "The expected document is returned, yet the response abstains. None of the five exposed chunks in baseline or source-explicit output literally matches WPM, words per minute or typing delays. This is evidence of a possible passage-coverage gap, not proof of semantic absence.",
      "words per minute",
      (("baseline", "I don't know."), ("source-explicit-01", "I don't know."))),
     ("Q-053", "Comparative answer changes with wording",
@@ -305,7 +305,7 @@ CASE_SPECS = (
                    ("persian-01", "I don't have information"))),
     ("Q-082", "Source recovered without requested numbers",
      ("source_miss", "incorrect_number", "incomplete_answer"),
-     "The baseline misses the expected paper and gives unrelated counts. Source-explicit retrieval recovers the expected document at rank one, yet the response still omits all three requested numbers. Chunk adequacy and answer synthesis remain possible explanations.",
+     "The baseline misses the expected paper and gives unrelated counts. Source-explicit retrieval recovers the expected document at rank one, yet the response still omits all three requested numbers. The exposed chunks contain the alternative counts but lack literal matches for the requested 43,800, 139 questions and 6,700 trials. Passage coverage and answer synthesis remain possible explanations.",
      "43,800", (("baseline", "1,691"), ("source-explicit-01", "6,000 trials"))),
     ("Q-083", "Persistent expected-source miss",
      ("source_miss", "answerable_abstention"),
@@ -327,7 +327,7 @@ CASE_SPECS = (
      "21 messages (4.78%)", (("baseline", "Count: 28"), ("paraphrase-01", "Total count: 439"))),
     ("Q-090", "Source naming corrects a numerical error",
      ("incorrect_number", "incomplete_answer", "format_variation"),
-     "Baseline reports five rather than six dimensions. Paraphrase omits most requested fields in a JSON code fence; source-explicit output supplies all frozen reference fields. This is a selected improvement, not an estimated success rate.",
+     "Baseline reports five rather than six dimensions. Paraphrase omits most requested fields in a JSON code fence; source-explicit output supplies all frozen reference fields. The source-explicit chunks contain the six-dimension statement and also refer to five agent dimensions; the baseline only literally matches five dimensions. This is a selected improvement, not an estimated success rate.",
      "six dimensions", (("baseline", "5 dimensions"), ("paraphrase-01", "```json"),
                         ("source-explicit-01", "six dimensions"))),
     ("Q-093", "Appropriate abstention with evaluator disagreement",
@@ -337,7 +337,56 @@ CASE_SPECS = (
 )
 
 
-def failure_cases(questions, trials, functionality):
+# Literal checks of exposed chunks, not claim-level semantic scoring.
+CONTEXT_TERMS = {
+    ("Q-033", "baseline"): ("words per minute", "WPM", "typing delays"),
+    ("Q-033", "source-explicit-01"): ("words per minute", "WPM", "typing delays"),
+    ("Q-082", "baseline"): ("43,800", "139 questions", "6,700 trials", "1,691"),
+    ("Q-082", "source-explicit-01"): ("43,800", "139 questions", "6,700 trials", "6,000 trials"),
+    ("Q-085", "baseline"): ("15.3× faster", "prompting iterations"),
+    ("Q-087", "baseline"): ("4.78%", "2.85%", "21 messages"),
+    ("Q-090", "baseline"): ("six dimensions", "five dimensions", "93.5%"),
+    ("Q-090", "source-explicit-01"): ("six dimensions", "five dimensions", "93.5%"),
+}
+
+
+def selected_context_evidence(root):
+    baseline = rows(read_pinned(root)["rag_collection_results.jsonl"])
+    directory = root / "review/phase4.7"
+    require(digest((directory / "manifest.json").read_bytes()) == PHASE4_PINS["4.7"],
+            "Source-explicit context archive changed")
+    source = rows(verify_snapshot(directory)["source_explicit_results.jsonl"])
+    index = {
+        (r["question_id"], "baseline"): r["generation"] for r in baseline
+    } | {
+        (r["question_id"], "source-explicit-01"): r for r in source
+        if r["endpoint"] == "generation"
+    }
+    output = {}
+    for key, terms in CONTEXT_TERMS.items():
+        row = index[key]
+        chunks = row["generation_contexts"]
+        matches = {}
+        for term in terms:
+            matches[term] = []
+            for rank, chunk in enumerate(chunks, 1):
+                content = " ".join(chunk["text"].split())
+                offset = content.casefold().find(term.casefold())
+                if offset >= 0:
+                    matches[term].append({
+                        "rank": rank, "source": chunk.get("source"),
+                        "excerpt": content[max(0, offset - 90):offset + len(term) + 90],
+                    })
+        output[key] = {
+            "raw_response_record_reference": row["raw_response_record_reference"],
+            "chunk_count": len(chunks),
+            "literal_whitespace_normalized_matches": matches,
+            "limitation": "No literal match does not prove semantic absence; both relevant and distracting matches may occur.",
+        }
+    return output
+
+
+def failure_cases(questions, trials, functionality, context_evidence):
     qindex = unique_index(questions, lambda q: q["question_id"])
     variants = unique_index(
         [r for r in trials if r["endpoint"] == "generation" and r["experiment"] != "consistency"],
@@ -354,7 +403,12 @@ def failure_cases(questions, trials, functionality):
             row = q["endpoints"]["generation"] if trial == "baseline" else variants[qid, trial]
             answer = row["generated_answer"]
             require(anchor.casefold() in answer.casefold(), f"Answer anchor changed: {qid}/{trial}")
+            checked_context = context_evidence.get((qid, trial))
+            if checked_context is not None:
+                require(checked_context["raw_response_record_reference"] == row["raw_response_record_reference"],
+                        "Context evidence reference mismatch")
             observations.append({
+                "context_evidence": checked_context,
                 "trial": trial,
                 "query": q["question"] if trial == "baseline" else row["query"],
                 "answer": answer,
@@ -524,7 +578,7 @@ def build_analysis(root=ROOT):
             and system["retrievability"]["combined"]["any_hits"] == 107
             and system["functionality"]["attempts"] == 25,
             "Known system denominators changed")
-    cases = failure_cases(questions, trials, functionality)
+    cases = failure_cases(questions, trials, functionality, selected_context_evidence(root))
     report = readiness(system, stats, cases)
     charts = chart_data(questions, scores, trials, stats, system)
     summary = {
