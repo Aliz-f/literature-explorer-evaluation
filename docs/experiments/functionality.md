@@ -1,10 +1,10 @@
-# Phase 4.2 — Functionality and error handling protocol
+# Functionality and input validation — Functionality and error handling protocol
 
-**Historical initial-run protocol.** Phase 4.2.1 executed four requests and stopped
+**Historical initial-run protocol.** Functionality initial executed four requests and stopped
 safely after the whitespace-generation HTTP 502 retry. Its immutable archive is
-review/phase4.2.1 at 409bae4. Do not rerun this command or reset the ledger.
+review/functionality-initial at 409bae4. Do not rerun this command or reset the ledger.
 For current commands and the remaining five cases see
-[Phase 4.2.2 continuation](functionality-continuation.md). The original protocol
+[Functionality continuation continuation](functionality-continuation.md). The original protocol
 and instructions below are retained for provenance, not for repeat execution.
 
 ## Fixed design
@@ -58,8 +58,8 @@ interruption. Existing output or changed starting ledger fails closed. Inspect/r
 partial outputs before considering any explicitly approved continuation. The one-shot
 design avoids silently repeating unsuccessful or already completed cases.
 The production CLI uses the authoritative persistent ledger; in-memory budgets exist
-only in mocked tests. The full Phase 3 freeze verification must precede the live command;
-the runner also independently verifies the selected pinned artifacts and Phase 4.1 report.
+only in mocked tests. The full Ragas evaluation freeze verification must precede the live command;
+the runner also independently verifies the selected pinned artifacts and Baseline system analysis report.
 
 ## Local commands
 
@@ -67,7 +67,7 @@ the runner also independently verifies the selected pinned artifacts and Phase 4
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked python scripts/run_offline_tests.py -q
-uv run --locked python scripts/analyze_phase3.py --verify-freeze \
+uv run --locked python scripts/analyze_judge_results.py --verify-freeze \
   --output results/private/phase4/phase3_freeze_verification.json
 uv run --locked python -m literature_eval.system_functionality --dry-run
 ```
@@ -102,7 +102,7 @@ for f in functionality_config.json functionality_http_events.jsonl \
   cp "$dir/$f" "results/private/$f" || exit 1
   cmp "$dir/$f" "results/private/$f" || exit 1
 done
-uv run --locked python scripts/export_review_artifacts.py --phase 4.2 \
+uv run --locked python scripts/export_review_artifacts.py --Functionality and input validation \
   --file results/private/functionality_config.json \
   --file results/private/functionality_http_events.jsonl \
   --file results/private/functionality_raw_responses.jsonl \
@@ -117,4 +117,4 @@ Acceptance: predefined inputs retained exactly, all recorded attempts reconciled
 the ledger/journal, no more than 12 reservations, all raw and normalized evidence
 preserved, and each completed case given an evidence-based verdict. A controlled
 failure is a valid observation, not a reason to repeat the experiment. Report partial
-coverage honestly. Completion of collection alone is not final Phase 4.2 approval.
+coverage honestly. Completion of collection alone is not final Functionality and input validation approval.

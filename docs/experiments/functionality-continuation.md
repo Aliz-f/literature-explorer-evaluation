@@ -1,9 +1,9 @@
-# Phase 4.2.2 — Bounded functionality continuation
+# Functionality continuation — Bounded functionality continuation
 
 ## Approved partial evidence and rationale
 
 The initial eight-case protocol stopped at cumulative attempt 204. Snapshot
-review/phase4.2.1 (commit 409bae4) contains five independently hash-verified artifacts.
+review/functionality-initial (commit 409bae4) contains five independently hash-verified artifacts.
 All four ledger reservation IDs match the four HTTP start/finish and raw records.
 The fixed input payloads are unchanged. The original protocol hash is
 `f29f34286ae251f7a01a36aa030fb7afc2a05f861fb09f1851fffe201617c645`.
@@ -39,8 +39,8 @@ The original semantic expectations apply unchanged.
 
 ## Guard and budget
 
-- The runner verifies the original frozen input artifacts and Phase 4.1 archive
-  in the CLI, independently pins every Phase 4.2.1 artifact and matches the four
+- The runner verifies the original frozen input artifacts and Baseline system analysis archive
+  in the CLI, independently pins every Functionality initial artifact and matches the four
   archived reservation IDs exactly against the authoritative ledger.
 - Start at exactly 204 with fixed cumulative stop 212 and global cap 900.
   Five planned calls plus at most three additional attempts; no other live experiments
@@ -68,7 +68,7 @@ uv run --locked ruff format src/literature_eval/system_functionality_continuatio
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked python scripts/run_offline_tests.py -q
-uv run --locked python scripts/analyze_phase3.py --verify-freeze \
+uv run --locked python scripts/analyze_judge_results.py --verify-freeze \
   --output results/private/phase4/phase3_freeze_verification.json
 uv run --locked python -m literature_eval.system_functionality_continuation --dry-run
 ```
@@ -90,8 +90,8 @@ The five generated files retain the standard functionality artifact names in
 data/private/experiments/phase4.2/functionality-continuation-v1/. The summary
 distinguishes new and combined reservations, attempted and recorded cases, and
 remaining allowance. Inspect before exporting sanitized copies via the existing
-exporter (stage direct files in results/private first). Use a new review/phase4.2.2
-snapshot. Do not replace review/phase4.2.1. **Historical execution completed:** five
-cases, five attempts, cumulative 209/900. Snapshot review/phase4.2.2 at 2d94f8c was
+exporter (stage direct files in results/private first). Use a new review/functionality-continuation
+snapshot. Do not replace review/functionality-initial. **Historical execution completed:** five
+cases, five attempts, cumulative 209/900. Snapshot review/functionality-continuation at 2d94f8c was
 independently verified. See [combined semantic review](functionality-review.md).
 Do not rerun these historical commands.

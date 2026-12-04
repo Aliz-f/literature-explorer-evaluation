@@ -1,17 +1,17 @@
-# Phase 4.5 — Paraphrase robustness
+# Paraphrase robustness — Paraphrase robustness
 
 **Status: complete; live execution, archive verification and qualitative review complete.**
 
 ## Fixed design
 
-Reuse the 30-question Phase 4.4 consistency cohort (initial ten plus 20 additional
+Reuse the 30-question Response repeatability consistency cohort (initial ten plus 20 additional
 questions), chosen using its fixed type/difficulty quotas without baseline score
 selection. This permits descriptive comparison of changed wording with ordinary
 same-wording variation. Six types: conceptual 6, paper-specific 7, comparative 6,
 multi-hop 4, numerical/technical 4, unanswerable 3. Difficulty: 9 easy, 12 medium,
 9 hard; all 16 nonempty strata represented. Not a probability sample.
 
-[Literal cases](../phase4-paraphrase-cases.json) preserve the original question,
+[Literal cases](../paraphrase-cases.json) preserve the original question,
 identity, type and difficulty, with a separate `paraphrase` field. Final file
 SHA-256: `c62b505cee963952da1e1c11de8512d2e00cc84fcdf489b90ae1c7242722cf7f`.
 Four draft phrasings were tightened before any live dispatch (Q-012, Q-025,
@@ -38,14 +38,14 @@ not external quotas.
 
 ## Integrity and measurements
 
-Pin all six Phase 4.3.2 artifacts and its protocol; use the existing recursive
+Pin all six Retrievability metadata topic artifacts and its protocol; use the existing recursive
 prior-archive verification chain, reparse archived retrieval responses, verify
 all 80 request/response pairs including payload and cache identities, and
 recompute the combined retrievability report. Reconcile all 265 post-baseline
 reservation IDs against the authoritative local ledger before dispatch.
 Validate original and paraphrase identities against the frozen dataset, pinned
 case file and original cohort rule; use the historical raw-response adapter.
-Reuse the existing sequential runner with its original defaults for Phase 4.4
+Reuse the existing sequential runner with its original defaults for Response repeatability
 unchanged. Separate output prefix and experiment directory.
 
 Measure exact whitespace-normalized answer equality, token-set Jaccard,
@@ -70,7 +70,7 @@ From the repository root, after pulling the latest phase4 branch:
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked python scripts/run_offline_tests.py -q
-uv run --locked python scripts/analyze_phase3.py --verify-freeze \\
+uv run --locked python scripts/analyze_judge_results.py --verify-freeze \\
   --output results/private/phase4/phase4.5_phase3_freeze_verification.json
 uv run --locked python -m literature_eval.system_paraphrase --dry-run
 ```
@@ -98,9 +98,9 @@ actual status before closing. Seven private artifacts under
 The generated paired summary records semantic review as pending; the completed qualitative review
 is preserved separately in [the verified review](paraphrase-review.md) and does not invent
 correctness scores. After local execution stage byte-identical direct copies
-in results/private, inspect and export a new private snapshot `review/phase4.5/`,
+in results/private, inspect and export a new private snapshot `review/paraphrase-robustness/`,
 then push the sanitized artifacts and independently review them before marking
-Phase 4.5 complete. No credentials, original PDF collection, or private caches
+Paraphrase robustness complete. No credentials, original PDF collection, or private caches
 may be exported.
 
 ## Closure

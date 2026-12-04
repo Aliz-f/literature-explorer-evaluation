@@ -99,7 +99,9 @@ def _metadata(question: Mapping[str, Any]) -> dict[str, Any]:
 
 def load_canonical_results(review: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Load only approved active configurations and apply the frozen reporting policy."""
-    freeze = json.loads((review.parent / "docs/judge-results-freeze.json").read_text(encoding="utf-8"))
+    freeze = json.loads(
+        (review.parent / "docs/judge-results-freeze.json").read_text(encoding="utf-8")
+    )
     if freeze.get("status") != "approved" or freeze.get("input_fingerprint") != INPUT_FINGERPRINT:
         raise ValueError("Approved Phase 3 freeze provenance mismatch")
     snapshots = {

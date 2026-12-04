@@ -1,4 +1,4 @@
-# Phase 4.2.4 — Supplementary functionality
+# Functionality expanded — Supplementary functionality
 
 Explicitly added after the initial functionality and expanded consistency results.
 Eight new benign text inputs, two routes, 16 endpoint cases (24 including the
@@ -48,7 +48,7 @@ uv run --locked python -m literature_eval.system_functionality_expansion --execu
 Without retries cumulative 385. Preserve all five original output files
 under data/private/experiments/phase4.2/functionality-expansion-v1; stage direct
 copies prefixed functionality_expansion_ as appropriate and archive under
-review/phase4.2.4. Do not overwrite or rerun prior experiments.
+review/functionality-expanded. Do not overwrite or rerun prior experiments.
 **Completed:** 16 attempts, no retries, ledger 385; archive at ef3ee64 independently verified.
 See [supplementary review](functionality-expansion-review.md). Commands above
 are historical; do not execute again.

@@ -1,4 +1,4 @@
-# Phase 4.4.4 — Supplementary consistency evaluation
+# Repeatability expanded — Supplementary consistency evaluation
 
 Initial ten-question live experiment completed; historical-schema analysis defect
 corrected offline. User reported 251 passing tests, all Ruff checks, 92 formatted
@@ -29,7 +29,7 @@ scores or measured outcomes used in selection. All 16 nonempty strata covered;
 combined difficulties 9 easy, 12 medium, 9 hard. Combined type counts 6 conceptual,
 7 paper-specific, 6 comparative, 4 multi-hop, 4 numerical, 3 unanswerable.
 Purposive descriptive sample, not probability sample. Exact queries in
-[phase4-consistency-expansion-cases.json](../phase4-consistency-expansion-cases.json).
+[repeatability-expanded-cases.json](../repeatability-expanded-cases.json).
 
 | Question | Type | Difficulty |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ With no retries, cumulative 369; 531 remaining. Output directory
 data/private/experiments/phase4.4/consistency-expansion-v1 contains six usual
 consistency artifacts and, on completion, consistency_combined_comparisons.json
 and consistency_combined_summary.json. Stage direct copies under results/private
-with distinct filenames as needed; archive all eight in review/phase4.4.4.
+with distinct filenames as needed; archive all eight in review/repeatability-expanded.
 Preserve both initial snapshots. Stop on any unexplained issue; do not rerun
 or discard partial results. **Completed:** 80 successful attempts, no retries, ledger 369;
 archive at 9b048f2 independently verified. See [combined review](consistency-review.md).

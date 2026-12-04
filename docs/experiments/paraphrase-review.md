@@ -1,6 +1,6 @@
-# Phase 4.5 — Verified paraphrase review
+# Paraphrase robustness — Verified paraphrase review
 
-Phase 4.5 is complete. The independently verified `review/phase4.5/` archive contains all
+Paraphrase robustness is complete. The independently verified `review/paraphrase-robustness/` archive contains all
 seven artifacts in 13 physical parts. All 60 planned calls returned HTTP 200 without retries;
 request accounting reconciles at 525 cumulative target attempts. Payloads, cache identities,
 raw-response references and the fixed protocol were independently checked. No target calls were

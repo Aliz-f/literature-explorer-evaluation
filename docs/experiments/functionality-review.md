@@ -2,8 +2,8 @@
 
 ## Evidence and integrity
 
-Phase 4.2 is complete for the eight predefined endpoint cases. Initial run archive:
-review/phase4.2.1 (409bae4); continuation archive: review/phase4.2.2 (2d94f8c).
+Functionality and input validation is complete for the eight predefined endpoint cases. Initial run archive:
+review/functionality-initial (409bae4); continuation archive: review/functionality-continuation (2d94f8c).
 Both sets of five artifacts were independently reconstructed and SHA-256 verified.
 Both canonical protocol fingerprints matched. The nine starts/finishes, nine raw
 records, eight normalized results, exact request payloads and cumulative numbers
@@ -63,4 +63,4 @@ or a new Ragas evaluation. All raw and normalized evidence remains preserved.
 | functionality_summary.json | b471fad6aeb135a976f2ca96789c850bca8f207951ed2cc869e5a1c2bab5fda8 |
 
 The original five pins remain in system_functionality_continuation.py. The continuation
-pins are also enforced by the Phase 4.3 runner. No further live Phase 4.2 requests.
+pins are also enforced by the Retrievability filename title runner. No further live Functionality and input validation requests.

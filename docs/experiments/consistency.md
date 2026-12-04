@@ -1,4 +1,4 @@
-# Phase 4.4 — Response consistency protocol
+# Response repeatability — Response consistency protocol
 
 **Historical live protocol:** all 40 calls completed. Do not execute again.
 See [offline correction](consistency-correction.md) for current steps.
@@ -8,7 +8,7 @@ to cover all six types and three difficulty levels: conceptual easy/medium,
 paper-specific easy/hard, comparative medium/hard, multi-hop medium, numerical
 easy/medium, unanswerable hard. This is a small purposive stratified diagnostic,
 not a representative sample or random draw. Exact wording is frozen in
-[phase4-consistency-cases.json](../phase4-consistency-cases.json).
+[repeatability-initial-cases.json](../repeatability-initial-cases.json).
 
 | Question | Type | Difficulty |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ Metrics: exact whitespace-normalized answer equality (case-sensitive), answer
 case-folded word-token set Jaccard, ordered context normalized text and source
 identifier equality (ignores scores/pages), context text-set Jaccard, source
 identifier-set Jaccard, expected document matches and first rank, latency.
-Source matching uses the same Phase 4.1 aliases. Empty sets compared with empty
+Source matching uses the same Baseline system analysis aliases. Empty sets compared with empty
 sets have Jaccard 1; absent/failed responses are not comparable. Pair denominators
 are explicit. Expected document-hit measures are not applicable for unanswerable
 questions. Latencies are observed, not pure server compute time. Agreement does
@@ -55,7 +55,7 @@ uv run --locked ruff format src/literature_eval/system_consistency.py tests/test
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked python scripts/run_offline_tests.py -q
-uv run --locked python scripts/analyze_phase3.py --verify-freeze \
+uv run --locked python scripts/analyze_judge_results.py --verify-freeze \
   --output results/private/phase4/phase3_freeze_verification.json
 uv run --locked python -m literature_eval.system_consistency --dry-run
 ```

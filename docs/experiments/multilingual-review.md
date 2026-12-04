@@ -1,6 +1,6 @@
-# Phase 4.6 — Verified multilingual review
+# Multilingual robustness — Verified multilingual review
 
-Phase 4.6 completed all 80 planned requests without retries. Both endpoints produced identical
+Multilingual robustness completed all 80 planned requests without retries. Both endpoints produced identical
 source diagnostics for the 20-question Finnish and Persian cohorts. The 18 answerable questions
 use the frozen English responses as baseline; the two unanswerable questions remain outside
 expected-source denominators.

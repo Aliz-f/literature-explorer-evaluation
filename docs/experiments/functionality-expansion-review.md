@@ -1,4 +1,4 @@
-# Phase 4.2 — Supplementary functionality review
+# Functionality and input validation — Supplementary functionality review
 
 Local 263/263 tests passed, 99 files formatted; unused import flagged initially,
 formatting and archive commit ef3ee64. Five artifacts and five parts independently
@@ -39,4 +39,4 @@ tabs, newlines) return the same upstream validation error; empty strings are
 controlled 400. This supports systematic trim/validation and 4xx mapping
 recommendations without inferring internal implementation. Consider relevance
 thresholds, context quality, deduplication and clarification. No repeat or target
-repair needed. Phase 4.2 closed for agreed scope.
+repair needed. Functionality and input validation closed for agreed scope.

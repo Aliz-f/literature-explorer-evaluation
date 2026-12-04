@@ -1,9 +1,9 @@
-# Phase 4.6 — Multilingual robustness protocol
+# Multilingual robustness — Multilingual robustness protocol
 
 **Status: complete and independently reviewed.** See the
 [verified multilingual review](multilingual-review.md).
 
-Use the deterministic 20-question Phase 4.4 supplementary cohort: it was selected with fixed
+Use the deterministic 20-question Response repeatability supplementary cohort: it was selected with fixed
 combined type/difficulty quotas and evenly spaced IDs without response outcomes. It covers all six
 question types and easy, medium and hard difficulty. The pinned case file contains one reviewed
 Finnish and one reviewed Persian translation per question. Translations preserve requested claims,
@@ -13,7 +13,7 @@ references and responses remain unchanged.
 Dispatch Finnish then Persian, ascending question ID, generation then retrieval, sequentially.
 Experiment identity is `phase4.6-multilingual-v1`; trial identities are `finnish-01` and
 `persian-01`. Start at the verified ledger position 525, plan 80 fresh requests, permit at most one
-retry per case, and stop at 625. Cache reads and automatic resume are disabled. Phase 4.5's seven
+retry per case, and stop at 625. Cache reads and automatic resume are disabled. Paraphrase robustness's seven
 pinned artifacts and all request provenance are verified before dispatch.
 
 Compare each translated response with the frozen English baseline using paired contexts, source

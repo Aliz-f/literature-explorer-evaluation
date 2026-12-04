@@ -1,4 +1,4 @@
-# Phase 4.4 — Offline analysis correction
+# Response repeatability — Offline analysis correction
 
 The 40 live calls completed successfully, no retries, ledger 289/900, no judge calls.
 Local 249 tests passed; the original tests did not assert historical baseline
@@ -18,17 +18,17 @@ archive, exact protocol, raw/journal identities, payload, trial identity,
 full authoritative ledger, and raw reparse; requires all baseline denominators
 10 and unchanged fresh observations/metrics. It writes separate immutable
 corrected outputs, including original archive fingerprints. No credentials,
-network or new attempts. Original archive review/phase4.4.1; correction
-review/phase4.4.2. The original result files are retained unchanged.
+network or new attempts. Original archive review/repeatability-initial; correction
+review/repeatability-corrected. The original result files are retained unchanged.
 
 ## Procedure
 
 1. Run Ruff and offline tests. Do not execute system_consistency again.
 2. Stage direct copies of the six original files in results/private and export
-   using scripts/export_review_artifacts.py --phase 4.4.1 (all six original files).
+   using scripts/export_review_artifacts.py --Repeatability initial (all six original files).
 3. Run `uv run --locked python -m literature_eval.system_consistency_reanalysis`.
 4. Export consistency_comparisons_corrected.json and
-   consistency_summary_corrected.json under review/phase4.4.2.
+   consistency_summary_corrected.json under review/repeatability-corrected.
 5. Commit both sanitized snapshots and formatting. **Completed:** both snapshots at
    cd39276 independently verified. All ten baseline pairs per metric restored;
    fresh trial observations unchanged. See [supplementary protocol](consistency-expansion.md).

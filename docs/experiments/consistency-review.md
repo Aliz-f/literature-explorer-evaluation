@@ -1,4 +1,4 @@
-# Phase 4.4 — Combined consistency review
+# Response repeatability — Combined consistency review
 
 Initial and supplementary phases complete for the 30-question sample.
 User reported 256/256 tests, all Ruff checks, 95 formatted files. Supplementary
@@ -63,4 +63,4 @@ These are targeted diagnostic comparisons, not exhaustive claim-level scoring
 of all 90 answers. No new Ragas metrics or human evaluation. Preserve all
 cohorts and the original frozen baseline. The consistency experiment is closed
 for its descriptive scope; further claim-level assessment can be included in
-Phase 5 offline synthesis.
+Comprehensive analysis offline synthesis.
