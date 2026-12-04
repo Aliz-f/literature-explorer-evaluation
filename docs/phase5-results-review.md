@@ -1,8 +1,11 @@
 # Phase 5 — Integrated results review
 
-**Status:** Phases 5.1–5.4 archive evidence verified; Phases 5.5–5.8 implemented. Local final
-runner execution, rendering and export approval pending. This is a private analytical review,
-not the final course report. All results reuse frozen evidence; cumulative target attempts 645.
+**Status:** All Phase 5 subphases implemented; all three Phase 5 archives independently
+integrity-checked. Key final findings match the archived evidence at `239589c`. Final local
+execution was reported by the student, but actual 302-test, Ruff and local figure-verification
+outputs remain unavailable; remote CI is unresolved. See the [closure record](phase5-closure.md).
+This is a private analytical review, not the final course report. All results reuse frozen
+evidence; cumulative target attempts 645.
 
 ## Overall answer quality
 
@@ -143,6 +146,9 @@ not a production certification, human UI evaluation or claim about unobserved in
   `6ab856faba65991c7ccbbfdbd973258aa82a9a583748c583f93f9d806783e549`.
 - [Phase 5.2–5.4 archive](../review/phase5.2.4/manifest.json), manifest SHA-256
   `6130446de50fbab09b8439386c6453002ed98931bca7bad78648ec13fb06891c`.
+- [Phase 5.5–5.8 archive](../review/phase5.5.8/manifest.json), five reconstructed artifacts
+  independently verified at commit `239589c` (all SHA-256 hashes and lengths matched).
 - [Phase 4 closure](phase4-closure.md) and existing experiment review documents.
 - [Phase 5 plan](phase5-plan.md) contains the final analysis, rendering and private export commands.
-  The final generated archive will be reviewed separately. No historical archive or score changed.
+  The [closure record](phase5-closure.md) records the completed archive review and remaining
+  execution evidence. No historical archive or score changed.

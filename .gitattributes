@@ -1,2 +1,3 @@
-
-/review/phase4.8/phase4_experiment_summary.csv -text
+# Frozen evidence and approval pins are byte-addressed, not platform-normalized.
+/review/** -text
+/docs/*.json -text

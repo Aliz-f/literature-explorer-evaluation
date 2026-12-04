@@ -23,7 +23,7 @@ inputs are unchanged. H1, H2, H3, H5, and H6 were implemented and tested; H4 and
 intentionally deferred. GitHub Actions reported failures without accessible job details;
 the approval is based on successful locally reported checks, not a passing CI run.
 
-**Current stage (phase4 branch):** Phase 4.1 offline baseline analysis is complete and
+**Completed Phase 4 experiments:** Phase 4.1 offline baseline analysis is complete and
 locally verified (213 tests passed; the formatting commit is `292c071`). Both routes returned
 100/100 HTTP 200 and parsed responses; median historical latencies were 1.025 s (generation)
 and 0.334 s (retrieval). Each route observed 37/40 selected documents, and 98/100 paired
@@ -67,12 +67,36 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
 | 4. Test the overall system | Black-box test results | Complete; evidence approved and final local checks passed |
-| 5. Analyze the results | Statistics, failure analysis and recommendations | 5.1–5.4 verified; 5.5–5.8 implemented, final local verification pending |
+| 5. Analyze the results | Statistics, failure analysis and recommendations | All eight subphases implemented; archives independently verified; final execution evidence and remote CI outstanding |
 | 6. Write a report | Report and reproducible submission | Not started |
 
 See [evaluation plan](docs/evaluation-plan.md), [Phase 4 experiment plan](docs/phase4-plan.md) and [assignment constraints](docs/assignment-constraints.md) for scope and operating rules.
 
-Phase 5 is now in development on branch `phase5`. See the [Phase 5 roadmap and evidence preparation protocol](docs/phase5-plan.md). Phase 5.1 and 5.2–5.4 archives are independently verified, with 295 passing local tests reported. Phases 5.5–5.8 implement integrated system diagnostics, selected failure studies, reproducible figures and a conditional UI-readiness verdict. See the [integrated results review](docs/phase5-results-review.md). Final local execution, figure rendering and private archive verification remain pending; no new live requests.
+**Current stage (branch `phase5`):** All eight Phase 5 subphases are implemented. The three
+private archives (`review/phase5.1`, `review/phase5.2.4`, `review/phase5.5.8`) are independently
+integrity-checked; the five final artifacts and key statistical results match the archived
+evidence at `239589c`. The last supplied terminal output confirms 295 passing tests; the student
+subsequently reports executing the final commands, but the 302-test, Ruff and local figure
+verification outputs have not been supplied. The remote workflow failed before any jobs were
+recorded. The workflow now includes explicit Phase 5 export verification; no remote pass is
+claimed. See the [Phase 5 closure and verification record](docs/phase5-closure.md), [roadmap](docs/phase5-plan.md)
+and [integrated results review](docs/phase5-results-review.md). No new target, judge or embedding
+requests are needed. Phase 6 report and submission preparation is next.
+
+For read-only offline verification of all Phase 5 archives after `uv sync --locked`:
+
+```bash
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python scripts/run_offline_tests.py -q
+uv run --locked python -m literature_eval.phase5_evidence --verify-export
+uv run --locked python -m literature_eval.phase5_statistics --verify-export
+uv run --locked python -m literature_eval.phase5_final_analysis --verify-export
+```
+
+Local figures are intentionally ignored by Git; their 20 PNG/PDF files and manifest can be
+generated and checked using the commands in the roadmap. Do not re-export approved snapshots
+or repeat any live experiments. See the closure record for GitHub Actions troubleshooting.
 
 ## Local setup
 
@@ -97,7 +121,7 @@ their already-approved locked versions. Use `uv sync --locked` and `uv run --loc
 verification and evaluation work. Commands such as `uv lock`, `uv add`, and `uv remove`
 change or may change the approved environment; they are development operations, not current
 setup steps. Do not run them against the approved baseline without a separately reviewed
-dependency change. No dependency changes are needed for Phase 4 planning.
+dependency change. No dependency changes are needed for the completed Phase 5 analysis or its verification.
 
 
 ## Publish evaluation artifacts for GitHub review

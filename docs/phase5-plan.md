@@ -16,10 +16,14 @@ judge or embedding requests are planned. The total LiteratureExplorer accounting
 | 5.7 | Visualization | Reproducible report-ready figures and tables |
 | 5.8 | Verdict and recommendations | Prioritized UI-readiness assessment and future verification tests |
 
-Phase 5.1 and 5.2–5.4 archives are independently verified, with local 295/295 tests reported
-successful. The unused import was removed at `a425d36`. Phases 5.5–5.8 are implemented in the
-final analysis and visualization modules; local execution, figure rendering and export approval
-remain pending. See the [integrated results review](phase5-results-review.md).
+All eight subphases are implemented; Phase 5.1, 5.2–5.4 and 5.5–5.8 archives are independently
+integrity-checked. The last supplied terminal output confirms 295/295 tests. The unused import
+was removed at `a425d36`. The final five artifacts at `239589c` match their hashes and byte
+lengths, and key findings match earlier evidence. The student reports executing the final
+commands; the actual final 302-test, Ruff and figure-verification output is not available.
+Remote CI is not signed off. See the [closure record](phase5-closure.md) and
+[integrated results review](phase5-results-review.md). The following implementation and export
+commands are retained for reproducibility, not instructions to replace existing approved archives.
 
 ## 5.1 — Evidence preparation
 
@@ -318,8 +322,9 @@ uv run --locked python -m literature_eval.phase5_visualization --verify-only
 ```
 
 Expected 302 offline tests (295 prior plus seven new), 13 selected cases, 20 verified figure files,
-645 target attempts and zero new requests. Actual execution is required; the connector review
-does not claim these new tests or rendered figures have passed yet.
+645 target attempts and zero new requests. The student reports running the commands; the
+connector review verifies the committed archive but does not independently attest the tests,
+Ruff output or local figure files. Preserve the existing archive.
 
 ```bash
 (
@@ -343,4 +348,7 @@ Expect five verified final archive artifacts. Inspect figures visually before us
 the report. Commit only formatted new source/tests and the new private JSON archive. Retain
 local figures and their manifest; report local figure verification output for closure.
 Do not modify prior archives or run live experiments. Stop on any local error and fix offline.
-Phase 5 closure requires successful local execution and independent archive verification.
+The final archive was independently verified at `239589c`. Implementation and archive-review
+scope is complete. Formal execution sign-off requires the actual final local outputs or a
+passing remote workflow; the local figures must still be checked in their own environment.
+Use the read-only commands in the [closure record](phase5-closure.md) rather than re-exporting.

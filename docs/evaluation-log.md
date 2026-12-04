@@ -1327,3 +1327,25 @@ separately hash-verified locally. Local Ruff, expected 302-test suite, rendering
 verification remain pending. No new target, judge or embedding requests; total 645.
 See [integrated review](phase5-results-review.md) and [Phase 5 plan](phase5-plan.md).
 Phase 6 is not implemented. Remote CI has historically failed without accessible job details.
+
+### 2026-12-04 — Final Phase 5 archive review and CI hardening
+
+The student reports executing the final local commands and pushed `239589c`. All five artifacts
+in `review/phase5.5.8` were independently downloaded, parsed and verified against their recorded
+SHA-256 hashes and byte counts. Both prior Phase 5 manifest hashes match their pins. Recalculation
+of baseline success, mean latency, expected-document any/all hits, MRR and both factual correctness
+means matched the archive. Chart inputs match 10 overall summaries, 80 subgroup summaries, 450
+matched judge score projections and five agreement MAE values. The 13 selected case identities and
+300 fresh/400 paired robustness counts match their expected scope. No historical archive or
+dependency changed. The previous 295-test local output remains the latest supplied transcript;
+302-test, Ruff and figure output are expected but not independently observed.
+
+Actions run 120 (`47295650977`) completed as failure in the same recorded second it started, with
+zero jobs and zero commit check runs. The workflow is active. The accessible evidence does not
+identify the pre-job failure cause; account billing, runner/policy restrictions and workflow
+validation require inspection of the run-page diagnostic. The workflow was revised to expose
+named stages, support manual dispatch, use a headless plotting backend and explicitly check all
+three Phase 5 exports without changing historical verification. Archive and pinned JSON checkout
+bytes are protected by Git attributes. No passing CI result is asserted. See
+[Phase 5 closure](phase5-closure.md) for status and troubleshooting. No new target, judge or
+embedding requests; total target accounting remains 645. Phase 6 is not implemented.

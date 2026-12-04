@@ -1,0 +1,144 @@
+# Phase 5 — Closure and verification record
+
+**Scope:** All eight subphases implemented. All three Phase 5 review archives independently
+integrity-checked. Final execution sign-off remains outstanding: the student reports running
+the final commands, but the actual final Ruff, 302-test and local figure output is unavailable,
+and remote GitHub Actions has not passed. This is not a claim that the tests failed. No further
+live experiments are needed; Phase 6 report preparation can use the reviewed results.
+
+## Evidence and acceptance
+
+| Subphase | Deliverable | Status |
+| --- | --- | --- |
+| 5.1 | Seven linked evidence artifacts; 100 questions, 1,113 canonical score rows | Archive verified |
+| 5.2 | Overall descriptive statistics | Archive verified |
+| 5.3 | Question-type and difficulty summaries | Archive verified |
+| 5.4 | Judge pairs and reliability | Archive verified |
+| 5.5 | Integrated system diagnostics and robustness | Archive verified |
+| 5.6 | 13 selected evidence-linked cases | Archive verified |
+| 5.7 | Deterministic chart inputs and ten figure renderers | Chart archive verified; local binaries not independently checked |
+| 5.8 | Conditional readiness verdict and six prioritized recommendations | Archive verified |
+
+The final archive at commit [239589c](https://github.com/Aliz-f/literature-explorer-evaluation/commit/239589cad648f2aa26ab1472b1573083d4fa52c8)
+contains five logical artifacts and five physical parts plus its outer manifest. Independent
+SHA-256 and length checks matched all five. Both earlier Phase 5 manifest hashes match their pins.
+The earlier verified evidence is documented in the [roadmap](phase5-plan.md).
+
+| Final artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| phase5_chart_data.json | 223336 | edd87dfb6c361431cd72da37c171f2b9b4825030c4a29c5327c3585c9ac745e0 |
+| phase5_failure_cases.jsonl | 78642 | e56a6da82e5b094c78912bf87d8011fd4a6b3cf47393ad8312f49ed31c25be9d |
+| phase5_final_analysis_manifest.json | 2090 | 0fded82308cb6560671a1dfc1b002be49ee50557307e4671dcbc63e337537fbb |
+| phase5_readiness.json | 5903 | 8f105f2bb5c5914f463a38557cdd587d3574ddad8d6ddf934d0d4977c8b9299a |
+| phase5_system_analysis.json | 69465 | 4c70525f9f2d9a7e978537c06723c784a9a761c6096ee41f24c1778a52c9159c |
+
+The reviewer independently recalculated 100/100 baseline successes per route, mean latencies
+1.128929/0.366477 seconds, 83/90 any and 71/90 all expected-source hits per route, MRR 0.880926,
+98/100 identical ordered context pairs and the two factual correctness means (0.416667 and
+0.512000). Ten overall and 80 subgroup chart summaries match the earlier statistics exactly;
+450 projected judge pairs and all five plotted agreement MAE values also match. The evidence
+tables contain 300 fresh robustness responses, 400 paired observations, 120 retrievability
+probes and 24 functionality endpoint cases. These checks do not constitute a fresh execution of
+the entire Python pipeline or independent human grading. The [integrated results review](phase5-results-review.md)
+retains the interpretation, limitations and recommendations.
+
+Archives: [5.1](../review/phase5.1/manifest.json),
+[5.2–5.4](../review/phase5.2.4/manifest.json),
+[5.5–5.8](../review/phase5.5.8/manifest.json).
+
+## Repository consistency audit
+
+The full tracked tree at `239589c` was enumerated. The returned recursive listing contained
+613 blobs and 49 directories (662 entries); 44 non-review Markdown documents/prompts and 127
+relative Markdown link paths were checked with no missing target paths. This checks paths,
+not heading anchors, external links or every claim. No tracked files matching the ignored private
+input/output prefixes, non-example environment files, private-key extensions, PDF/DOCX/XLSX
+extensions, symlinks or submodules were found. This is not a complete secret or copyright audit;
+the private repository must remain private.
+
+Comparison with the approved Phase 4 closure `5e1b489` showed only new Phase 5 code, tests,
+archives and documentation changes: no earlier archive, frozen dataset, dependency or approval
+pin changed. The lockfile uses the public PyPI index and retains the approved environment.
+Current README, evaluation plan, results review and Phase 5 plan now distinguish completed
+archive verification from outstanding execution evidence. Historical log entries retain their
+original status at the time of writing.
+
+## Offline execution sign-off
+
+The last supplied terminal transcript reports 295 passing tests. The final implementation added
+seven tests (expected 302). The student reports having executed all final commands, but this
+review cannot independently assert that the 302 tests or Ruff checks passed or that the 20
+local PNG/PDF files match their local figure manifest.
+
+From a clean checkout, after pulling the current branch:
+
+```bash
+uv sync --locked
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python scripts/run_offline_tests.py -q
+uv run --locked python -m literature_eval.phase5_evidence --verify-export
+uv run --locked python -m literature_eval.phase5_statistics --verify-export
+uv run --locked python -m literature_eval.phase5_final_analysis --verify-export
+```
+
+Expect 302 passing tests, and respectively seven, five and five verified export artifacts.
+Each Phase 5 verifier must report zero new requests and 645 cumulative target attempts.
+Do not rerun live collection or replace frozen archives. The figure test renders to a temporary
+directory; the report figures are local, separate from the archive, and are not uploaded by CI.
+
+If already generated, verify the local report figures:
+
+```bash
+uv run --locked python -m literature_eval.phase5_visualization --verify-only
+```
+
+If absent, generate them first without contacting the target or judges:
+
+```bash
+uv run --locked python -m literature_eval.phase5_visualization
+uv run --locked python -m literature_eval.phase5_visualization --verify-only
+```
+
+Expect status `phase5_figures_verified` and 20 figure files. Inspect them visually before report
+use. Preserve their local manifest; binary hashes are environment-dependent.
+
+## GitHub Actions diagnostic and remediation
+
+[Run 120](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47295650977)
+at `239589c` has status completed/failure with created, started and updated timestamps all
+2026-12-04 08:13:24 UTC. Its all-attempt jobs endpoint returned zero jobs; commit check-runs
+also returned zero. The workflow is active; the ten latest Phase 5 runs all reported failure.
+This establishes a pre-job symptom, not a particular billing, syntax, permission or runner cause.
+No failing Python command or job log is available.
+
+The revised [workflow](../.github/workflows/offline-integrity.yml) retains lint, formatting,
+network-guarded tests, the Phase 3 freeze, canonical results, frozen restoration, pre-Phase-4
+audit and historical provenance checks. It adds named stages, manual dispatch, headless plotting,
+a 30-minute timeout, read-only permissions, and explicit reconstruction/byte comparison of
+each Phase 5 export whenever its implementation is present. A missing required archive causes
+failure, not a silent skip. The workflow requires package downloads for dependency setup but
+does not require evaluation credentials or live target/judge calls. Git attributes protect
+frozen review and approval JSON bytes against checkout line-ending conversion.
+
+If the next run still has zero jobs, open its Actions summary in the repository and inspect
+the run-level error banner. Check repository Settings > Actions > General for allowed actions
+and runner policy, and personal Settings > Billing and licensing for usage, budgets or payment
+restrictions. No account policy or billing change was made. If the run reports a workflow
+validation error, address the reported file/line. If a job starts, inspect its first failed
+named step and fix that failure offline without weakening checks. Manual dispatch is available
+once the revised workflow is present on the default branch; until then a push to phase5
+triggers the workflow. Do not disable Actions, add continue-on-error, expose secrets or make the
+repository public to obtain a green badge.
+
+GitHub references: [workflow logs](https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs),
+[troubleshooting workflows](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows).
+
+## Final status
+
+The analysis and archive-review scope is complete; the guarded-prototype-only verdict is
+unchanged. Formal execution sign-off is not claimed before the final command outputs or a
+successful remote run, and the local figure files must be verified separately. Total target
+accounting is 645, with zero new Phase 5 target, judge or embedding requests. Phase 6
+(report and sanitized submission) is the remaining implementation work. The private
+working repository and its historical evidence must not be published.
