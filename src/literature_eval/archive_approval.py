@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from literature_eval.artifact_integrity import verify_snapshot
-from literature_eval.historical_paths import archive_manifest
+from literature_eval.historical_paths import approval_filename, archive_manifest
 from literature_eval.rag_client import ResponseCache, request_payload
 from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import ROOT, ROUTES, require, rows, unique_index
@@ -19,7 +19,7 @@ APPROVABLE_PHASES = {"4.6", "4.7", "4.8", "4.8.1"}
 
 
 def approval_path(root: Path, phase: str) -> Path:
-    return root / f"docs/phase{phase}-approved-archive.json"
+    return root / "docs" / approval_filename(phase)
 
 
 def manifest_sha256(root: Path, phase: str) -> str:

@@ -9,7 +9,7 @@ from pathlib import Path
 from literature_eval.rag_client import GLOBAL_REQUEST_CAP, PersistentRequestBudget
 
 ROOT = Path(__file__).resolve().parents[1]
-HISTORICAL_JOURNAL = ROOT / "review/phase2.3/rag_http_events.jsonl"
+HISTORICAL_JOURNAL = ROOT / "review/baseline-responses/rag_http_events.jsonl"
 HISTORICAL_SHA256 = "a64699cebf7340c6c9bf09a68b5f5ee877b6ab7d112f0c48b50eedc1cbac27b2"
 DEFAULT_LEDGER = ROOT / "data/private/literatureexplorer_attempt_ledger.jsonl"
 

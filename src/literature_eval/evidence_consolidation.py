@@ -8,12 +8,10 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from literature_eval.archive_approval import load_approved_archive
 from literature_eval.artifact_integrity import VerifiedArtifact, restore_artifact, verify_snapshot
 from literature_eval.canonical_results import load_canonical_results
 from literature_eval.historical_paths import archive_path
-from literature_eval.archive_approval import load_approved_archive
-from literature_eval.system_robustness_analysis import build_supplementary
-from literature_eval.system_experiment_synthesis import build_synthesis
 from literature_eval.system_analysis import (
     ROOT,
     ROUTES,
@@ -23,6 +21,8 @@ from literature_eval.system_analysis import (
     unique_index,
 )
 from literature_eval.system_consistency import load_selected_baseline, observations
+from literature_eval.system_experiment_synthesis import build_synthesis
+from literature_eval.system_robustness_analysis import build_supplementary
 
 FREEZE_PIN = "be547a8cc58930616a767a879753460cb69c5b29c83eeb1bf84f0f8ddb52c37a"
 PHASE4_PINS = {
@@ -105,7 +105,7 @@ def read_json(artifact):
 
 
 def verify_evidence(root):
-    freeze_bytes = (root / "docs/phase3-freeze.json").read_bytes()
+    freeze_bytes = (root / "docs/judge-results-freeze.json").read_bytes()
     require(digest(freeze_bytes) == FREEZE_PIN, "Phase 3 freeze pin changed")
     freeze = json.loads(freeze_bytes)
     require(freeze["status"] == "approved", "Phase 3 freeze not approved")

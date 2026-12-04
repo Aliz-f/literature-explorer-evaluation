@@ -70,3 +70,15 @@ def archive_path(path: Path) -> Path:
 
 def archive_manifest(path: Path) -> Path:
     return archive_path(path) / "manifest.json"
+
+
+APPROVAL_FILENAMES = {
+    "4.6": "multilingual-archive-approval.json",
+    "4.7": "source-explicit-archive-approval.json",
+    "4.8": "system-synthesis-archive-approval.json",
+    "4.8.1": "supplementary-system-synthesis-archive-approval.json",
+}
+
+
+def approval_filename(identity: str) -> str:
+    return APPROVAL_FILENAMES[identity]

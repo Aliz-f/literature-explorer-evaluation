@@ -11,7 +11,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-from literature_eval.historical_paths import archive_manifest, archive_path
+from literature_eval.historical_paths import approval_filename, archive_manifest, archive_path
 from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import ROOT, ROUTES, require
 
@@ -71,7 +71,7 @@ def _read_artifact(root: Path, phase: str, name: str, expected: str):
 
 
 def _approved_pins(root: Path, phase: str, names: tuple[str, ...]):
-    approval_path = root / f"docs/{phase}-approved-archive.json"
+    approval_path = root / "docs" / approval_filename(phase.removeprefix("phase"))
     manifest_path = archive_manifest(root / f"review/{phase}")
     approval = json.loads(approval_path.read_text(encoding="utf-8"))
     require(

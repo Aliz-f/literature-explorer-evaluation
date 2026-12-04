@@ -25,13 +25,13 @@ SOURCES = (("2.3", "rag", 200),) + tuple(
 )
 
 PROTOCOLS = {
-    "phase4-retrievability-cases.json": "retrievability/filename-title",
-    "phase4-retrievability-expansion-cases.json": "retrievability/metadata-topic",
-    "phase4-consistency-cases.json": "repeatability/initial",
-    "phase4-consistency-expansion-cases.json": "repeatability/expanded",
-    "phase4-paraphrase-cases.json": "paraphrase",
-    "phase4-multilingual-cases.json": "multilingual",
-    "phase4-source-explicit-cases.json": "source-explicit",
+    "retrievability-filename-title-cases.json": "retrievability/filename-title",
+    "retrievability-metadata-topic-cases.json": "retrievability/metadata-topic",
+    "repeatability-initial-cases.json": "repeatability/initial",
+    "repeatability-expanded-cases.json": "repeatability/expanded",
+    "paraphrase-cases.json": "paraphrase",
+    "multilingual-cases.json": "multilingual",
+    "source-explicit-cases.json": "source-explicit",
 }
 
 

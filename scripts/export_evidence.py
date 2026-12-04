@@ -17,6 +17,8 @@ from pathlib import Path
 from dotenv import dotenv_values
 
 from literature_eval.artifact_integrity import verify_snapshot
+from literature_eval.evaluation_visualization import FIGURES, render_figures
+from literature_eval.evidence_consolidation import PHASE4_PINS
 from literature_eval.evidence_layout import (
     EXPERIMENT_PATHS,
     PROTOCOLS,
@@ -25,9 +27,7 @@ from literature_eval.evidence_layout import (
     experiment_files,
 )
 from literature_eval.historical_paths import ARCHIVE_NAMES, archive_path
-from literature_eval.evidence_consolidation import PHASE4_PINS
 from literature_eval.integrated_analysis import OUTPUT, build_analysis, serialized_outputs
-from literature_eval.evaluation_visualization import FIGURES, render_figures
 
 ROOT = Path(__file__).resolve().parents[1]
 SECRET_NAMES = ("RAG_BASE_URL", "RAG_API_KEY", "LEHMUS_BASE_URL", "LEHMUS_API_KEY")
@@ -113,7 +113,7 @@ def stage_files(source, stage):
     ):
         copy_file(source / "scripts" / name, stage / "scripts" / name)
 
-    freeze = json.loads((source / "docs/phase3-freeze.json").read_bytes())
+    freeze = json.loads((source / "docs/judge-results-freeze.json").read_bytes())
     snapshots = {Path(item["directory"]).name for item in freeze["snapshots"]}
     snapshots.update(f"phase{phase}" for phase in PHASE4_PINS)
     snapshots.update(("phase5.1", "phase5.2.4", "phase5.5.8"))

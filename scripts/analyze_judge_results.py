@@ -641,7 +641,7 @@ def analyze(review):
 
 
 def verify_freeze(review):
-    freeze = json.loads((ROOT / "docs/phase3-freeze.json").read_bytes())
+    freeze = json.loads((ROOT / "docs/judge-results-freeze.json").read_bytes())
     require(freeze["status"] == "approved", "Phase 3 freeze is not approved")
     count = 0
     for snapshot in freeze["snapshots"]:
