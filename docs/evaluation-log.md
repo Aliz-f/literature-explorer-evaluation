@@ -1300,3 +1300,30 @@ and secondary abstention passes were 8/10 and 10/10. No new requests or changes 
 frozen inputs, approval pins or dependencies. Local Ruff, 295-test suite and new archive
 generation/verification remain pending; remote CI has historically failed without job details.
 See [Phase 5 plan](phase5-plan.md) for reproduction and export commands.
+
+### 2026-12-04 — Phase 5.2–5.4 archive verification and final Phase 5 implementation
+
+At `a2d2796`, student-reported 295/295 tests and statistics generation passed. The repository
+review independently verified all five artifacts and six physical parts in the combined
+statistics archive (manifest SHA-256 `6130446de50fbab09b8439386c6453002ed98931bca7bad78648ec13fb06891c`).
+All 346 descriptive rows, 466 judge pairs, eight agreement summaries, histograms, differences
+and correlations matched independent recalculation from Phase 5.1. Exact bootstrap random
+sequences were not independently repeated. The one unused-import warning was fixed at
+`a425d36`. No protected evidence changed.
+
+Implemented `phase5_final_analysis.py` and `phase5_visualization.py` with seven focused tests.
+Final system analysis separates baseline/functional/probe/trial/pair units, computes latency
+and expected-source transitions and judge-specific retrieval/correctness associations, and
+preserves the frozen numerical and abstention diagnostics. The 13 purposively selected case
+studies include exact response/reference anchors and raw record links; eight selected context
+records have literal passage checks. Independent source inspection confirmed Q-033 WPM literal
+absence, Q-082 missing requested numeric terms despite source recovery, Q-085 prompting-iteration
+evidence and Q-090 six-dimension evidence under explicit naming. These are AI-assisted
+qualitative findings, not new grading or proof of internal causes. The integrated review
+documents a conditional guarded-prototype verdict and priorities. Ten figures are implemented
+for local PNG/PDF rendering; archive deterministic chart data, not environment-dependent
+binary figures. The final archive will contain five JSON/JSONL artifacts, with figure files
+separately hash-verified locally. Local Ruff, expected 302-test suite, rendering and export
+verification remain pending. No new target, judge or embedding requests; total 645.
+See [integrated review](phase5-results-review.md) and [Phase 5 plan](phase5-plan.md).
+Phase 6 is not implemented. Remote CI has historically failed without accessible job details.
