@@ -100,7 +100,11 @@ def stage_files(source, stage):
             copy_file(path, stage / path.relative_to(source))
     for name in ("dataset-finalization.md", "ragas-evaluation.md", "phase5-results-review.md"):
         copy_file(source / "docs" / name, stage / "docs" / name)
-    for name in ("build_canonical_results.py", "verify_submission.py", "recheck_answer_relevancy.py"):
+    for name in (
+        "build_canonical_results.py",
+        "verify_submission.py",
+        "recheck_answer_relevancy.py",
+    ):
         copy_file(source / "scripts" / name, stage / "scripts" / name)
     for name in ("evaluation-report-draft.md", "appendix-draft.md"):
         copy_file(source / "report" / name, stage / "report" / name)
@@ -147,11 +151,7 @@ def stage_figures(source, stage):
         manifest = render_figures(root, analysis[3], digest(chart))
         origin = root / OUTPUT / "figures"
         destination = stage / "report/figures"
-        selected = [
-            item
-            for item in manifest["artifacts"]
-            if Path(item["file"]).stem in FIGURES
-        ]
+        selected = [item for item in manifest["artifacts"] if Path(item["file"]).stem in FIGURES]
         if len(selected) != 2 * len(FIGURES):
             raise ValueError("Figure selection incomplete")
         for item in selected:
