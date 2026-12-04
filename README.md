@@ -67,10 +67,12 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
 | 4. Test the overall system | Black-box test results | Complete; evidence approved and final local checks passed |
-| 5. Analyze the results | Statistics, failure analysis and recommendations | Not started |
+| 5. Analyze the results | Statistics, failure analysis and recommendations | 5.1 implemented; local evidence verification pending |
 | 6. Write a report | Report and reproducible submission | Not started |
 
 See [evaluation plan](docs/evaluation-plan.md), [Phase 4 experiment plan](docs/phase4-plan.md) and [assignment constraints](docs/assignment-constraints.md) for scope and operating rules.
+
+Phase 5 is now in development on branch `phase5`. See the [Phase 5 roadmap and evidence preparation protocol](docs/phase5-plan.md). Phase 5.1 reuses the approved evidence, keeps statistical units separate and makes no live requests. Local checks and private export verification remain pending.
 
 ## Local setup
 
