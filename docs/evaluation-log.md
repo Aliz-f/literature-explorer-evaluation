@@ -1366,3 +1366,9 @@ for the private repository; the old full workflow had no run for the same commit
 the old workflow file with `offline-verify.yml`, simplified event registration and Phase 5
 shell guards, and retained every required verification stage. This is a workflow-level
 remediation attempt, not a confirmed root cause or a claim that the full suite passed.
+
+The re-registered full workflow run `47297933975` at `c8d6b49` failed before creating jobs
+(08:29:09 UTC). Replaced checkout/setup actions with shell-only exact-SHA checkout using
+the masked, ephemeral read-only job token, pinned uv bootstrap and Python 3.11 installation.
+No reusable action dependencies remain, all integrity checks are retained, and no policy,
+billing or dependency lock changes were made. Full CI success remains to be established.

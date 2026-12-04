@@ -149,6 +149,16 @@ all checks and using a plain event list plus a shell guard for historical phase 
 The old workflow file is removed; its historical run links are retained. The complete workflow
 still needs its own successful run; a smoke pass alone is not regression sign-off.
 
+The new workflow was registered and triggered at `c8d6b49`, but [run 47297933975](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47297933975)
+also failed immediately (08:29:09 UTC), with zero jobs/check runs. Since the independent
+runner smoke check passed and removing the third-party uv action alone did not establish
+a full pass, the full workflow now avoids all reusable actions. It checks out the exact
+event commit via Git using the automatically issued read-only GitHub token in a step-local
+environment and a masked, non-persisted authorization header. A temporary bootstrap
+environment installs the same pinned uv and Python 3.11, then syncs the unchanged lockfile.
+This removes reusable-action allowlist dependencies without requesting extra access or
+skipping checks. It is not proof of the original failure cause.
+
 If the next full run still has zero jobs, open its Actions summary in the repository and inspect
 the run-level error banner. Check repository Settings > Actions > General for allowed actions
 and runner policy, and personal Settings > Billing and licensing for usage, budgets or payment
