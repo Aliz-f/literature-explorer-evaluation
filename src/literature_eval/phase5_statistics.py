@@ -8,7 +8,6 @@ import math
 import random
 import statistics
 from collections import Counter
-from pathlib import Path
 
 from literature_eval.artifact_integrity import VerifiedArtifact, restore_artifact, verify_snapshot
 from literature_eval.canonical_results import (
