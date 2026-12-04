@@ -32,8 +32,8 @@ The Phase 4.8 CSV previously had Git-normalized line endings; commit `af08ad7` r
 
 The synthesis archives are explicitly pinned on the project owner's instruction via the repository connector. These approvals attest to inspected archive evidence, not execution of local approval commands or Python tests. The earlier 4.6 and 4.7 approval pins are retained unchanged.
 
-- [Primary synthesis pin](phase4.8-approved-archive.json): manifest `0a27bc1a5fa6595f9bd3da39d5f3c9bfbe4ec355d3751f1a2c67531a12fdf1a7`.
-- [Supplementary synthesis pin](phase4.8.1-approved-archive.json): manifest `dce8be8d2d9720999a77bae6e62498b7201766ee9e14f8d685588114ab8aae73`.
+- [Primary synthesis pin](../phase4.8-approved-archive.json): manifest `0a27bc1a5fa6595f9bd3da39d5f3c9bfbe4ec355d3751f1a2c67531a12fdf1a7`.
+- [Supplementary synthesis pin](../phase4.8.1-approved-archive.json): manifest `dce8be8d2d9720999a77bae6e62498b7201766ee9e14f8d685588114ab8aae73`.
 
 ## Final target accounting
 
@@ -49,18 +49,18 @@ The synthesis archives are explicitly pinned on the project owner's instruction 
 | Offline analyses | Reused evidence | 0 |
 | **Total** | | **645** |
 
-Phase 4 added 445 target attempts; no new judge or embedding requests. Eleven chronological segments in the supplement reconcile without gaps or overlaps. The initial functionality stop left five unexecuted endpoint cases, all subsequently covered by the continuation. There are no remaining unexecuted cases in the completed scope. The 900-attempt project cap was a self-imposed safety safeguard, not an assignment quota; the student reported the teacher clarified responsible API usage rather than a strict numerical limit. No reserve needs to be spent.
+Phase 4 added 445 target attempts; no new judge or embedding requests. Eleven chronological segments in the supplement reconcile without gaps or overlaps. The initial functionality stop left five unexecuted endpoint cases, all subsequently covered by the continuation. There are no remaining unexecuted cases in the completed scope. The 900-attempt project cap was a self-imposed safety safeguard, not an external quota; the student reported the teacher clarified responsible API usage rather than a strict numerical limit. No reserve needs to be spent.
 
 ## Evidence handoff
 
-- [Baseline analysis](../review/phase4.1/manifest.json): 100 paired frozen questions; 98 identical ordered context arrays, 37 of 40 selected documents observed on both endpoints.
-- [Functionality review](phase4-functionality-expansion-review.md): 24 final endpoint observations (16 HTTP 200, 2 HTTP 400, 6 HTTP 502), with semantic findings distinguished from status codes. The additional retry is counted in the 25 reservations, not as a separate endpoint case.
-- [Retrievability review](phase4-retrievability-expansion-review.md): 107/120 expected document hits, MRR 0.865278; 37/40 selected document identifiers observed, not proof of index membership.
-- [Consistency review](phase4-consistency-review.md): 44/90 exact answer comparisons and 176/180 equal ordered context/source comparisons; agreement is not correctness.
-- [Paraphrase review](phase4-paraphrase-review.md): 23/27 any-expected-source hits before and after; 19/27 to 20/27 all-source hits; lexical answer agreement is substantially reduced relative to ordinary repeats.
-- [Multilingual review](phase4-multilingual-review.md): per endpoint, English/Finnish/Persian any-source hits 18/12/13 and all-source hits 15/9/11 of 18 answerable questions; MRR 1.0000/0.6296/0.6852. AI-assisted response-language inspection: 13/20 Finnish and 14/20 Persian; both unanswerable items abstained in both languages.
-- [Source-explicit review](phase4-source-explicit-review.md): per endpoint, any-source hits 18/20 to 19/20, all-source hits 15/20 to 16/20, MRR 0.90 to 0.95.
-- [Primary synthesis](../review/phase4.8/manifest.json) and [supplementary synthesis](../review/phase4.8.1/manifest.json) retain the denominators, chronological accounting, source-hit transitions, functionality outcomes and provenance. The supplement clarifies the primary synthesis's historical initial missing cases and nonchronological subphase listing; do not sum overlapping continuation denominators as distinct functionality cases.
+- [Baseline analysis](../../review/phase4.1/manifest.json): 100 paired frozen questions; 98 identical ordered context arrays, 37 of 40 selected documents observed on both endpoints.
+- [Functionality review](../experiments/functionality-expansion-review.md): 24 final endpoint observations (16 HTTP 200, 2 HTTP 400, 6 HTTP 502), with semantic findings distinguished from status codes. The additional retry is counted in the 25 reservations, not as a separate endpoint case.
+- [Retrievability review](../experiments/retrievability-expansion-review.md): 107/120 expected document hits, MRR 0.865278; 37/40 selected document identifiers observed, not proof of index membership.
+- [Consistency review](../experiments/consistency-review.md): 44/90 exact answer comparisons and 176/180 equal ordered context/source comparisons; agreement is not correctness.
+- [Paraphrase review](../experiments/paraphrase-review.md): 23/27 any-expected-source hits before and after; 19/27 to 20/27 all-source hits; lexical answer agreement is substantially reduced relative to ordinary repeats.
+- [Multilingual review](../experiments/multilingual-review.md): per endpoint, English/Finnish/Persian any-source hits 18/12/13 and all-source hits 15/9/11 of 18 answerable questions; MRR 1.0000/0.6296/0.6852. AI-assisted response-language inspection: 13/20 Finnish and 14/20 Persian; both unanswerable items abstained in both languages.
+- [Source-explicit review](../experiments/source-explicit-review.md): per endpoint, any-source hits 18/20 to 19/20, all-source hits 15/20 to 16/20, MRR 0.90 to 0.95.
+- [Primary synthesis](../../review/phase4.8/manifest.json) and [supplementary synthesis](../../review/phase4.8.1/manifest.json) retain the denominators, chronological accounting, source-hit transitions, functionality outcomes and provenance. The supplement clarifies the primary synthesis's historical initial missing cases and nonchronological subphase listing; do not sum overlapping continuation denominators as distinct functionality cases.
 
 ## Historical connector-review limitations
 
@@ -91,4 +91,4 @@ The student supplied actual local terminal output after pulling closure commit `
 ## Final post-fix sign-off — 2026-12-04
 
 The student supplied terminal output confirming a fast-forward from `e707178` to `5194afa9789a3548a0a09f5ff2c4f794253882a2`. Ruff lint: all checks passed; Ruff format: 122 files already formatted; offline regression suite: 284 tests passed in 9.196 seconds; supplementary verification: `offline_supplementary_synthesis_complete`, 645 cumulative target attempts, zero new requests. The preceding local freeze, primary synthesis and four approval-pin verification results remain valid because the lint fix did not alter archived data, pins or frozen inputs. These are student-executed checks, not independent local execution by the repository reviewer. Phase 4 is complete and approved for the agreed scope. Remote CI had not passed at this historical sign-off. The subsequent Phase 5 clean-checkout workflow passed all 302 tests and historical archive checks. No further live experiments or local sign-off commands are required for Phase 4. At Phase 4 closure, Phases 5 and 6 were not implemented. See the later
-[Phase 5 closure record](phase5-closure.md) for the current analytical status.
+[Phase 5 closure record](analysis-verification.md) for the current analytical status.

@@ -1,7 +1,7 @@
 # Phase 4.7 — Source-explicit evaluation protocol
 
 **Status: complete and independently reviewed.** See the
-[verified source-explicit review](phase4-source-explicit-review.md).
+[verified source-explicit review](source-explicit-review.md).
 
 The 20 fixed cases include Q-053, Q-060, Q-063, Q-082, Q-083, Q-089 and Q-090. The remaining
 13 are the lowest non-mandatory IDs from the deterministic Phase 4.6 cohort. All are answer-bearing

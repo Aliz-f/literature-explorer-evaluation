@@ -21,7 +21,7 @@ five final artifacts at `239589c` match their hashes, byte lengths and earlier e
 The [successful clean-checkout run 47298891964](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298891964) at `0074e97` passed 302 tests, Ruff, all 36 review snapshots and fresh export
 comparisons for Phase 5.1, 5.2–5.4 and 5.5–5.8. The visualization regression rendered and
 verified temporary figure outputs; local report binaries remain separate and must be inspected
-before report use. See the [closure record](phase5-closure.md) and [integrated results review](phase5-results-review.md).
+before report use. See the [closure record](analysis-verification.md) and [integrated results review](../results/evaluation-report.md).
 The following implementation and export commands are historical reproduction instructions, not
 instructions to replace approved archives or rerun live experiments.
 
@@ -287,7 +287,7 @@ lexical similarity is not plotted as semantic correctness.
 
 ### 5.8 Verdict
 
-The [integrated review](phase5-results-review.md) records independently derived findings and
+The [integrated review](../results/evaluation-report.md) records independently derived findings and
 the conditional guarded-prototype verdict. The generated readiness artifact links priorities
 and proposed future checks to actual case IDs. It does not impose invented assignment release
 thresholds or claim UI/human evaluation, internal root-cause identification, production
@@ -347,5 +347,5 @@ All five final archive artifacts were independently checked at `239589c` and rep
 in the successful clean-checkout CI run. Phase 5 is closed for its agreed scope. Retain the local
 figures and their manifest, verify their bytes and inspect them visually before report use.
 Do not modify prior archives or run live experiments. Stop on any failure and investigate offline.
-Use the [closure record](phase5-closure.md) and `bash scripts/verify_offline.sh` for repeatable
+Use the [closure record](analysis-verification.md) and `bash scripts/verify_offline.sh` for repeatable
 read-only verification; no archive re-export is needed.

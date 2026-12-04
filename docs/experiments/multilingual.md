@@ -1,7 +1,7 @@
 # Phase 4.6 — Multilingual robustness protocol
 
 **Status: complete and independently reviewed.** See the
-[verified multilingual review](phase4-multilingual-review.md).
+[verified multilingual review](multilingual-review.md).
 
 Use the deterministic 20-question Phase 4.4 supplementary cohort: it was selected with fixed
 combined type/difficulty quotas and evenly spaced IDs without response outcomes. It covers all six

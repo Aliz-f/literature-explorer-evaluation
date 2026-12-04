@@ -4,24 +4,24 @@
 
 Approved for incremental development after the frozen Phases 1–3 and pre-Phase-4 hardening.
 Phase 4.1 is complete based on locally reported checks and reviewed aggregate results.
-See [the evaluation log](evaluation-log.md) for measurements and verification provenance.
+See [the evaluation log](README.md) for measurements and verification provenance.
 The archive is independently verified. Initial Phase 4.2 is complete, including both
-stages and the [combined semantic review](phase4-functionality-review.md).
-Initial [Phase 4.3 retrievability](phase4-retrievability-review.md) is complete and independently
-verified. [Phase 4.4 consistency](phase4-consistency.md) executed all 40 live calls; the
-[offline correction](phase4-consistency-correction.md) is complete and independently
-reviewed. [Combined consistency](phase4-consistency-review.md) is complete for 30 questions.
-[Supplementary functionality](phase4-functionality-expansion-review.md) is complete.
-[Supplementary retrievability](phase4-retrievability-expansion-review.md) is complete and independently reviewed.
-[Phase 4.5](phase4-paraphrase-review.md),
-[Phase 4.6](phase4-multilingual-review.md), and
-[Phase 4.7](phase4-source-explicit-review.md) are complete and independently reviewed.
+stages and the [combined semantic review](../experiments/functionality-review.md).
+Initial [Phase 4.3 retrievability](../experiments/retrievability-review.md) is complete and independently
+verified. [Phase 4.4 consistency](../experiments/consistency.md) executed all 40 live calls; the
+[offline correction](../experiments/consistency-correction.md) is complete and independently
+reviewed. [Combined consistency](../experiments/consistency-review.md) is complete for 30 questions.
+[Supplementary functionality](../experiments/functionality-expansion-review.md) is complete.
+[Supplementary retrievability](../experiments/retrievability-expansion-review.md) is complete and independently reviewed.
+[Phase 4.5](../experiments/paraphrase-review.md),
+[Phase 4.6](../experiments/multilingual-review.md), and
+[Phase 4.7](../experiments/source-explicit-review.md) are complete and independently reviewed.
 The Phase 4.8 primary synthesis and Phase 4.8.1 offline supplement are generated, verified and
 explicitly pinned. Total target accounting is 645; no further live experiments are required.
 Phase 4 is closed for its agreed experimental and evidence scope; the
-[closure record](phase4-closure.md) documents successful final local software regression sign-off (remote CI unresolved). This plan
-extends [the evaluation plan](evaluation-plan.md) and follows
-[assignment constraints](assignment-constraints.md).
+[closure record](system-verification.md) documents successful final local software regression sign-off (remote CI unresolved). This plan
+extends [the evaluation plan](../guides/experimental-pipeline.md) and follows
+[operating constraints](../guides/operating-constraints.md).
 
 Use only the two authorized routes. Keep at most two concurrent requests across cooperating
 processes; no stress testing, invasive probes, human evaluation, or access to internal logs.
@@ -50,7 +50,7 @@ and actual command results.
 
 Final verified target accounting is 645: 200 baseline, 25 Phase 4.2, 120 Phase 4.3,
 120 Phase 4.4, 60 Phase 4.5, 80 Phase 4.6 and 40 Phase 4.7. All remaining work is offline.
-The 900-request cap was a self-imposed safeguard rather than an assignment quota. Do not dispatch
+The 900-request cap was a self-imposed safeguard rather than an external quota. Do not dispatch
 additional target, judge or embedding requests or repeat completed experiments.
 
 ## 4.1 — Offline baseline analysis
@@ -129,51 +129,51 @@ Do not export credentials, original PDFs, or private caches.
 
 ## Live subphases (4.2–4.4 complete)
 
-4.2: initial scope complete; see [original functionality protocol](phase4-functionality.md),
-[bounded continuation](phase4-functionality-continuation.md) and
-[combined review](phase4-functionality-review.md). The predeclared design used
+4.2: initial scope complete; see [original functionality protocol](../experiments/functionality.md),
+[bounded continuation](../experiments/functionality-continuation.md) and
+[combined review](../experiments/functionality-review.md). The predeclared design used
 controlled rejection/appropriate abstention as acceptable outcomes; an HTTP 200 alone is
 not semantic success. Keep malformed payloads, transport failures, timeouts and retry
 simulations in offline mocks; do not intentionally trigger rate limiting or authentication
-failures on the target. [Supplementary functionality](phase4-functionality-expansion.md)
+failures on the target. [Supplementary functionality](../experiments/functionality-expansion.md)
 contains the eight additional inputs and validation policy. Completed and independently
-reviewed; see [supplementary review](phase4-functionality-expansion-review.md).
+reviewed; see [supplementary review](../experiments/functionality-expansion-review.md).
 
-4.3: see [fixed retrievability protocol](phase4-retrievability.md) and
-[40 literal queries](phase4-retrievability-cases.json). Source-specific query per selected
+4.3: see [fixed retrievability protocol](../experiments/retrievability.md) and
+[40 literal queries](../phase4-retrievability-cases.json). Source-specific query per selected
 document; only the independent retrieval route. Record exact unique source matches,
 first rank, missing and ambiguous aliases, and observed coverage. Absence from a response
 does not prove absence from the index. Execution and archival complete; see
-[verified results](phase4-retrievability-review.md). [Supplementary protocol](phase4-retrievability-expansion.md)
+[verified results](../experiments/retrievability-review.md). [Supplementary protocol](../experiments/retrievability-expansion.md)
 implements 40 evidence-supported metadata/title queries and 40 topic queries, retrieval only.
-Completed: see [combined review](phase4-retrievability-expansion-review.md). No further retrievability calls.
+Completed: see [combined review](../experiments/retrievability-expansion-review.md). No further retrievability calls.
 
-4.4: see [fixed consistency protocol](phase4-consistency.md) and
-[ten literal questions](phase4-consistency-cases.json). Two fresh trials with distinct
+4.4: see [fixed consistency protocol](../experiments/consistency.md) and
+[ten literal questions](../phase4-consistency-cases.json). Two fresh trials with distinct
 trial identities, compare each with baseline and each other. Measure exact answer
 and context agreement, lexical overlap, expected source hits and timing; inspect
 changed claims offline. Agreement alone does not establish correctness. Initial live
-execution and offline correction complete. See [supplementary protocol](phase4-consistency-expansion.md)
-and [20 additional literal questions](phase4-consistency-expansion-cases.json).
-Complete, see [combined review](phase4-consistency-review.md); preserve initial cohorts separately.
+execution and offline correction complete. See [supplementary protocol](../experiments/consistency-expansion.md)
+and [20 additional literal questions](../phase4-consistency-expansion-cases.json).
+Complete, see [combined review](../experiments/consistency-review.md); preserve initial cohorts separately.
 
-4.5: [fixed paraphrase protocol](phase4-paraphrase.md) and
-[verified review](phase4-paraphrase-review.md) complete. All 60 requests returned HTTP 200
+4.5: [fixed paraphrase protocol](../experiments/paraphrase.md) and
+[verified review](../experiments/paraphrase-review.md) complete. All 60 requests returned HTTP 200
 without retries; cumulative ledger 525. The verified qualitative review uses frozen references
 without adding factuality scores. Do not repeat.
 
-4.6: [fixed multilingual protocol](phase4-multilingual.md) and
-[verified review](phase4-multilingual-review.md) complete. All 80 requests completed without
+4.6: [fixed multilingual protocol](../experiments/multilingual.md) and
+[verified review](../experiments/multilingual-review.md) complete. All 80 requests completed without
 retries, ending at 605. Preserve cross-language lexical and causal limitations.
 
-4.7: [fixed source-explicit protocol](phase4-source-explicit.md) and
-[verified review](phase4-source-explicit-review.md) complete. All 40 requests completed without
+4.7: [fixed source-explicit protocol](../experiments/source-explicit.md) and
+[verified review](../experiments/source-explicit-review.md) complete. All 40 requests completed without
 retries, ending at 645. Wording is a possible contributor, not causal proof.
 
-4.8: [offline synthesis](phase4-synthesis.md) and separate Phase 4.8.1 supplement are complete,
+4.8: [offline synthesis](../results/system-synthesis.md) and separate Phase 4.8.1 supplement are complete,
 independently verified and explicitly pinned, with source-hit/MRR transitions and the missing
 functionality aggregate preserved without changing existing archives. Phase 5/6 remain outside
-scope. See the [closure record](phase4-closure.md) for the final evidence and local verification caveat.
+scope. See the [closure record](system-verification.md) for the final evidence and local verification caveat.
 
 ## Historical sequential archive approval gate (completed)
 

@@ -26,7 +26,7 @@ is unchanged. Phase 6 report and sanitized submission preparation is next.
 The final archive at commit [239589c](https://github.com/Aliz-f/literature-explorer-evaluation/commit/239589cad648f2aa26ab1472b1573083d4fa52c8)
 contains five logical artifacts and five physical parts plus its outer manifest. Independent
 SHA-256 and length checks matched all five. Both earlier Phase 5 manifest hashes match their pins.
-The earlier verified evidence is documented in the [roadmap](phase5-plan.md).
+The earlier verified evidence is documented in the [roadmap](analysis-workflow.md).
 
 | Final artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -43,12 +43,12 @@ The reviewer independently recalculated 100/100 baseline successes per route, me
 450 projected judge pairs and all five plotted agreement MAE values also match. The evidence
 tables contain 300 fresh robustness responses, 400 paired observations, 120 retrievability
 probes and 24 functionality endpoint cases. These independent evidence checks were supplemented by the successful full CI execution;
-neither constitutes independent human grading. The [integrated results review](phase5-results-review.md)
+neither constitutes independent human grading. The [integrated results review](../results/evaluation-report.md)
 retains the interpretation, limitations and recommendations.
 
-Archives: [5.1](../review/phase5.1/manifest.json),
-[5.2–5.4](../review/phase5.2.4/manifest.json),
-[5.5–5.8](../review/phase5.5.8/manifest.json).
+Archives: [5.1](../../review/phase5.1/manifest.json),
+[5.2–5.4](../../review/phase5.2.4/manifest.json),
+[5.5–5.8](../../review/phase5.5.8/manifest.json).
 
 ## Repository consistency audit
 
@@ -91,8 +91,8 @@ lock were unchanged. Git attributes protect archived bytes against checkout newl
 
 Earlier runs failed before creating jobs and exposed no run-level diagnostic through the
 connector; their exact cause is not established. The [runner smoke check](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47297715778)
-succeeded. The simplified [offline workflow](../.github/workflows/offline-verify.yml) and shared
-[verification script](../scripts/verify_offline.sh) then started a full job. Its
+succeeded. The simplified [offline workflow](../../.github/workflows/offline-verify.yml) and shared
+[verification script](../../scripts/verify_offline.sh) then started a full job. Its
 [initial execution](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298469254) passed environment and
 Ruff checks, but four collection tests errored because the ignored local frozen inputs were absent,
 and one Ragas integration test skipped because its private inputs were unavailable.
@@ -105,7 +105,7 @@ No live code, data, scores or lockfile were changed to make the tests pass. No c
 billing, runner policies or repository visibility were changed. The workflow retains read-only
 permissions and fails on verification errors. Its package setup downloads locked dependencies,
 but the evaluation and test stages make no live requests. The chronological troubleshooting
-history is retained in the [evaluation log](evaluation-log.md).
+history is retained in the [evaluation log](README.md).
 
 The passing run also reported a non-blocking Node.js 20 deprecation warning for the checkout
 and Python setup actions. The workflow is updated to their Node.js 24-based v6 releases;

@@ -1,7 +1,7 @@
 # Phase 4.3 — Document retrievability protocol
 
 **Historical completed protocol.** All 40 requests ran without retries and the
-archive was independently verified at 1d2781f. See [verified results](phase4-retrievability-review.md).
+archive was independently verified at 1d2781f. See [verified results](retrievability-review.md).
 Commands below are retained for provenance; do not rerun this experiment.
 
 ## Fixed design
@@ -11,7 +11,7 @@ Sort by exact canonical PDF filename, remove only the leading three-digit catalo
 prefix and .pdf suffix, and ask the uniform query:
 `What is the main contribution of the paper "<filename-derived label>"?`
 The exact 40 literal queries and source identities are fixed in
-[phase4-retrievability-cases.json](phase4-retrievability-cases.json); review them
+[phase4-retrievability-cases.json](../phase4-retrievability-cases.json); review them
 before execution. Labels are filename-derived, not independently verified
 bibliographic titles; short, truncated or unusual labels are preserved and may
 be ambiguous. This is a title-assisted diagnostic, not natural-question

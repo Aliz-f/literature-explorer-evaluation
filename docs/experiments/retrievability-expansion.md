@@ -15,8 +15,8 @@ with titles, but do not deliberately include the full title. These are
 evidence-assisted diagnostic queries, not a random natural query sample or
 a controlled causal test isolating one term.
 
-See [literal queries](phase4-retrievability-expansion-cases.json) and
-[topic evidence mapping](phase4-retrievability-topic-evidence.json). Every
+See [literal queries](../phase4-retrievability-expansion-cases.json) and
+[topic evidence mapping](../phase4-retrievability-topic-evidence.json). Every
 document identity, title, category and evidence reference is checked against
 the frozen dataset. The topic wording is authored and should be reviewed,
 not mechanically validated for semantic equivalence. Metadata first (M-001–040),
@@ -47,4 +47,4 @@ Only execute after all checks pass and the exact queries are reviewed.
 No repeat on interruption. Output data/private/experiments/phase4.3/retrievability-expansion-v1:
 five usual retrievability artifacts plus retrievability_combined_summary.json.
 Export sanitized direct staged copies to review/phase4.3.2. Preserve initial
-artifacts unchanged. Independent review complete; see [combined review](phase4-retrievability-expansion-review.md). All 80 supplementary probes returned HTTP 200 without retries; ledger 465/900. Phase 4.3 is closed.
+artifacts unchanged. Independent review complete; see [combined review](retrievability-expansion-review.md). All 80 supplementary probes returned HTTP 200 without retries; ledger 465/900. Phase 4.3 is closed.

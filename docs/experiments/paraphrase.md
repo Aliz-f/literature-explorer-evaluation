@@ -11,7 +11,7 @@ same-wording variation. Six types: conceptual 6, paper-specific 7, comparative 6
 multi-hop 4, numerical/technical 4, unanswerable 3. Difficulty: 9 easy, 12 medium,
 9 hard; all 16 nonempty strata represented. Not a probability sample.
 
-[Literal cases](phase4-paraphrase-cases.json) preserve the original question,
+[Literal cases](../phase4-paraphrase-cases.json) preserve the original question,
 identity, type and difficulty, with a separate `paraphrase` field. Final file
 SHA-256: `c62b505cee963952da1e1c11de8512d2e00cc84fcdf489b90ae1c7242722cf7f`.
 Four draft phrasings were tightened before any live dispatch (Q-012, Q-025,
@@ -34,7 +34,7 @@ Start 465, nominal 60 fresh target requests (30 per endpoint), expected end
 attempts in total; cumulative stop 545, project cap 900. Do not retry merely
 to obtain a favorable answer. Preserve incomplete results and reconcile any
 unexpected ledger state before another run. These are project planning limits,
-not assignment quotas.
+not external quotas.
 
 ## Integrity and measurements
 
@@ -96,7 +96,7 @@ actual status before closing. Seven private artifacts under
 - paraphrase_paired_summary.json
 
 The generated paired summary records semantic review as pending; the completed qualitative review
-is preserved separately in [the verified review](phase4-paraphrase-review.md) and does not invent
+is preserved separately in [the verified review](paraphrase-review.md) and does not invent
 correctness scores. After local execution stage byte-identical direct copies
 in results/private, inspect and export a new private snapshot `review/phase4.5/`,
 then push the sanitized artifacts and independently review them before marking
@@ -107,5 +107,5 @@ may be exported.
 
 All 60 calls returned HTTP 200 without retries and accounting reconciled at 525. The seven-artifact,
 13-part archive was independently verified, including protocol, payload, cache and raw-response
-identities. See [the verified review](phase4-paraphrase-review.md) for measured comparisons,
+identities. See [the verified review](paraphrase-review.md) for measured comparisons,
 reference-grounded qualitative observations and limitations. Do not repeat this experiment.
