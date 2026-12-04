@@ -61,18 +61,29 @@ def overall_metrics(data):
     for role, color, offset in zip(ROLES, COLORS, (-0.19, 0.19), strict=True):
         lookup = {r["metric"]: r for r in data["overall"] if r["judge_role"] == role}
         means = [lookup[m]["mean"] for m in METRICS]
-        low = [v - lookup[m]["bootstrap_mean_95"]["lower"]
-               for m, v in zip(METRICS, means, strict=True)]
-        high = [lookup[m]["bootstrap_mean_95"]["upper"] - v
-                for m, v in zip(METRICS, means, strict=True)]
-        bars = ax.bar(positions + offset, means, width=0.36, label=role.title(),
-                      color=color, yerr=[low, high], capsize=3)
+        low = [
+            v - lookup[m]["bootstrap_mean_95"]["lower"] for m, v in zip(METRICS, means, strict=True)
+        ]
+        high = [
+            lookup[m]["bootstrap_mean_95"]["upper"] - v for m, v in zip(METRICS, means, strict=True)
+        ]
+        bars = ax.bar(
+            positions + offset,
+            means,
+            width=0.36,
+            label=role.title(),
+            color=color,
+            yerr=[low, high],
+            capsize=3,
+        )
         ax.bar_label(bars, fmt="%.2f", padding=4, fontsize=8)
     ax.set_xticks(positions, [LABELS[m] for m in METRICS], rotation=15, ha="right")
     ax.set_ylim(min(0, ax.get_ylim()[0]), 1.08)
     ax.set_ylabel("Mean metric score")
-    ax.set_title("Ragas metrics — 90 answerable questions per judge\n"
-                 "Bars: mean; whiskers: exploratory conditional bootstrap interval")
+    ax.set_title(
+        "Ragas metrics — 90 answerable questions per judge\n"
+        "Bars: mean; whiskers: exploratory conditional bootstrap interval"
+    )
     ax.legend(loc="upper left", ncols=2)
     return fig
 
@@ -87,8 +98,9 @@ def distributions(data):
             patch.set_facecolor(color)
             patch.set_alpha(0.55)
         ax.set_ylabel(f"{role.title()} score")
-        ax.set_xticks(range(1, len(METRICS) + 1), [LABELS[m] for m in METRICS],
-                      rotation=15, ha="right")
+        ax.set_xticks(
+            range(1, len(METRICS) + 1), [LABELS[m] for m in METRICS], rotation=15, ha="right"
+        )
         ax.axhline(0, color="0.7", linewidth=0.7)
     fig.suptitle("Score distributions — answerable baseline (n=90 per metric)")
     return fig
@@ -98,25 +110,44 @@ def subgroup_heatmaps(data):
     fig = figure(12, 8)
     axes = fig.subplots(2, 2)
     for row_index, role in enumerate(ROLES):
-        for col_index, (group, field, labels) in enumerate((
-            ("question_type", "question_type", TYPES),
-            ("difficulty", "difficulty", DIFFICULTIES),
-        )):
+        for col_index, (group, field, labels) in enumerate(
+            (
+                ("question_type", "question_type", TYPES),
+                ("difficulty", "difficulty", DIFFICULTIES),
+            )
+        ):
             ax = axes[row_index, col_index]
-            lookup = {(r[field], r["metric"]): r for r in data["subgroups"]
-                      if r["judge_role"] == role and r["grouping"] == group}
-            matrix = np.array([[lookup[label, metric]["mean"] for metric in METRICS]
-                               for label in labels])
-            image = ax.imshow(matrix, vmin=min(0, float(matrix.min())), vmax=1,
-                              cmap="viridis", aspect="auto")
+            lookup = {
+                (r[field], r["metric"]): r
+                for r in data["subgroups"]
+                if r["judge_role"] == role and r["grouping"] == group
+            }
+            matrix = np.array(
+                [[lookup[label, metric]["mean"] for metric in METRICS] for label in labels]
+            )
+            image = ax.imshow(
+                matrix, vmin=min(0, float(matrix.min())), vmax=1, cmap="viridis", aspect="auto"
+            )
             for i, label in enumerate(labels):
                 for j, metric in enumerate(METRICS):
                     value = matrix[i, j]
                     n = lookup[label, metric]["observed_count"]
-                    ax.text(j, i, f"{value:.2f}\nn={n}", ha="center", va="center",
-                            color="black" if value > 0.6 else "white", fontsize=8)
-            ax.set_xticks(range(len(METRICS)), [LABELS[m] for m in METRICS],
-                          rotation=30, ha="right", fontsize=8)
+                    ax.text(
+                        j,
+                        i,
+                        f"{value:.2f}\nn={n}",
+                        ha="center",
+                        va="center",
+                        color="black" if value > 0.6 else "white",
+                        fontsize=8,
+                    )
+            ax.set_xticks(
+                range(len(METRICS)),
+                [LABELS[m] for m in METRICS],
+                rotation=30,
+                ha="right",
+                fontsize=8,
+            )
             ax.set_yticks(range(len(labels)), [label.replace("_", " ") for label in labels])
             ax.set_title(f"{role.title()} — {group.replace('_', ' ')}")
             fig.colorbar(image, ax=ax, shrink=0.7, label="Mean score")
@@ -129,10 +160,20 @@ def recall_correctness(data):
     axes = fig.subplots(1, 2)
     for ax, role, color in zip(axes, ROLES, COLORS, strict=True):
         s = data["score_distributions"][role]
-        ax.scatter(s["context_recall"], s["factual_correctness"], alpha=0.45,
-                   s=23, color=color, edgecolors="none")
-        ax.set(xlabel="Context recall", ylabel="Factual correctness",
-               xlim=(-0.03, 1.03), ylim=(-0.03, 1.03))
+        ax.scatter(
+            s["context_recall"],
+            s["factual_correctness"],
+            alpha=0.45,
+            s=23,
+            color=color,
+            edgecolors="none",
+        )
+        ax.set(
+            xlabel="Context recall",
+            ylabel="Factual correctness",
+            xlim=(-0.03, 1.03),
+            ylim=(-0.03, 1.03),
+        )
         ax.set_title(f"{role.title()} — n=90")
     fig.suptitle("Retrieved evidence and answer correctness — observational association")
     return fig
@@ -148,11 +189,18 @@ def correlations(data):
         for i in range(len(METRICS)):
             for j in range(len(METRICS)):
                 value = matrix[i, j]
-                ax.text(j, i, f"{value:.2f}" if np.isfinite(value) else "NA",
-                        ha="center", va="center", fontsize=8,
-                        color="white" if abs(value) > 0.7 else "black")
-        ax.set_xticks(range(len(METRICS)), [LABELS[m] for m in METRICS],
-                      rotation=35, ha="right", fontsize=8)
+                ax.text(
+                    j,
+                    i,
+                    f"{value:.2f}" if np.isfinite(value) else "NA",
+                    ha="center",
+                    va="center",
+                    fontsize=8,
+                    color="white" if abs(value) > 0.7 else "black",
+                )
+        ax.set_xticks(
+            range(len(METRICS)), [LABELS[m] for m in METRICS], rotation=35, ha="right", fontsize=8
+        )
         ax.set_yticks(range(len(METRICS)), [LABELS[m] for m in METRICS], fontsize=8)
         ax.set_title(role.title())
         fig.colorbar(image, ax=ax, shrink=0.7)
@@ -174,10 +222,15 @@ def judge_agreement(data):
         ax.set(xlabel="Primary", ylabel="Secondary", xlim=(lo, 1.03), ylim=(lo, 1.03))
         ax.set_title(f"{LABELS[metric]}\nMAE={lookup[metric]['absolute_difference']['mean']:.3f}")
     axes[-1].axis("off")
-    axes[-1].text(0.05, 0.7, "Each panel: 90 matched questions.\n"
-                  "Diagonal: identical scores.\n"
-                  "Correlation is not agreement or validity.",
-                  transform=axes[-1].transAxes, va="top")
+    axes[-1].text(
+        0.05,
+        0.7,
+        "Each panel: 90 matched questions.\n"
+        "Diagonal: identical scores.\n"
+        "Correlation is not agreement or validity.",
+        transform=axes[-1].transAxes,
+        va="top",
+    )
     fig.suptitle("Matched judge scores — corrected Answer Relevancy")
     return fig
 
@@ -193,9 +246,13 @@ def observed_latency(data):
             patch.set_facecolor(color)
             patch.set_alpha(0.55)
         ax.set_ylabel(f"{route.title()} (seconds)")
-        ax.set_xticks(range(1, len(order) + 1),
-                      [f"{name.replace('_', ' ')}\nn={len(v)}"
-                       for name, v in zip(order, values, strict=True)])
+        ax.set_xticks(
+            range(1, len(order) + 1),
+            [
+                f"{name.replace('_', ' ')}\nn={len(v)}"
+                for name, v in zip(order, values, strict=True)
+            ],
+        )
     fig.suptitle("Observed endpoint latency — historical timings, not a load benchmark")
     return fig
 
@@ -237,19 +294,26 @@ def wording_consistency(data):
     labels = ["Answer token Jaccard", "Context text Jaccard", "Source ID Jaccard"]
     metrics = ["answer_token_jaccard", "context_text_jaccard", "source_identifier_jaccard"]
     x = np.arange(len(metrics))
-    for experiment, offset, color in zip(("consistency", "paraphrase"),
-                                         (-0.19, 0.19), COLORS, strict=True):
+    for experiment, offset, color in zip(
+        ("consistency", "paraphrase"), (-0.19, 0.19), COLORS, strict=True
+    ):
         pooled = data["robustness"][experiment]["routes"]["generation"]["pooled_pair_descriptive"]
-        bars = ax.bar(x + offset, [pooled[m]["mean"] for m in metrics], width=0.36,
-                      label=f"{experiment.title()} ({pooled[metrics[0]]['comparable']} pairs)",
-                      color=color)
+        bars = ax.bar(
+            x + offset,
+            [pooled[m]["mean"] for m in metrics],
+            width=0.36,
+            label=f"{experiment.title()} ({pooled[metrics[0]]['comparable']} pairs)",
+            color=color,
+        )
         ax.bar_label(bars, fmt="%.2f", padding=3)
     ax.set_xticks(x, labels)
     ax.set_ylim(0, 1.18)
     ax.set_ylabel("Mean lexical/set similarity")
     ax.legend(loc="upper left", ncols=2)
-    ax.set_title("Same-wording repeats vs paraphrases\n"
-                 "Generation endpoint; repeated pairs are not independent samples")
+    ax.set_title(
+        "Same-wording repeats vs paraphrases\n"
+        "Generation endpoint; repeated pairs are not independent samples"
+    )
     return fig
 
 
@@ -283,8 +347,16 @@ def failure_diagnostics(data):
 
 
 RENDERERS = (
-    overall_metrics, distributions, subgroup_heatmaps, recall_correctness, correlations,
-    judge_agreement, observed_latency, source_robustness, wording_consistency, failure_diagnostics,
+    overall_metrics,
+    distributions,
+    subgroup_heatmaps,
+    recall_correctness,
+    correlations,
+    judge_agreement,
+    observed_latency,
+    source_robustness,
+    wording_consistency,
+    failure_diagnostics,
 )
 
 
@@ -295,14 +367,18 @@ def verify_figures(directory, chart_pin):
     require(manifest["chart_data_sha256"] == chart_pin, "Figure chart data changed")
     expected = {f"{name}.{suffix}" for name in FIGURES for suffix in ("png", "pdf")}
     entries = manifest["artifacts"]
-    require(len(entries) == len(expected) and {a["file"] for a in entries} == expected,
-            "Figure manifest scope mismatch")
+    require(
+        len(entries) == len(expected) and {a["file"] for a in entries} == expected,
+        "Figure manifest scope mismatch",
+    )
     for item in entries:
         target = directory / item["file"]
         require(target.is_file() and not target.is_symlink(), f"Missing figure: {target.name}")
         data = target.read_bytes()
-        require(len(data) == item["bytes"] and digest(data) == item["sha256"],
-                f"Figure changed: {target.name}")
+        require(
+            len(data) == item["bytes"] and digest(data) == item["sha256"],
+            f"Figure changed: {target.name}",
+        )
         signature = b"%PDF-" if target.suffix == ".pdf" else b"\x89PNG\r\n\x1a\n"
         require(data.startswith(signature), f"Invalid figure file: {target.name}")
     return manifest
@@ -310,22 +386,35 @@ def verify_figures(directory, chart_pin):
 
 def render_figures(root, charts, chart_pin):
     directory = root / OUTPUT / "figures"
-    require(not any(p.is_symlink() for p in (directory, *directory.parents)),
-            "Unsafe figure output ancestry")
+    require(
+        not any(p.is_symlink() for p in (directory, *directory.parents)),
+        "Unsafe figure output ancestry",
+    )
     if (directory / "figure_manifest.json").exists():
         return verify_figures(directory, chart_pin)
     output = {}
-    with matplotlib.rc_context({
-        "font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False,
-        "axes.spines.right": False, "figure.dpi": 120, "savefig.facecolor": "white",
-    }):
+    with matplotlib.rc_context(
+        {
+            "font.family": "DejaVu Sans",
+            "font.size": 10,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "figure.dpi": 120,
+            "savefig.facecolor": "white",
+        }
+    ):
         for name, renderer in zip(FIGURES, RENDERERS, strict=True):
             fig = renderer(charts)
             for suffix in ("png", "pdf"):
                 stream = io.BytesIO()
                 metadata = (
-                    {"Creator": "LiteratureExplorer evaluation", "CreationDate": None, "ModDate": None}
-                    if suffix == "pdf" else {"Software": "LiteratureExplorer evaluation"}
+                    {
+                        "Creator": "LiteratureExplorer evaluation",
+                        "CreationDate": None,
+                        "ModDate": None,
+                    }
+                    if suffix == "pdf"
+                    else {"Software": "LiteratureExplorer evaluation"}
                 )
                 fig.savefig(stream, format=suffix, dpi=220, metadata=metadata)
                 output[f"{name}.{suffix}"] = stream.getvalue()
@@ -335,8 +424,10 @@ def render_figures(root, charts, chart_pin):
         "matplotlib_version": matplotlib.__version__,
         "numpy_version": np.__version__,
         "rendering_note": "Binary figures are environment-dependent; hashes attest this local rendering.",
-        "artifacts": [{"file": name, "bytes": len(data), "sha256": digest(data)}
-                      for name, data in sorted(output.items())],
+        "artifacts": [
+            {"file": name, "bytes": len(data), "sha256": digest(data)}
+            for name, data in sorted(output.items())
+        ],
     }
     output["figure_manifest.json"] = (
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
@@ -360,15 +451,24 @@ def main():
     charts = analysis[3]
     chart_pin = digest(serialized_outputs(analysis)["phase5_chart_data.json"])
     directory = ROOT / OUTPUT / "figures"
-    manifest = (verify_figures(directory, chart_pin) if args.verify_only
-                else render_figures(ROOT, charts, chart_pin))
-    print(json.dumps({
-        "status": "phase5_figures_verified",
-        "figure_files": len(manifest["artifacts"]),
-        "chart_data_sha256": chart_pin,
-        "output": str(directory),
-        "new_requests": 0,
-    }, indent=2, sort_keys=True))
+    manifest = (
+        verify_figures(directory, chart_pin)
+        if args.verify_only
+        else render_figures(ROOT, charts, chart_pin)
+    )
+    print(
+        json.dumps(
+            {
+                "status": "phase5_figures_verified",
+                "figure_files": len(manifest["artifacts"]),
+                "chart_data_sha256": chart_pin,
+                "output": str(directory),
+                "new_requests": 0,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

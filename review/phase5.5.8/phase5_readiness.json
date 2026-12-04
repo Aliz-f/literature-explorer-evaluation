@@ -1,0 +1,156 @@
+{
+  "basis": {
+    "answerable_expected_source": {
+      "all_hit_rate": 0.7888888888888889,
+      "all_hits": 71,
+      "any_hit_rate": 0.9222222222222223,
+      "any_hits": 83,
+      "eligible": 90,
+      "mrr": 0.8809259259259259
+    },
+    "baseline_application_successes": 100,
+    "factual_correctness_mean_by_judge": {
+      "primary": 0.4166666666666667,
+      "secondary": 0.512
+    },
+    "generation_latency_seconds": {
+      "bootstrap_mean_95": null,
+      "iqr": 0.5457122165000783,
+      "maximum": 2.5909684560010646,
+      "mean": 1.1289293844400277,
+      "median": 1.0246906954999986,
+      "minimum": 0.4896438269998953,
+      "n": 100,
+      "p95": 2.1418134241000075,
+      "q1": 0.7811138699999844,
+      "q3": 1.3268260865000627,
+      "sample_sd": 0.48546659329163355
+    },
+    "numerical_field_diagnostic": {
+      "all_fields_matched": 3,
+      "no_fields_matched": 3,
+      "some_fields_matched": 4
+    },
+    "selected_case_ids": [
+      "Q-020",
+      "Q-033",
+      "Q-053",
+      "Q-058",
+      "Q-082",
+      "Q-083",
+      "Q-084",
+      "Q-085",
+      "Q-087",
+      "Q-090",
+      "Q-093",
+      "F-whitespace",
+      "F-011"
+    ]
+  },
+  "dimensions": [
+    {
+      "assessment": "promising_with_validation_gap",
+      "dimension": "API integration",
+      "evidence": "200/200 baseline endpoint responses successful; six nonempty whitespace cases returned HTTP 502."
+    },
+    {
+      "assessment": "material_improvement_needed",
+      "dimension": "Retrieval",
+      "evidence": "83/90 any and 71/90 all expected-source hits per baseline route; 37/40 papers observed across three targeted strategies."
+    },
+    {
+      "assessment": "material_improvement_needed",
+      "dimension": "Answer quality",
+      "evidence": "Both factual correctness means below 0.52; three of ten numerical questions match all requested fields in the frozen post-hoc diagnostic."
+    },
+    {
+      "assessment": "material_improvement_needed",
+      "dimension": "Reliability and robustness",
+      "evidence": "Ordinary-repeat lexical agreement is higher than paraphrase agreement; translated queries lose expected-source hits and may return English."
+    },
+    {
+      "assessment": "encouraging_observed_latency_only",
+      "dimension": "Responsiveness",
+      "evidence": "Baseline mean generation about 1.13 s and retrieval about 0.37 s; no controlled load, concurrency or production SLA evidence."
+    },
+    {
+      "assessment": "qualified",
+      "dimension": "Trust and evaluator reliability",
+      "evidence": "Judge disagreement, synthetic calibration limits and unverified citation attribution constrain conclusions."
+    }
+  ],
+  "limitations": [
+    "Recommendations are proposed future work, not implemented system fixes.",
+    "No human-participant or UI study, internal access, index inspection, security audit or controlled load test.",
+    "Fixed non-probability benchmark, small subgroups and overlapping paired cohorts.",
+    "Observed source matches do not establish claim-level evidence; black-box associations do not identify internal causes.",
+    "Judge scores are not ground-truth accuracy; selected qualitative cases are not a prevalence estimate.",
+    "No numerical release threshold was imposed by the assignment; the verdict is a qualitative evidence-based assessment."
+  ],
+  "recommendations": [
+    {
+      "action": "Trim and validate blank inputs; map validation to controlled client errors.",
+      "evidence_ids": [
+        "F-whitespace"
+      ],
+      "future_check": "Spaces, tabs, newlines and empty inputs on both routes return documented 4xx responses without retries.",
+      "priority": "P0"
+    },
+    {
+      "action": "Improve claim completeness, numerical verification and answer/abstention handling before factual UI use.",
+      "evidence_ids": [
+        "Q-033",
+        "Q-058",
+        "Q-082",
+        "Q-087",
+        "Q-090"
+      ],
+      "future_check": "Predeclare field-level checks and independently review exact numbers, units, completeness and unsupported claims on held-out questions.",
+      "priority": "P0"
+    },
+    {
+      "action": "Investigate document recall, chunk coverage, deduplication and retrieval/reranking; expose source-selection options.",
+      "evidence_ids": [
+        "Q-053",
+        "Q-082",
+        "Q-083",
+        "Q-084"
+      ],
+      "future_check": "Use matched source and claim-level relevance checks, including the three never-observed document targets, without assuming index absence.",
+      "priority": "P1"
+    },
+    {
+      "action": "Investigate multilingual query normalization and explicit response-language behavior; preserve original intent.",
+      "evidence_ids": [
+        "Q-020",
+        "Q-053",
+        "Q-058",
+        "Q-084"
+      ],
+      "future_check": "Predeclared matched multilingual questions with language compliance, source retrieval and reference-based semantic review.",
+      "priority": "P1"
+    },
+    {
+      "action": "Provide source links, uncertainty messaging, clarification and a clear no-answer state in the prototype.",
+      "evidence_ids": [
+        "F-011",
+        "Q-033",
+        "Q-083",
+        "Q-093"
+      ],
+      "future_check": "Verify source attribution and ambiguous/unsupported requests; assess UI separately before release.",
+      "priority": "P1"
+    },
+    {
+      "action": "Improve evaluation reliability through independent claim-level adjudication and expanded calibration.",
+      "evidence_ids": [
+        "Q-085",
+        "Q-093"
+      ],
+      "future_check": "Review high-disagreement cases with independent evidence; do not simply average judges or tune thresholds after observing results.",
+      "priority": "P2"
+    }
+  ],
+  "scope": "Black-box evidence supports guarded UI prototyping, not a production-readiness guarantee.",
+  "verdict": "conditional_prototype_only_not_unrestricted_production"
+}

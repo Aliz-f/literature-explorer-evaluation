@@ -1,0 +1,64 @@
+{
+  "artifacts": [
+    {
+      "bytes": 223336,
+      "file": "phase5_chart_data.json",
+      "sha256": "edd87dfb6c361431cd72da37c171f2b9b4825030c4a29c5327c3585c9ac745e0"
+    },
+    {
+      "bytes": 78642,
+      "file": "phase5_failure_cases.jsonl",
+      "sha256": "e56a6da82e5b094c78912bf87d8011fd4a6b3cf47393ad8312f49ed31c25be9d"
+    },
+    {
+      "bytes": 5903,
+      "file": "phase5_readiness.json",
+      "sha256": "8f105f2bb5c5914f463a38557cdd587d3574ddad8d6ddf934d0d4977c8b9299a"
+    },
+    {
+      "bytes": 69465,
+      "file": "phase5_system_analysis.json",
+      "sha256": "4c70525f9f2d9a7e978537c06723c784a9a761c6096ee41f24c1778a52c9159c"
+    }
+  ],
+  "case_count": 13,
+  "case_label_counts_selected_only": {
+    "answerable_abstention": 4,
+    "appropriate_abstention": 1,
+    "evidence_insufficiency_possible": 1,
+    "format_variation": 1,
+    "incomplete_answer": 5,
+    "incorrect_number": 4,
+    "input_validation": 1,
+    "judge_disagreement": 2,
+    "language_robustness": 4,
+    "partial_source_coverage": 1,
+    "query_ambiguity": 1,
+    "source_miss": 3
+  },
+  "figure_policy": "Archive deterministic chart data; generate PNG/PDF locally with separate hash manifest.",
+  "network_requests": {
+    "embedding": 0,
+    "judge": 0,
+    "target": 0
+  },
+  "phases": [
+    "5.5",
+    "5.6",
+    "5.7",
+    "5.8"
+  ],
+  "schema_version": "1.0.0",
+  "source_manifest_sha256": {
+    "5.1": "6ab856faba65991c7ccbbfdbd973258aa82a9a583748c583f93f9d806783e549",
+    "5.2.4": "6130446de50fbab09b8439386c6453002ed98931bca7bad78648ec13fb06891c"
+  },
+  "source_statistics_artifact_sha256": {
+    "phase5_judge_agreement.jsonl": "f9448b5551029dea2f000bc32fe40cb4158a166fee4fecb3936763dc2393df82",
+    "phase5_judge_pairs.jsonl": "391f2d36016860dfc6600fe837ecae9b9d8e70d87886c3e1162b1a37fac7392d",
+    "phase5_metric_overall.jsonl": "d28b0510909c9dfdeb5154c6e4fa527d480bb0f8cdbe8d27c7c62fdd7dedfd37",
+    "phase5_metric_subgroups.jsonl": "64d4e66ae8344e20a5cbf38abc2b40493387ec05ad66d4523ac4bd6caf1965b7"
+  },
+  "status": "offline_final_analysis_complete",
+  "target_attempts": 645
+}

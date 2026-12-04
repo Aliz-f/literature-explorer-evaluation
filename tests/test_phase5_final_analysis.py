@@ -46,8 +46,13 @@ class Phase5FinalAnalysisTests(unittest.TestCase):
         self.assertAlmostEqual(retrieval["combined"]["mrr"], 0.8652777777777777)
         self.assertEqual(retrieval["documents_observed"], 37)
         self.assertEqual(len(retrieval["never_observed"]), 3)
-        self.assertEqual([retrieval["strategies"][s]["any_hits"]
-                          for s in ("filename_title", "metadata", "topic")], [37, 36, 34])
+        self.assertEqual(
+            [
+                retrieval["strategies"][s]["any_hits"]
+                for s in ("filename_title", "metadata", "topic")
+            ],
+            [37, 36, 34],
+        )
         for role, expected in (("primary", 0), ("secondary", 0.047142857142857146)):
             g = self.system["associations"][role]["factual_correctness_by_source_group"]
             self.assertEqual(g["any_expected_source_hit"]["n"], 83)
@@ -91,22 +96,31 @@ class Phase5FinalAnalysisTests(unittest.TestCase):
         self.assertTrue(evidence["literal_whitespace_normalized_matches"]["six dimensions"])
         q33 = by_id["Q-033"]["observations"][0]["context_evidence"]
         self.assertFalse(any(q33["literal_whitespace_normalized_matches"].values()))
-        self.assertEqual(self.verdict["verdict"], "conditional_prototype_only_not_unrestricted_production")
+        self.assertEqual(
+            self.verdict["verdict"], "conditional_prototype_only_not_unrestricted_production"
+        )
         for recommendation in self.verdict["recommendations"]:
             self.assertTrue(set(recommendation["evidence_ids"]) <= by_id.keys())
             self.assertTrue(recommendation["future_check"])
         self.assertEqual(self.summary["target_attempts"], 645)
-        self.assertEqual(self.summary["network_requests"], {"target": 0, "judge": 0, "embedding": 0})
+        self.assertEqual(
+            self.summary["network_requests"], {"target": 0, "judge": 0, "embedding": 0}
+        )
 
     def test_source_edge_cases(self):
-        empty = {"expected_document_count": 0, "expected_document_hits": 0,
-                 "first_expected_source_rank": None}
+        empty = {
+            "expected_document_count": 0,
+            "expected_document_hits": 0,
+            "first_expected_source_rank": None,
+        }
         miss = {**empty, "expected_document_count": 1}
         hit = {**miss, "expected_document_hits": 1, "first_expected_source_rank": 2}
         self.assertIsNone(source_summary([empty])["mrr"])
         self.assertEqual(source_summary([empty, miss, hit])["mrr"], 0.25)
-        self.assertEqual(transitions([empty, miss, hit], [empty, hit, miss]),
-                         {"both_hit": 0, "lost": 1, "gained": 1, "neither_hit": 0})
+        self.assertEqual(
+            transitions([empty, miss, hit], [empty, hit, miss]),
+            {"both_hit": 0, "lost": 1, "gained": 1, "neither_hit": 0},
+        )
         with self.assertRaises(ValueError):
             transitions([miss], [empty])
 

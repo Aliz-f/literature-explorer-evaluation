@@ -1,0 +1,71 @@
+{
+  "phase": "5.5.8",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "phase5_chart_data.json",
+      "source": "results/private/phase5_chart_data.json",
+      "bytes": 223336,
+      "sha256": "edd87dfb6c361431cd72da37c171f2b9b4825030c4a29c5327c3585c9ac745e0",
+      "parts": [
+        {
+          "file": "phase5_chart_data.json",
+          "bytes": 223336,
+          "sha256": "edd87dfb6c361431cd72da37c171f2b9b4825030c4a29c5327c3585c9ac745e0"
+        }
+      ]
+    },
+    {
+      "artifact": "phase5_failure_cases.jsonl",
+      "source": "results/private/phase5_failure_cases.jsonl",
+      "bytes": 78642,
+      "sha256": "e56a6da82e5b094c78912bf87d8011fd4a6b3cf47393ad8312f49ed31c25be9d",
+      "parts": [
+        {
+          "file": "phase5_failure_cases.jsonl",
+          "bytes": 78642,
+          "sha256": "e56a6da82e5b094c78912bf87d8011fd4a6b3cf47393ad8312f49ed31c25be9d"
+        }
+      ]
+    },
+    {
+      "artifact": "phase5_final_analysis_manifest.json",
+      "source": "results/private/phase5_final_analysis_manifest.json",
+      "bytes": 2090,
+      "sha256": "0fded82308cb6560671a1dfc1b002be49ee50557307e4671dcbc63e337537fbb",
+      "parts": [
+        {
+          "file": "phase5_final_analysis_manifest.json",
+          "bytes": 2090,
+          "sha256": "0fded82308cb6560671a1dfc1b002be49ee50557307e4671dcbc63e337537fbb"
+        }
+      ]
+    },
+    {
+      "artifact": "phase5_readiness.json",
+      "source": "results/private/phase5_readiness.json",
+      "bytes": 5903,
+      "sha256": "8f105f2bb5c5914f463a38557cdd587d3574ddad8d6ddf934d0d4977c8b9299a",
+      "parts": [
+        {
+          "file": "phase5_readiness.json",
+          "bytes": 5903,
+          "sha256": "8f105f2bb5c5914f463a38557cdd587d3574ddad8d6ddf934d0d4977c8b9299a"
+        }
+      ]
+    },
+    {
+      "artifact": "phase5_system_analysis.json",
+      "source": "results/private/phase5_system_analysis.json",
+      "bytes": 69465,
+      "sha256": "4c70525f9f2d9a7e978537c06723c784a9a761c6096ee41f24c1778a52c9159c",
+      "parts": [
+        {
+          "file": "phase5_system_analysis.json",
+          "bytes": 69465,
+          "sha256": "4c70525f9f2d9a7e978537c06723c784a9a761c6096ee41f24c1778a52c9159c"
+        }
+      ]
+    }
+  ]
+}
