@@ -102,7 +102,7 @@ def source_summary(diags):
     }
 
 
-def transitions(left, right):
+def transitions(left, right, *, all_sources=False):
     counts = Counter()
     require(len(left) == len(right), "Paired source denominators differ")
     for a, b in zip(left, right, strict=True):
@@ -111,7 +111,11 @@ def transitions(left, right):
                 "Expected document denominator changed")
         if not a["expected_document_count"]:
             continue
-        key = (a["expected_document_hits"] > 0, b["expected_document_hits"] > 0)
+        if all_sources:
+            key = (a["expected_document_hits"] == a["expected_document_count"],
+                   b["expected_document_hits"] == b["expected_document_count"])
+        else:
+            key = (a["expected_document_hits"] > 0, b["expected_document_hits"] > 0)
         counts[key] += 1
     return {
         "both_hit": counts[True, True],
@@ -132,6 +136,10 @@ def baseline_analysis(questions):
             "http_status_counts": dict(sorted(Counter(str(r["status_code"]) for r in obs).items())),
             "application_successes": sum(r["application_success"] for r in obs),
             "latency_seconds": latency([r["historical_latency_seconds"] for r in obs]),
+            "slowest_five": [
+                {"question_id": row["question_id"], "latency_seconds": row["historical_latency_seconds"]}
+                for row in sorted(obs, key=lambda row: (-row["historical_latency_seconds"], row["question_id"]))[:5]
+            ],
             "source": source_summary(diags),
             "selected_documents_observed": len(docs),
             "chunk_count": sum(d["chunk_count"] for d in diags),
@@ -233,6 +241,7 @@ def robustness_analysis(questions, trials, pairs):
                     "baseline_source": source_summary(before),
                     "variant_source": source_summary(after),
                     "any_hit_transitions": transitions(before, after),
+                    "all_hit_transitions": transitions(before, after, all_sources=True),
                     "latency_seconds": latency([r["latency_seconds"] for r in cohort]),
                     "baseline_latency_seconds": latency([r["historical_latency_seconds"] for r in base]),
                     "paired_latency_delta_seconds": latency([
@@ -527,8 +536,10 @@ def chart_data(questions, scores, trials, stats, system):
         "subgroups": [r for r in stats["phase5_metric_subgroups.jsonl"]
                       if r["scope"] == "answerable" and r["metric"] in METRICS
                       and r["grouping"] in {"question_type", "difficulty"}],
-        "judge_pairs": [r for r in stats["phase5_judge_pairs.jsonl"] if r["scope"] == "answerable"],
-        "agreement": [r for r in stats["phase5_judge_agreement.jsonl"] if r["scope"] == "answerable"],
+        "judge_pairs": [{key: r[key] for key in ("metric", "question_id", "primary", "secondary")}
+                        for r in stats["phase5_judge_pairs.jsonl"] if r["scope"] == "answerable"],
+        "agreement": [{"metric": r["metric"], "absolute_difference": {"mean": r["absolute_difference"]["mean"]}}
+                      for r in stats["phase5_judge_agreement.jsonl"] if r["scope"] == "answerable"],
         "latency": {
             route: {
                 "baseline": [q["endpoints"][route]["historical_latency_seconds"] for q in questions],
