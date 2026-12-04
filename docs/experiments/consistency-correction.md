@@ -34,9 +34,9 @@ review/phase4.4.2. The original result files are retained unchanged.
    fresh trial observations unchanged. See [supplementary protocol](consistency-expansion.md).
 
 The 400 cumulative working ceiling was a project planning choice, not an
-external quota; the repository's assignment-constraints notes record guidance
+external quota; the repository's operating constraints record guidance
 to remain below approximately 1,000 target attempts, while 900 is our own
 conservative enforcement cap. These are distinct from the chosen per-experiment
-allocations. Do not confuse the working allocation with a course requirement.
+allocations. Do not confuse the working allocation with a external requirement.
 A separately labeled post-initial-result expansion is now prepared. Do not rerun
 this historical correction after the ledger has advanced. No repeat of initial trials.

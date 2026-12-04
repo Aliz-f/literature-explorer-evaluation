@@ -66,7 +66,7 @@ uv run --locked python scripts/export_evidence.py \
 The directory must not exist; the source checkout must have no tracked modifications.
 The export creates named experiment folders with exact raw records, normalized responses,
 request inputs and summaries, the complete benchmark and canonical scores, and the original
-snapshot dependency closure. No course report or packaging draft is included.
+snapshot dependency closure. Only research evidence and reproducibility code are included.
 
 To verify from the exported tree (after its own dependency installation):
 

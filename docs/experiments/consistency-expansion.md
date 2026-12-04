@@ -63,7 +63,7 @@ No new judges or baseline rerun. No automatic resume. If completed, calculate
 initial, supplementary and combined pairwise metrics from 60 question/route
 observations, not a mean of subgroup means. Missing comparisons retain explicit
 denominators; claims reviewed separately. The original 400 working allocation
-is revised, not a course quota. Current project cap 900 unchanged. Do not run
+is revised, not a external quota. Current project cap 900 unchanged. Do not run
 other experiments concurrently.
 
 ## Commands

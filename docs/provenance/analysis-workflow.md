@@ -120,7 +120,7 @@ The reviewer verified the Phase 5.1 archive at `ea72e1d`. Its exact manifest SHA
 `phase5_statistics.py`. All 2,057 data rows, unique identities and cross-table links were checked;
 100 frozen question records matched and all ten overall answerable Ragas means matched. The
 full individual-score comparison is enforced by the new runner against the canonical loader.
-The subsequent student-reported 295-test run included the Phase 5.1 regressions and passed.
+The subsequent locally reported 295-test run included the Phase 5.1 regressions and passed.
 
 ## Analysis guardrails
 
@@ -129,8 +129,7 @@ sizes, missing observations and paired differences. Exploratory intervals should
 conditional on this fixed, non-probability benchmark, not population-level uncertainty.
 Do not score new answers using uncalibrated heuristics or claim that source naming, translation or
 retrieval differences establish internal causes. Qualitative failure examples require reference
-and response evidence, with overlap permitted between failure categories. Phase 6 will prepare the
-short report and sanitized submission separately.
+and response evidence, with overlap permitted between failure categories. The scientific report is maintained separately from the numerical artifacts.
 
 
 ## Phases 5.2–5.4 — Offline statistical analysis
@@ -228,7 +227,7 @@ approved archives or secret-screening policy. Inspect and commit the new private
 formatted source/tests only. The archive was independently verified at `a2d2796`. All five artifacts and six physical parts
 matched SHA-256 and byte lengths; 346 descriptive rows, 466 judge pairs and eight agreement
 summaries were recalculated from Phase 5.1 without discrepancies (bootstrap random sequences
-were not independently repeated). The student reported 295 passing tests and successful local
+were not independently repeated). The operator reported 295 passing tests and successful local
 statistics generation. The one unused import was removed at `a425d36`. The combined archive
 manifest SHA-256 is `6130446de50fbab09b8439386c6453002ed98931bca7bad78648ec13fb06891c`.
 The final analysis module pins it directly.
@@ -279,7 +278,7 @@ ordinary-repeat/paraphrase lexical agreement, and separate failure diagnostic de
 Each figure is rendered to PNG (220 dpi) and PDF. The chart data are included in the deterministic
 JSON archive. The twenty rendered binary files and a local `figure_manifest.json` are written
 to `results/private/phase5/5.5-5.8/figures/`. The existing private exporter accepts only
-JSON/JSONL/CSV, so the binaries remain local for Phase 6 report/appendix preparation.
+JSON/JSONL/CSV, so the binaries remain local for analytical presentation.
 The local manifest records chart-data SHA-256, versions, binary sizes and hashes. Verify exact
 rendered bytes locally; do not assume cross-platform binary determinism. No existing figures
 are overwritten. Figures use matched denominators and retain separate judges; cross-language
@@ -289,9 +288,9 @@ lexical similarity is not plotted as semantic correctness.
 
 The [integrated review](../results/evaluation-report.md) records independently derived findings and
 the conditional guarded-prototype verdict. The generated readiness artifact links priorities
-and proposed future checks to actual case IDs. It does not impose invented assignment release
+and proposed future checks to actual case IDs. It does not impose arbitrary release
 thresholds or claim UI/human evaluation, internal root-cause identification, production
-certification, or completed system fixes. Phase 6 report writing is separate.
+certification, or completed system fixes. Scientific reporting is maintained separately.
 
 ### Final output and verification
 

@@ -77,7 +77,12 @@ def verify(root):
     # Import from the extracted source tree, not the original checkout.
     from literature_eval import phase5_evidence, phase5_final_analysis, phase5_statistics
     from literature_eval.artifact_integrity import verify_snapshot
-    from literature_eval.evidence_layout import EXPERIMENT_PATHS, PROTOCOLS, SOURCES, experiment_files
+    from literature_eval.evidence_layout import (
+        EXPERIMENT_PATHS,
+        PROTOCOLS,
+        SOURCES,
+        experiment_files,
+    )
     from literature_eval.phase5_visualization import verify_figures
 
     dataset = verify_snapshot(root / "review/phase1.8")

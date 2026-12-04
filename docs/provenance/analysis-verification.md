@@ -8,7 +8,7 @@ offline clean-checkout execution.
 [successful clean-checkout run 47298891964](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298891964) (completed 08:36:18 UTC).
 
 No new target, judge or embedding requests were needed. The guarded-prototype-only verdict
-is unchanged. Phase 6 report and sanitized submission preparation is next.
+is unchanged; see the integrated scientific evaluation report.
 
 ## Evidence and acceptance
 
@@ -126,8 +126,8 @@ the deterministic Phase 5 analysis for comparison without overwriting approved s
 Do not rerun live experiments or export replacement archives.
 
 The 20 local report PNG/PDF files are intentionally ignored by Git. CI verified temporary
-rendered figures; the student's existing local figure files were not directly inspected.
-Check them locally before Phase 6:
+rendered figures; the operator's existing local figure files were not directly inspected.
+Check generated figures locally before use:
 
 ```bash
 uv run --locked python -m literature_eval.phase5_visualization --verify-only
@@ -138,5 +138,5 @@ If absent, generate the figures first using
 Expect `phase5_figures_verified` and 20 figure files. Preserve the local manifest and inspect
 the figures visually. Binary hashes can differ across rendering environments.
 
-Phase 5 is complete. The remaining project implementation is Phase 6; publication of private
+The comprehensive analysis is complete. Publication of private
 source material, responses and other historical evidence is not authorized by this sign-off.

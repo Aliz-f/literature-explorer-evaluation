@@ -118,7 +118,7 @@ The final credential recheck loaded four configured values without printing them
 or pending files, decoded 212 structured response bodies, and compared the configured values with
 the complete local Git patch history. It found no configured credential/private URL or decoded
 authorization match. This is not a general entropy-based secret scanner and does not inspect all
-ignored private files. The repository must remain private; publication review remains Phase 6.
+ignored private files. The repository must remain private; publication review remains separate.
 
 ## Remaining limitations and deferred work
 
@@ -137,7 +137,7 @@ No unresolved implementation blocker was found. The following limitations remain
 
 Phase 4 system testing, source-explicit probes, retrievability/coverage, repeated trials, paraphrase
 and multilingual robustness, duplicate-context sensitivity, Phase 5 subgroup/failure analysis,
-recommendations, final report and submission packaging remain deferred.
+recommendations and scientific reporting were deferred at this historical checkpoint.
 
 ## Verification commands
 
