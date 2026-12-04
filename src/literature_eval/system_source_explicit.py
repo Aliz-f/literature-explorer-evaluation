@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 from literature_eval.config import RAGSettings
-from literature_eval.phase4_archive import load_approved_archive, verify_trial_archive
+from literature_eval.archive_approval import load_approved_archive, verify_trial_archive
 from literature_eval.rag_client import (
     DEFAULT_ATTEMPT_LEDGER,
     GLOBAL_REQUEST_CAP,

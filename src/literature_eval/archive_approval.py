@@ -1,4 +1,4 @@
-"""Approval pins and verification helpers for sequential Phase 4 archives."""
+"""Approval pins and verification helpers for system experiment archives."""
 
 from __future__ import annotations
 

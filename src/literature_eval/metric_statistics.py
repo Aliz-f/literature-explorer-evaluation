@@ -1,4 +1,4 @@
-"""Phases 5.2--5.4: descriptive Ragas statistics and matched judge agreement."""
+"""Descriptive metric statistics and matched judge agreement."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from literature_eval.canonical_results import (
     load_canonical_results,
 )
 from literature_eval.historical_paths import archive_path
-from literature_eval.phase5_evidence import FREEZE_PIN, PHASE4_PINS, TABLE_COUNTS, digest
+from literature_eval.evidence_consolidation import FREEZE_PIN, PHASE4_PINS, TABLE_COUNTS, digest
 from literature_eval.system_analysis import ROOT, percentile, require, rows, unique_index
 
 EVIDENCE_PIN = "6ab856faba65991c7ccbbfdbd973258aa82a9a583748c583f93f9d806783e549"

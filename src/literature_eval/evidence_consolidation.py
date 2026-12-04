@@ -1,4 +1,4 @@
-"""Phase 5.1: construct linked analysis tables from immutable, approved evidence."""
+"""Consolidate linked evaluation evidence from immutable records."""
 
 from __future__ import annotations
 
@@ -11,9 +11,9 @@ from pathlib import Path
 from literature_eval.artifact_integrity import VerifiedArtifact, restore_artifact, verify_snapshot
 from literature_eval.canonical_results import load_canonical_results
 from literature_eval.historical_paths import archive_path
-from literature_eval.phase4_archive import load_approved_archive
-from literature_eval.phase4_supplementary import build_supplementary
-from literature_eval.phase4_synthesis import build_synthesis
+from literature_eval.archive_approval import load_approved_archive
+from literature_eval.system_robustness_analysis import build_supplementary
+from literature_eval.system_experiment_synthesis import build_synthesis
 from literature_eval.system_analysis import (
     ROOT,
     ROUTES,
@@ -138,7 +138,7 @@ def verify_evidence(root):
         else:
             phase4[phase] = verify_snapshot(directory)
     require(sum(map(len, phase4.values())) == 69, "Phase 4 artifact scope changed")
-    primary = read_json(phase4["4.8"]["phase4_synthesis.json"])
+    primary = read_json(phase4["4.8"]["system_experiment_synthesis.json"])
     supplementary = read_json(phase4["4.8.1"]["phase4_supplementary_synthesis.json"])
     require(build_synthesis(root)[0] == primary, "Primary synthesis differs from approval")
     require(build_supplementary(root) == supplementary, "Supplement differs from approval")

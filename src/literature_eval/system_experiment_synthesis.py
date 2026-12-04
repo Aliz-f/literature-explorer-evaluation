@@ -1,4 +1,4 @@
-"""Phase 4.8: verify and synthesize Phase 4 archives without network requests."""
+"""Offline synthesis of black-box system experiments."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 from literature_eval.artifact_integrity import verify_snapshot
-from literature_eval.phase4_archive import load_approved_archive, verify_trial_archive
+from literature_eval.archive_approval import load_approved_archive, verify_trial_archive
 from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import ROOT, require
 from literature_eval.system_source_explicit import (
@@ -349,7 +349,7 @@ def main():
         )
         return
     args.output_directory.mkdir(parents=True, exist_ok=True)
-    json_path = args.output_directory / "phase4_synthesis.json"
+    json_path = args.output_directory / "system_experiment_synthesis.json"
     csv_path = args.output_directory / "phase4_experiment_summary.csv"
     atomic_write(json_path, report)
     _write_csv(csv_path, rows)

@@ -1,4 +1,4 @@
-"""Phase 5.7: reproduce report-ready PNG/PDF figures from pinned analysis data."""
+"""Render reproducible evaluation figures from pinned chart data."""
 
 from __future__ import annotations
 
@@ -12,8 +12,8 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 
 from literature_eval.artifact_integrity import VerifiedArtifact, restore_artifact
-from literature_eval.phase5_evidence import digest
-from literature_eval.phase5_final_analysis import (
+from literature_eval.evidence_consolidation import digest
+from literature_eval.integrated_analysis import (
     EXPERIMENTS,
     METRICS,
     OUTPUT,

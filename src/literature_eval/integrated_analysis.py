@@ -1,4 +1,4 @@
-"""Phases 5.5--5.8: offline system analysis, evidence-linked cases and readiness."""
+"""Integrated system analysis, evidence-linked cases and readiness."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from collections import Counter
 
 from literature_eval.artifact_integrity import VerifiedArtifact, restore_artifact, verify_snapshot
 from literature_eval.historical_paths import archive_path
-from literature_eval.phase5_evidence import PHASE4_PINS, TABLE_COUNTS, digest
-from literature_eval.phase5_statistics import (
+from literature_eval.evidence_consolidation import PHASE4_PINS, TABLE_COUNTS, digest
+from literature_eval.metric_statistics import (
     EVIDENCE_PIN,
     FINAL_ANALYSIS_PIN,
     ROLES,

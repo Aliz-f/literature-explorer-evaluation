@@ -1,4 +1,4 @@
-"""Offline cross-artifact consistency checks for the frozen Phases 1--3 evidence."""
+"""Audit frozen benchmark and baseline evaluation integrity."""
 
 from __future__ import annotations
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from literature_eval.phase5_evidence import LIVE
+from literature_eval.evidence_consolidation import LIVE
 
 EXPERIMENT_PATHS = {
     "2.3": "baseline",

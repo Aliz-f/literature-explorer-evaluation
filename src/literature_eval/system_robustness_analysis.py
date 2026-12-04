@@ -1,4 +1,4 @@
-"""Offline Phase 4.8.1 robustness and functionality supplement."""
+"""Offline robustness and functionality analysis."""
 
 from __future__ import annotations
 

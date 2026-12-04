@@ -12,7 +12,7 @@ from pathlib import Path
 
 from literature_eval.artifact_integrity import verify_snapshot
 from literature_eval.config import RAGSettings
-from literature_eval.phase4_archive import verify_trial_archive
+from literature_eval.archive_approval import verify_trial_archive
 from literature_eval.rag_client import DEFAULT_ATTEMPT_LEDGER, PersistentRequestBudget
 from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import (
