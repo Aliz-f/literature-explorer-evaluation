@@ -1,11 +1,61 @@
-# Phase 5 — Integrated results review
+# Scientific evaluation report — LiteratureExplorer
 
-**Status:** Phase 5.1–5.8 complete; all three Phase 5 archives independently integrity-checked.
-Key findings match the archived evidence at `239589c`. The [successful clean-checkout run 47298891964](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298891964) at `0074e97` passed all
-302 tests, Ruff, all review snapshot checks and fresh Phase 5 export comparisons. Local report
-figures must still be verified and inspected separately before use. See the [closure record](phase5-closure.md).
-This is a private analytical review, not the final course report. All results reuse frozen
-evidence; cumulative target attempts 645.
+## Abstract
+
+This study evaluates a scientific-literature RAG system through its external API. A frozen
+100-question benchmark, two Ragas judges and a suite of black-box experiments provide
+a reproducible comparison of retrieval quality, answer quality and observable system behavior.
+The 645 historical target attempts are cached; all analyses are reproducible without new
+target or judge requests. The principal finding is weak factual correctness despite stronger
+faithfulness and relevancy. Guarded UI prototyping is reasonable, but unrestricted factual
+production use is premature.
+
+## Study design and methodology
+
+**System.** LiteratureExplorer uses Titan Text Embeddings v2 for retrieval and Amazon Nova
+Lite v1:0 for generation. The independent retrieval route is `POST /v1/context`; generation
+uses `POST /v1/chat/completions`. No internal index or hidden generation prompt was inspected.
+
+**Corpus and benchmark.** The catalog has 183 rows and 182 unique identifiers; 183 PDF paths
+represent 180 distinct byte contents. A duplicate identifier causes 91 catalog/PDF numbering
+inconsistencies. Content hashes and source evidence, not numeric IDs alone, establish identity.
+A deterministic seed-42 category-coverage sample selected 40 papers representing 28 categories.
+The final dataset was frozen before target response collection: 100 questions, 30 easy / 40
+medium / 30 hard; 20 conceptual, 25 paper-specific, 20 comparative, 15 multi-hop, 10 numerical
+and 10 unanswerable. The reference set includes 270 essential claims, 16 numerical PDF review
+records, 98 automated validation passes and two source-reviewed structured-output exceptions.
+AI-assisted construction and validation use exact page evidence, documented limitations and
+separate expected abstention strategies. The sample is purposive and not a population survey.
+
+**Metrics and judges.** Ragas 0.4.4 uses reference-based Context Precision and Context Recall
+on independent retrieval contexts; Faithfulness on generation-associated contexts; Answer
+Relevancy on question/answer with three reverse-generation slots and evaluation embeddings;
+Factual Correctness in F1 mode on response/reference claims. The target's own embedding
+model is distinct from the evaluation embedding model. Primary judge GPT OSS 120B and
+secondary Gemma4 26B MoE assess the same 90 answerable items. Unanswerable expected behavior
+is separate; no invented reference. Direct relevancy, calibration and corrected reverse
+generation retain separate provenance. See [Ragas methodology](../methodology/ragas-evaluation.md)
+and [benchmark freeze](../methodology/benchmark-freeze.md).
+
+**Black-box experiments.** Test protocols cover ordinary response success, latency and schema,
+invalid inputs, targeted document probes, repeated requests, meaning-preserving paraphrases,
+Finnish/Persian queries and explicit source naming. Cache identities include experiment, case,
+trial, route and payload. The historical accounting below includes retries, not cache hits.
+
+| Experiment | Target attempts |
+| --- | ---: |
+| Baseline | 200 |
+| Functionality | 25 |
+| Retrievability | 120 |
+| Repeatability | 120 |
+| Paraphrase | 60 |
+| Multilingual | 80 |
+| Explicit source | 40 |
+| Total | 645 |
+
+See the [experiment catalog](../experiments/README.md) for precise protocols and raw evidence.
+The analyses use sample sizes, descriptive subgroup statistics, matched paired comparisons and
+conditional bootstrap intervals; no arbitrary composite quality score or population inference.
 
 ## Overall answer quality
 
@@ -63,13 +113,22 @@ is small and may differ in other ways.
 | Area | Finding |
 | --- | --- |
 | Functionality | 12 inputs, 24 endpoint cases, 25 attempts; 16 HTTP 200, two 400, six 502 |
-| Baseline latency | Mean generation 1.129 s, retrieval 0.366 s; p95 2.142 s and 0.422 s |
+| Baseline latency (n=100/route) | Median generation 1.025 s, retrieval 0.334 s; p95 2.142 s and 0.422 s |
 | Ordinary consistency | 44/90 exact generation answer matches; mean token Jaccard 0.8996, context-text Jaccard 1.0000 |
 | Paraphrases | 5/30 exact answer matches; token Jaccard 0.5020, context-text Jaccard 0.6738 |
 | Paraphrase source retrieval | 23/27 any-source hits unchanged; all-source hits 19 to 20 of 27 |
 | Finnish | 18 matched answerable English queries hit 18/18; Finnish 12/18, MRR 0.6296 |
 | Persian | Same English baseline; Persian 13/18, MRR 0.6852 |
 | Source explicit | Any-source hits 18 to 19 of 20; all-source hits 15 to 16; MRR 0.90 to 0.95 |
+
+| Latency (seconds, n=100 per route) | Generation | Retrieval |
+| --- | ---: | ---: |
+| Mean | 1.129 | 0.366 |
+| Median | 1.025 | 0.334 |
+| Q1 | 0.781 | 0.293 |
+| Q3 | 1.327 | 0.370 |
+| p95 | 2.142 | 0.422 |
+| Maximum | 2.591 | 1.979 |
 
 The multilingual and source-explicit source counts above are identical for both routes. The prior
 AI-assisted language review found Finnish 13/20 and Persian 14/20 responses in the requested
@@ -140,15 +199,21 @@ verification check. These are proposed actions, not implemented fixes. No strict
 threshold was supplied; the conclusion is a qualitative assessment of this fixed benchmark,
 not a production certification, human UI evaluation or claim about unobserved internals.
 
+## Recommended verification
+
+| Priority | Improvement | Evidence-based acceptance check |
+| --- | --- | --- |
+| P0 | Blank-input validation | All blank variants return documented 4xx without retries |
+| P0 | Numerical and claim completeness | Predeclared held-out exact field, unit and unsupported-claim checks |
+| P1 | Document recall and reranking | Matched document and passage-level evidence tests, including unobserved papers |
+| P1 | Language normalization | Matched multilingual retrieval, language compliance and semantic checks |
+| P1 | Source attribution and clarification | Verify ambiguous/unanswerable requests and source links; assess prototype UI separately |
+| P2 | Judge calibration | Independent claim-level adjudication of high-disagreement cases and expanded calibration |
+
 ## Provenance and reproducibility
 
-- [Phase 5.1 archive](../review/phase5.1/manifest.json), manifest SHA-256
-  `6ab856faba65991c7ccbbfdbd973258aa82a9a583748c583f93f9d806783e549`.
-- [Phase 5.2–5.4 archive](../review/phase5.2.4/manifest.json), manifest SHA-256
-  `6130446de50fbab09b8439386c6453002ed98931bca7bad78648ec13fb06891c`.
-- [Phase 5.5–5.8 archive](../review/phase5.5.8/manifest.json), five reconstructed artifacts
-  independently verified at commit `239589c` (all SHA-256 hashes and lengths matched).
-- [Phase 4 closure](phase4-closure.md) and existing experiment review documents.
-- [Phase 5 plan](phase5-plan.md) contains the final analysis, rendering and private export commands.
-  The [closure record](phase5-closure.md) records the completed archive review and successful
-  clean-checkout execution. No historical archive or score changed.
+The frozen results can be regenerated using the [offline reproduction guide](../guides/reproduce.md).
+The [evidence catalog](../experiments/README.md) maps exact raw records and inputs to experiments.
+The [integrity record](../provenance/analysis-verification.md) documents the approved archive
+fingerprints and clean-checkout verification. All original numerical archive IDs remain stable.
+No new target, judge or embedding requests were made in preparing the standalone documentation.

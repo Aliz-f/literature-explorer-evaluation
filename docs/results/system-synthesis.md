@@ -17,8 +17,8 @@ verified. A separate Phase 4.8.1 supplement adds per-language/per-endpoint sourc
 ranks and transitions, source-explicit transitions, the omitted functionality aggregate, and
 chronological request accounting. It writes new artifacts and never modifies Phase 4.8 or earlier
 archives. Both synthesis snapshots are exported and independently verified; the primary
-[4.8 approval pin](phase4.8-approved-archive.json) and
-[supplementary 4.8.1 approval pin](phase4.8.1-approved-archive.json) are committed.
-The [closure record](phase4-closure.md) records archive approval and successful final local
+[4.8 approval pin](../phase4.8-approved-archive.json) and
+[supplementary 4.8.1 approval pin](../phase4.8.1-approved-archive.json) are committed.
+The [closure record](../provenance/system-verification.md) records archive approval and successful final local
 regression sign-off; remote CI remains unresolved. Do not regenerate or replace these snapshots.
 
