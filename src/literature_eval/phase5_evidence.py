@@ -53,14 +53,31 @@ LIVE = (
     ("4.7", "source_explicit", 40, 40),
 )
 TRIAL_GROUPS = (
-    ("consistency", "4.4.4", "expansion_consistency_combined_comparisons.json",
-     ("trial-01", "trial-02"), ("4.4.1", "4.4.4"), 30),
-    ("paraphrase", "4.5", "paraphrase_comparisons.json",
-     ("paraphrase-01",), ("4.5",), 30),
-    ("multilingual", "4.6", "multilingual_comparisons.json",
-     ("finnish-01", "persian-01"), ("4.6",), 20),
-    ("source_explicit", "4.7", "source_explicit_comparisons.json",
-     ("source-explicit-01",), ("4.7",), 20),
+    (
+        "consistency",
+        "4.4.4",
+        "expansion_consistency_combined_comparisons.json",
+        ("trial-01", "trial-02"),
+        ("4.4.1", "4.4.4"),
+        30,
+    ),
+    ("paraphrase", "4.5", "paraphrase_comparisons.json", ("paraphrase-01",), ("4.5",), 30),
+    (
+        "multilingual",
+        "4.6",
+        "multilingual_comparisons.json",
+        ("finnish-01", "persian-01"),
+        ("4.6",),
+        20,
+    ),
+    (
+        "source_explicit",
+        "4.7",
+        "source_explicit_comparisons.json",
+        ("source-explicit-01",),
+        ("4.7",),
+        20,
+    ),
 )
 QUERY_FIELDS = {
     "paraphrase-01": "paraphrase",
@@ -126,7 +143,8 @@ def verify_evidence(root):
     require(build_supplementary(root) == supplementary, "Supplement differs from approval")
     require(
         primary["final_cumulative_reserved_attempts"]
-        == supplementary["final_cumulative_target_attempts"] == 645,
+        == supplementary["final_cumulative_target_attempts"]
+        == 645,
         "Target accounting changed",
     )
     return frozen, phase4, supplementary
@@ -147,14 +165,15 @@ def baseline_tables(root, frozen, phase4):
         set(endpoint_rows) == {(qid, route) for qid in by_id for route in ROUTES},
         "Baseline endpoint grid mismatch",
     )
-    comparison = unique_index(report["context_comparison"]["per_question"],
-                              lambda row: row["question_id"])
+    comparison = unique_index(
+        report["context_comparison"]["per_question"], lambda row: row["question_id"]
+    )
     grouped = {qid: {} for qid in by_id}
     for score in metrics:
         q = by_id[score["question_id"]]
         for field in ("question_type", "difficulty", "source_document_ids"):
             require(score[field] == q[field], f"Score metadata mismatch: {field}")
-        key = f'{score["judge_role"]}_{score["metric"]}'
+        key = f"{score['judge_role']}_{score['metric']}"
         require(key not in grouped[q["question_id"]], "Duplicate baseline score")
         grouped[q["question_id"]][key] = score["score"]
     questions = []
@@ -178,13 +197,24 @@ def baseline_tables(root, frozen, phase4):
             }
         questions.append(
             {
-                **{key: q[key] for key in (
-                    "question_id", "question", "question_type", "question_subtype",
-                    "difficulty", "categories", "source_document_ids",
-                    "reference_answer", "expected_response_behavior",
-                    "answerability_classification", "final_acceptance_status",
-                    "essential_reference_claims", "numerical_answer_tolerances",
-                )},
+                **{
+                    key: q[key]
+                    for key in (
+                        "question_id",
+                        "question",
+                        "question_type",
+                        "question_subtype",
+                        "difficulty",
+                        "categories",
+                        "source_document_ids",
+                        "reference_answer",
+                        "expected_response_behavior",
+                        "answerability_classification",
+                        "final_acceptance_status",
+                        "essential_reference_claims",
+                        "numerical_answer_tolerances",
+                    )
+                },
                 "answerable": q["question_type"] != "unanswerable",
                 "dataset_artifact": "review/phase1.8/final_evaluation_dataset.jsonl",
                 "endpoints": endpoints,
@@ -261,20 +291,20 @@ def robustness_tables(phase4, live, baseline, by_id, aliases):
     trials_output, pairs_output = [], []
     for label, phase, artifact, trials, phases, count in TRIAL_GROUPS:
         archived = read_json(phase4[phase][artifact])
-        records = [
-            record for source in phases for record in live[source][1]
-        ]
+        records = [record for source in phases for record in live[source][1]]
         index = unique_index(
             ((source, record) for source in phases for record in live[source][1]),
-            lambda item: (
-                item[1]["question_id"], item[1]["endpoint"], item[1]["trial_id"]
-            ),
+            lambda item: (item[1]["question_id"], item[1]["endpoint"], item[1]["trial_id"]),
         )
         require(len(index) == count * len(ROUTES) * len(trials), "Trial denominator mismatch")
         cases = [
-            {key: value for key, value in row.items()
-             if key not in {"endpoint", "versions", "comparisons"}}
-            for row in archived if row["endpoint"] == "generation"
+            {
+                key: value
+                for key, value in row.items()
+                if key not in {"endpoint", "versions", "comparisons"}
+            }
+            for row in archived
+            if row["endpoint"] == "generation"
         ]
         require(len(cases) == count, "Robustness cohort size changed")
         for case in cases:
@@ -288,36 +318,54 @@ def robustness_tables(phase4, live, baseline, by_id, aliases):
         for row in archived:
             qid, route = row["question_id"], row["endpoint"]
             identity = {
-                "experiment": label, "question_id": qid, "endpoint": route,
-                "question_type": row["question_type"], "difficulty": row["difficulty"],
+                "experiment": label,
+                "question_id": qid,
+                "endpoint": route,
+                "question_type": row["question_type"],
+                "difficulty": row["difficulty"],
             }
             for trial in trials:
                 source, record = index[qid, route, trial]
-                trials_output.append({
-                    **identity,
-                    "trial_id": trial,
-                    "query": row[QUERY_FIELDS.get(trial, "question")],
-                    **row["versions"][trial],
-                    "generated_answer": record.get("generated_answer"),
-                    **record_link(source, live[source][0], record),
-                })
+                trials_output.append(
+                    {
+                        **identity,
+                        "trial_id": trial,
+                        "query": row[QUERY_FIELDS.get(trial, "question")],
+                        **row["versions"][trial],
+                        "generated_answer": record.get("generated_answer"),
+                        **record_link(source, live[source][0], record),
+                    }
+                )
             for pair, values in row["comparisons"].items():
                 left, right = pair.split("__")
-                pairs_output.append({
-                    **identity,
-                    "left_trial": left,
-                    "right_trial": right,
-                    "left_raw_reference": row["versions"][left]["raw_response_record_reference"],
-                    "right_raw_reference": row["versions"][right]["raw_response_record_reference"],
-                    "comparison_artifact": f"review/phase{phase}/{artifact}",
-                    **values,
-                })
-    unique_index(trials_output, lambda r: (
-        r["experiment"], r["question_id"], r["endpoint"], r["trial_id"]
-    ))
-    unique_index(pairs_output, lambda r: (
-        r["experiment"], r["question_id"], r["endpoint"], r["left_trial"], r["right_trial"]
-    ))
+                pairs_output.append(
+                    {
+                        **identity,
+                        "left_trial": left,
+                        "right_trial": right,
+                        "left_raw_reference": row["versions"][left][
+                            "raw_response_record_reference"
+                        ],
+                        "right_raw_reference": row["versions"][right][
+                            "raw_response_record_reference"
+                        ],
+                        "comparison_artifact": f"review/phase{phase}/{artifact}",
+                        **values,
+                    }
+                )
+    unique_index(
+        trials_output, lambda r: (r["experiment"], r["question_id"], r["endpoint"], r["trial_id"])
+    )
+    unique_index(
+        pairs_output,
+        lambda r: (
+            r["experiment"],
+            r["question_id"],
+            r["endpoint"],
+            r["left_trial"],
+            r["right_trial"],
+        ),
+    )
     return trials_output, pairs_output
 
 
@@ -329,20 +377,28 @@ def diagnostic_tables(live):
         target = functionality if prefix.endswith("functionality") else retrieval
         for record in live[phase][1]:
             item = {
-                key: value for key, value in record.items()
+                key: value
+                for key, value in record.items()
                 if key not in {"generation_contexts", "retrieved_contexts"}
             }
-            target.append({
-                **item,
-                **record_link(phase, prefix, record),
-                **({"strategy": record.get("strategy", "filename_title")}
-                   if target is retrieval else {}),
-            })
+            target.append(
+                {
+                    **item,
+                    **record_link(phase, prefix, record),
+                    **(
+                        {"strategy": record.get("strategy", "filename_title")}
+                        if target is retrieval
+                        else {}
+                    ),
+                }
+            )
     unique_index(functionality, lambda row: (row["case_id"], row["endpoint"]))
     unique_index(retrieval, lambda row: (row["document_id"], row["strategy"]))
-    require(Counter(row["strategy"] for row in retrieval) == {
-        "filename_title": 40, "metadata": 40, "topic": 40
-    }, "Retrievability strategy coverage mismatch")
+    require(
+        Counter(row["strategy"] for row in retrieval)
+        == {"filename_title": 40, "metadata": 40, "topic": 40},
+        "Retrievability strategy coverage mismatch",
+    )
     return functionality, retrieval
 
 
@@ -369,9 +425,9 @@ def build_evidence(root=ROOT):
         "status": "offline_evidence_prepared",
         "schema_version": "1.0.0",
         "row_counts": counts,
-        "baseline_answerability": dict(Counter(
-            "answerable" if q["answerable"] else "unanswerable" for q in questions
-        )),
+        "baseline_answerability": dict(
+            Counter("answerable" if q["answerable"] else "unanswerable" for q in questions)
+        ),
         "canonical_score_summary": metric_summary,
         "target_attempts": 645,
         "phase4_attempts": 445,
@@ -449,17 +505,24 @@ def main():
     tables, summary = build_evidence()
     exported = verify_export(ROOT, tables, summary) if args.verify_export else None
     output = (
-        None if args.verify_only or args.verify_export
+        None
+        if args.verify_only or args.verify_export
         else str(write_outputs(ROOT, tables, summary))
     )
-    print(json.dumps({
-        "status": summary["status"],
-        "row_counts": summary["row_counts"],
-        "target_attempts": summary["target_attempts"],
-        "new_requests": 0,
-        "verified_export_artifacts": exported,
-        "output": output,
-    }, indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": summary["status"],
+                "row_counts": summary["row_counts"],
+                "target_attempts": summary["target_attempts"],
+                "new_requests": 0,
+                "verified_export_artifacts": exported,
+                "output": output,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

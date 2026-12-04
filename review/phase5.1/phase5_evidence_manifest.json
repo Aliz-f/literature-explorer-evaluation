@@ -1,0 +1,207 @@
+{
+  "artifacts": [
+    {
+      "bytes": 618420,
+      "file": "baseline_questions.jsonl",
+      "sha256": "c75945467bd3eea404a24af02a77cbf38648ea2c981fa0a55e8bd2498d5c603b"
+    },
+    {
+      "bytes": 1532112,
+      "file": "canonical_scores.jsonl",
+      "sha256": "5a5f043d4049baf76a056db4f922500d8f5be1758b06a44bfd47b2e8f3dc114e"
+    },
+    {
+      "bytes": 30633,
+      "file": "functionality_cases.jsonl",
+      "sha256": "f5ca4a252648a7bdbd2c685ff28903beb134a278cf2195761a3748dc931fffe7"
+    },
+    {
+      "bytes": 207089,
+      "file": "retrievability_probes.jsonl",
+      "sha256": "7e2ef42676f1b5443276238a83bb1aacdd4cf07a69689064668e7c2e066eaba7"
+    },
+    {
+      "bytes": 210549,
+      "file": "robustness_pairs.jsonl",
+      "sha256": "9b1b177f86fcf9f8f5f6312c4426d97819ffd5f3793e9320aa3943536808e9ac"
+    },
+    {
+      "bytes": 587826,
+      "file": "robustness_trials.jsonl",
+      "sha256": "08ea1df75031805390015521c5130d3c9292482645a4df33fcdb794c98783b43"
+    }
+  ],
+  "baseline_answerability": {
+    "answerable": 90,
+    "unanswerable": 10
+  },
+  "canonical_score_summary": {
+    "answerable_means": {
+      "primary": {
+        "answer_relevancy": 0.7487392367896427,
+        "context_precision_with_reference": 0.647515432067486,
+        "context_recall": 0.6519408369408369,
+        "factual_correctness": 0.4166666666666667,
+        "faithfulness": 0.72921548767137
+      },
+      "secondary": {
+        "answer_relevancy": 0.7235752501514706,
+        "context_precision_with_reference": 0.5314043209617383,
+        "context_recall": 0.6704545454545454,
+        "factual_correctness": 0.512,
+        "faithfulness": 0.8155063120478497
+      }
+    },
+    "applicable_assessments": {
+      "primary": 559,
+      "secondary": 466
+    },
+    "corrected_answer_relevancy_per_judge": {
+      "primary": 93,
+      "secondary": 93
+    },
+    "direct_response_relevancy": 93,
+    "historical_standard_rows_excluded": 30,
+    "input_fingerprint": "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4",
+    "not_applicable_standard_rows": {
+      "primary": 44,
+      "secondary": 44
+    },
+    "row_count": 1113,
+    "standard_applicable_per_judge": {
+      "primary": 456,
+      "secondary": 456
+    },
+    "standard_rows_per_judge": {
+      "primary": 500,
+      "secondary": 500
+    },
+    "status": "verified",
+    "structured_abstention_per_judge": {
+      "primary": 10,
+      "secondary": 10
+    }
+  },
+  "chronological_request_accounting": [
+    {
+      "cumulative_end": 200,
+      "cumulative_start": 0,
+      "experiment": "frozen baseline collection",
+      "phase": "1-2",
+      "reserved_attempts": 200
+    },
+    {
+      "cumulative_end": 204,
+      "cumulative_start": 200,
+      "experiment": "initial functionality",
+      "phase": "4.2.1",
+      "reserved_attempts": 4
+    },
+    {
+      "cumulative_end": 209,
+      "cumulative_start": 204,
+      "experiment": "functionality continuation",
+      "phase": "4.2.2",
+      "reserved_attempts": 5
+    },
+    {
+      "cumulative_end": 249,
+      "cumulative_start": 209,
+      "experiment": "initial retrievability",
+      "phase": "4.3",
+      "reserved_attempts": 40
+    },
+    {
+      "cumulative_end": 289,
+      "cumulative_start": 249,
+      "experiment": "initial consistency",
+      "phase": "4.4",
+      "reserved_attempts": 40
+    },
+    {
+      "cumulative_end": 369,
+      "cumulative_start": 289,
+      "experiment": "supplementary consistency",
+      "phase": "4.4.4",
+      "reserved_attempts": 80
+    },
+    {
+      "cumulative_end": 385,
+      "cumulative_start": 369,
+      "experiment": "supplementary functionality",
+      "phase": "4.2.4",
+      "reserved_attempts": 16
+    },
+    {
+      "cumulative_end": 465,
+      "cumulative_start": 385,
+      "experiment": "supplementary retrievability",
+      "phase": "4.3.2",
+      "reserved_attempts": 80
+    },
+    {
+      "cumulative_end": 525,
+      "cumulative_start": 465,
+      "experiment": "paraphrases",
+      "phase": "4.5",
+      "reserved_attempts": 60
+    },
+    {
+      "cumulative_end": 605,
+      "cumulative_start": 525,
+      "experiment": "multilingual",
+      "phase": "4.6",
+      "reserved_attempts": 80
+    },
+    {
+      "cumulative_end": 645,
+      "cumulative_start": 605,
+      "experiment": "source explicit",
+      "phase": "4.7",
+      "reserved_attempts": 40
+    }
+  ],
+  "limitations": [
+    "Baseline questions, canonical score rows, fresh endpoint trials and pair comparisons have different statistical units; do not pool their denominators.",
+    "Canonical null scores mean not applicable; absent supplementary metric keys are not assessed. Do not convert either to zero.",
+    "Corrected Answer Relevancy is canonical; original scores remain available.",
+    "Source identifiers and lexical overlap do not measure semantic correctness.",
+    "Historical latencies are observed request timings, not isolated server time.",
+    "Artifact links refer to reconstructed logical files in immutable review manifests."
+  ],
+  "network_requests": {
+    "embedding": 0,
+    "judge": 0,
+    "target": 0
+  },
+  "phase": "5.1",
+  "phase3_freeze_sha256": "be547a8cc58930616a767a879753460cb69c5b29c83eeb1bf84f0f8ddb52c37a",
+  "phase4_attempts": 445,
+  "phase4_manifest_sha256": {
+    "4.1": "3530b6cbd60e17cbb31eaa7e56f1f08ff1a15e72590b85b16df4d52f9be3df31",
+    "4.2.1": "572820efe0e486d9f6955684ff9201443928ac39cd3002857d4342f376097020",
+    "4.2.2": "49203adcb7ee70656d112a06029724b15a9f1af520d7e0dd8d238a4c531fb38a",
+    "4.2.4": "2a3669d88565b21372abba5a4ce512c982f9c4e3879fff016fff4eab994ee0ab",
+    "4.3": "5c48bab3bd468d70abfd037305ee24821b572bde4740350f3a70c308a3dff741",
+    "4.3.2": "ccbc2f525134408193251948c793794dc77b8c74fd0b213d7501b43d167c7eaa",
+    "4.4.1": "8ca90ef514baa04f0c490ca35e36f73970567c4594720083bb25d740f07fa9e0",
+    "4.4.2": "521205bdb8be125456d9e9ce97274c74e7230635bbfc6092b7943bff628a4f88",
+    "4.4.4": "de41bb6d8cc8e2615990208c670c9b1f0afe8ed505a6ae0304834ba8099c0064",
+    "4.5": "6d68c89da08fa1cb034fbc2e78e56d076b32d690223b4c37ddb53916b9f14712",
+    "4.6": "17586daf505c06da71d321e38ff81adb7f4584ba1f19b71c55209fa39730d532",
+    "4.7": "0059e8c1391e5ea257204dd537f1d8fab63ffd2a1efb42a138e9c84712bc0b8e",
+    "4.8": "0a27bc1a5fa6595f9bd3da39d5f3c9bfbe4ec355d3751f1a2c67531a12fdf1a7",
+    "4.8.1": "dce8be8d2d9720999a77bae6e62498b7201766ee9e14f8d685588114ab8aae73"
+  },
+  "row_counts": {
+    "baseline_questions": 100,
+    "canonical_scores": 1113,
+    "functionality_cases": 24,
+    "retrievability_probes": 120,
+    "robustness_pairs": 400,
+    "robustness_trials": 300
+  },
+  "schema_version": "1.0.0",
+  "status": "offline_evidence_prepared",
+  "target_attempts": 645
+}

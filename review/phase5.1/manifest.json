@@ -1,0 +1,142 @@
+{
+  "phase": "5.1",
+  "private_review_only": true,
+  "artifacts": [
+    {
+      "artifact": "baseline_questions.jsonl",
+      "source": "results/private/baseline_questions.jsonl",
+      "bytes": 618420,
+      "sha256": "c75945467bd3eea404a24af02a77cbf38648ea2c981fa0a55e8bd2498d5c603b",
+      "parts": [
+        {
+          "file": "baseline_questions.part001.jsonl",
+          "bytes": 259413,
+          "sha256": "fec7ef1614dea9c8cb91aec6a46218d3a1a6701ae3fbb98fa1fe67ae1af68902"
+        },
+        {
+          "file": "baseline_questions.part002.jsonl",
+          "bytes": 258886,
+          "sha256": "04e43bcbf458f663d1caffaefd1c1d92c65d25a3fff18631700020c193f998be"
+        },
+        {
+          "file": "baseline_questions.part003.jsonl",
+          "bytes": 100121,
+          "sha256": "4bae55beaa8faa0afd91dd6f577795f2b115492e03339ea6aa59c85adc7f1439"
+        }
+      ]
+    },
+    {
+      "artifact": "canonical_scores.jsonl",
+      "source": "results/private/canonical_scores.jsonl",
+      "bytes": 1532112,
+      "sha256": "5a5f043d4049baf76a056db4f922500d8f5be1758b06a44bfd47b2e8f3dc114e",
+      "parts": [
+        {
+          "file": "canonical_scores.part001.jsonl",
+          "bytes": 261375,
+          "sha256": "65757e78697961a433c97780c054d81b8b1068a8939867293bb603e5c0cf1978"
+        },
+        {
+          "file": "canonical_scores.part002.jsonl",
+          "bytes": 261483,
+          "sha256": "83100480a7a21cd4e77bfb678de73667bc7f207f363570b07ab3006b0d111989"
+        },
+        {
+          "file": "canonical_scores.part003.jsonl",
+          "bytes": 262058,
+          "sha256": "68abb959449ba76c0799ede56b47e89af70aa4baf0a58ffed6b26da2cf5245a4"
+        },
+        {
+          "file": "canonical_scores.part004.jsonl",
+          "bytes": 261130,
+          "sha256": "efb00f570ecfb1523bfe4ddcb7655f28839a9b4672353681885df516c205cec0"
+        },
+        {
+          "file": "canonical_scores.part005.jsonl",
+          "bytes": 262018,
+          "sha256": "e447b1acaa906e84036789269f120b2ebf3529b6fa084a9c6e38864a2361ca53"
+        },
+        {
+          "file": "canonical_scores.part006.jsonl",
+          "bytes": 224048,
+          "sha256": "d24bdf1b6d2bfca9bd292c5610504953b5d23fbff52bff474249ee7712091bd8"
+        }
+      ]
+    },
+    {
+      "artifact": "functionality_cases.jsonl",
+      "source": "results/private/functionality_cases.jsonl",
+      "bytes": 30633,
+      "sha256": "f5ca4a252648a7bdbd2c685ff28903beb134a278cf2195761a3748dc931fffe7",
+      "parts": [
+        {
+          "file": "functionality_cases.jsonl",
+          "bytes": 30633,
+          "sha256": "f5ca4a252648a7bdbd2c685ff28903beb134a278cf2195761a3748dc931fffe7"
+        }
+      ]
+    },
+    {
+      "artifact": "phase5_evidence_manifest.json",
+      "source": "results/private/phase5_evidence_manifest.json",
+      "bytes": 6693,
+      "sha256": "e41aaac58f5c7d4b44b875c99146700bb837228409ee8f9fe8280d5255232c6b",
+      "parts": [
+        {
+          "file": "phase5_evidence_manifest.json",
+          "bytes": 6693,
+          "sha256": "e41aaac58f5c7d4b44b875c99146700bb837228409ee8f9fe8280d5255232c6b"
+        }
+      ]
+    },
+    {
+      "artifact": "retrievability_probes.jsonl",
+      "source": "results/private/retrievability_probes.jsonl",
+      "bytes": 207089,
+      "sha256": "7e2ef42676f1b5443276238a83bb1aacdd4cf07a69689064668e7c2e066eaba7",
+      "parts": [
+        {
+          "file": "retrievability_probes.jsonl",
+          "bytes": 207089,
+          "sha256": "7e2ef42676f1b5443276238a83bb1aacdd4cf07a69689064668e7c2e066eaba7"
+        }
+      ]
+    },
+    {
+      "artifact": "robustness_pairs.jsonl",
+      "source": "results/private/robustness_pairs.jsonl",
+      "bytes": 210549,
+      "sha256": "9b1b177f86fcf9f8f5f6312c4426d97819ffd5f3793e9320aa3943536808e9ac",
+      "parts": [
+        {
+          "file": "robustness_pairs.jsonl",
+          "bytes": 210549,
+          "sha256": "9b1b177f86fcf9f8f5f6312c4426d97819ffd5f3793e9320aa3943536808e9ac"
+        }
+      ]
+    },
+    {
+      "artifact": "robustness_trials.jsonl",
+      "source": "results/private/robustness_trials.jsonl",
+      "bytes": 587826,
+      "sha256": "08ea1df75031805390015521c5130d3c9292482645a4df33fcdb794c98783b43",
+      "parts": [
+        {
+          "file": "robustness_trials.part001.jsonl",
+          "bytes": 262062,
+          "sha256": "38d371905fb2d18388dcb906587cfa2bf59aa2c1f6b805a60fb1693480be47f0"
+        },
+        {
+          "file": "robustness_trials.part002.jsonl",
+          "bytes": 261772,
+          "sha256": "7f4f981806c1854240f880e216acf5a99b05f9b491df31a44abdd7cd9660d792"
+        },
+        {
+          "file": "robustness_trials.part003.jsonl",
+          "bytes": 63992,
+          "sha256": "71e75b9f4f404802d732b4a9f3cf302517c838e79f9c0c84cac5d54af6a451c3"
+        }
+      ]
+    }
+  ]
+}
