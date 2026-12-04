@@ -7,7 +7,7 @@ required snapshot groups preserves original hashes and allows the existing Phase
 to run on a clean package, rather than modifying archived records. Direct reconstructed files
 make assessment easier; they are redundant with the pinned parts, not new experiments.
 
-Run locally after fetching phase6:
+Run locally after fetching phase6 from a clean committed checkout (untracked files are not included):
 
 ```bash
 uv sync --locked --python 3.11
@@ -40,3 +40,7 @@ extraction check remain Phase 6.7; do not submit the draft package. No final ZIP
 
 See [submission README](submission-readme.md), [appendix](../report/appendix-draft.md),
 and [figure selection](phase6-appendix.md).
+
+## First successful automated verification
+
+At `da50631`, [run 47305395740](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47305395740) passed Ruff, 304 tests, all 36 historical snapshots and all 17 Phase 5 exports. The internal staging preview reproduced 100 questions, 645 raw attempts and 17 analysis artifacts, verified 12 selected figure binaries and 533 manifest-listed files, and scanned 520 text files. No credentials were supplied to CI. The subsequent hardening restricts source selection to committed files and omits the redundant integrated review document; its run must be checked separately. Neither run constitutes a configured local credential audit or human source-sharing/visual review.

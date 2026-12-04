@@ -76,7 +76,7 @@ def load_secrets(path, preview):
 
 
 def copy_file(source, destination):
-    if source.is_symlink() or not source.is_file():
+    if not source.is_file() or any(path.is_symlink() for path in (source, *source.parents)):
         raise ValueError(f"Missing or unsafe source: {source.name}")
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, destination)
@@ -89,16 +89,24 @@ def write_artifact(directory, name, artifact):
 
 
 def stage_files(source, stage):
+    # Stage only from a clean committed source tree, never arbitrary local files.
+    subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=source, check=True)
+    listing = subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", "-z", "HEAD"], cwd=source
+    )
+    tracked = {Path(os.fsdecode(path)) for path in listing.split(b"\0") if path}
     for name in ("pyproject.toml", "uv.lock", ".python-version", ".env.example", ".gitattributes"):
         copy_file(source / name, stage / name)
     copy_file(source / "docs/submission-readme.md", stage / "README.md")
     for folder, suffix in (("src", ".py"), ("schemas", ".json"), ("prompts", ".md")):
-        for path in sorted((source / folder).rglob(f"*{suffix}")):
-            copy_file(path, stage / path.relative_to(source))
-    for path in sorted((source / "docs").glob("*.json")):
-        if path.name != "historical-provenance.json":
-            copy_file(path, stage / path.relative_to(source))
-    for name in ("dataset-finalization.md", "ragas-evaluation.md", "phase5-results-review.md"):
+        for relative in sorted(tracked):
+            if relative.parts[0] == folder and relative.suffix == suffix:
+                copy_file(source / relative, stage / relative)
+    for relative in sorted(tracked):
+        if relative.parent == Path("docs") and relative.suffix == ".json":
+            if relative.name != "historical-provenance.json":
+                copy_file(source / relative, stage / relative)
+    for name in ("dataset-finalization.md", "ragas-evaluation.md"):
         copy_file(source / "docs" / name, stage / "docs" / name)
     for name in (
         "build_canonical_results.py",
@@ -129,8 +137,9 @@ def stage_files(source, stage):
     write_artifact(stage / "data", "test_set.jsonl", dataset["final_evaluation_dataset.jsonl"])
     inputs = stage / "data/experiment_inputs"
     write_artifact(inputs, "baseline.jsonl", dataset["final_rag_requests.jsonl"])
-    for path in sorted((source / "docs").glob("phase4*-cases.json")):
-        copy_file(path, inputs / path.name)
+    for relative in sorted(tracked):
+        if relative.parent == Path("docs") and relative.match("phase4*-cases.json"):
+            copy_file(source / relative, inputs / relative.name)
     raw = stage / "raw_responses"
     baseline = verified["phase2.3"]["rag_raw_responses.jsonl"]
     write_artifact(raw, "phase2.3.jsonl", baseline)
@@ -173,7 +182,7 @@ def build(source, destination, secrets, preview):
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
         stage = Path(temp) / "submission"
-        stage.mkdir()
+        stage.mkdir(mode=0o700)
         count = stage_files(source, stage)
         stage_figures(source, stage)
         checked = 0
