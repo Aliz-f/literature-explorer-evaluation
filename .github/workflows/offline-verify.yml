@@ -1,9 +1,6 @@
-name: Offline integrity
+name: Offline repository verification
 
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -75,12 +72,14 @@ jobs:
               part_count += len(parts)
           print(f"Verified {len(snapshots)} snapshots, {artifact_count} artifacts, {part_count} parts")
           PY
-      - name: Verify Phase 5.1 evidence export
-        if: ${{ hashFiles('src/literature_eval/phase5_evidence.py', 'review/phase5.1/manifest.json') != '' }}
-        run: uv run --locked python -m literature_eval.phase5_evidence --verify-export
-      - name: Verify Phase 5.2–5.4 statistics export
-        if: ${{ hashFiles('src/literature_eval/phase5_statistics.py', 'review/phase5.2.4/manifest.json') != '' }}
-        run: uv run --locked python -m literature_eval.phase5_statistics --verify-export
-      - name: Verify Phase 5.5–5.8 final export
-        if: ${{ hashFiles('src/literature_eval/phase5_final_analysis.py', 'review/phase5.5.8/manifest.json') != '' }}
-        run: uv run --locked python -m literature_eval.phase5_final_analysis --verify-export
+      - name: Verify Phase 5 archives against fresh offline derivations
+        shell: bash
+        run: |
+          set -euo pipefail
+          for item in phase5_evidence:5.1 phase5_statistics:5.2.4 phase5_final_analysis:5.5.8; do
+            module="${item%%:*}"
+            phase="${item#*:}"
+            if [[ -f "src/literature_eval/$module.py" || -f "review/phase$phase/manifest.json" ]]; then
+              uv run --locked python -m "literature_eval.$module" --verify-export
+            fi
+          done

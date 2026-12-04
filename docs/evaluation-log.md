@@ -1359,3 +1359,10 @@ uv setup action was replaced by installation of the same pinned uv version throu
 a minimal independent runner smoke workflow was added to help distinguish runner-start
 problems from repository code. No payment, permissions, repository visibility, frozen data,
 score, dependency lock or approval pin changed. Remote execution remains unverified.
+
+Runner smoke [run 47297715778](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47297715778)
+at `0aa3ecd5` succeeded (one job and three successful steps). A hosted runner is available
+for the private repository; the old full workflow had no run for the same commit. Replaced
+the old workflow file with `offline-verify.yml`, simplified event registration and Phase 5
+shell guards, and retained every required verification stage. This is a workflow-level
+remediation attempt, not a confirmed root cause or a claim that the full suite passed.

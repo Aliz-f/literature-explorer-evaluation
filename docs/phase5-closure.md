@@ -120,7 +120,7 @@ also returned zero. The workflow is active; the ten latest Phase 5 runs all repo
 This establishes a pre-job symptom, not a particular billing, syntax, permission or runner cause.
 No failing Python command or job log is available.
 
-The revised [workflow](../.github/workflows/offline-integrity.yml) retains lint, formatting,
+The revised [workflow](../.github/workflows/offline-verify.yml) retains lint, formatting,
 network-guarded tests, the Phase 3 freeze, canonical results, frozen restoration, pre-Phase-4
 audit and historical provenance checks. It adds named stages, manual dispatch, headless plotting,
 a 30-minute timeout, read-only permissions, all-snapshot integrity checks, and explicit
@@ -140,7 +140,16 @@ file changes or by manual dispatch once on the default branch. If it also fails 
 starts, the problem is not established to be a Python test or dependency failure; the
 run-level error and account/repository runner configuration require inspection.
 
-If the next run still has zero jobs, open its Actions summary in the repository and inspect
+The minimal runner smoke check [passed](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47297715778)
+at `0aa3ecd5` with one successfully completed runner job and three successful steps. A hosted
+runner can therefore execute in this repository. The original integrity workflow did not
+produce a new run for that same commit. To eliminate stale workflow registration and simplify
+trigger/step validation, the integrity workflow is replaced by `offline-verify.yml`, retaining
+all checks and using a plain event list plus a shell guard for historical phase availability.
+The old workflow file is removed; its historical run links are retained. The complete workflow
+still needs its own successful run; a smoke pass alone is not regression sign-off.
+
+If the next full run still has zero jobs, open its Actions summary in the repository and inspect
 the run-level error banner. Check repository Settings > Actions > General for allowed actions
 and runner policy, and personal Settings > Billing and licensing for usage, budgets or payment
 restrictions. No account policy or billing change was made. If the run reports a workflow
