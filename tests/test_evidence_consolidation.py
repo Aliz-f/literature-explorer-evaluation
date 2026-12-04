@@ -8,7 +8,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from literature_eval.phase5_evidence import (
+from literature_eval.evidence_consolidation import (
     TABLE_COUNTS,
     build_evidence,
     digest,

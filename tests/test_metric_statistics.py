@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from literature_eval.phase5_statistics import (
+from literature_eval.metric_statistics import (
     abstention_agreement,
     build_statistics,
     correlation,

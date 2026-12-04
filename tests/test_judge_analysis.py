@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts import analyze_phase3 as analysis
+from scripts import analyze_judge_results as analysis
 
 
 class Phase3AnalysisTests(unittest.TestCase):

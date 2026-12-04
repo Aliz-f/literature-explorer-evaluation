@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from literature_eval.phase4_supplementary import (
+from literature_eval.system_robustness_analysis import (
     build_supplementary,
     functionality_rows,
     source_metric_rows,

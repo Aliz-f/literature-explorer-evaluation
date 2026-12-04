@@ -7,15 +7,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from literature_eval.phase5_evidence import digest
-from literature_eval.phase5_final_analysis import (
+from literature_eval.evidence_consolidation import digest
+from literature_eval.integrated_analysis import (
     build_analysis,
     serialized_outputs,
     source_summary,
     transitions,
     write_outputs,
 )
-from literature_eval.phase5_visualization import FIGURES, render_figures, verify_figures
+from literature_eval.evaluation_visualization import FIGURES, render_figures, verify_figures
 
 
 class Phase5FinalAnalysisTests(unittest.TestCase):
