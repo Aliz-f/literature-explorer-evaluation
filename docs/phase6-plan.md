@@ -1,6 +1,6 @@
 # Phase 6 — Report and submission
 
-Status: 6.1–6.4 implemented as a reviewable Markdown report draft; 6.5–6.8 pending.
+Status: 6.1–6.4 implemented as a reviewable Markdown report draft; 6.5–6.6 implemented; local audit/visual review and 6.7–6.8 pending.
 Baseline: `c251051a61f30b0d751d227f9979b9fce4c6aa3d` (Phase 5 merged into main, all 302 tests passed).
 No additional target, judge or embedding requests; no changes to frozen evidence.
 
@@ -16,8 +16,8 @@ Deliver report (PDF or DOCX), executable code with README, complete actual test 
 | 6.2 | Approach: dataset, reference provenance, metric selection and routing, judge models, system test design | Draft complete |
 | 6.3 | Findings: numeric results with denominators, median and spread, concrete cases, limitations | Draft complete |
 | 6.4 | Conditional UI verdict, six prioritized actions with verification checks | Draft complete |
-| 6.5 | Select appendix content, verify and visually inspect existing figures, preserve provenance | Pending |
-| 6.6 | Build minimal reproducible submission staging directory, restore approved inputs and response data, audit secrets and source-sharing rights, document redactions | Pending |
+| 6.5 | [Appendix and figure selection](phase6-appendix.md); automated rendering and integrity checks; local visual review pending | Implemented |
+| 6.6 | [Private staging builder and independent verifier](phase6-submission.md); configured audit and source-sharing review pending locally | Implemented |
 | 6.7 | Populate supplied DOCX template, render PDF, inspect pages, verify all numbers, run independent clean-package reproduction and test ZIP | Pending |
 | 6.8 | Final student review, Moodle handoff, closure record, merge only after approval | Pending |
 

@@ -1,0 +1,145 @@
+"""Verify the standalone submission and reproduce frozen Phase 5 analyses offline."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import socket
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def jsonl(data):
+    return [json.loads(line) for line in data.decode("utf-8").split("\n") if line.strip()]
+
+
+def files(root):
+    result = set()
+    for directory, dirs, names in os.walk(root):
+        dirs[:] = [name for name in dirs if name not in {".venv", "__pycache__", ".ruff_cache"}]
+        for name in dirs + names:
+            require(not (Path(directory) / name).is_symlink(), "Unsafe package symlink")
+        for name in names:
+            relative = (Path(directory) / name).relative_to(root).as_posix()
+            if relative != "manifest.json":
+                result.add(relative)
+    return result
+
+
+def verify_manifest(root):
+    manifest = json.loads((root / "manifest.json").read_bytes())
+    entries = manifest["files"]
+    paths = {item["path"] for item in entries}
+    require(len(paths) == len(entries), "Duplicate manifest entry")
+    require(paths == files(root), "Package file inventory differs from manifest")
+    for item in entries:
+        data = (root / item["path"]).read_bytes()
+        require(
+            len(data) == item["bytes"] and digest(data) == item["sha256"],
+            f"Package hash mismatch: {item['path']}",
+        )
+    return len(entries)
+
+
+class OfflineSocket(socket.socket):
+    def connect(self, address):
+        if self.family in {socket.AF_INET, socket.AF_INET6}:
+            raise RuntimeError("Submission reproduction forbids outbound connections")
+        return super().connect(address)
+
+    def connect_ex(self, address):
+        if self.family in {socket.AF_INET, socket.AF_INET6}:
+            raise RuntimeError("Submission reproduction forbids outbound connections")
+        return super().connect_ex(address)
+
+
+def blocked_connection(*args, **kwargs):
+    raise RuntimeError("Submission reproduction forbids outbound connections")
+
+
+def verify(root):
+    count = verify_manifest(root)
+    sys.path.insert(0, str(root / "src"))
+    socket.socket = OfflineSocket
+    socket.create_connection = blocked_connection
+    # Import from the extracted source tree, not the original checkout.
+    from literature_eval import phase5_evidence, phase5_final_analysis, phase5_statistics
+    from literature_eval.artifact_integrity import verify_snapshot
+
+    dataset = verify_snapshot(root / "review/phase1.8")
+    direct = (root / "data/test_set.jsonl").read_bytes()
+    require(direct == dataset["final_evaluation_dataset.jsonl"].data, "Dataset export mismatch")
+    questions = jsonl(direct)
+    require(
+        len(questions) == 100
+        and len({row["question_id"] for row in questions}) == 100
+        and sum(row["question_type"] == "unanswerable" for row in questions) == 10,
+        "Dataset scope mismatch",
+    )
+    raw_sources = [("2.3", "rag_raw_responses.jsonl", 200)]
+    raw_sources.extend(
+        (phase, f"{prefix}_raw_responses.jsonl", attempts)
+        for phase, prefix, attempts, _cases in phase5_evidence.LIVE
+    )
+    ids = set()
+    for phase, artifact, attempts in raw_sources:
+        raw = (root / f"raw_responses/phase{phase}.jsonl").read_bytes()
+        original = verify_snapshot(root / f"review/phase{phase}")[artifact]
+        require(raw == original.data, f"Raw export mismatch: phase{phase}")
+        records = jsonl(raw)
+        require(len(records) == attempts, f"Raw attempt count mismatch: phase{phase}")
+        for row in records:
+            identity = row["record_id"]
+            require(identity not in ids, "Duplicate raw record ID")
+            ids.add(identity)
+    require(len(ids) == 645, "Historical raw attempt total differs")
+    for phase in ("phase5.1", "phase5.2.4", "phase5.5.8"):
+        for name, artifact in verify_snapshot(root / "review" / phase).items():
+            require(
+                (root / "results/evidence" / name).read_bytes() == artifact.data,
+                f"Evidence export mismatch: {name}",
+            )
+    tables, summary = phase5_evidence.build_evidence(root)
+    evidence = phase5_evidence.verify_export(root, tables, summary)
+    statistics, summary = phase5_statistics.build_statistics(root)
+    metrics = phase5_statistics.verify_export(root, statistics, summary)
+    analysis = phase5_final_analysis.build_analysis(root)
+    final = phase5_final_analysis.verify_export(root, analysis)
+    require((evidence, metrics, final) == (7, 5, 5), "Unexpected analysis export counts")
+    chart = (root / "results/evidence/phase5_chart_data.json").read_bytes()
+    figure_dir = root / "report/figures"
+    manifest = json.loads((figure_dir / "figure_manifest.json").read_bytes())
+    require(manifest["chart_data_sha256"] == digest(chart), "Figure chart provenance mismatch")
+    require(len(manifest["artifacts"]) == 12, "Unexpected figure count")
+    for item in manifest["artifacts"]:
+        require(Path(item["file"]).name == item["file"], "Unsafe figure filename")
+        data = (figure_dir / item["file"]).read_bytes()
+        require(
+            len(data) == item["bytes"] and digest(data) == item["sha256"],
+            "Figure integrity mismatch",
+        )
+    return {
+        "status": "submission_reproduction_passed",
+        "manifest_files": count,
+        "questions": len(questions),
+        "raw_attempts": len(ids),
+        "verified_analysis_artifacts": evidence + metrics + final,
+        "selected_figure_files": 12,
+        "new_requests": 0,
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(verify(ROOT), indent=2, sort_keys=True))

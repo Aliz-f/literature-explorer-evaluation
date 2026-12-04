@@ -24,7 +24,7 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
 | 4 — Overall system tests | Complete; all experiments and synthesis approved |
 | 5 — Comprehensive analysis | Complete; all eight subphases verified and merged into main |
-| 6 — Report and submission | 6.1–6.4 draft complete; 6.5–6.8 pending |
+| 6 — Report and submission | 6.1–6.4 draft complete; 6.5–6.6 implemented; 6.7–6.8 pending |
 
 ## Phase 0 — Project initialization
 
@@ -1409,3 +1409,7 @@ See [Phase 5 closure](phase5-closure.md). Phase 6 is next.
 ## Phase 6.1–6.4 — 2026-12-04
 
 Phase 5 merged into main at `c251051a61f30b0d751d227f9979b9fce4c6aa3d`; latest Phase 5 CI run 47299547234 completed successfully. Created phase6 from that baseline. Reviewed supplied private assignment and report template, and frozen Phase 5 results, exact case records, dataset and metric methodology. Added the [Phase 6 plan](phase6-plan.md), [evidence map](report-evidence-map.md) and [report draft](../report/evaluation-report-draft.md) with three required sections, measured results, six prioritized actions and provisional AI-use declaration. The student requested a maximum three-page draft; template says two pages, so final page allowance remains a submission gate. Actual page count not rendered. Student details and AI statement require confirmation. No new requests, no code, archive, score or dependency changes. Remaining phases: appendix/figure inspection, sanitized package, template rendering, independent reproduction, final review and submission.
+
+## Phase 6.5–6.6 — 2026-12-04
+
+Added the appendix draft, six-figure selection and private submission builder/independent verifier. The staging design retains 33 pinned dependency snapshots, complete final dataset and reconstructed raw attempt records, original evaluation code, cached score evidence and selected figures. Automated text and encoded-body scanning fails closed; the configured local scan requires actual four secret values. CI can execute internal preview only, without credentials or publication approval. Added regression tests and integrated staging verification into offline CI. Final visual inspection, configured local audit, source-sharing review, student details, rendered report and final ZIP remain pending. No new target, judge or embedding requests; no frozen artifact changes.

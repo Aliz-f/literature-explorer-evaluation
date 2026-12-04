@@ -69,7 +69,7 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
 | 4. Test the overall system | Black-box test results | Complete; evidence approved and final local checks passed |
 | 5. Analyze the results | Statistics, failure analysis and recommendations | Complete; all eight subphases, verified archives and passing full offline CI |
-| 6. Write a report | Report and reproducible submission | 6.1–6.4 draft complete; 6.5–6.8 pending |
+| 6. Write a report | Report and reproducible submission | 6.1–6.4 draft complete; 6.5–6.6 implemented; 6.7–6.8 pending |
 
 See [evaluation plan](docs/evaluation-plan.md), [Phase 4 experiment plan](docs/phase4-plan.md) and [assignment constraints](docs/assignment-constraints.md) for scope and operating rules.
 
@@ -80,7 +80,7 @@ The cumulative accounting is 645 target attempts and zero new Phase 5 requests. 
 [closure record](docs/phase5-closure.md), [roadmap](docs/phase5-plan.md) and
 [integrated results review](docs/phase5-results-review.md). Phase 6.1–6.4 report planning and drafting are complete on `phase6`; see the
 [Phase 6 plan](docs/phase6-plan.md), [evidence map](docs/report-evidence-map.md) and
-[report draft](report/evaluation-report-draft.md). Appendix, packaging, template rendering and submission remain pending. The local report figure files still require local verification
+[report draft](report/evaluation-report-draft.md). Appendix and submission staging tools are implemented; see [figure selection](docs/phase6-appendix.md) and [staging instructions](docs/phase6-submission.md). Final visual review, credential audit, template rendering and submission remain pending. The local report figure files still require local verification
 and visual inspection before report use; the figure renderer and temporary outputs passed CI.
 
 For the complete local equivalent of GitHub Actions (including all historical review snapshots), run

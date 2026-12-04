@@ -64,4 +64,7 @@ for item in phase5_evidence:5.1 phase5_statistics:5.2.4 phase5_final_analysis:5.
     fi
 done
 
+echo "== Private submission staging preview (no credentials) =="
+uv run --locked python scripts/build_submission.py --destination "$work_dir/submission" --internal-preview
+
 echo "Offline repository verification passed."
