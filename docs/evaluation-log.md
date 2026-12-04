@@ -1391,3 +1391,17 @@ and approved sanitized response copies into isolated temporary directories and s
 paths. Removed the integration skip, retained all assertions and the 302-test count.
 No live collection/evaluation code, approved dataset, response bytes, scores or lockfile
 changed. The next full run will independently verify the clean-checkout fix.
+
+### Final Phase 5 clean-checkout sign-off — 2026-12-04
+
+The [successful clean-checkout run 47298891964](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298891964) at commit `0074e97` completed at 08:36:18 UTC. Ruff lint passed, 132 Python files
+were already formatted, and all 302 tests passed (16.097 s), with no failures or skips. The full
+archive stage verified 36 snapshots, 195 logical artifacts and 416 physical parts. The frozen
+Phase 3 and restoration checks passed; 1,113 canonical score rows and all 17 Phase 5 export
+artifacts (7 + 5 + 5) were verified. Each Phase 5 verifier reported 645 cumulative target
+attempts and zero new requests. The figure-rendering regression passed; the local report
+binaries still require local verification and visual inspection. Phase 5 is complete for its
+agreed analysis and verification scope. No historical archive, score, approval pin or dependency
+lock changed. The Node.js 20 deprecation warning in the otherwise successful run motivates
+updating the official checkout/setup-python actions to v6; no new run is claimed until observed.
+See [Phase 5 closure](phase5-closure.md). Phase 6 is next.

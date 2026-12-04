@@ -1,9 +1,9 @@
 # Phase 5 — Integrated results review
 
-**Status:** All Phase 5 subphases implemented; all three Phase 5 archives independently
-integrity-checked. Key final findings match the archived evidence at `239589c`. Final local
-execution was reported by the student, but actual 302-test, Ruff and local figure-verification
-outputs remain unavailable; remote CI is unresolved. See the [closure record](phase5-closure.md).
+**Status:** Phase 5.1–5.8 complete; all three Phase 5 archives independently integrity-checked.
+Key findings match the archived evidence at `239589c`. The [successful clean-checkout run 47298891964](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298891964) at `0074e97` passed all
+302 tests, Ruff, all review snapshot checks and fresh Phase 5 export comparisons. Local report
+figures must still be verified and inspected separately before use. See the [closure record](phase5-closure.md).
 This is a private analytical review, not the final course report. All results reuse frozen
 evidence; cumulative target attempts 645.
 
@@ -150,5 +150,5 @@ not a production certification, human UI evaluation or claim about unobserved in
   independently verified at commit `239589c` (all SHA-256 hashes and lengths matched).
 - [Phase 4 closure](phase4-closure.md) and existing experiment review documents.
 - [Phase 5 plan](phase5-plan.md) contains the final analysis, rendering and private export commands.
-  The [closure record](phase5-closure.md) records the completed archive review and remaining
-  execution evidence. No historical archive or score changed.
+  The [closure record](phase5-closure.md) records the completed archive review and successful
+  clean-checkout execution. No historical archive or score changed.

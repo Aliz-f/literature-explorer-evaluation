@@ -21,7 +21,8 @@ implementation commit `ad92b09` passed 205/205 offline tests, Ruff lint, and for
 38 restorable artifacts, and 1,113 canonical evaluation rows; approved scores and frozen
 inputs are unchanged. H1, H2, H3, H5, and H6 were implemented and tested; H4 and H7 remain
 intentionally deferred. GitHub Actions reported failures without accessible job details;
-the approval is based on successful locally reported checks, not a passing CI run.
+the approval at that time was based on successful locally reported checks. The later Phase 5
+clean-checkout CI pass is documented below.
 
 **Completed Phase 4 experiments:** Phase 4.1 offline baseline analysis is complete and
 locally verified (213 tests passed; the formatting commit is `292c071`). Both routes returned
@@ -49,7 +50,7 @@ independently reviewed. Both Phase 4.8 and 4.8.1 offline syntheses are complete,
 explicitly pinned. All target experiments are complete at 645 cumulative LiteratureExplorer
 requests. Phase 4 is closed for the agreed experimental and evidence scope; see the
 [closure and verification record](docs/phase4-closure.md) for all 14 snapshots, results, approvals
-and successful final local regression sign-off (284 tests, Ruff lint and formatting for 122 files). Remote CI remains unresolved.
+and successful final local regression sign-off (284 tests, Ruff lint and formatting for 122 files). Remote CI had not yet passed at Phase 4 closure; the subsequent Phase 5 CI pass is documented below.
 See the [Phase 4 experiment plan](docs/phase4-plan.md) for the proposed sequence, offline
 commands, acceptance criteria and accounting. The final verified LiteratureExplorer accounting is
 645 requests: 200 baseline plus 25 Phase 4.2, 120 Phase 4.3, 120 Phase 4.4, 60 Phase 4.5,
@@ -67,25 +68,22 @@ during hardening. See [the audit report](docs/pre-phase4-audit.md) and
 | 3. Evaluate the outputs using Ragas | Per-question metric scores and judge validation | Complete (Phase 3.7.5; results frozen) |
 | Pre-Phase-4 hardening | Verified safeguards and regression tests | Complete (agreed scope; locally verified) |
 | 4. Test the overall system | Black-box test results | Complete; evidence approved and final local checks passed |
-| 5. Analyze the results | Statistics, failure analysis and recommendations | All eight subphases implemented; archives independently verified; final execution evidence and remote CI outstanding |
+| 5. Analyze the results | Statistics, failure analysis and recommendations | Complete; all eight subphases, verified archives and passing full offline CI |
 | 6. Write a report | Report and reproducible submission | Not started |
 
 See [evaluation plan](docs/evaluation-plan.md), [Phase 4 experiment plan](docs/phase4-plan.md) and [assignment constraints](docs/assignment-constraints.md) for scope and operating rules.
 
-**Current stage (branch `phase5`):** All eight Phase 5 subphases are implemented. The three
-private archives (`review/phase5.1`, `review/phase5.2.4`, `review/phase5.5.8`) are independently
-integrity-checked; the five final artifacts and key statistical results match the archived
-evidence at `239589c`. The last supplied terminal output confirms 295 passing tests; the student
-subsequently reports executing the final commands, but the 302-test, Ruff and local figure
-verification outputs have not been supplied. The remote workflow failed before any jobs were
-recorded. The workflow now includes explicit Phase 5 export verification; no remote pass is
-claimed. See the [Phase 5 closure and verification record](docs/phase5-closure.md), [roadmap](docs/phase5-plan.md)
-and [integrated results review](docs/phase5-results-review.md). No new target, judge or embedding
-requests are needed. Phase 6 report and submission preparation is next.
+**Current stage (branch `phase5`):** Phase 5 is complete. All eight subphases and the three private
+archives (`review/phase5.1`, `review/phase5.2.4`, `review/phase5.5.8`) are verified. The [successful clean-checkout run 47298891964](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298891964) at `0074e97` passed 302 tests without skips, Ruff lint and formatting (132 Python files), all
+36 review snapshots (195 artifacts, 416 physical parts), and all three Phase 5 export comparisons.
+The cumulative accounting is 645 target attempts and zero new Phase 5 requests. See the
+[closure record](docs/phase5-closure.md), [roadmap](docs/phase5-plan.md) and
+[integrated results review](docs/phase5-results-review.md). Phase 6 report and sanitized
+submission preparation is next. The local report figure files still require local verification
+and visual inspection before report use; the figure renderer and temporary outputs passed CI.
 
 For the complete local equivalent of GitHub Actions (including all historical review snapshots), run
-`bash scripts/verify_offline.sh` with uv installed. The runner smoke check passed; the full
-workflow's pre-job failure remains unresolved. See the closure record for details.
+`bash scripts/verify_offline.sh` with uv installed. No live evaluation credentials are required.
 
 For read-only offline verification of all Phase 5 archives after `uv sync --locked`:
 
@@ -100,7 +98,7 @@ uv run --locked python -m literature_eval.phase5_final_analysis --verify-export
 
 Local figures are intentionally ignored by Git; their 20 PNG/PDF files and manifest can be
 generated and checked using the commands in the roadmap. Do not re-export approved snapshots
-or repeat any live experiments. See the closure record for GitHub Actions troubleshooting.
+or repeat any live experiments. See the closure record for the successful verification and historical CI diagnostics.
 
 ## Local setup
 

@@ -1,6 +1,6 @@
-# Evaluation plan — Phases 1–5 implementation and archive review complete
+# Evaluation plan — Phases 1–5 complete
 
-The six phases below describe the agreed workflow. Phases 1–3 are frozen and approved. Phase 4.1–4.7 experiments are complete and independently reviewed; see the [multilingual](phase4-multilingual-review.md) and [source-explicit](phase4-source-explicit-review.md) reviews for the final live subphases. Phase 4.8 synthesis and Phase 4.8.1 supplement are complete, independently verified and explicitly pinned without modifying earlier archives. Final target accounting is 645 requests, with no further live experiments required. The [Phase 4 closure record](phase4-closure.md) documents verification scope, final evidence, approvals and successful final local regression sign-off (284 tests and Ruff checks; remote CI unresolved). Phase 4 is closed for its agreed experimental and evidence scope. All eight Phase 5 subphases are implemented on branch `phase5`; all three Phase 5 archives have been independently integrity-checked, including the final archive at `239589c`. Key findings were cross-checked against the Phase 5.1 and 5.2–5.4 evidence. The student reports executing the final commands; actual 302-test, Ruff and figure verification output and a passing remote run are not available. See the [Phase 5 closure record](phase5-closure.md), [roadmap](phase5-plan.md) and [integrated results review](phase5-results-review.md). Phase 6 remains planned.
+The six phases below describe the agreed workflow. Phases 1–3 are frozen and approved. Phase 4.1–4.7 experiments are complete and independently reviewed; see the [multilingual](phase4-multilingual-review.md) and [source-explicit](phase4-source-explicit-review.md) reviews. Phase 4.8 and 4.8.1 syntheses are complete, verified and pinned without altering earlier archives. The [Phase 4 closure record](phase4-closure.md) documents the historical local sign-off. Phase 5.1–5.8 are complete: all three Phase 5 archives were independently reviewed, and the [successful clean-checkout run 47298891964](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298891964) at `0074e97` passed all 302 tests, Ruff, full archive integrity and all three fresh export comparisons. The [closure record](phase5-closure.md), [roadmap](phase5-plan.md) and [results review](phase5-results-review.md) document the evidence and limitations. Final accounting is 645 target attempts and zero new Phase 5 requests. Phase 6 report writing and sanitized submission preparation remain planned; verify and visually inspect local report figures before using them.
 
 ## 1. Create a test dataset
 
@@ -46,7 +46,7 @@ Candidate tests: API functionality and schema, latency (both routes), error hand
 
 ## 5. Analyze the results
 
-See [Phase 5 roadmap and evidence preparation](phase5-plan.md) for the linked-table design, approval gates and offline implementation commands. The [closure record](phase5-closure.md) distinguishes verified archive evidence from execution sign-off.
+See [Phase 5 roadmap and evidence preparation](phase5-plan.md) for the linked-table design, approval gates and offline implementation commands. The [closure record](phase5-closure.md) records the verified archive evidence and successful clean-checkout execution.
 
 Aggregate scores by question type and difficulty with sample sizes and missing-score counts. Analyze latency median/spread/tails, document hit rates, consistency, paraphrase robustness and judge disagreement. Review representative concrete failures, including misleading metric scores. Distinguish observed behaviour from suspected retrieval, indexing or generation causes. Discuss uncertainty, sampling limitations and judge limitations. Produce prioritized recommendations supported by evidence and suggest verification tests.
 
@@ -73,4 +73,4 @@ of experiment output directories; individual runs may choose a lower cumulative 
 do not count. Judge and embedding requests are separate. Final verified accounting is 645 target
 requests. The 900-request cap was a project safeguard, not an assignment quota or spending target.
 No additional live experiment is required or authorized. Preserve all frozen evidence and
-archives; remaining work is offline execution sign-off, report writing and sanitized submission preparation.
+archives; remaining work is report writing and sanitized submission preparation.

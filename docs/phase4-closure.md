@@ -1,10 +1,10 @@
 # Phase 4 — Closure and verification record
 
 **Date:** 2026-12-04  
-**Status:** All agreed experiments, evidence reviews, offline syntheses and archive approvals complete. Final local verification complete (student-reported command output); remote CI remains unresolved.  
+**Status:** All agreed experiments, evidence reviews, offline syntheses and archive approvals complete. Final local verification complete (student-reported command output); remote CI had not passed at Phase 4 closure (subsequent Phase 5 CI verification passed).  
 **Reviewed evidence commit:** `cbcb10337ee306d01e8154b050e4d155a46d8fd5` (branch `phase4`).
 
-Phase 4 is closed for its agreed experimental and evidence scope; no further live dispatch is required. The student-reported post-fix Ruff and offline regression checks passed. Remote CI is not claimed to have passed. The approved evidence is ready for Phase 5.
+Phase 4 is closed for its agreed experimental and evidence scope; no further live dispatch is required. The student-reported post-fix Ruff and offline regression checks passed. Remote CI had not passed at the time of this closure. The approved evidence is ready for Phase 5.
 
 ## Evidence integrity
 
@@ -90,5 +90,5 @@ The student supplied actual local terminal output after pulling closure commit `
 
 ## Final post-fix sign-off — 2026-12-04
 
-The student supplied terminal output confirming a fast-forward from `e707178` to `5194afa9789a3548a0a09f5ff2c4f794253882a2`. Ruff lint: all checks passed; Ruff format: 122 files already formatted; offline regression suite: 284 tests passed in 9.196 seconds; supplementary verification: `offline_supplementary_synthesis_complete`, 645 cumulative target attempts, zero new requests. The preceding local freeze, primary synthesis and four approval-pin verification results remain valid because the lint fix did not alter archived data, pins or frozen inputs. These are student-executed checks, not independent local execution by the repository reviewer. Phase 4 is complete and approved for the agreed scope. Remote CI remains unresolved and is not represented as a pass. No further live experiments or local sign-off commands are required for Phase 4. At Phase 4 closure, Phases 5 and 6 were not implemented. See the later
+The student supplied terminal output confirming a fast-forward from `e707178` to `5194afa9789a3548a0a09f5ff2c4f794253882a2`. Ruff lint: all checks passed; Ruff format: 122 files already formatted; offline regression suite: 284 tests passed in 9.196 seconds; supplementary verification: `offline_supplementary_synthesis_complete`, 645 cumulative target attempts, zero new requests. The preceding local freeze, primary synthesis and four approval-pin verification results remain valid because the lint fix did not alter archived data, pins or frozen inputs. These are student-executed checks, not independent local execution by the repository reviewer. Phase 4 is complete and approved for the agreed scope. Remote CI had not passed at this historical sign-off. The subsequent Phase 5 clean-checkout workflow passed all 302 tests and historical archive checks. No further live experiments or local sign-off commands are required for Phase 4. At Phase 4 closure, Phases 5 and 6 were not implemented. See the later
 [Phase 5 closure record](phase5-closure.md) for the current analytical status.
