@@ -1381,3 +1381,13 @@ provenance, all declared review bytes and Phase 5 export regeneration, failing o
 The evaluation code, dependencies, approved data and score archives remain unchanged.
 The successful runner smoke check is not a full CI pass; the exact pre-job diagnostic
 remains unavailable.
+
+The shared-script workflow at `89e2b70` successfully started a real job (run `47298469254`).
+Locked setup and Ruff passed (132 formatted files), but the offline suite reported 302 tests,
+four FileNotFoundError errors and one skip. The collection tests incorrectly depended on
+ignored local Phase 1.8 inputs; the Ragas preparation integration test skipped when private
+files were unavailable. Refactored these five tests to restore verified archived inputs
+and approved sanitized response copies into isolated temporary directories and supply explicit
+paths. Removed the integration skip, retained all assertions and the 302-test count.
+No live collection/evaluation code, approved dataset, response bytes, scores or lockfile
+changed. The next full run will independently verify the clean-checkout fix.

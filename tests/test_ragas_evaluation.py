@@ -16,6 +16,7 @@ import httpx
 from scripts import calibrate_ragas_methodology as calibration
 
 from literature_eval import ragas_evaluation as evaluation
+from literature_eval.artifact_integrity import restore_artifact, verify_snapshot
 from literature_eval.rag_client import load_jsonl
 
 
@@ -52,16 +53,22 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(rows[0]["text"], "before\u2028after")
 
     def test_approved_frozen_inputs_and_responses_prepare_exactly_100(self) -> None:
-        required = (
-            evaluation.DATASET,
-            evaluation.REQUESTS,
-            evaluation.MANIFEST,
-            evaluation.NORMALIZED_RESPONSES,
-            evaluation.RAW_RESPONSES,
-        )
-        if not all(path.is_file() for path in required):
-            self.skipTest("Private frozen integration artifacts are unavailable")
-        records, summary = evaluation.prepare_evaluation_inputs(write=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            dataset = verify_snapshot(evaluation.ROOT / "review/phase1.8")
+            responses = verify_snapshot(evaluation.ROOT / "review/phase2.3")
+            for path in (evaluation.DATASET, evaluation.REQUESTS, evaluation.MANIFEST):
+                restore_artifact(dataset[path.name], root)
+            for path in (evaluation.NORMALIZED_RESPONSES, evaluation.RAW_RESPONSES):
+                restore_artifact(responses[path.name], root)
+            records, summary = evaluation.prepare_evaluation_inputs(
+                dataset_path=root / evaluation.DATASET.name,
+                requests_path=root / evaluation.REQUESTS.name,
+                manifest_path=root / evaluation.MANIFEST.name,
+                normalized_path=root / evaluation.NORMALIZED_RESPONSES.name,
+                raw_path=root / evaluation.RAW_RESPONSES.name,
+                write=False,
+            )
         self.assertEqual(len(records), 100)
         self.assertEqual(summary["answerable_records"], 90)
         self.assertEqual(summary["unanswerable_records"], 10)

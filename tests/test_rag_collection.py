@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +9,7 @@ from unittest.mock import Mock, patch
 import httpx
 
 from literature_eval import rag_collection
+from literature_eval.artifact_integrity import restore_artifact, verify_snapshot
 from literature_eval.config import RAGSettings
 from literature_eval.rag_client import (
     CumulativeRequestBudget,
@@ -18,25 +18,46 @@ from literature_eval.rag_client import (
 )
 
 
+def frozen_inputs(test: unittest.TestCase) -> tuple[Path, Path, Path]:
+    """Restore the exact approved input bytes into an isolated test directory."""
+    temporary = tempfile.TemporaryDirectory()
+    test.addCleanup(temporary.cleanup)
+    root = Path(temporary.name)
+    artifacts = verify_snapshot(rag_collection.ROOT / "review/phase1.8")
+    dataset = root / rag_collection.DATASET.name
+    requests = root / rag_collection.REQUESTS.name
+    manifest = root / rag_collection.MANIFEST.name
+    for path in (dataset, requests, manifest):
+        restore_artifact(artifacts[path.name], root)
+    return dataset, requests, manifest
+
+
+def frozen_input_arguments(test: unittest.TestCase) -> list[str]:
+    dataset, requests, manifest = frozen_inputs(test)
+    return [
+        "--dataset",
+        str(dataset),
+        "--requests",
+        str(requests),
+        "--manifest",
+        str(manifest),
+    ]
+
+
 class FrozenInputTests(unittest.TestCase):
     def test_approved_fingerprints_and_exact_request_correspondence(self) -> None:
-        records, requests, fingerprints = rag_collection.verify_frozen_inputs()
+        records, requests, fingerprints = rag_collection.verify_frozen_inputs(*frozen_inputs(self))
         self.assertEqual(len(records), 100)
         self.assertEqual(len(requests), 100)
         self.assertEqual(fingerprints["dataset"], rag_collection.EXPECTED_DATASET_SHA256)
         self.assertEqual(fingerprints["requests"], rag_collection.EXPECTED_REQUESTS_SHA256)
 
     def test_tampered_frozen_dataset_is_rejected(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            dataset = root / "dataset.jsonl"
-            shutil.copyfile(rag_collection.DATASET, dataset)
-            with dataset.open("a", encoding="utf-8") as output:
-                output.write("\n")
-            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
-                rag_collection.verify_frozen_inputs(
-                    dataset, rag_collection.REQUESTS, rag_collection.MANIFEST
-                )
+        dataset, requests, manifest = frozen_inputs(self)
+        with dataset.open("a", encoding="utf-8") as output:
+            output.write("\n")
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            rag_collection.verify_frozen_inputs(dataset, requests, manifest)
 
 
 class ParsingTests(unittest.TestCase):
@@ -238,6 +259,7 @@ class MockCollectionTests(unittest.IsolatedAsyncioTestCase):
 
             parser = rag_collection.build_parser()
             arguments = [
+                *frozen_input_arguments(self),
                 "--pilot",
                 "--question-id",
                 "Q-001",
@@ -271,7 +293,7 @@ class MockCollectionTests(unittest.IsolatedAsyncioTestCase):
 class DryRunTests(unittest.IsolatedAsyncioTestCase):
     async def test_dry_run_never_loads_credentials(self) -> None:
         parser = rag_collection.build_parser()
-        args = parser.parse_args(["--pilot", "--dry-run"])
+        args = parser.parse_args([*frozen_input_arguments(self), "--pilot", "--dry-run"])
         with patch.object(
             rag_collection.RAGSettings,
             "from_env",

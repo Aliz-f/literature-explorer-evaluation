@@ -169,6 +169,22 @@ locally and on CI, uses temporary directories for generated audit outputs, and d
 network access after the locked dependency setup. It adds no target/judge calls or dependencies.
 Use `bash scripts/verify_offline.sh` from the repository root as the complete local CI equivalent.
 
+The simplified shared-script workflow at `89e2b70` finally created a runner job
+([run 47298469254](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298469254)).
+Checkout, Python setup, uv installation, locked sync, Ruff lint and formatting passed
+(132 formatted files). The regression suite executed 302 tests but reported four errors and
+one skip. All four errors were missing ignored `data/private/final_evaluation_dataset.jsonl`
+fixtures in collection tests; the Ragas preparation integration test skipped because its
+private input files were absent. This is a confirmed clean-checkout defect, distinct from
+the earlier unobservable pre-job failures.
+
+The affected collection tests now restore the exact verified Phase 1.8 dataset, request file
+and manifest into temporary directories and pass explicit paths, including dry-run and mocked
+resume tests. The Ragas preparation integration test reconstructs the approved Phase 1.8 and
+Phase 2.3 review copies and runs without the old private-file skip. All fingerprint and
+correspondence checks remain active; no ignored data is committed, no live request is made,
+and the expected suite count remains 302. A new full run is needed to confirm this fix.
+
 If the next full run still has zero jobs, open its Actions summary in the repository and inspect
 the run-level error banner. Check repository Settings > Actions > General for allowed actions
 and runner policy, and personal Settings > Billing and licensing for usage, budgets or payment
