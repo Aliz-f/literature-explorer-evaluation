@@ -64,4 +64,7 @@ for item in phase5_evidence:5.1 phase5_statistics:5.2.4 phase5_final_analysis:5.
     fi
 done
 
+echo "== Descriptive evidence export and standalone reproduction =="
+uv run --locked python scripts/export_evidence.py --destination "$work_dir/evidence" --internal-preview
+
 echo "Offline repository verification passed."
