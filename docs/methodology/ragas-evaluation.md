@@ -1,6 +1,6 @@
 # Ragas evaluation — Phases 3.2 through 3.4.4
 
-Phase 3.2 is an offline, fail-closed preparation step. It reuses the approved frozen-input verifier
+Ragas inputs is an offline, fail-closed preparation step. It reuses the approved frozen-input verifier
 for the 100-record dataset and request hashes, verifies the local normalized and raw response files
 against `docs/rag-response-freeze.json`, and only accepts a fingerprint difference when the existing
 review-export sanitization reproduces the approved bytes. It then reparses every raw response and
@@ -84,7 +84,7 @@ metric fails because of cached invalid output, inspect the issue and then use `-
 --refresh-failed` (optionally with `--question-id`) to bypass the HTTP cache for existing failed or
 undefined checkpoints only. Successful checkpoints remain untouched. This mode may repeat all
 subrequests for a failed metric; the cumulative request cap still applies. `--max-concurrent-requests` is limited to 1–4, while
-`--maximum-total-api-attempts` is cumulative over the Phase 3 HTTP journal and counts every actual
+`--maximum-total-api-attempts` is cumulative over the Ragas evaluation HTTP journal and counts every actual
 attempt, including retries.
 
 The primary judge is exactly `LEHMUS_JUDGE_MODEL`; the secondary is exactly
@@ -101,9 +101,9 @@ The decoded HTTP response is rebuilt without obsolete compression/length headers
 cache hits. HTTP journal entries include UTC timestamps, question ID, metric, judge role, and
 provider-reported token counts when present; cache hits do not add consumed tokens. The journal
 contains no prompts or credentials. Accounting in the summary is cumulative across both judges
-for the Phase 3 runner only; the earlier 16 compatibility requests are documented separately.
+for the Ragas evaluation runner only; the earlier 16 compatibility requests are documented separately.
 
-Ragas 0.4.4's installed `InstructorLLM` defaults `max_tokens` to 1024. Phase 3.4.4 explicitly passes
+Ragas 0.4.4's installed `InstructorLLM` defaults `max_tokens` to 1024. Primary judge pilot refined explicitly passes
 `max_tokens` through `llm_factory`; `--judge-max-tokens` defaults to 4096 and participates in the
 semantic configuration fingerprint, checkpoint identity, HTTP-cache provenance, and exported
 configuration. The transport records the requested output-token parameter/value, finish reason,
@@ -148,12 +148,12 @@ Live runs incrementally maintain these ignored private artifacts:
 
 Standard Ragas status is one of success, failure, undefined, or not applicable, and every
 non-success score is null. The supplementary checkpoint also uses an explicit `missing` status for
-planned work that has not completed. The Phase 3.2 and later Phase 3.4 private review presets are
-available through `scripts/export_review_artifacts.py`; Phase 3.4.4 has its own corrected-pilot
-preset, while `review/phase3.4` remains the original pilot snapshot. No new live calibration,
+planned work that has not completed. The Ragas inputs and later Primary judge pilot private review presets are
+available through `scripts/export_review_artifacts.py`; Primary judge pilot refined has its own corrected-pilot
+preset, while `review/primary-judge-pilot` remains the original pilot snapshot. No new live calibration,
 pilot, or full evaluation was run as part of this correction.
 
-## Original primary pilot and Phase 3.4.4 diagnosis
+## Original primary pilot and Primary judge pilot refined diagnosis
 
 The six-question primary pilot produced 17 successful standard Ragas scores out of 25 applicable
 scores, eight failures, and five not-applicable records. All eight failures were
@@ -174,7 +174,7 @@ any other standard metric.
 ## Phase 3.4.1 calibration correction
 
 The completed original calibration ran 16/16 tasks with 29 successful Lehmus HTTP requests after
-Phase 3.3 passed all 150 offline tests. It exposed two methodology limitations. Ragas
+Ragas evaluation execution passed all 150 offline tests. It exposed two methodology limitations. Ragas
 `AnswerRelevancy(strictness=3)` scored a correct workshop response `0.886178` and an unrelated
 response `0.834373`, which is weak discrimination for direct answer coverage. The original
 abstention judge classified expected behavior and unsupported additions usefully but independently
@@ -210,7 +210,7 @@ evaluation is performed by this methodology implementation.
 
 ## Corrective review before the pilot
 
-The targeted Phase 3.3 reliability patch adds offline regressions for origin restrictions, retry
+The targeted Ragas evaluation execution reliability patch adds offline regressions for origin restrictions, retry
 extensions and server delays, decoded gzip responses and cache hits, fatal authentication and
 Retry-After handling, failed-job cache refresh/provenance, and cancellation journaling. The frozen
 input integration test is skipped when the required private files are absent; run it locally with
@@ -218,7 +218,7 @@ the actual frozen artifacts. No live calls are needed for these checks. Check lo
 full unittest suite before authorizing a live pilot. The embedding UTF-8 guard remains a conservative
 fallback, not a verified tokenizer for the private embedding model.
 
-## Phase 3.5.1 — Scoped Q-020 embedding recovery
+## Primary judge approved — Scoped Q-020 embedding recovery
 
 The full primary run completed 455/456 applicable standard scores, all 93 supplementary ratings,
 and all ten abstention assessments. Q-020's original question is 540 characters / 547 UTF-8
@@ -249,9 +249,9 @@ RAGAS_DO_NOT_TRACK=true uv run --locked python -m literature_eval.ragas_evaluati
 
 Omit `--refresh-failed` here to reuse the existing successful reverse-question LLM response.
 Afterward regenerate the full primary summary with `--resume` and without the recovery flag,
-then export the recovered primary snapshot separately (Phase 3.5.1).
+then export the recovered primary snapshot separately (Primary judge approved).
 
-## Phase 3.6.1 — Secondary Q-020 recovery
+## Dual judge approved — Secondary Q-020 recovery
 
 The primary recovery succeeded with provider-reported 123 input tokens for the unchanged question.
 The full secondary run completed 455/456 applicable standard scores and all ten abstention
@@ -269,13 +269,13 @@ RAGAS_DO_NOT_TRACK=true uv run --locked python -m literature_eval.ragas_evaluati
   --maximum-total-api-attempts 4000 --timeout-seconds 120 --metric-timeout-seconds 300
 ```
 
-Regenerate the full secondary summary on resume without the recovery flag and export Phase 3.6.1
-separately. Preserve Phase 3.6 and all primary results.
+Regenerate the full secondary summary on resume without the recovery flag and export Dual judge approved
+separately. Preserve Secondary judge initial and all primary results.
 
 ## Final corrective review — reverse-generation sampling
 
 The original strictness=3 run used one distinct reverse-generation request key per applicable
-question and judge. Preserve the baseline review/phase3.5.1 and review/phase3.6.1 artifacts.
+question and judge. Preserve the baseline review/primary-judge-approved and review/dual-judge-approved artifacts.
 The new scripts/recheck_answer_relevancy.py reruns only the 93 applicable Answer Relevancy
 assessments per judge, under the same frozen inputs, Ragas version, judge model, output budget,
 embedding model, and API sampling parameters. It distinguishes repeated identical LLM bodies by
@@ -284,7 +284,7 @@ The first execution obtains separate HTTP requests; resumptions reuse the exact 
 at least three distinct successful reverse-request keys and records actual request temperature
 when supplied. Separate HTTP requests do not guarantee distinct output text or statistically
 independent stochastic samples. Q-020 retains the existing scoped token-usage validation.
-The sensitivity checkpoint files are separate from baseline scores. The cumulative Phase 3
+The sensitivity checkpoint files are separate from baseline scores. The cumulative Ragas evaluation
 runner journal is shared and the cap includes the 2,772 prior attempts. Do not run the judges
 concurrently in separate processes, because the journal/budget is not cross-process locked.
 
@@ -302,14 +302,14 @@ calibration artifacts. The 22 synthetic assessments cover precision (3), recall 
 expectation is a diagnostic finding, not grounds to rerun until it passes. Record actual results,
 including any mismatches; these are synthetic calibration checks, not independent validation.
 The 120-attempt calibration cap is separate from the baseline/sensitivity runner's 4,000 cap;
-include actual calibration attempts in the Phase 3 total. No LiteratureExplorer requests.
+include actual calibration attempts in the Ragas evaluation total. No LiteratureExplorer requests.
 
-## Frozen Phase 3 results
+## Frozen Ragas evaluation results
 
-The final calibration and corrected sensitivity are complete. See `docs/phase3-freeze.json`
+The final calibration and corrected sensitivity are complete. See `docs/judge-results-freeze.json`
 and `docs/phase3-review.md` for the pinned artifacts, reporting policy, measured results, and
-limitations. Verify the freeze offline with `scripts/analyze_phase3.py --verify-freeze`.
-Do not overwrite historical score snapshots. Further system tests belong to Phase 4.
+limitations. Verify the freeze offline with `scripts/analyze_judge_results.py --verify-freeze`.
+Do not overwrite historical score snapshots. Further system tests belong to Black-box system evaluation.
 
 Build the analysis-ready canonical view offline with:
 
@@ -322,4 +322,4 @@ The canonical JSONL/CSV keeps judges and metric families separate, selects only 
 configurations, uses corrected Answer Relevancy for reporting, retains original Answer Relevancy
 for sensitivity, and represents N/A as null. It excludes 30 historical pilot rows and preserves
 source artifact, configuration, record, recovery/adoption, question, difficulty, source-document
-and answerability provenance. It does not perform the deferred Phase 5 subgroup analysis.
+and answerability provenance. It does not perform the deferred Comprehensive analysis subgroup analysis.

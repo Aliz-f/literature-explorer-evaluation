@@ -1,9 +1,9 @@
-# Phase 3.7 — Judge comparison and evidence audit
+# Judge analysis initial — Judge comparison and evidence audit
 
 ## Scope and provenance
 
-The final primary and secondary review snapshots are respectively review/phase3.5.1 and
-review/phase3.6.1 (secondary recovery commit 54ed07b9375bbb569ed0b2c896ec1a1b50c1c0a6).
+The final primary and secondary review snapshots are respectively review/primary-judge-approved and
+review/dual-judge-approved (secondary recovery commit 54ed07b9375bbb569ed0b2c896ec1a1b50c1c0a6).
 Both use the same frozen inputs and Ragas 0.4.4 metrics. The primary judge remains GPT OSS 120B;
 Gemma4 26B MoE is a full-dataset sensitivity analysis, not a replacement or ground truth.
 The two judges' results must not be averaged into a single claimed accuracy score.
@@ -112,7 +112,7 @@ The final runner journal has 6,011 events: 2,772 starts, 2,768 finishes (all rec
 200), 465 cache hits, four embedding guard rejections, two recovery validation events.
 Four unfinished primary attempts (1004, 1010, 1011, 1012) were recovered by later exact
 cache-key requests; their initial outcomes remain unknown. No duplicate attempt numbers.
-Compatibility and calibration add 68 attempts (2,840 Phase 3 Lehmus attempts total).
+Compatibility and calibration add 68 attempts (2,840 Ragas evaluation Lehmus attempts total).
 These counts exclude the separate earlier dataset construction/validation calls.
 LiteratureExplorer remains at 200 attempts.
 
@@ -121,19 +121,19 @@ LiteratureExplorer remains at 200 attempts.
 Run from the repository root:
 
 ```bash
-uv run --locked python scripts/analyze_phase3.py
+uv run --locked python scripts/analyze_judge_results.py
 ```
 
-This offline script checks byte lengths and SHA-256 of each artifact and part in Phase 3
-review manifests and the Phase 1.8/2.3 freeze snapshots, checks frozen dataset/response/input
+This offline script checks byte lengths and SHA-256 of each artifact and part in Ragas evaluation
+review manifests and the Frozen benchmark/2.3 freeze snapshots, checks frozen dataset/response/input
 hashes, active score grids and applicability, primary score preservation, supplementary
 coverage, journal IDs and request counts, and recomputes paired statistics. It writes
 results/private/phase3_final_analysis.json. The script does not read credentials or call models.
-Local execution and independent hash verification are still required before freezing Phase 3.
+Local execution and independent hash verification are still required before freezing Ragas evaluation.
 
 ## Final corrective audit — additional checks before freeze
 
-The committed Phase 3.7 analysis passed verification of 10 snapshots, 62 artifacts and 181
+The committed Judge analysis initial analysis passed verification of 10 snapshots, 62 artifacts and 181
 parts, preserving the original hashes and all active scores. The uploaded Autodata PDF hash
 was independently recomputed again and matches the frozen identity. Additional issues were
 reviewed rather than silently accepting completion counts as methodological validity.
@@ -163,7 +163,7 @@ reviewed rather than silently accepting completion counts as methodological vali
    naming a paper; Q-060, Q-063, Q-083, Q-089, Q-090 also lack explicit paper titles or named study
    identifiers in the question. Some contain useful domain clues. This is a flag for ambiguity,
    not a definitive invalidation of the questions. Do not edit the frozen benchmark after observing
-   responses. Future Phase 4 source-explicit probes can measure the effect without replacing it.
+   responses. Future Black-box system evaluation source-explicit probes can measure the effect without replacing it.
 6. The original secondary controlled calibration covered faithfulness and factual correctness,
    not all secondary metrics. Retain the calibration scope limitation; complementary synthetic
    checks are desirable before interpreting secondary results. Context-duplicate sensitivity,
@@ -173,7 +173,7 @@ reviewed rather than silently accepting completion counts as methodological vali
 
 The enhanced offline analyzer checks score ranges (cosine-derived Answer Relevancy may be negative),
 reports case-specific numerical matches and response groups, and compares the new sensitivity
-snapshot when present at review/phase3.7.3.1. The original baseline analysis is preserved.
+snapshot when present at review/relevancy-sensitivity-corrected. The original baseline analysis is preserved.
 
 ## Completed corrected Answer Relevancy evaluation
 
@@ -201,7 +201,7 @@ The final complementary synthetic secondary calibration has been implemented wit
 22-case plan (16 expected outcomes, six observational), separate checkpoint and request journal,
 and a 120-attempt cumulative calibration cap. Local tests and live results are pending.
 
-## Final secondary calibration and Phase 3 approval
+## Final secondary calibration and Ragas evaluation approval
 
 The complementary calibration at commit b8283a90e4c5c1fcbf49425e268e26ff4c719692 completed
 all 22 assessments. Fifteen of 16 fixed expectations were met; all six observational Answer
@@ -214,16 +214,16 @@ The six relevancy observations (correct, incorrect, topic-only, unrelated, parti
 were .980436, .980436, .805821, .763923, .969468, .975212. This supports retaining direct
 relevancy as a supplementary measure rather than treating Answer Relevancy as correctness.
 The final calibration used 44 HTTP attempts (38 LLM, six embedding), all HTTP 200, with 12 cache
-hits and no unfinished attempts or truncated responses. Phase 3 totals: 3,697 runner attempts
+hits and no unfinished attempts or truncated responses. Ragas evaluation totals: 3,697 runner attempts
 (including four historical unfinished), 68 earlier calibration/compatibility, 44 complementary
 calibration = 3,809 Lehmus attempts. LiteratureExplorer remains at 200 attempts.
 
 The local v4 analysis verified 15 snapshots, 78 artifacts, 230 parts before its own export.
 Final approval pins 16 snapshots and 79 artifacts including that exported analysis, in
-`docs/phase3-freeze.json`. The final local verification command is:
+`docs/judge-results-freeze.json`. The final local verification command is:
 
 ```bash
-uv run --locked python scripts/analyze_phase3.py --verify-freeze \
+uv run --locked python scripts/analyze_judge_results.py --verify-freeze \
   --output results/private/phase3_freeze_verification.json
 ```
 
@@ -231,8 +231,8 @@ This checks the pinned artifact hashes in addition to the existing analysis, wit
 calls. The original standard scores and corrected relevancy scores are retained in separate
 snapshots. Use corrected Answer Relevancy for reporting; preserve the original comparison.
 The two judges remain separate, with conditional unanswerable scores reported separately.
-No further Phase 3 live evaluation is warranted. Phase 4 uses the frozen baseline and shares
-the target request budget; Phase 5 retains subgroup, duplicate-context and coverage analysis.
+No further Ragas evaluation live evaluation is warranted. Black-box system evaluation uses the frozen baseline and shares
+the target request budget; Comprehensive analysis retains subgroup, duplicate-context and coverage analysis.
 
 The pre-Phase-4 canonical loader reproduces the approved answerable means from full-precision
 records and emits 1,113 rows: 1,000 standard grid rows (including 88 explicit N/A rows), 93

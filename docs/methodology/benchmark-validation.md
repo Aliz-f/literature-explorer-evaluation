@@ -1,6 +1,6 @@
-# Phase 1.7 — Dataset validation
+# Benchmark validation — Dataset validation
 
-Phase 1.7 validates the Phase 1.6 candidates without querying LiteratureExplorer. The original `question_generation_candidates.jsonl` is immutable input. `dataset_validation_candidates.jsonl` is created as a separate copy only if it does not already exist; later executions use and preserve that reviewed copy.
+Benchmark validation validates the Question generation candidates without querying LiteratureExplorer. The original `question_generation_candidates.jsonl` is immutable input. `dataset_validation_candidates.jsonl` is created as a separate copy only if it does not already exist; later executions use and preserve that reviewed copy.
 
 Run deterministic checks only:
 
@@ -15,7 +15,7 @@ uv run python -m literature_eval.dataset_validation --pilot
 uv run python -m literature_eval.dataset_validation --resume --maximum-total-api-attempts 200 --max-concurrent-requests 2
 ```
 
-Use `--question-id Q-088 --resume` for a targeted validation. Completed results are keyed by a fingerprint of the candidate, so a changed candidate receives a fresh request while prior result history is retained. The model response is validated for complete essential-claim coverage. Successful calls use a dedicated persistent cache and an append-only Phase 1.7 HTTP event journal; retries count against the separate maximum attempt budget.
+Use `--question-id Q-088 --resume` for a targeted validation. Completed results are keyed by a fingerprint of the candidate, so a changed candidate receives a fresh request while prior result history is retained. The model response is validated for complete essential-claim coverage. Successful calls use a dedicated persistent cache and an append-only Benchmark validation HTTP event journal; retries count against the separate maximum attempt budget.
 
 To retry only unchanged responses previously recorded as invalid, use a new identity and explicit IDs. This preserves the historical result/cache/journal entries and skips successful completions:
 
@@ -36,4 +36,4 @@ uv run python -m literature_eval.dataset_validation --offline \
   --pdf-review-decisions data/private/my_pdf_review_decisions.jsonl
 ```
 
-Only decisions tied to unchanged candidate and evidence content are retained. A reviewed candidate revision can be made explicitly in `dataset_validation_candidates.jsonl`; resume detects its changed provenance and performs fresh semantic validation without modifying the Phase 1.6 source artifact.
+Only decisions tied to unchanged candidate and evidence content are retained. A reviewed candidate revision can be made explicitly in `dataset_validation_candidates.jsonl`; resume detects its changed provenance and performs fresh semantic validation without modifying the Question generation source artifact.

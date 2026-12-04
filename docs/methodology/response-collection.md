@@ -1,6 +1,6 @@
 # LiteratureExplorer response collection
 
-Phase 2 collects black-box responses from the two authorized routes only. It never sends question
+Baseline response collection collects black-box responses from the two authorized routes only. It never sends question
 IDs, reference answers, evidence, labels, expected behaviour, model names, or generation settings.
 The generation request contains only one user message; the retrieval request contains only the
 question query.
@@ -8,7 +8,7 @@ question query.
 Before loading credentials or permitting a request, the collector verifies the approved SHA-256
 fingerprints of both frozen files, checks exactly 100 request records, requires their fields to be
 exactly `question_id` and `question`, and compares every request with the finalized dataset. Any
-mismatch stops execution. Phase 2 does not modify or regenerate either dataset.
+mismatch stops execution. Baseline response collection does not modify or regenerate either dataset.
 
 The following pilot collection command is historical and must not be rerun. The offline preflight
 remains safe:
@@ -18,7 +18,7 @@ uv run python -m literature_eval.rag_collection --pilot --dry-run
 ```
 
 The approved pilot IDs are Q-001, Q-021, Q-046, Q-066, Q-081 and Q-091, one for each question
-type. `--full-collection` implements the later 100-question mode but must not be used in Phase 2.2.
+type. `--full-collection` implements the later 100-question mode but must not be used in Baseline collection intermediate.
 Repeated `--question-id` options can narrow the explicitly selected mode. Default execution is
 refused unless `--pilot` or `--full-collection` is supplied.
 
@@ -44,10 +44,10 @@ conservative: unknown shapes are reported, not guessed. Retrieval chunks are
 always marked as originating from the independent `/v1/context` call unless contexts are separately
 present in the actual generation response.
 
-Frozen Phase 2 files under `data/private/` are read-only to the supported collector. Any later
+Frozen Baseline response collection files under `data/private/` are read-only to the supported collector. Any later
 experiment must use a new output directory plus explicit `--experiment-id` and `--trial-id`.
 Queue wait, actual HTTP latency, retry/backoff, and logical end-to-end duration are recorded
-separately. Historical Phase 2 latency values retain their original semantics. The experiment
+separately. Historical Baseline response collection latency values retain their original semantics. The experiment
 event journal remains separate from the authoritative global ledger and every Lehmus journal.
 Use the private review exporter after inspecting new outputs:
 
@@ -62,7 +62,7 @@ uv run --locked python -m literature_eval.rag_collection --full-collection --res
 must never contain the private base URL or credentials.
 
 ```bash
-uv run python scripts/export_review_artifacts.py --phase 2.2
+uv run python scripts/export_review_artifacts.py --Baseline collection intermediate
 ```
 
 The exporter recursively sanitizes every future phase, including decoded base64 response bodies,
@@ -70,7 +70,7 @@ while leaving local originals unchanged. An existing snapshot identity is immuta
 reproduction is idempotent and conflicting content requires a new identity. The working repository
 and every review snapshot remain private.
 
-## Phase 2.2 pilot observation
+## Baseline collection intermediate pilot observation
 
 The approved pilot completed with 12 actual attempts, no retries, and HTTP/parsing success for all
 six generation and six retrieval responses. Generation objects exposed root-level `contexts` and

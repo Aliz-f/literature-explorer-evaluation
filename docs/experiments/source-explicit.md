@@ -1,14 +1,14 @@
-# Phase 4.7 — Source-explicit evaluation protocol
+# Source explicit robustness — Source-explicit evaluation protocol
 
 **Status: complete and independently reviewed.** See the
 [verified source-explicit review](source-explicit-review.md).
 
 The 20 fixed cases include Q-053, Q-060, Q-063, Q-082, Q-083, Q-089 and Q-090. The remaining
-13 are the lowest non-mandatory IDs from the deterministic Phase 4.6 cohort. All are answer-bearing
+13 are the lowest non-mandatory IDs from the deterministic Multilingual robustness cohort. All are answer-bearing
 questions with expected papers. Each variant names the exact frozen supporting-paper title or
 titles while retaining the original request and without revealing reference-answer content.
 
-After the approved Phase 4.6 archive is fully verified, derive the authoritative start from its
+After the approved Multilingual robustness archive is fully verified, derive the authoritative start from its
 reconciled summary. Dispatch ascending question ID, generation then retrieval, sequentially under
 `phase4.7-source-explicit-v1` / `source-explicit-01`. Plan 40 requests, allow one retry per case,
 and set the cumulative stop to the verified start plus 50. Cache reads and automatic resume are

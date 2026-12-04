@@ -1,6 +1,6 @@
-# Phase 4.7 — Verified source-explicit review
+# Source explicit robustness — Verified source-explicit review
 
-Phase 4.7 completed all 40 planned requests without retries. Source diagnostics were identical for
+Source explicit robustness completed all 40 planned requests without retries. Source diagnostics were identical for
 generation and retrieval. Across 20 answerable questions, explicitly naming the frozen expected
 papers changed any-source hits from 18/20 to 19/20, all-source hits from 15/20 to 16/20, and MRR
 from 0.90 to 0.95.

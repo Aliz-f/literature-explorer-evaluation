@@ -1,6 +1,6 @@
-# Phase 1.5 — Question design
+# Question design — Question design
 
-This phase freezes a reproducible blueprint for 100 future evaluation questions. It does not create question wording, reference answers, target responses, embeddings, or metric scores. The Phase 1.4 sample remains frozen.
+This phase freezes a reproducible blueprint for 100 future evaluation questions. It does not create question wording, reference answers, target responses, embeddings, or metric scores. The Document sampling sample remains frozen.
 
 ## Taxonomy and quotas
 
@@ -45,7 +45,7 @@ A specification is accepted for generation only when it has a clear information 
 
 The test dataset is generated independently of LiteratureExplorer and frozen before target-system testing. No quota is silently weakened: infeasible evidence, coverage, or cross-document relationships are reported for independent review. Acceptance in Phases 1.6–1.7 requires original-source verification, structured claims, duplicate review, answerability validation, identity corroboration where flagged, and schema validity.
 
-## Instructions for Phase 1.6 generation
+## Instructions for Question generation generation
 
 Work slot by slot without changing the fixed primary type or difficulty quota. Inspect every assigned candidate page and neighboring original-PDF pages, then either establish suitable evidence or record the slot as infeasible for review. Write one clear, non-leading question whose answer depends on the assigned scientific source. Do not copy the information target as question wording, expose the expected answer, use target-system output, or fill a quota with a merely long or multi-clause prompt.
 

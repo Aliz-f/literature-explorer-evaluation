@@ -1,8 +1,8 @@
-# Phase 4.3 — Verified document retrievability results
+# Retrievability filename title — Verified document retrievability results
 
 Complete for the fixed 40-document diagnostic. Local Ruff checks passed, 86 Python
 files formatted, 240/240 offline tests passed, and 79 frozen artifacts across 16
-snapshots verified. No judge requests. Archive review/phase4.3 at 1d2781f contains
+snapshots verified. No judge requests. Archive review/retrievability-filename-title at 1d2781f contains
 five artifacts in eight parts; each part and complete SHA-256/byte count independently
 verified. Original protocol fingerprint 8da55b986d68ed90c61854dfba650b94d5c36666caa694220f225ddd166c7283
 matched. All 40 exact query payloads, unique start/finish and raw response identities,
@@ -34,9 +34,9 @@ documents are absent from the index. Title labels derive from filenames; exact
 source matching is not passage relevance. Other documents may legitimately
 appear among retrieved results. No retry or target repair required.
 
-40 live attempts, no retries, cumulative 249/900, 651 remaining. The Phase 4.3
+40 live attempts, no retries, cumulative 249/900, 651 remaining. The Retrievability filename title
 maximum was 50, so ten allowed retries were not consumed. Preserve all artifacts.
-Phase 4.3 is closed for agreed scope. Independently verified complete pins:
+Retrievability filename title is closed for agreed scope. Independently verified complete pins:
 
 | Artifact | SHA-256 |
 | --- | --- |

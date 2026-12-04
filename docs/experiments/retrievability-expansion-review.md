@@ -1,4 +1,4 @@
-# Phase 4.3.2–4.3.3 — Expanded retrievability review
+# Retrievability metadata topic–4.3.3 — Expanded retrievability review
 
 **Status: complete for the agreed descriptive scope.** Archive commit `cbf7084f85d525c674939419a7b62a65a807e142`. No new target or judge calls during review.
 
@@ -26,4 +26,4 @@ Hit and rank counts independently recomputed from exact returned PDF identifiers
 
 Unique selected-document coverage is 37/40; previously unobserved documents recovered 0/3. Papers 072 AgentSociety 2, 082 The Anatomy of a Personal Health Agent, and 114 EduAgentQG were not observed in the baseline or the targeted probes. Metadata misses also include 183 (ethics), which is hit at rank two by its topic query. Topic-only misses among previously retrieved targets: 017 ReAct, 121 Context Engineering, 144 Agents' Last Exam. Inspection of the ten failed queries shows plausible competing documents: social science simulation, healthcare agents, multi-agent education, chain-of-thought, general prompt engineering, and agent evaluation. Some topic descriptions are broad or use vocabulary shared by other papers; they are evidence-linked diagnostic probes rather than unique identifiers. Consequently lower topic hit rate is not proof of semantic retrieval failure for every natural query. None of the missing identifiers proves absence from the index. Source identity is not evidence relevance or answer quality.
 
-No independent execution of the Python suite or inspection of the authoritative ignored local ledger was possible in the connector review; local verification reported 269 tests passed and 103 formatted files. Remote CI remains unresolved. The next live runner must verify these six pins, reparse archived responses and reconcile the authoritative ledger before dispatch. Phase 4.3 is closed; do not repeat it.
+No independent execution of the Python suite or inspection of the authoritative ignored local ledger was possible in the connector review; local verification reported 269 tests passed and 103 formatted files. Remote CI remains unresolved. The next live runner must verify these six pins, reparse archived responses and reconcile the authoritative ledger before dispatch. Retrievability filename title is closed; do not repeat it.

@@ -1,13 +1,13 @@
-# Phase 1.6 — Question generation
+# Question generation — Question generation
 
-Phase 1.6 generates preliminary, source-grounded candidates for the 100 frozen Phase 1.5 slots. It
+Question generation generates preliminary, source-grounded candidates for the 100 frozen Question design slots. It
 preserves every `QSPEC-NNN` and derives the stable final ID `Q-NNN`, type, difficulty, and quota. It
 never queries LiteratureExplorer or embeddings and never treats generation success as independent
 validation.
 
 ## Provenance and evidence preparation
 
-The command verifies Phase 1.5 fingerprints for selected documents, the validated manifest, and the
+The command verifies Question design fingerprints for selected documents, the validated manifest, and the
 normalized catalog before writing. Outputs use uniquely created same-directory temporary files and
 atomic replacement; original PDFs, extracted text, specifications, and unrelated files are protected.
 Source paths must remain relative, and source metadata is attached locally rather than accepted from
@@ -19,7 +19,7 @@ and displayed pages separately, section labels, limitations, identity warnings, 
 fingerprint. Paper text is explicitly treated as untrusted data. Packages are bounded excerpts rather
 than entire documents or a new retrieval system.
 
-The Phase 1.5 review cases receive explicit preflight decisions. QSPEC-047 replaces the unrelated
+The Question design review cases receive explicit preflight decisions. QSPEC-047 replaces the unrelated
 number-embedding source with RhinoInsight for a qualified context-sufficiency versus context-control
 comparison. QSPEC-066 replaces Autodata with the multimodal human-prompting study for an interactive
 prompt/action synthesis. QSPEC-070 retains Autodata and EduAgentQG because both use iterative
@@ -64,9 +64,9 @@ reference answers or claims.
 The candidate schema uses `candidate_pending_independent_validation`, `unresolved`, and `rejected`.
 It is separate from the strengthened finalized-question schema, which requires validated answerability,
 nonempty answer/reference/claims/evidence for answerable records, and consistent null references for
-unanswerable records. Phase 1.7 must independently inspect semantic claim support, scientific
+unanswerable records. Benchmark validation must independently inspect semantic claim support, scientific
 relationships, original-PDF visuals, answerability, identity corroboration, and remaining concerns.
-# Phase 1.6 corrective generation method
+# Question generation corrective generation method
 
 The corrective workflow retains the original 100 specifications and all historical attempts. It first
 screens every historical candidate offline and writes `question_generation_revalidation.jsonl`; this

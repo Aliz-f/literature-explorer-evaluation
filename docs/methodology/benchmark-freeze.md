@@ -1,6 +1,6 @@
 # Dataset finalization
 
-Phase 1.8 converts the approved Phase 1.7 candidate copy into a frozen, private evaluation dataset.
+Frozen benchmark converts the approved Benchmark validation candidate copy into a frozen, private evaluation dataset.
 It is a deterministic offline transformation: it does not generate questions, call Lehmus, call
 LiteratureExplorer, or change candidate wording, answers, claims, evidence, or classifications.
 
@@ -36,11 +36,11 @@ not convert either response into an automated pass.
   and category counts.
 
 All outputs remain under the ignored private-data directory. Use
-`uv run python scripts/export_review_artifacts.py --phase 1.8` to create the tracked private review
+`uv run python scripts/export_review_artifacts.py --Frozen benchmark` to create the tracked private review
 snapshot after inspecting the generated files.
 Finalization is now conflict-safe: an identical deterministic reproduction is idempotent, while a
 different file at an approved output identity is refused. Revisions must use a new output/review
-identity; the frozen Phase 1 dataset is never regenerated in place.
+identity; the frozen Benchmark development dataset is never regenerated in place.
 
 The future client keeps `question_id` only for local correlation and sends only the value of
 `question` to LiteratureExplorer. It must not send reference answers, evidence, labels, expected
