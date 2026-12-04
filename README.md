@@ -47,10 +47,10 @@ bash scripts/verify_offline.sh
 
 # Regenerate all tables and figures from approved cached evidence
 export UV_OFFLINE=1
-uv run --locked python -m literature_eval.phase5_evidence
-uv run --locked python -m literature_eval.phase5_statistics
-uv run --locked python -m literature_eval.phase5_final_analysis
-uv run --locked python -m literature_eval.phase5_visualization
+uv run --locked python -m literature_eval.evidence_consolidation
+uv run --locked python -m literature_eval.metric_statistics
+uv run --locked python -m literature_eval.integrated_analysis
+uv run --locked python -m literature_eval.evaluation_visualization
 
 # Build a readable evidence directory with experiment names instead of archive IDs
 uv run --locked python scripts/export_evidence.py --destination dist/evaluation-evidence --internal-preview
@@ -143,9 +143,8 @@ data/private/         Local private inputs (ignored)
 results/private/      Local derived analysis and figures (ignored)
 ```
 
-The stable archive and module identities are retained for integrity and reproducibility.
-Human-readable names in the documentation and evidence export eliminate the need to navigate
-numerical archive IDs. Original source documents, credentials and local caches are not tracked.
+Archive directories, Python modules, commands and protocol files use descriptive names.
+The original numerical identifiers remain only in immutable evidence and compatibility metadata. Original source documents, credentials and local caches are not tracked.
 
 ## Responsible use and provenance
 

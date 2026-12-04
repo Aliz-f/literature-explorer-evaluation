@@ -7,27 +7,27 @@ fingerprints. No live calls are required.
 
 | Experiment | Actual cases / attempts | Protocol and results | Original archive | Readable export folder |
 | --- | --- | --- | --- | --- |
-| Baseline | 100 questions × 2 routes; 200 | [Collection](../methodology/response-collection.md); [report](../results/evaluation-report.md) | [Frozen responses](../../review/phase2.3/manifest.json) | experiments/baseline/ |
-| Functionality | 12 inputs × 2 routes, 24 cases; 25 attempts | [Initial](functionality.md), [continuation](functionality-continuation.md), [combined review](functionality-review.md), [expansion](functionality-expansion.md), [expanded review](functionality-expansion-review.md) | [Initial](../../review/phase4.2.1/manifest.json), [continuation](../../review/phase4.2.2/manifest.json), [expansion](../../review/phase4.2.4/manifest.json) | experiments/functionality/{initial,continuation,expanded}/ |
-| Document retrievability | 40 papers × 3 strategies; 120 | [Protocol](retrievability.md), [review](retrievability-review.md), [expansion](retrievability-expansion.md), [combined review](retrievability-expansion-review.md) | [Title](../../review/phase4.3/manifest.json), [metadata/topic](../../review/phase4.3.2/manifest.json) | experiments/retrievability/{filename-title,metadata-topic}/ |
-| Repeatability | 30 questions, two fresh trials, two routes; 120 | [Protocol](consistency.md), [correction](consistency-correction.md), [expansion](consistency-expansion.md), [review](consistency-review.md) | [Initial](../../review/phase4.4.1/manifest.json), [corrected comparisons](../../review/phase4.4.2/manifest.json), [expanded](../../review/phase4.4.4/manifest.json) | experiments/repeatability/{initial,expanded}/ |
-| Paraphrase | 30 questions × 2 routes; 60 | [Protocol](paraphrase.md), [review](paraphrase-review.md) | [Archive](../../review/phase4.5/manifest.json) | experiments/paraphrase/ |
-| Multilingual | 20 questions × 2 languages × 2 routes; 80 | [Protocol](multilingual.md), [review](multilingual-review.md) | [Archive](../../review/phase4.6/manifest.json) | experiments/multilingual/ |
-| Explicit source | 20 questions × 2 routes; 40 | [Protocol](source-explicit.md), [review](source-explicit-review.md) | [Archive](../../review/phase4.7/manifest.json) | experiments/source-explicit/ |
+| Baseline | 100 questions × 2 routes; 200 | [Collection](../methodology/response-collection.md); [report](../results/evaluation-report.md) | [Frozen responses](../../review/baseline-responses/manifest.json) | experiments/baseline/ |
+| Functionality | 12 inputs × 2 routes, 24 cases; 25 attempts | [Initial](functionality.md), [continuation](functionality-continuation.md), [combined review](functionality-review.md), [expansion](functionality-expansion.md), [expanded review](functionality-expansion-review.md) | [Initial](../../review/functionality-initial/manifest.json), [continuation](../../review/functionality-continuation/manifest.json), [expansion](../../review/functionality-expanded/manifest.json) | experiments/functionality/{initial,continuation,expanded}/ |
+| Document retrievability | 40 papers × 3 strategies; 120 | [Protocol](retrievability.md), [review](retrievability-review.md), [expansion](retrievability-expansion.md), [combined review](retrievability-expansion-review.md) | [Title](../../review/retrievability-filename-title/manifest.json), [metadata/topic](../../review/retrievability-metadata-topic/manifest.json) | experiments/retrievability/{filename-title,metadata-topic}/ |
+| Repeatability | 30 questions, two fresh trials, two routes; 120 | [Protocol](consistency.md), [correction](consistency-correction.md), [expansion](consistency-expansion.md), [review](consistency-review.md) | [Initial](../../review/repeatability-initial/manifest.json), [corrected comparisons](../../review/repeatability-corrected/manifest.json), [expanded](../../review/repeatability-expanded/manifest.json) | experiments/repeatability/{initial,expanded}/ |
+| Paraphrase | 30 questions × 2 routes; 60 | [Protocol](paraphrase.md), [review](paraphrase-review.md) | [Archive](../../review/paraphrase-robustness/manifest.json) | experiments/paraphrase/ |
+| Multilingual | 20 questions × 2 languages × 2 routes; 80 | [Protocol](multilingual.md), [review](multilingual-review.md) | [Archive](../../review/multilingual-robustness/manifest.json) | experiments/multilingual/ |
+| Explicit source | 20 questions × 2 routes; 40 | [Protocol](source-explicit.md), [review](source-explicit-review.md) | [Archive](../../review/source-explicit-robustness/manifest.json) | experiments/source-explicit/ |
 
 Total 645 historical target attempts including the single functionality retry.
 
 ## Questions and reference answers
 
-- [Frozen benchmark manifest](../../review/phase1.8/manifest.json) — full dataset, request texts,
+- [Frozen benchmark manifest](../../review/frozen-benchmark/manifest.json) — full dataset, request texts,
   distribution, exceptions and provenance; exported as benchmark/test_set.jsonl and
   benchmark/requests.jsonl.
-- Literal protocol files: [title queries](../phase4-retrievability-cases.json),
-  [expanded document queries](../phase4-retrievability-expansion-cases.json),
-  [repeatability](../phase4-consistency-cases.json),
-  [expanded repeatability](../phase4-consistency-expansion-cases.json),
-  [paraphrases](../phase4-paraphrase-cases.json), [translations](../phase4-multilingual-cases.json),
-  [explicit source](../phase4-source-explicit-cases.json). Functionality inputs are in their
+- Literal protocol files: [title queries](../retrievability-filename-title-cases.json),
+  [expanded document queries](../retrievability-metadata-topic-cases.json),
+  [repeatability](../repeatability-initial-cases.json),
+  [expanded repeatability](../repeatability-expanded-cases.json),
+  [paraphrases](../paraphrase-cases.json), [translations](../multilingual-cases.json),
+  [explicit source](../source-explicit-cases.json). Functionality inputs are in their
   protocol/configuration and actual request records.
 
 Every named experiment export has requests.jsonl (one exact payload per historical attempt,
@@ -42,11 +42,11 @@ what was actually sent. No data are regenerated from a model.
 
 | Evidence | Original archive | Readable location |
 | --- | --- | --- |
-| Ragas prepared inputs | [Manifest](../../review/phase3.2/manifest.json) | evaluation/inputs.jsonl |
-| Primary and secondary approved score records | [Primary](../../review/phase3.5.1/manifest.json), [Secondary](../../review/phase3.6.1/manifest.json), [corrected relevancy](../../review/phase3.7.3.1/manifest.json) | evaluation/canonical_scores.jsonl and pinned review/ |
-| Linked observations | [Evidence manifest](../../review/phase5.1/manifest.json) | results/evidence/ |
-| Descriptive statistics, judge pairs, subgroup results | [Statistics manifest](../../review/phase5.2.4/manifest.json) | results/evidence/ |
-| System analysis, selected cases, chart data, readiness | [Final manifest](../../review/phase5.5.8/manifest.json) | results/evidence/ |
+| Ragas prepared inputs | [Manifest](../../review/ragas-inputs/manifest.json) | evaluation/inputs.jsonl |
+| Primary and secondary approved score records | [Primary](../../review/primary-judge-approved/manifest.json), [Secondary](../../review/dual-judge-approved/manifest.json), [corrected relevancy](../../review/relevancy-sensitivity-corrected/manifest.json) | evaluation/canonical_scores.jsonl and pinned review/ |
+| Linked observations | [Evidence manifest](../../review/consolidated-evidence/manifest.json) | results/evidence/ |
+| Descriptive statistics, judge pairs, subgroup results | [Statistics manifest](../../review/metric-statistics/manifest.json) | results/evidence/ |
+| System analysis, selected cases, chart data, readiness | [Final manifest](../../review/integrated-analysis/manifest.json) | results/evidence/ |
 | Ten figure pairs | Recreated from pinned chart data | figures/ |
 
 [Scientific report](../results/evaluation-report.md) interprets these measurements; [provenance](../provenance/README.md)

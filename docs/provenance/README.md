@@ -2,9 +2,8 @@
 
 The verified baseline is commit [c251051](https://github.com/Aliz-f/literature-explorer-evaluation/commit/c251051a61f30b0d751d227f9979b9fce4c6aa3d).
 The repository retains all original review archives, protocol JSON, source code and score
-records. The technical identities (including numerical archive and module names) are part
-of the reproducibility contract and are not renamed or edited. Human-readable exports
-and documentation are derived navigation layers.
+records. Archive directories and module names are descriptive. The original immutable record identifiers
+and hashes remain unchanged and resolve through the compatibility mapping.
 
 Historical implementation records remain available at the original commit. No prior Git
 history is rewritten. Historical evaluation methodology includes AI-assisted question

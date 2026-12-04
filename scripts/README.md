@@ -9,9 +9,9 @@ See the [reproduction guide](../docs/guides/reproduce.md) for complete instructi
 | `export_evidence.py` | Reconstruct descriptive experiment directories, benchmark, evaluation data and charts |
 | `verify_evidence.py` | Verify a materialized evidence export without live calls |
 | `build_canonical_results.py` | Reconstruct approved per-question score rows |
-| `analyze_phase3.py` | Check frozen judge results and their input fingerprints |
+| `analyze_judge_results.py` | Check frozen judge results and their input fingerprints |
 | `restore_frozen_artifacts.py` | Verify and restore exact approved files into a separate destination |
-| `verify_historical_provenance.py`, `verify_pre_phase4.py` | Check immutable provenance and baseline integrity |
+| `verify_historical_provenance.py`, `verify_baseline_integrity.py` | Check immutable provenance and baseline integrity |
 | `run_offline_tests.py` | Run regression suite with outbound connection guard |
 
 Original data-generation, validation, calibration, correction and archive utilities remain for

@@ -8,9 +8,8 @@
 | Output evaluation | ragas_evaluation, canonical_results |
 | API diagnostics | system_analysis, system_functionality, system_retrievability, system_consistency |
 | Robustness | system_paraphrase, system_multilingual, system_source_explicit, expansion/continuation/reanalysis modules |
-| Evidence and analysis | artifact_integrity, phase4_archive, phase4_synthesis, phase4_supplementary, phase5_evidence, phase5_statistics, phase5_final_analysis, phase5_visualization |
+| Evidence and analysis | artifact_integrity, archive_approval, system_experiment_synthesis, system_robustness_analysis, evidence_consolidation, metric_statistics, integrated_analysis, evaluation_visualization |
 | Friendly export | evidence_layout |
 
-Numerical module names are stable historical interfaces used by the frozen evaluation and tests.
-The user-facing documentation and export use descriptive experiment names without changing
-those interfaces. See the [methodology index](../../docs/README.md) for input/output contracts.
+Modules and commands use descriptive names. Historical identifiers are preserved in immutable
+artifacts and resolved by the compatibility mapping. See the [methodology index](../../docs/README.md) for input/output contracts.

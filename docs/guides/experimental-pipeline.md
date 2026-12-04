@@ -100,17 +100,17 @@ The [experiment catalog](../experiments/README.md) provides exact cohort inputs,
 normalized and raw responses, measured results and CLI module names. Original live runners
 are frozen historical interfaces; `--dry-run` and `--execute` are documented in the relevant
 protocols. Do not replay completed experiments. All cached system diagnostics can be reproduced
-without credentials via `system_analysis`, `phase4_synthesis` and `phase4_supplementary`.
+without credentials via `system_analysis`, `system_experiment_synthesis` and `system_robustness_analysis`.
 
 ## 6. Reconstruct evidence, statistics and visuals
 
 ```bash
 export UV_OFFLINE=1
 uv run --locked python scripts/build_canonical_results.py --output results/private/canonical
-uv run --locked python -m literature_eval.phase5_evidence
-uv run --locked python -m literature_eval.phase5_statistics
-uv run --locked python -m literature_eval.phase5_final_analysis
-uv run --locked python -m literature_eval.phase5_visualization
+uv run --locked python -m literature_eval.evidence_consolidation
+uv run --locked python -m literature_eval.metric_statistics
+uv run --locked python -m literature_eval.integrated_analysis
+uv run --locked python -m literature_eval.evaluation_visualization
 bash scripts/verify_offline.sh
 ```
 

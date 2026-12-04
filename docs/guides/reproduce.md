@@ -34,23 +34,23 @@ existing conflicting approved output bytes are rejected.
 
 | Step | Command | Output |
 | --- | --- | --- |
-| Freeze integrity | `uv run --locked python scripts/analyze_phase3.py --verify-freeze --output results/private/freeze-check.json` | Historical score/input verification |
+| Freeze integrity | `uv run --locked python scripts/analyze_judge_results.py --verify-freeze --output results/private/freeze-check.json` | Historical score/input verification |
 | Canonical scores | `uv run --locked python scripts/build_canonical_results.py --output results/private/canonical` | Per-question metric records |
 | Baseline API diagnostics | `uv run --locked python -m literature_eval.system_analysis` | Baseline latency, source matches and context comparison |
-| System experiment synthesis | `uv run --locked python -m literature_eval.phase4_synthesis` | Experiment accounting |
-| Supplementary system synthesis | `uv run --locked python -m literature_eval.phase4_supplementary` | Robustness, error and source diagnostics |
-| Consolidate evidence | `uv run --locked python -m literature_eval.phase5_evidence` | Linked tables |
-| Statistics | `uv run --locked python -m literature_eval.phase5_statistics` | Overall, subgroup, paired judge statistics |
-| Final analysis | `uv run --locked python -m literature_eval.phase5_final_analysis` | System analysis, selected cases, readiness, chart data |
-| Figures | `uv run --locked python -m literature_eval.phase5_visualization` | Ten PNG/PDF figure pairs |
+| System experiment synthesis | `uv run --locked python -m literature_eval.system_experiment_synthesis` | Experiment accounting |
+| Supplementary system synthesis | `uv run --locked python -m literature_eval.system_robustness_analysis` | Robustness, error and source diagnostics |
+| Consolidate evidence | `uv run --locked python -m literature_eval.evidence_consolidation` | Linked tables |
+| Statistics | `uv run --locked python -m literature_eval.metric_statistics` | Overall, subgroup, paired judge statistics |
+| Final analysis | `uv run --locked python -m literature_eval.integrated_analysis` | System analysis, selected cases, readiness, chart data |
+| Figures | `uv run --locked python -m literature_eval.evaluation_visualization` | Ten PNG/PDF figure pairs |
 
 For exact byte comparison of the three derived exports:
 
 ```bash
-for module in phase5_evidence phase5_statistics phase5_final_analysis; do
+for module in evidence_consolidation metric_statistics integrated_analysis; do
   uv run --locked python -m literature_eval.$module --verify-export
 done
-uv run --locked python -m literature_eval.phase5_visualization --verify-only
+uv run --locked python -m literature_eval.evaluation_visualization --verify-only
 ```
 
 Figure binary hashes depend on the rendering environment. The manifest checks the local

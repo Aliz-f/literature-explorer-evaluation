@@ -37,5 +37,5 @@
 - [Analysis workflow](provenance/analysis-workflow.md)
 - [Pre-analysis audit](provenance/pre-analysis-audit.md)
 
-JSON files at the root of docs/ retain their exact historical paths and fingerprints because
-evaluation code validates these protocol and approval identities. Do not rename or edit them.
+JSON files at the root of docs/ have descriptive protocol and approval names. Their bytes and
+fingerprints remain frozen; do not edit them.

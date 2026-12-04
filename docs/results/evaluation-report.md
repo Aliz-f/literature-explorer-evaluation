@@ -215,5 +215,5 @@ not a production certification, human UI evaluation or claim about unobserved in
 The frozen results can be regenerated using the [offline reproduction guide](../guides/reproduce.md).
 The [evidence catalog](../experiments/README.md) maps exact raw records and inputs to experiments.
 The [integrity record](../provenance/analysis-verification.md) documents the approved archive
-fingerprints and clean-checkout verification. All original numerical archive IDs remain stable.
+fingerprints and clean-checkout verification. Historical identifiers are mapped to descriptive archive directories.
 No new target, judge or embedding requests were made in preparing the standalone documentation.

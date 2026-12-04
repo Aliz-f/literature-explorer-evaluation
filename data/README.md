@@ -1,7 +1,7 @@
 # Benchmark and source data
 
 The complete frozen 100-question dataset, reference answers, source provenance and question-only
-requests are stored in the [benchmark archive](../review/phase1.8/manifest.json).
+requests are stored in the [benchmark archive](../review/frozen-benchmark/manifest.json).
 
 For readable, reconstructed files:
 
