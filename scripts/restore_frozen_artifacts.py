@@ -10,15 +10,18 @@ from literature_eval.artifact_integrity import restore_artifact, safe_destinatio
 from literature_eval.historical_paths import ARCHIVE_NAMES, archive_identity
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SNAPSHOTS = (
-    "phase1.8",
-    "phase2.3",
-    "phase3.2",
-    "phase3.5.1",
-    "phase3.6.1",
-    "phase3.7.3.1",
-    "phase3.7.3.3",
-    "phase3.7.3.4",
+DEFAULT_SNAPSHOTS = tuple(
+    ARCHIVE_NAMES[identity]
+    for identity in (
+        "phase1.8",
+        "phase2.3",
+        "phase3.2",
+        "phase3.5.1",
+        "phase3.6.1",
+        "phase3.7.3.1",
+        "phase3.7.3.3",
+        "phase3.7.3.4",
+    )
 )
 
 
@@ -66,7 +69,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--review", type=Path, default=ROOT / "review")
     parser.add_argument("--destination", type=Path, required=True)
-    parser.add_argument("--snapshot", action="append", dest="snapshots")
+    parser.add_argument("--snapshot", action="append", dest="snapshots", help="Archive directory name")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()

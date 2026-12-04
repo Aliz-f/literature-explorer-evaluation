@@ -122,6 +122,16 @@ flowchart LR
   I --> J[Readiness findings]
 ```
 
+## Workflow and naming
+
+The evaluation follows five named workstreams: benchmark development, baseline response
+collection, Ragas evaluation, black-box system experiments, and integrated analysis.
+Every experiment archive has a descriptive directory name. For example, `review/frozen-benchmark/`,
+`review/baseline-responses/`, `review/multilingual-robustness/`, `review/metric-statistics/` and
+`review/integrated-analysis/` contain the original verified evidence. The
+[historical identifier mapping](docs/provenance/evidence-archives.md) resolves older references
+inside immutable records.
+
 ## Repository organization
 
 ```text

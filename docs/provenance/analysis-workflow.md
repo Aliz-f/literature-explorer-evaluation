@@ -1,6 +1,6 @@
 # Comprehensive analysis — Comprehensive results analysis
 
-Black-box system evaluation is complete, approved, and locally verified. Work on branch `phase5` is entirely offline.
+Black-box system evaluation is complete, approved, and locally verified. The analysis workflow is entirely offline.
 Reuse the frozen 100-question dataset, canonical Ragas scores, raw responses and verified Black-box system evaluation
 archives. Do not change any approved data, scores, case selections or approval pins. No new target,
 judge or embedding requests are planned. The total LiteratureExplorer accounting remains 645.
@@ -71,7 +71,7 @@ caches, local attempt ledger or historical live runner are needed for this prepa
 
 ### Local execution (no network experiments)
 
-Run on `phase5` after pulling the implementation:
+Run from `main` after pulling the implementation:
 
 ```bash
 uv run --locked ruff format src/literature_eval/evidence_consolidation.py tests/test_evidence_consolidation.py
@@ -190,8 +190,8 @@ for the three subphases, not a new experiment or a change to Consolidated eviden
 ### Local execution and export
 
 ```bash
-git switch phase5
-git pull --ff-only origin phase5
+git switch main
+git pull --ff-only origin main
 uv run --locked ruff format src/literature_eval/metric_statistics.py tests/test_metric_statistics.py
 uv run --locked ruff check .
 uv run --locked ruff format --check .
@@ -307,8 +307,8 @@ Output directory: `results/private/integrated-analysis/`. Combined private archi
 verified against the fresh derivation after export. Figures are separately verified as above.
 
 ```bash
-git switch phase5
-git pull --ff-only origin phase5
+git switch main
+git pull --ff-only origin main
 uv run --locked ruff check --fix src/literature_eval/integrated_analysis.py src/literature_eval/evaluation_visualization.py tests/test_integrated_analysis.py
 uv run --locked ruff format src/literature_eval/integrated_analysis.py src/literature_eval/evaluation_visualization.py tests/test_integrated_analysis.py
 uv run --locked ruff check .

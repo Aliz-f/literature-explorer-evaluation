@@ -15,6 +15,7 @@ from verify_historical_provenance import verify as verify_history
 from literature_eval.artifact_integrity import verify_snapshot
 from literature_eval.baseline_integrity_audit import audit_frozen_dataset
 from literature_eval.canonical_results import load_canonical_results
+from literature_eval.historical_paths import archive_path
 from literature_eval.rag_client import GLOBAL_REQUEST_CAP, PersistentRequestBudget
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,25 +24,25 @@ LEDGER = ROOT / "data/private/literatureexplorer_attempt_ledger.jsonl"
 
 
 def _modified_frozen_files(root: Path) -> list[str]:
-    result = subprocess.run(
-        ["git", "diff", "--name-only", BASELINE, "--", "review"],
-        cwd=root,
-        check=True,
-        capture_output=True,
-        text=True,
+    original = subprocess.check_output(
+        ["git", "ls-tree", "-r", "-z", BASELINE, "--", "review"], cwd=root
     )
     modified = []
-    for path in result.stdout.splitlines():
-        existed = (
-            subprocess.run(
-                ["git", "cat-file", "-e", f"{BASELINE}:{path}"],
-                cwd=root,
-                capture_output=True,
-            ).returncode
-            == 0
-        )
-        if existed:
-            modified.append(path)
+    for entry in original.split(b"\0"):
+        if not entry:
+            continue
+        metadata, raw_path = entry.split(b"\t", 1)
+        expected = metadata.split()[2].decode("ascii")
+        relative = Path(raw_path.decode("utf-8"))
+        path = archive_path(root / relative.parent) / relative.name
+        if not path.is_file() or path.is_symlink():
+            modified.append(relative.as_posix())
+            continue
+        actual = subprocess.check_output(
+            ["git", "hash-object", "--no-filters", "--", str(path)], cwd=root, text=True
+        ).strip()
+        if actual != expected:
+            modified.append(relative.as_posix())
     return modified
 
 

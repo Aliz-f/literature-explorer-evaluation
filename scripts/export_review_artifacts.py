@@ -14,7 +14,7 @@ from typing import Any
 
 from dotenv import dotenv_values
 
-from literature_eval.historical_paths import archive_path
+from literature_eval.historical_paths import ARCHIVE_NAMES, archive_identity, archive_path
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = ROOT / "data/private"
@@ -386,35 +386,39 @@ def export(phase: str, paths: list[Path], include_invalid_cache: bool) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", default="1.7")
+    identity = parser.add_mutually_exclusive_group()
+    identity.add_argument("--snapshot", choices=sorted(ARCHIVE_NAMES.values()))
+    identity.add_argument("--phase", help="Legacy numeric identifier")
     parser.add_argument("--file", type=Path, action="append", help="Explicit artifact path; repeat")
     parser.add_argument("--no-invalid-cache", action="store_true")
     args = parser.parse_args()
+    phase = archive_identity(args.snapshot).removeprefix("phase") if args.snapshot else args.phase
+    phase = phase or "1.7"
     if args.file:
         paths = args.file
-    elif args.phase == "1.7":
+    elif phase == "1.7":
         paths = [PRIVATE / name for name in PHASE17_REQUIRED]
         paths += [PRIVATE / name for name in PHASE17_OPTIONAL if (PRIVATE / name).is_file()]
-    elif args.phase == "1.8":
+    elif phase == "1.8":
         paths = [PRIVATE / name for name in PHASE18_REQUIRED]
-    elif args.phase in {"2.2", "2.3", "2.4"}:
+    elif phase in {"2.2", "2.3", "2.4"}:
         paths = [PRIVATE / name for name in PHASE22_REQUIRED]
-    elif args.phase == "3.2":
+    elif phase == "3.2":
         paths = [ROOT / "results/private" / name for name in PHASE32_REQUIRED]
-    elif args.phase in {"3.4", "3.4.1.1", "3.4.4"}:
+    elif phase in {"3.4", "3.4.1.1", "3.4.4"}:
         results_private = ROOT / "results/private"
-        phase_required = PHASE344_REQUIRED if args.phase == "3.4.4" else PHASE34_REQUIRED
+        phase_required = PHASE344_REQUIRED if phase == "3.4.4" else PHASE34_REQUIRED
         paths = [results_private / name for name in (*PHASE32_REQUIRED, *phase_required)]
-        if args.phase == "3.4.1.1":
+        if phase == "3.4.1.1":
             paths += [
                 results_private / name
                 for name in PHASE3411_OPTIONAL
                 if (results_private / name).is_file()
             ]
     else:
-        parser.error("Use --file for each artifact in a new phase")
-    include_cache = args.phase == "1.7" and not args.file and not args.no_invalid_cache
-    output = export(args.phase, paths, include_cache)
+        parser.error("Use --file for each artifact in a new snapshot")
+    include_cache = phase == "1.7" and not args.file and not args.no_invalid_cache
+    output = export(phase, paths, include_cache)
     print(f"Review snapshot created: {output.relative_to(ROOT)}")
     print("Inspect the changes and commit/push only to the private working repository.")
 

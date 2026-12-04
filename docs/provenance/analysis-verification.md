@@ -116,8 +116,8 @@ the documented successful execution above refers to the tested commit, not a fut
 Run from the repository root with uv installed:
 
 ```bash
-git switch phase5
-git pull --ff-only origin phase5
+git switch main
+git pull --ff-only origin main
 bash scripts/verify_offline.sh
 ```
 

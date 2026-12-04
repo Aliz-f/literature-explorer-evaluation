@@ -19,6 +19,9 @@ echo "== Ruff lint and formatting =="
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 
+echo "== Repository naming and documentation links =="
+uv run --locked python scripts/verify_repository_layout.py
+
 echo "== Network-guarded regression tests =="
 NO_PROXY="*" no_proxy="*" uv run --locked python scripts/run_offline_tests.py -q
 

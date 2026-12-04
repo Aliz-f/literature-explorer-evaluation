@@ -8,7 +8,12 @@ import json
 from pathlib import Path
 
 from literature_eval.artifact_integrity import verify_snapshot
-from literature_eval.historical_paths import approval_filename, archive_manifest
+from literature_eval.historical_paths import (
+    ARCHIVE_NAMES,
+    approval_filename,
+    archive_identity,
+    archive_manifest,
+)
 from literature_eval.rag_client import ResponseCache, request_payload
 from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import ROOT, ROUTES, require, rows, unique_index
@@ -209,13 +214,18 @@ def verify_trial_archive(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", required=True, choices=sorted(APPROVABLE_PHASES))
+    identity = parser.add_mutually_exclusive_group(required=True)
+    identity.add_argument(
+        "--archive", choices=sorted(ARCHIVE_NAMES[f"phase{p}"] for p in APPROVABLE_PHASES)
+    )
+    identity.add_argument("--phase", choices=sorted(APPROVABLE_PHASES), help="Legacy identifier")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--inspect", action="store_true")
     mode.add_argument("--approve", action="store_true")
     parser.add_argument("--expected-manifest-sha256")
     args = parser.parse_args()
-    candidate = candidate_approval(ROOT, args.phase)
+    phase = archive_identity(args.archive).removeprefix("phase") if args.archive else args.phase
+    candidate = candidate_approval(ROOT, phase)
     if args.inspect:
         print(json.dumps(candidate, indent=2, sort_keys=True))
         return
@@ -224,10 +234,10 @@ def main() -> None:
         and args.expected_manifest_sha256 == candidate["manifest_sha256"],
         "Approval requires the exact inspected manifest SHA-256",
     )
-    path = approval_path(ROOT, args.phase)
+    path = approval_path(ROOT, phase)
     require(not path.exists(), "Approval pin already exists")
     atomic_write(path, candidate)
-    print(f"Pinned approved Phase {args.phase} archive: {path.relative_to(ROOT)}")
+    print(f"Pinned approved archive: {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
