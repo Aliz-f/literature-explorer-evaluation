@@ -69,7 +69,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--review", type=Path, default=ROOT / "review")
     parser.add_argument("--destination", type=Path, required=True)
-    parser.add_argument("--snapshot", action="append", dest="snapshots", help="Archive directory name")
+    parser.add_argument(
+        "--snapshot", action="append", dest="snapshots", help="Archive directory name"
+    )
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()

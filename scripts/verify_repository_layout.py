@@ -22,7 +22,9 @@ def verify(root: Path) -> None:
         path.relative_to(root).as_posix()
         for folder in ("docs", "src", "scripts", "tests")
         for path in (root / folder).rglob("*")
-        if path.is_file() and re.search(r"phase\d", path.name) and path.suffix in {".py", ".md", ".json"}
+        if path.is_file()
+        and re.search(r"phase\d", path.name)
+        and path.suffix in {".py", ".md", ".json"}
     ]
     if legacy:
         raise ValueError(f"Legacy active filenames: {legacy}")
@@ -32,7 +34,9 @@ def verify(root: Path) -> None:
     missing = []
     count = 0
     for document in documents:
-        for target in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)", document.read_text(encoding="utf-8")):
+        for target in re.findall(
+            r"\[[^\]\n]*\]\(([^)\s]+)\)", document.read_text(encoding="utf-8")
+        ):
             path = target.split("#", 1)[0]
             if not path or re.match(r"^[a-zA-Z]+:|^//", path):
                 continue
