@@ -10,11 +10,11 @@ import os
 import re
 import tempfile
 from pathlib import Path
-
-from literature_eval.historical_paths import archive_path
 from typing import Any
 
 from dotenv import dotenv_values
+
+from literature_eval.historical_paths import archive_path
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = ROOT / "data/private"
