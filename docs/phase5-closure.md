@@ -56,6 +56,14 @@ input/output prefixes, non-example environment files, private-key extensions, PD
 extensions, symlinks or submodules were found. This is not a complete secret or copyright audit;
 the private repository must remain private.
 
+All 36 tracked review manifests were additionally enumerated: 195 logical artifacts and 416
+physical parts. Every declared part exists, its Git tree byte size matches the manifest,
+part-byte totals match the logical artifact lengths, and all part digests have valid SHA-256
+syntax. No unlisted files or duplicate part declarations were found within these snapshots.
+This is a repository-wide metadata/inventory check, not an independent SHA-256 recomputation
+of all 416 parts. The full offline workflow now verifies every declared part and reconstructed
+artifact with the existing integrity verifier and rejects undeclared entries.
+
 Comparison with the approved Phase 4 closure `5e1b489` showed only new Phase 5 code, tests,
 archives and documentation changes: no earlier archive, frozen dataset, dependency or approval
 pin changed. The lockfile uses the public PyPI index and retains the approved environment.
@@ -115,11 +123,22 @@ No failing Python command or job log is available.
 The revised [workflow](../.github/workflows/offline-integrity.yml) retains lint, formatting,
 network-guarded tests, the Phase 3 freeze, canonical results, frozen restoration, pre-Phase-4
 audit and historical provenance checks. It adds named stages, manual dispatch, headless plotting,
-a 30-minute timeout, read-only permissions, and explicit reconstruction/byte comparison of
-each Phase 5 export whenever its implementation is present. A missing required archive causes
-failure, not a silent skip. The workflow requires package downloads for dependency setup but
+a 30-minute timeout, read-only permissions, all-snapshot integrity checks, and explicit
+reconstruction/byte comparison of each Phase 5 export whenever its implementation or archive
+is present. A missing required archive or implementation causes failure, not a silent skip. The workflow requires package downloads for dependency setup but
 does not require evaluation credentials or live target/judge calls. Git attributes protect
 frozen review and approval JSON bytes against checkout line-ending conversion.
+
+The first revised workflow at commit `9550999` produced [run 47297234782](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47297234782).
+It also completed/failure at the same recorded second (08:24:17 UTC), with zero jobs and
+zero check runs. As a further diagnostic, the workflow now installs the same pinned uv
+version using pip after the official GitHub Python setup action, removing the third-party
+setup action as a possible policy restriction without changing the lockfile. A separate
+[runner smoke workflow](../.github/workflows/runner-smoke.yml) contains no checkout, action
+dependency, package installation, secrets or repository access. It runs only when its own
+file changes or by manual dispatch once on the default branch. If it also fails before a job
+starts, the problem is not established to be a Python test or dependency failure; the
+run-level error and account/repository runner configuration require inspection.
 
 If the next run still has zero jobs, open its Actions summary in the repository and inspect
 the run-level error banner. Check repository Settings > Actions > General for allowed actions

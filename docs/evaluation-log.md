@@ -1349,3 +1349,13 @@ three Phase 5 exports without changing historical verification. Archive and pinn
 bytes are protected by Git attributes. No passing CI result is asserted. See
 [Phase 5 closure](phase5-closure.md) for status and troubleshooting. No new target, judge or
 embedding requests; total target accounting remains 645. Phase 6 is not implemented.
+
+Follow-up: the first hardened workflow at `9550999` also failed in the same recorded second
+(08:24:17 UTC; run `47297234782`), with zero jobs and zero check runs. The whole tracked review
+inventory was checked: 36 manifests, 195 logical artifacts, 416 physical parts, all recorded
+part byte sizes and declared paths matched, with no extras or duplicate parts. A generic full
+review-integrity stage now checks SHA-256 bytes and inventory on the runner. The third-party
+uv setup action was replaced by installation of the same pinned uv version through pip, and
+a minimal independent runner smoke workflow was added to help distinguish runner-start
+problems from repository code. No payment, permissions, repository visibility, frozen data,
+score, dependency lock or approval pin changed. Remote execution remains unverified.
