@@ -24,6 +24,7 @@ from literature_eval.evidence_layout import (
     SOURCES,
     experiment_files,
 )
+from literature_eval.historical_paths import ARCHIVE_NAMES, archive_path
 from literature_eval.phase5_evidence import PHASE4_PINS
 from literature_eval.phase5_final_analysis import OUTPUT, build_analysis, serialized_outputs
 from literature_eval.phase5_visualization import FIGURES, render_figures
@@ -118,14 +119,14 @@ def stage_files(source, stage):
     snapshots.update(("phase5.1", "phase5.2.4", "phase5.5.8"))
     verified = {}
     for name in sorted(snapshots):
-        directory = source / "review" / name
+        directory = archive_path(source / "review" / name)
         artifacts = verify_snapshot(directory)
         manifest = json.loads((directory / "manifest.json").read_bytes())
         parts = {p["file"] for entry in manifest["artifacts"] for p in entry["parts"]}
         if {path.name for path in directory.iterdir()} != parts | {"manifest.json"}:
             raise ValueError(f"Unexpected snapshot files: {name}")
         for filename in sorted(parts | {"manifest.json"}):
-            copy_file(directory / filename, stage / "review" / name / filename)
+            copy_file(directory / filename, stage / "review" / ARCHIVE_NAMES.get(name, name) / filename)
         verified[name] = artifacts
 
     dataset = verified["phase1.8"]

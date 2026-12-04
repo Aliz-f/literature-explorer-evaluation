@@ -11,6 +11,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
+from literature_eval.historical_paths import archive_manifest, archive_path
 from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import ROOT, ROUTES, require
 
@@ -45,7 +46,7 @@ def _digest(data: bytes) -> str:
 
 
 def _read_artifact(root: Path, phase: str, name: str, expected: str):
-    directory = root / f"review/{phase}"
+    directory = archive_path(root / f"review/{phase}")
     manifest_path = directory / "manifest.json"
     require(not directory.is_symlink() and not manifest_path.is_symlink(), "Unsafe archive")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -71,7 +72,7 @@ def _read_artifact(root: Path, phase: str, name: str, expected: str):
 
 def _approved_pins(root: Path, phase: str, names: tuple[str, ...]):
     approval_path = root / f"docs/{phase}-approved-archive.json"
-    manifest_path = root / f"review/{phase}/manifest.json"
+    manifest_path = archive_manifest(root / f"review/{phase}")
     approval = json.loads(approval_path.read_text(encoding="utf-8"))
     require(
         approval["phase"] == phase.removeprefix("phase")

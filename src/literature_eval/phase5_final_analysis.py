@@ -8,6 +8,7 @@ import statistics
 from collections import Counter
 
 from literature_eval.artifact_integrity import VerifiedArtifact, restore_artifact, verify_snapshot
+from literature_eval.historical_paths import archive_path
 from literature_eval.phase5_evidence import PHASE4_PINS, TABLE_COUNTS, digest
 from literature_eval.phase5_statistics import (
     EVIDENCE_PIN,
@@ -61,7 +62,7 @@ def load_inputs(root):
         {name.removesuffix(".jsonl"): len(table) for name, table in tables.items()} == TABLE_COUNTS,
         "Evidence table counts changed",
     )
-    directory = root / "review/phase5.2.4"
+    directory = archive_path(root / "review/phase5.2.4")
     require(
         digest((directory / "manifest.json").read_bytes()) == STATISTICS_PIN,
         "Approved statistics manifest changed",
@@ -485,7 +486,7 @@ CONTEXT_TERMS = {
 
 def selected_context_evidence(root):
     baseline = rows(read_pinned(root)["rag_collection_results.jsonl"])
-    directory = root / "review/phase4.7"
+    directory = archive_path(root / "review/phase4.7")
     require(
         digest((directory / "manifest.json").read_bytes()) == PHASE4_PINS["4.7"],
         "Source-explicit context archive changed",

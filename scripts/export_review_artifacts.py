@@ -10,6 +10,8 @@ import os
 import re
 import tempfile
 from pathlib import Path
+
+from literature_eval.historical_paths import archive_path
 from typing import Any
 
 from dotenv import dotenv_values
@@ -328,7 +330,7 @@ def export(phase: str, paths: list[Path], include_invalid_cache: bool) -> Path:
         check_content(data, Path(name).suffix, secrets)
 
     review = ROOT / "review"
-    target = review / f"phase{phase}"
+    target = archive_path(review / f"phase{phase}")
     if review.is_symlink() or target.is_symlink():
         raise ValueError("Refusing symlinked review output")
     if target.exists() and not (target / "manifest.json").is_file():

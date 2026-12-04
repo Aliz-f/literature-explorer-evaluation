@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from literature_eval.historical_paths import archive_identity, archive_path
+
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -34,6 +36,7 @@ def _object(path: Path) -> dict[str, Any]:
 
 def verify_snapshot(directory: Path) -> dict[str, VerifiedArtifact]:
     """Verify every declared part and reconstructed artifact, rejecting unsafe manifests."""
+    directory = archive_path(directory)
     if directory.is_symlink():
         raise ValueError(f"Unsafe review snapshot directory: {directory.name}")
     directory = directory.resolve()
@@ -46,7 +49,8 @@ def verify_snapshot(directory: Path) -> dict[str, VerifiedArtifact]:
         raise ValueError(f"Invalid artifacts list: {directory.name}")
     output: dict[str, VerifiedArtifact] = {}
     seen_parts: set[str] = set()
-    sanitized = directory.name.startswith("phase2.")
+    identity = archive_identity(directory.name)
+    sanitized = identity.startswith("phase2.")
     for entry in entries:
         if not isinstance(entry, dict):
             raise ValueError(f"Invalid artifact entry: {directory.name}")
@@ -83,7 +87,7 @@ def verify_snapshot(directory: Path) -> dict[str, VerifiedArtifact]:
             data=data,
             sha256=sha256_bytes(data),
             source=str(entry.get("source", "")),
-            snapshot=directory.name,
+            snapshot=identity,
             sanitized_review_copy=sanitized,
         )
     return output

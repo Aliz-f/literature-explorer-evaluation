@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from literature_eval.artifact_integrity import restore_artifact, safe_destination, verify_snapshot
+from literature_eval.historical_paths import ARCHIVE_NAMES, archive_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SNAPSHOTS = (
@@ -32,12 +33,13 @@ def restore(
     snapshot_counts: dict[str, int] = {}
     statuses = {}
     for snapshot_name in snapshots:
-        if Path(snapshot_name).name != snapshot_name or not snapshot_name.startswith("phase"):
+        identity = archive_identity(snapshot_name)
+        if Path(snapshot_name).name != snapshot_name or not identity.startswith("phase"):
             raise ValueError(f"Unsafe snapshot identity: {snapshot_name}")
         artifacts = verify_snapshot(review / snapshot_name)
         snapshot_counts[snapshot_name] = len(artifacts)
         for name, artifact in artifacts.items():
-            snapshot_destination = destination / snapshot_name
+            snapshot_destination = destination / ARCHIVE_NAMES.get(identity, identity)
             statuses[f"{snapshot_name}/{name}"] = restore_artifact(
                 artifact, snapshot_destination, verify_only=verify_only
             )

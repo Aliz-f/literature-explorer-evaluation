@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from literature_eval.artifact_integrity import verify_snapshot
+from literature_eval.historical_paths import archive_manifest
 from literature_eval.rag_client import ResponseCache, request_payload
 from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import ROOT, ROUTES, require, rows, unique_index
@@ -22,7 +23,7 @@ def approval_path(root: Path, phase: str) -> Path:
 
 
 def manifest_sha256(root: Path, phase: str) -> str:
-    return hashlib.sha256((root / f"review/phase{phase}/manifest.json").read_bytes()).hexdigest()
+    return hashlib.sha256(archive_manifest(root / f"review/phase{phase}").read_bytes()).hexdigest()
 
 
 def candidate_approval(root: Path, phase: str) -> dict:

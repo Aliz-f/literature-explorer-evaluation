@@ -10,6 +10,7 @@ from pathlib import Path
 
 from literature_eval.artifact_integrity import VerifiedArtifact, restore_artifact, verify_snapshot
 from literature_eval.canonical_results import load_canonical_results
+from literature_eval.historical_paths import archive_path
 from literature_eval.phase4_archive import load_approved_archive
 from literature_eval.phase4_supplementary import build_supplementary
 from literature_eval.phase4_synthesis import build_synthesis
@@ -127,7 +128,7 @@ def verify_evidence(root):
     require(len(freeze["snapshots"]) == 16 and count == 79, "Freeze scope changed")
     phase4 = {}
     for phase, pin in PHASE4_PINS.items():
-        directory = root / "review" / f"phase{phase}"
+        directory = archive_path(root / "review" / f"phase{phase}")
         require(
             digest((directory / "manifest.json").read_bytes()) == pin,
             f"Phase {phase} manifest changed",

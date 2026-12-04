@@ -15,6 +15,7 @@ from literature_eval.canonical_results import (
     STANDARD_METRICS,
     load_canonical_results,
 )
+from literature_eval.historical_paths import archive_path
 from literature_eval.phase5_evidence import FREEZE_PIN, PHASE4_PINS, TABLE_COUNTS, digest
 from literature_eval.system_analysis import ROOT, percentile, require, rows, unique_index
 
@@ -38,7 +39,7 @@ def pinned_json(root, phase, name, pin):
 
 
 def load_evidence(root):
-    directory = root / "review/phase5.1"
+    directory = archive_path(root / "review/phase5.1")
     require(
         digest((directory / "manifest.json").read_bytes()) == EVIDENCE_PIN,
         "Phase 5.1 approved manifest changed",

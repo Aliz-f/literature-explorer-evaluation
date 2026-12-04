@@ -62,7 +62,7 @@ class RestorationAndProvenanceTests(unittest.TestCase):
     def test_modified_part_and_manifest_mismatch_are_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             copied = Path(temporary) / "phase"
-            shutil.copytree(ROOT / "review/phase1.8", copied)
+            shutil.copytree(ROOT / "review/frozen-benchmark", copied)
             manifest = json.loads((copied / "manifest.json").read_text())
             part = copied / manifest["artifacts"][0]["parts"][0]["file"]
             part.write_bytes(part.read_bytes() + b"x")
@@ -80,7 +80,7 @@ class RestorationAndProvenanceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 restore_artifact(artifacts["final_rag_requests.jsonl"], link)
             snapshot_link = root / "snapshot"
-            os.symlink(ROOT / "review/phase1.8", snapshot_link)
+            os.symlink(ROOT / "review/frozen-benchmark", snapshot_link)
             with self.assertRaises(ValueError):
                 verify_snapshot(snapshot_link)
 

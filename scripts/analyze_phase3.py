@@ -11,6 +11,8 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
+from literature_eval.historical_paths import archive_identity, archive_manifest, archive_path
+
 ROOT = Path(__file__).resolve().parents[1]
 INPUT_HASH = "d73774a6743df8b903b0e58af1dedd3f57ae16b0da4a65f4344e60616764caf4"
 METRICS = (
@@ -33,6 +35,7 @@ def digest(data):
 
 
 def read_snapshot(directory):
+    directory = archive_path(directory)
     manifest = json.loads((directory / "manifest.json").read_bytes())
     artifacts = {}
     part_count = 0
@@ -436,13 +439,17 @@ def analyze(review):
     snapshots = {}
     verified = {}
     directories = sorted(
-        set(review.glob("phase3*/manifest.json"))
-        | {review / "phase1.8/manifest.json", review / "phase2.3/manifest.json"}
+        {
+            directory / "manifest.json"
+            for directory in review.iterdir()
+            if archive_identity(directory.name).startswith("phase3")
+        }
+        | {archive_manifest(review / "phase1.8"), archive_manifest(review / "phase2.3")}
     )
     for manifest in directories:
         artifacts, parts = read_snapshot(manifest.parent)
-        snapshots[manifest.parent.name] = artifacts
-        verified[manifest.parent.name] = {"artifacts": len(artifacts), "parts": parts}
+        snapshots[archive_identity(manifest.parent.name)] = artifacts
+        verified[archive_identity(manifest.parent.name)] = {"artifacts": len(artifacts), "parts": parts}
 
     data = snapshots["phase1.8"]
     target = snapshots["phase2.3"]
