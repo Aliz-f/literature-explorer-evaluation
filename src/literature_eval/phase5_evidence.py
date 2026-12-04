@@ -105,7 +105,7 @@ def verify_evidence(root):
                 f"Frozen artifact changed: {name}/{key}",
             )
         count += len(artifacts)
-        if name in {"phase1.8", "phase2.3", "phase3.7.3.4"}:
+        if name in {"phase1.8", "phase2.3"}:
             frozen[name] = artifacts
     require(len(freeze["snapshots"]) == 16 and count == 79, "Freeze scope changed")
     phase4 = {}
@@ -408,7 +408,7 @@ def serialized_outputs(tables, summary):
         ],
     }
     output["phase5_evidence_manifest.json"] = (
-        json.dumps(manifest, indent=2, sort_keys=True, allow_nan=False) + "\n"
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n"
     ).encode("utf-8")
     return output
 
@@ -431,17 +431,33 @@ def write_outputs(root, tables, summary):
     return destination
 
 
+def verify_export(root, tables, summary):
+    exported = verify_snapshot(root / "review/phase5.1")
+    expected = serialized_outputs(tables, summary)
+    require(exported.keys() == expected.keys(), "Phase 5.1 export scope mismatch")
+    for name, data in expected.items():
+        require(exported[name].data == data, f"Phase 5.1 export differs: {name}")
+    return len(exported)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verify-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify-only", action="store_true")
+    mode.add_argument("--verify-export", action="store_true")
     args = parser.parse_args()
     tables, summary = build_evidence()
-    output = None if args.verify_only else str(write_outputs(ROOT, tables, summary))
+    exported = verify_export(ROOT, tables, summary) if args.verify_export else None
+    output = (
+        None if args.verify_only or args.verify_export
+        else str(write_outputs(ROOT, tables, summary))
+    )
     print(json.dumps({
         "status": summary["status"],
         "row_counts": summary["row_counts"],
         "target_attempts": summary["target_attempts"],
         "new_requests": 0,
+        "verified_export_artifacts": exported,
         "output": output,
     }, indent=2, sort_keys=True))
 
