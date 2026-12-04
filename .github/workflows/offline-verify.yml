@@ -1,6 +1,9 @@
 name: Offline repository verification
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -10,90 +13,16 @@ jobs:
     name: Offline tests and archive integrity
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      MPLBACKEND: Agg
-      MPLCONFIGDIR: /tmp/matplotlib
-      PYTHONUTF8: "1"
     steps:
-      - name: Checkout exact commit without reusable actions
-        shell: bash
-        env:
-          CHECKOUT_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          git init .
-          git config core.autocrlf false
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          auth="$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 -w0)"
-          printf '::add-mask::%s\n' "$auth"
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
-            fetch --depth=1 --no-tags origin "$GITHUB_SHA"
-          unset auth CHECKOUT_TOKEN
-          git checkout --detach FETCH_HEAD
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Bootstrap pinned uv and Python
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m venv "$RUNNER_TEMP/uv-bootstrap"
-          "$RUNNER_TEMP/uv-bootstrap/bin/python" -m pip install --disable-pip-version-check uv==0.9.18
-          echo "$RUNNER_TEMP/uv-bootstrap/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/uv-bootstrap/bin/uv" python install 3.11
-      - name: Synchronize locked dependencies
-        run: uv sync --locked --python 3.11
-      - name: Ruff lint
-        run: uv run --locked ruff check .
-      - name: Ruff formatting
-        run: uv run --locked ruff format --check .
-      - name: Network-guarded regression tests
-        run: uv run --locked python scripts/run_offline_tests.py -q
-        env:
-          NO_PROXY: "*"
-          no_proxy: "*"
-      - name: Verify Phase 3 freeze
-        run: uv run --locked python scripts/analyze_phase3.py --verify-freeze --output /tmp/phase3-freeze.json
-      - name: Verify pre-Phase-4 audit
-        run: uv run --locked python scripts/verify_pre_phase4.py --output /tmp/pre-phase4.json
-      - name: Rebuild canonical results
-        run: uv run --locked python scripts/build_canonical_results.py --output /tmp/canonical
-      - name: Verify frozen restoration
-        run: uv run --locked python scripts/restore_frozen_artifacts.py --destination /tmp/restored --verify-only
-      - name: Verify historical provenance
-        run: uv run --locked python scripts/verify_historical_provenance.py
-      - name: Verify every review snapshot and physical part
-        run: |
-          uv run --locked python - <<'PY'
-          import json
-          from pathlib import Path
-
-          from literature_eval.artifact_integrity import verify_snapshot
-
-          snapshots = sorted(Path("review").iterdir())
-          if not snapshots:
-              raise ValueError("No review snapshots found")
-          artifact_count = part_count = 0
-          for directory in snapshots:
-              artifacts = verify_snapshot(directory)
-              manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
-              parts = {
-                  part["file"]
-                  for entry in manifest["artifacts"]
-                  for part in entry["parts"]
-              }
-              if {path.name for path in directory.iterdir()} != parts | {"manifest.json"}:
-                  raise ValueError(f"Undeclared or missing snapshot entry: {directory.name}")
-              artifact_count += len(artifacts)
-              part_count += len(parts)
-          print(f"Verified {len(snapshots)} snapshots, {artifact_count} artifacts, {part_count} parts")
-          PY
-      - name: Verify Phase 5 archives against fresh offline derivations
-        shell: bash
-        run: |
-          set -euo pipefail
-          for item in phase5_evidence:5.1 phase5_statistics:5.2.4 phase5_final_analysis:5.5.8; do
-            module="${item%%:*}"
-            phase="${item#*:}"
-            if [[ -f "src/literature_eval/$module.py" || -f "review/phase$phase/manifest.json" ]]; then
-              uv run --locked python -m "literature_eval.$module" --verify-export
-            fi
-          done
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned uv
+        run: python -m pip install --disable-pip-version-check uv==0.9.18
+      - name: Verify repository offline
+        run: bash scripts/verify_offline.sh

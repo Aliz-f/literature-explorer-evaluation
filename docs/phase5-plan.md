@@ -352,3 +352,4 @@ The final archive was independently verified at `239589c`. Implementation and ar
 scope is complete. Formal execution sign-off requires the actual final local outputs or a
 passing remote workflow; the local figures must still be checked in their own environment.
 Use the read-only commands in the [closure record](phase5-closure.md) rather than re-exporting.
+The complete local CI equivalent is `bash scripts/verify_offline.sh` from the repository root.

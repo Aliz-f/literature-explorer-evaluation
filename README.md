@@ -83,6 +83,10 @@ claimed. See the [Phase 5 closure and verification record](docs/phase5-closure.m
 and [integrated results review](docs/phase5-results-review.md). No new target, judge or embedding
 requests are needed. Phase 6 report and submission preparation is next.
 
+For the complete local equivalent of GitHub Actions (including all historical review snapshots), run
+`bash scripts/verify_offline.sh` with uv installed. The runner smoke check passed; the full
+workflow's pre-job failure remains unresolved. See the closure record for details.
+
 For read-only offline verification of all Phase 5 archives after `uv sync --locked`:
 
 ```bash

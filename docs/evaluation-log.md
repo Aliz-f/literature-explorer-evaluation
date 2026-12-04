@@ -1372,3 +1372,12 @@ The re-registered full workflow run `47297933975` at `c8d6b49` failed before cre
 the masked, ephemeral read-only job token, pinned uv bootstrap and Python 3.11 installation.
 No reusable action dependencies remain, all integrity checks are retained, and no policy,
 billing or dependency lock changes were made. Full CI success remains to be established.
+
+The shell-only experiment at `6128ab3` (run `47298106197`) also produced zero jobs.
+Restored the official GitHub setup actions and consolidated all integrity checks into
+`scripts/verify_offline.sh`, invoked by a minimal workflow wrapper and usable locally.
+The script verifies the locked environment, Ruff, network-guarded tests, historical
+provenance, all declared review bytes and Phase 5 export regeneration, failing on any error.
+The evaluation code, dependencies, approved data and score archives remain unchanged.
+The successful runner smoke check is not a full CI pass; the exact pre-job diagnostic
+remains unavailable.

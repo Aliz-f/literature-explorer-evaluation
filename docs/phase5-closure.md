@@ -120,7 +120,7 @@ also returned zero. The workflow is active; the ten latest Phase 5 runs all repo
 This establishes a pre-job symptom, not a particular billing, syntax, permission or runner cause.
 No failing Python command or job log is available.
 
-The revised [workflow](../.github/workflows/offline-verify.yml) retains lint, formatting,
+The revised [workflow](../.github/workflows/offline-verify.yml) and shared verification script retain lint, formatting,
 network-guarded tests, the Phase 3 freeze, canonical results, frozen restoration, pre-Phase-4
 audit and historical provenance checks. It adds named stages, manual dispatch, headless plotting,
 a 30-minute timeout, read-only permissions, all-snapshot integrity checks, and explicit
@@ -158,6 +158,16 @@ environment and a masked, non-persisted authorization header. A temporary bootst
 environment installs the same pinned uv and Python 3.11, then syncs the unchanged lockfile.
 This removes reusable-action allowlist dependencies without requesting extra access or
 skipping checks. It is not proof of the original failure cause.
+
+The shell-only checkout/setup experiment at `6128ab3` also failed before any job
+([run 47298106197](https://github.com/Aliz-f/literature-explorer-evaluation/actions/runs/47298106197)).
+Reusable actions are therefore not established as the cause. The maintained solution is a
+small workflow using the official GitHub checkout and Python setup actions, pinned uv
+installed from PyPI, and the shared [offline verification script](../scripts/verify_offline.sh).
+The custom checkout/token workaround was removed. The script runs identical fail-fast checks
+locally and on CI, uses temporary directories for generated audit outputs, and disables uv
+network access after the locked dependency setup. It adds no target/judge calls or dependencies.
+Use `bash scripts/verify_offline.sh` from the repository root as the complete local CI equivalent.
 
 If the next full run still has zero jobs, open its Actions summary in the repository and inspect
 the run-level error banner. Check repository Settings > Actions > General for allowed actions
