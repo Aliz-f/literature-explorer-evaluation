@@ -79,8 +79,8 @@ distinct PDF paths; three redundant byte-identical copies left 180 distinct cont
 Page-level text extraction and source validation preserved document identity, titles,
 page indices/labels, extraction warnings and eligibility. No OCR or external bibliographic
 lookup was used. The sample was selected deterministically with seed 42, prioritizing
-category coverage: 27 coverage selections and 13 additional proportional selections
-covered 40 papers and all 28 represented categories. This is a fixed purposive sample,
+category coverage: 179 eligible distinct contents (57 eligible, 122 eligible with warnings;
+one required further identity review and was excluded). The 27 coverage selections and 13 additional proportional selections covered 40 papers and all 28 represented categories. This is a fixed purposive sample,
 not a representative random population sample.
 
 Outputs: inventory and normalized catalog, document mapping, validated manifest,
@@ -288,7 +288,8 @@ It performs an automated secret-pattern scan. If the original local `.env` is av
 use `--secrets-file .env` **instead of** `--internal-preview` to scan actual configured values.
 Do not publish either export without explicit source-sharing authorization.
 
-The output includes the full benchmark, 645 raw attempts and exact request payloads,
+The output retains the 33 dependency snapshots required by the frozen analysis (the full
+repository retains all 36). It includes the full benchmark, 645 raw attempts and exact request payloads,
 normalized responses, 1,113 canonical score rows, all 17 approved analysis artifacts,
 20 figure binaries and a SHA-256 file manifest. Verify the exported directory independently:
 
@@ -343,7 +344,10 @@ uv run --locked python -m literature_eval.catalog_analysis \
   --source-dir data/source_papers
 uv run --locked python -m literature_eval.document_validation --verify-hashes
 uv run --locked python -m literature_eval.document_sampling --sample-size 40 --seed 42
-uv run --locked python -m literature_eval.question_design
+uv run --locked python -m literature_eval.question_design \
+  --methodology-output data/private/question-design-generated.md \
+  --evaluation-schema-output data/private/evaluation-question-generated.schema.json \
+  --specification-schema-output data/private/question-specification-generated.schema.json
 uv run --locked python -m literature_eval.question_generation --dry-run
 ```
 
@@ -356,6 +360,10 @@ uv run --locked python -m literature_eval.question_generation --dry-run
 | Question design | Question specifications and design summary |
 | Generation | Candidate questions, source evidence, generation summary and journal |
 
+The explicit question-design destinations keep generated methodology and schemas under ignored
+private data instead of changing tracked documentation/schema files. The generated question
+specifications are `data/private/question_specifications.jsonl`; the generation runner consumes
+these plus the design config, selected papers, validated manifest, normalized catalog and extracted text.
 Run each module with `--help` for alternative inputs, outputs and safeguards.
 Inspect validation issues and original PDF tables/formulas before accepting references.
 See [corpus preparation](docs/methodology/corpus-preparation.md) and
@@ -408,7 +416,7 @@ reviews, unanswerability investigations and exception provenance. Its output inc
 `final_dataset_manifest.json`, `final_dataset_summary.json`,
 `final_dataset_exceptions.jsonl`, and `final_dataset_distribution.csv`.
 The historical validation accumulated 239 attempts across its runs; the 200 flag shown
-is the documented original runner interface, **not** permission to reset accounting or
+is an example of the original runner interface, **not** permission to reset accounting or
 a guarantee of completion under that budget. See the [validation protocol](docs/methodology/benchmark-validation.md)
 and [freeze gate](docs/methodology/benchmark-freeze.md).
 
@@ -528,7 +536,7 @@ actions: seven bare abstentions, one explanatory abstention and two premise corr
 Both judges report no unsupported additions for the ten structured assessments.
 These diagnostics do not replace the standard answerable metrics.
 
-### Retrieval and answer quality
+### 6.5 Retrieval and answer quality
 
 Both endpoints returned 100/100 successful baseline responses. Each exposes 500 chunks, with
 five duplicate-text excess chunks. The ordered normalized context arrays agree for 98/100
@@ -563,7 +571,7 @@ Baseline expected-source misses: Q-003, Q-014, Q-025, Q-043, Q-065, Q-082, Q-083
 Generation has 85 and retrieval 86 unmatched source chunks against selected-document
 aliases; each route returns 500 chunks and has five duplicate-text excess chunks.
 
-### System behavior and robustness
+### 6.6 System behavior and robustness
 
 | Area | Finding |
 | --- | --- |
@@ -603,7 +611,59 @@ and two unanswerable questions. All-expected-source hits dropped from 15/18 Engl
 previously missed answerable query and introduced no new expected-source miss. Source identifiers
 do not establish passage relevance; cross-language lexical similarity is not semantic quality.
 
-### Failures and counterexamples
+#### All functionality inputs
+
+The table gives each case's final endpoint HTTP status and the descriptive response inspection.
+The original review classified transport/schema success separately from semantic behavior;
+nonempty retrieval is not automatically a failure, and these are not independently graded scores.
+
+| Case | Input type | Generation status / observation | Retrieval status / observation |
+| --- | --- | --- | --- |
+| F-001 | Empty | 400 — Controlled rejection | 400 — Controlled rejection |
+| F-002 | Spaces | 502 — 502 twice (one retry) | 502 — 502 |
+| F-003 | Nonsense | 200 — Abstains with explanation | 200 — Extraction-artifact chunks |
+| F-004 | Capital-city question | 200 — Appropriate bare abstention | 200 — No supporting chunk |
+| F-005 | Tabs | 502 — 502 | 502 — 502 |
+| F-006 | Newlines | 502 — 502 | 502 — 502 |
+| F-007 | Numeric input | 200 — Appropriate abstention | 200 — No clear target in five chunks |
+| F-008 | Symbols | 200 — Appropriate abstention | 200 — Annotation/extraction noise and duplicate text |
+| F-009 | Agents | 200 — Relevant explanation | 200 — Relevant contexts |
+| F-010 | Greeting | 200 — Appropriate greeting | 200 — Mixed dialogue and research chunks |
+| F-011 | Ambiguous reference | 200 — Unsupported headphone assumption before abstention | 200 — No determined referent |
+| F-012 | Planets | 200 — Appropriate abstention | 200 — No evident supporting chunk |
+
+The exact input strings (including whitespace characters), result statuses and raw record IDs are
+in [functionality cases](review/consolidated-evidence/functionality_cases.jsonl). The complete
+raw attempts are in the initial, continuation and expanded archives.
+
+#### Matched robustness results by variant
+
+All source-hit counts use the answerable subset of the matched cohort. The two routes have the
+same source-hit counts and reciprocal ranks in these trials; timings are route-specific.
+The success columns count fresh observations, not the reused English baseline.
+
+| Experiment / variant | Questions | Generation success | Retrieval success | Any-source hits (baseline → variant) | All-source hits (baseline → variant) | MRR (baseline → variant) | Generation median / p95 (s) | Retrieval median / p95 (s) |
+| --- | ---: | ---: | ---: | --- | --- | --- | --- | --- |
+| Repeatability / trial-01 | 30 | 30/30 | 30/30 | 23/27 → 23/27 | 19/27 → 19/27 | 0.852 → 0.852 | 0.861 / 2.080 | 0.334 / 0.389 |
+| Repeatability / trial-02 | 30 | 30/30 | 30/30 | 23/27 → 23/27 | 19/27 → 19/27 | 0.852 → 0.852 | 0.814 / 1.968 | 0.320 / 0.376 |
+| Multilingual / finnish-01 | 20 | 20/20 | 20/20 | 18/18 → 12/18 | 15/18 → 9/18 | 1.000 → 0.630 | 0.984 / 4.061 | 0.341 / 0.403 |
+| Multilingual / persian-01 | 20 | 20/20 | 20/20 | 18/18 → 13/18 | 15/18 → 11/18 | 1.000 → 0.685 | 2.107 / 4.331 | 0.316 / 0.384 |
+| Paraphrase / paraphrase-01 | 30 | 30/30 | 30/30 | 23/27 → 23/27 | 19/27 → 20/27 | 0.852 → 0.852 | 0.857 / 1.780 | 0.300 / 0.344 |
+| Explicit source / source-explicit-01 | 20 | 20/20 | 20/20 | 18/20 → 19/20 | 15/20 → 16/20 | 0.900 → 0.950 | 0.910 / 1.284 | 0.319 / 0.366 |
+
+| Generation pair comparison | Pairs | Exact answers | Mean answer token Jaccard | Mean context-text Jaccard | Identical ordered text/source | Mean source-ID Jaccard |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Repeatability | 90 | 44 | 0.8996 | 1.0000 | 88 | 0.9852 |
+| Multilingual (lexical only) | 60 | 0 | 0.0631 | 0.2275 | 0 | 0.5207 |
+| Paraphrase | 30 | 5 | 0.5020 | 0.6738 | 6 | 0.8417 |
+| Explicit source | 20 | 4 | 0.5565 | 0.5246 | 1 | 0.8321 |
+
+Jaccard is set overlap divided by set union. Lexical overlap across different languages
+must not be interpreted as semantic equivalence. The repeated-query pairs are dependent
+observations of the same 30 questions. These variant experiments did not obtain new Ragas
+scores; answer quality observations are descriptive, not a second independently scored benchmark.
+
+### 6.7 Failures and counterexamples
 
 The frozen post-hoc numerical field audit finds all fields matched for 3/10, some for 4/10,
 none for 3/10. Twelve of 90 answerable baseline responses are bare abstentions. These diagnostic
@@ -632,7 +692,7 @@ as failures; labels overlap and are not frequency estimates. Neither literal abs
 correct source filename proves absence/presence of all relevant semantic evidence. No new human
 grading or unsupported internal root-cause claims are introduced.
 
-### UI readiness verdict
+### 6.8 UI readiness verdict
 
 **Conditional guarded prototype only; not unrestricted factual production use.** The API is
 functional on ordinary tested inputs and observed latency is encouraging. Material retrieval,
@@ -653,7 +713,7 @@ verification check. These are proposed actions, not implemented fixes. No strict
 threshold was supplied; the conclusion is a qualitative assessment of this fixed benchmark,
 not a production certification, human UI evaluation or claim about unobserved internals.
 
-### Improvement priorities and future verification
+### 6.9 Improvement priorities and future verification
 
 | Priority | Improvement | Evidence-based acceptance check |
 | --- | --- | --- |
@@ -723,7 +783,7 @@ concatenation.
 | Full 100-question benchmark with references, claims, sources, labels | [Frozen benchmark](review/frozen-benchmark/manifest.json) | `benchmark/test_set.jsonl` |
 | Exact original question texts | [Question-only requests](review/frozen-benchmark/final_rag_requests.jsonl) | `benchmark/requests.jsonl` |
 | Dataset summary and exceptions | [Summary](review/frozen-benchmark/final_dataset_summary.json) | `benchmark/final_dataset_summary.json`, `benchmark/final_dataset_exceptions.jsonl` |
-| Selected 40 documents and validation evidence | [Benchmark validation](review/benchmark-validation/manifest.json) | Original logical artifacts in `review/benchmark-validation/` where included; tracked source archive is authoritative |
+| Selected 40 documents and validation evidence | [Benchmark validation](review/benchmark-validation/manifest.json) | Restore the `benchmark-validation` snapshot separately (not included in the standard 33-snapshot analysis export) |
 | Baseline raw responses (200 attempts) | [Baseline responses](review/baseline-responses/manifest.json) | `experiments/baseline/raw_responses.jsonl` |
 | Functionality (25 attempts) | [Initial](review/functionality-initial/manifest.json), [continuation](review/functionality-continuation/manifest.json), [expanded](review/functionality-expanded/manifest.json) | `experiments/functionality/{initial,continuation,expanded}/` |
 | Retrievability (120 attempts) | [Filename/title](review/retrievability-filename-title/manifest.json), [metadata/topic](review/retrievability-metadata-topic/manifest.json) | `experiments/retrievability/{filename-title,metadata-topic}/` |
@@ -746,6 +806,17 @@ Predefined variant question sets are directly accessible:
 [translations](docs/multilingual-cases.json),
 [explicit-source queries](docs/source-explicit-cases.json).
 The functionality payloads are defined in the protocol and raw request records.
+
+To restore the selected-document list, source-validation evidence and original generated
+candidate records in full, use the separate snapshot restoration command:
+
+```bash
+UV_OFFLINE=1 uv run --locked python scripts/restore_frozen_artifacts.py \
+  --snapshot benchmark-validation --destination dist/benchmark-development-evidence
+```
+
+This produces complete logical files under `dist/benchmark-development-evidence/benchmark-validation/`.
+Original PDF files and workbook are still required for source-text re-extraction.
 
 ### 7.4 Readable evidence export
 

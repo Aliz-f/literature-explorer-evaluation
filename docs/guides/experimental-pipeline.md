@@ -40,20 +40,25 @@ The original corpus contains 183 PDFs, 180 distinct contents, and 40 selected do
 ## 2. Design and freeze the benchmark
 
 ```bash
-uv run --locked python -m literature_eval.question_design
+uv run --locked python -m literature_eval.question_design \
+  --methodology-output data/private/question-design-generated.md \
+  --evaluation-schema-output data/private/evaluation-question-generated.schema.json \
+  --specification-schema-output data/private/question-specification-generated.schema.json
 uv run --locked python -m literature_eval.question_generation --dry-run
 # Historical live interfaces:
 # uv run --locked python -m literature_eval.question_generation --pilot
 # uv run --locked python -m literature_eval.question_generation --resume
 # Review candidates, source evidence, numerical PDF checks and unanswerable investigations.
-uv run --locked python -m literature_eval.dataset_validation --offline
+# After generating candidate records:
+# uv run --locked python -m literature_eval.dataset_validation --offline
 # uv run --locked python -m literature_eval.dataset_validation --pilot
 # uv run --locked python -m literature_eval.dataset_validation --resume --maximum-total-api-attempts 200 --max-concurrent-requests 2
 # Finalize only after the documented validation/exception gates:
 # uv run --locked python -m literature_eval.dataset_finalization
 ```
 
-[Question design](../methodology/question-design.md), [generation](../methodology/question-generation.md),
+The explicit question-design output paths keep the generated methodology and schemas local,
+without overwriting tracked files. [Question design](../methodology/question-design.md), [generation](../methodology/question-generation.md),
 [validation](../methodology/benchmark-validation.md) and [freeze](../methodology/benchmark-freeze.md)
 define the source/page evidence, review steps, schemas, expected behaviors and exact prerequisites.
 A genuinely new dataset cannot be created by changing the frozen IDs or silently accepting
