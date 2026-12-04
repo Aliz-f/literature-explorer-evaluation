@@ -1259,3 +1259,19 @@ unconfirmed. No Phase 5/6 implementation or new live calls during closure.
 ### 2026-12-04 — Final Phase 4 local sign-off
 
 Student-reported terminal output at `e707178` established 284 passing offline tests, 122 formatted Python files, the 79-artifact/16-snapshot freeze verification, both synthesis verifiers and four approval pins. Ruff identified one B023 lint warning. Commit `3539932` fixed it by passing paired observations explicitly without changing calculations. The student then pulled `5194afa` and reported Ruff lint passed, 122 files formatted, all 284 offline tests passed in 9.196 seconds, and supplementary synthesis verification passed with 645 cumulative target attempts and zero new requests. Phase 4 local acceptance criteria are satisfied and the agreed scope is closed. Remote CI remains unresolved; no CI pass or reviewer-executed local test run is claimed. No new experiments or changes to frozen evidence. Phase 5/6 remain planned.
+
+### 2026-12-04 — Phase 5.1 evidence preparation implementation
+
+The `phase5` branch starts from the approved Phase 4 closure commit `5e1b489`. Implemented
+`literature_eval.phase5_evidence` using the existing canonical score loader, archive verifier,
+historical response adapter, baseline analysis, comparison functions and synthesis builders.
+The runner pins all 14 Phase 4 manifests and the Phase 3 freeze, checks 79 frozen and 69 Phase 4
+artifacts, compares rebuilt reports with archived approvals, validates linked records and
+reconciles all 645 target attempts. Six deterministic JSONL tables preserve 100 baseline questions,
+1,113 canonical score rows, 300 fresh robustness endpoint trials, 400 pair comparisons,
+120 retrievability probes and 24 functionality cases with explicit statistical units and provenance.
+The manifest records exact bytes and SHA-256; conflicting outputs are refused, and export
+verification reconstructs the new private snapshot and checks exact derived bytes. Four focused
+regressions were added. See [Phase 5 plan](phase5-plan.md). Implementation and static repository
+review only: local Python/Ruff execution and artifact generation/export remain pending. No new
+target, judge or embedding requests; no edits to historical archives, inputs, pins or scores.
