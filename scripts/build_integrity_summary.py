@@ -7,14 +7,14 @@ import json
 import subprocess
 from pathlib import Path
 
-import analyze_phase3
+import analyze_judge_results
 from inspect_credentials import inspect as inspect_credentials
 from restore_frozen_artifacts import DEFAULT_SNAPSHOTS
 from verify_historical_provenance import verify as verify_history
 
 from literature_eval.artifact_integrity import verify_snapshot
 from literature_eval.canonical_results import load_canonical_results
-from literature_eval.pre_phase4_audit import audit_frozen_dataset
+from literature_eval.baseline_integrity_audit import audit_frozen_dataset
 from literature_eval.rag_client import GLOBAL_REQUEST_CAP, PersistentRequestBudget
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,8 +48,8 @@ def _modified_frozen_files(root: Path) -> list[str]:
 def build(root: Path, tests_run: int) -> dict[str, object]:
     dataset = audit_frozen_dataset(root)
     _, canonical = load_canonical_results(root / "review")
-    analysis = analyze_phase3.analyze(root / "review")
-    freeze = analyze_phase3.verify_freeze(root / "review")
+    analysis = analyze_judge_results.analyze(root / "review")
+    freeze = analyze_judge_results.verify_freeze(root / "review")
     history = verify_history(root)
     restored_artifacts = sum(
         len(verify_snapshot(root / "review" / snapshot)) for snapshot in DEFAULT_SNAPSHOTS

@@ -75,7 +75,7 @@ def verify(root):
     socket.socket = OfflineSocket
     socket.create_connection = blocked_connection
     # Import from the extracted source tree, not the original checkout.
-    from literature_eval import phase5_evidence, phase5_final_analysis, phase5_statistics
+    from literature_eval import evidence_consolidation, integrated_analysis, metric_statistics
     from literature_eval.artifact_integrity import verify_snapshot
     from literature_eval.evidence_layout import (
         EXPERIMENT_PATHS,
@@ -84,7 +84,7 @@ def verify(root):
         SOURCES,
         experiment_files,
     )
-    from literature_eval.phase5_visualization import verify_figures
+    from literature_eval.evaluation_visualization import verify_figures
 
     dataset = verify_snapshot(root / "review/phase1.8")
     direct = (root / "benchmark/test_set.jsonl").read_bytes()
@@ -140,12 +140,12 @@ def verify(root):
                 (root / "results/evidence" / RESULT_PATHS[name]).read_bytes() == artifact.data,
                 f"Evidence export mismatch: {name}",
             )
-    tables, summary = phase5_evidence.build_evidence(root)
-    evidence = phase5_evidence.verify_export(root, tables, summary)
-    statistics, summary = phase5_statistics.build_statistics(root)
-    metrics = phase5_statistics.verify_export(root, statistics, summary)
-    analysis = phase5_final_analysis.build_analysis(root)
-    final = phase5_final_analysis.verify_export(root, analysis)
+    tables, summary = evidence_consolidation.build_evidence(root)
+    evidence = evidence_consolidation.verify_export(root, tables, summary)
+    statistics, summary = metric_statistics.build_statistics(root)
+    metrics = metric_statistics.verify_export(root, statistics, summary)
+    analysis = integrated_analysis.build_analysis(root)
+    final = integrated_analysis.verify_export(root, analysis)
     require((evidence, metrics, final) == (7, 5, 5), "Unexpected analysis export counts")
     chart = (root / "results/evidence/chart-data.json").read_bytes()
     manifest = verify_figures(root / "figures", digest(chart))

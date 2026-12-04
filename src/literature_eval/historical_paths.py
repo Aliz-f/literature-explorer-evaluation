@@ -40,7 +40,7 @@ ARCHIVE_NAMES = {
     "phase4.8.1": "supplementary-system-synthesis",
     "phase5.1": "consolidated-evidence",
     "phase5.2.4": "metric-statistics",
-    "phase5.5.8": "integrated-analysis"
+    "phase5.5.8": "integrated-analysis",
 }
 
 LEGACY_NAMES = {name: legacy for legacy, name in ARCHIVE_NAMES.items()}

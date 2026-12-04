@@ -449,7 +449,10 @@ def analyze(review):
     for manifest in directories:
         artifacts, parts = read_snapshot(manifest.parent)
         snapshots[archive_identity(manifest.parent.name)] = artifacts
-        verified[archive_identity(manifest.parent.name)] = {"artifacts": len(artifacts), "parts": parts}
+        verified[archive_identity(manifest.parent.name)] = {
+            "artifacts": len(artifacts),
+            "parts": parts,
+        }
 
     data = snapshots["phase1.8"]
     target = snapshots["phase2.3"]

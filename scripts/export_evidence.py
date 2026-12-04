@@ -25,9 +25,9 @@ from literature_eval.evidence_layout import (
     experiment_files,
 )
 from literature_eval.historical_paths import ARCHIVE_NAMES, archive_path
-from literature_eval.phase5_evidence import PHASE4_PINS
-from literature_eval.phase5_final_analysis import OUTPUT, build_analysis, serialized_outputs
-from literature_eval.phase5_visualization import FIGURES, render_figures
+from literature_eval.evidence_consolidation import PHASE4_PINS
+from literature_eval.integrated_analysis import OUTPUT, build_analysis, serialized_outputs
+from literature_eval.evaluation_visualization import FIGURES, render_figures
 
 ROOT = Path(__file__).resolve().parents[1]
 SECRET_NAMES = ("RAG_BASE_URL", "RAG_API_KEY", "LEHMUS_BASE_URL", "LEHMUS_API_KEY")
@@ -126,7 +126,9 @@ def stage_files(source, stage):
         if {path.name for path in directory.iterdir()} != parts | {"manifest.json"}:
             raise ValueError(f"Unexpected snapshot files: {name}")
         for filename in sorted(parts | {"manifest.json"}):
-            copy_file(directory / filename, stage / "review" / ARCHIVE_NAMES.get(name, name) / filename)
+            copy_file(
+                directory / filename, stage / "review" / ARCHIVE_NAMES.get(name, name) / filename
+            )
         verified[name] = artifacts
 
     dataset = verified["phase1.8"]

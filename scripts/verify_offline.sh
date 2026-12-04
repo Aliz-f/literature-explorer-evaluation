@@ -23,8 +23,8 @@ echo "== Network-guarded regression tests =="
 NO_PROXY="*" no_proxy="*" uv run --locked python scripts/run_offline_tests.py -q
 
 echo "== Frozen results and historical provenance =="
-uv run --locked python scripts/analyze_phase3.py --verify-freeze --output "$work_dir/phase3-freeze.json"
-uv run --locked python scripts/verify_pre_phase4.py --output "$work_dir/pre-phase4.json"
+uv run --locked python scripts/analyze_judge_results.py --verify-freeze --output "$work_dir/phase3-freeze.json"
+uv run --locked python scripts/verify_baseline_integrity.py --output "$work_dir/pre-phase4.json"
 uv run --locked python scripts/build_canonical_results.py --output "$work_dir/canonical"
 uv run --locked python scripts/restore_frozen_artifacts.py --destination "$work_dir/restored" --verify-only
 uv run --locked python scripts/verify_historical_provenance.py
@@ -55,13 +55,9 @@ for directory in snapshots:
 print(f"Verified {len(snapshots)} snapshots, {artifact_count} artifacts, {part_count} parts")
 PY
 
-echo "== Phase 5 exports against fresh derivations =="
-for item in phase5_evidence:5.1 phase5_statistics:5.2.4 phase5_final_analysis:5.5.8; do
-    module="${item%%:*}"
-    phase="${item#*:}"
-    if [[ -f "src/literature_eval/$module.py" || -f "review/phase$phase/manifest.json" ]]; then
-        uv run --locked python -m "literature_eval.$module" --verify-export
-    fi
+echo "== Analytical exports against fresh derivations =="
+for module in evidence_consolidation metric_statistics integrated_analysis; do
+    uv run --locked python -m "literature_eval.$module" --verify-export
 done
 
 echo "== Descriptive evidence export and standalone reproduction =="

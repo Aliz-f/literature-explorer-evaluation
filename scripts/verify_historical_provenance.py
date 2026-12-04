@@ -27,7 +27,10 @@ def verify(root: Path = ROOT) -> dict[str, object]:
         )
         if len(artifacts) != expected["artifact_count"] or part_count != expected["part_count"]:
             raise ValueError(f"Historical snapshot scope mismatch: {directory.name}")
-        verified[archive_identity(directory.name)] = {"artifacts": len(artifacts), "parts": part_count}
+        verified[archive_identity(directory.name)] = {
+            "artifacts": len(artifacts),
+            "parts": part_count,
+        }
     return {"status": "verified", "snapshots": verified}
 
 
