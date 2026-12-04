@@ -754,6 +754,23 @@ literature-explorer-evaluation/
 └── dist/evaluation-evidence/    # Generated readable evidence export (ignored)
 ```
 
+### Directory reference guides
+
+Every main directory has a dedicated README describing its purpose, complete file
+inventory, usage, inputs/outputs and relevant evidence:
+
+| Directory | Reference |
+| --- | --- |
+| [data/](data/README.md) | Source input setup, corpus artifacts, benchmark records, raw data |
+| [docs/](docs/README.md) | Complete methodology, experiment, protocol and provenance catalog |
+| [prompts/](prompts/README.md) | All versioned prompts, contracts and validation workflow |
+| [results/](results/README.md) | Why outputs are local, exact regeneration commands, 17 analysis artifacts and figures |
+| [review/](review/README.md) | All 36 immutable archives, raw response evidence and reconstruction |
+| [schemas/](schemas/README.md) | All five schemas, record lifecycle and structural validation |
+| [scripts/](scripts/README.md) | Every operational/historical utility and execution safety |
+| [src/](src/README.md) | Package architecture and complete [module catalog](src/literature_eval/README.md) |
+| [tests/](tests/README.md) | Every regression module, guarded execution and CI |
+
 ### 7.2 Implementation map
 
 | Area | Main implementation files |
