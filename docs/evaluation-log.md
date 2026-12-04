@@ -22,9 +22,9 @@ After each phase is implemented and reviewed, append an entry containing its dat
 | 2.1–2.4 — RAG response collection | Complete and frozen — 100 generation and 100 independent-retrieval responses; 200 target attempts |
 | 3.1–3.7.5 — Ragas evaluation | Complete and approved — corrected relevancy, calibration, canonical results and freeze verified |
 | Pre-Phase-4 hardening | Complete for agreed scope — locally verified at `ad92b09` |
-| 4 — Overall system tests | 4.1, 4.2 and 4.4 complete; supplementary retrievability prepared |
-| 5 — Comprehensive analysis | Planned; existing Phase 3 analysis preserved |
-| 6 — Report and submission | Planned |
+| 4 — Overall system tests | Complete; all experiments and synthesis approved |
+| 5 — Comprehensive analysis | Complete; all eight subphases verified and merged into main |
+| 6 — Report and submission | 6.1–6.4 draft complete; 6.5–6.8 pending |
 
 ## Phase 0 — Project initialization
 
@@ -1405,3 +1405,7 @@ agreed analysis and verification scope. No historical archive, score, approval p
 lock changed. The Node.js 20 deprecation warning in the otherwise successful run motivates
 updating the official checkout/setup-python actions to v6; no new run is claimed until observed.
 See [Phase 5 closure](phase5-closure.md). Phase 6 is next.
+
+## Phase 6.1–6.4 — 2026-12-04
+
+Phase 5 merged into main at `c251051a61f30b0d751d227f9979b9fce4c6aa3d`; latest Phase 5 CI run 47299547234 completed successfully. Created phase6 from that baseline. Reviewed supplied private assignment and report template, and frozen Phase 5 results, exact case records, dataset and metric methodology. Added the [Phase 6 plan](phase6-plan.md), [evidence map](report-evidence-map.md) and [report draft](../report/evaluation-report-draft.md) with three required sections, measured results, six prioritized actions and provisional AI-use declaration. The student requested a maximum three-page draft; template says two pages, so final page allowance remains a submission gate. Actual page count not rendered. Student details and AI statement require confirmation. No new requests, no code, archive, score or dependency changes. Remaining phases: appendix/figure inspection, sanitized package, template rendering, independent reproduction, final review and submission.

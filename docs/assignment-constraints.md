@@ -7,5 +7,5 @@
 - Lehmus AI is available on the university network/VPN. Its evaluation calls do not count toward the endpoint limit. Use modest parallelism (initially at most 4 workers), cache outputs, and respect the embedding model's 512-token input limit.
 - Keep both API base URLs and keys secret; load from local environment variables. Never commit the `.env` file.
 - No human user evaluation, no internal logs or implementation access.
-- Report: the assignment permits at most 3 pages excluding optional appendix; the supplied report template states at most 2 pages. Target 2 pages plus optional appendix and retain its three headings and AI-use declaration.
+- Report: the assignment permits at most 3 pages excluding optional appendix; the supplied report template states at most 2 pages. The student requested a maximum of 3 pages for Phase 6 drafting on 2026-12-04; instructor permission to exceed the template has not been established. Resolve before submission (use 2 pages if unresolved). Retain the three headings and AI-use declaration.
 - Sources: the private assignment instructions and report template, and Lecture 2 on RAG evaluation. Original course files are deliberately not included in this repository.
