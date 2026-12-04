@@ -28,7 +28,7 @@ ABSTENTION = "structured_abstention"
 BOOTSTRAP_RESAMPLES = 2000
 BOOTSTRAP_SEED = 5204
 DISAGREEMENT_THRESHOLD = 0.3
-OUTPUT = "results/private/phase5/5.2-5.4"
+OUTPUT = "results/private/metric-statistics"
 ARCHIVE = "review/phase5.2.4"
 
 

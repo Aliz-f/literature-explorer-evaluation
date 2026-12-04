@@ -31,7 +31,7 @@ from literature_eval.system_analysis import (
 )
 
 STATISTICS_PIN = "6130446de50fbab09b8439386c6453002ed98931bca7bad78648ec13fb06891c"
-OUTPUT = "results/private/phase5/5.5-5.8"
+OUTPUT = "results/private/integrated-analysis"
 ARCHIVE = "review/phase5.5.8"
 EXPERIMENTS = ("consistency", "paraphrase", "multilingual", "source_explicit")
 SIMILARITIES = (

@@ -15,7 +15,7 @@ from literature_eval.historical_paths import approval_filename, archive_manifest
 from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import ROOT, ROUTES, require
 
-SUPPLEMENTARY_DIRECTORY = ROOT / "results/private/phase4/4.8.1"
+SUPPLEMENTARY_DIRECTORY = ROOT / "results/private/supplementary-system-synthesis"
 FIXED_ARTIFACTS = {
     "phase4.2.1": {
         "functionality_summary.json": "e53b8e40532bc25eb9524ddba0a39aef568ccb395d10c4883deac79168adb797"

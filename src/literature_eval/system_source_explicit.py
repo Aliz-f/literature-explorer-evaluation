@@ -31,13 +31,13 @@ from literature_eval.system_consistency import _run_trials, check_start, load_se
 from literature_eval.system_consistency_expansion import build_expansion
 from literature_eval.system_functionality import fingerprint, verify_inputs
 from literature_eval.system_multilingual import (
+    QUERY_FIELDS as MULTILINGUAL_QUERY_FIELDS,
+)
+from literature_eval.system_multilingual import (
     load_design as load_multilingual_design,
 )
 from literature_eval.system_multilingual import (
     plan as multilingual_plan,
-)
-from literature_eval.system_multilingual import (
-    QUERY_FIELDS as MULTILINGUAL_QUERY_FIELDS,
 )
 from literature_eval.system_multilingual import (
     verify_previous as verify_pre_multilingual,

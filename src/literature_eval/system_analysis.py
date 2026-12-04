@@ -403,7 +403,7 @@ def analyze(root: Path = ROOT) -> dict[str, Any]:
 
 
 def write_report(root: Path, report: dict[str, Any]) -> Path:
-    destination = root.resolve() / "results/private/phase4/4.1"
+    destination = root.resolve() / "results/private/baseline-system-analysis"
     for path in (destination, *destination.parents):
         if path.is_symlink():
             raise ValueError("Unsafe output ancestry")

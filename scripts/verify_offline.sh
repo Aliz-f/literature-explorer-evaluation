@@ -23,8 +23,8 @@ echo "== Network-guarded regression tests =="
 NO_PROXY="*" no_proxy="*" uv run --locked python scripts/run_offline_tests.py -q
 
 echo "== Frozen results and historical provenance =="
-uv run --locked python scripts/analyze_judge_results.py --verify-freeze --output "$work_dir/phase3-freeze.json"
-uv run --locked python scripts/verify_baseline_integrity.py --output "$work_dir/pre-phase4.json"
+uv run --locked python scripts/analyze_judge_results.py --verify-freeze --output "$work_dir/judge-results-freeze.json"
+uv run --locked python scripts/verify_baseline_integrity.py --output "$work_dir/baseline-integrity.json"
 uv run --locked python scripts/build_canonical_results.py --output "$work_dir/canonical"
 uv run --locked python scripts/restore_frozen_artifacts.py --destination "$work_dir/restored" --verify-only
 uv run --locked python scripts/verify_historical_provenance.py

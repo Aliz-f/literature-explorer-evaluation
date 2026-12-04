@@ -38,12 +38,12 @@ from literature_eval.system_consistency import (
 from literature_eval.system_consistency_expansion import build_expansion, verify_pins
 from literature_eval.system_functionality import fingerprint, verify_inputs
 from literature_eval.system_functionality_continuation import TARGET_ID
+from literature_eval.system_retrievability_expansion import EXPERIMENT as RETRIEVAL_EXPERIMENT
 from literature_eval.system_retrievability_expansion import (
     combined_report,
     load_expansion,
     original_records,
 )
-from literature_eval.system_retrievability_expansion import EXPERIMENT as RETRIEVAL_EXPERIMENT
 from literature_eval.system_retrievability_expansion import plan as retrieval_plan
 from literature_eval.system_retrievability_expansion import verify_previous as verify_earlier
 

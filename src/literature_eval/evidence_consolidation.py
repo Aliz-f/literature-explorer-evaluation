@@ -471,7 +471,7 @@ def serialized_outputs(tables, summary):
 
 
 def write_outputs(root, tables, summary):
-    destination = root / "results/private/phase5/5.1"
+    destination = root / "results/private/consolidated-evidence"
     require(
         not any(path.is_symlink() for path in (destination, *destination.parents)),
         "Unsafe evidence output ancestry",

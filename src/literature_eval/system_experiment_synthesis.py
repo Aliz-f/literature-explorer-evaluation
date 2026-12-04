@@ -9,8 +9,8 @@ import os
 import tempfile
 from pathlib import Path
 
-from literature_eval.artifact_integrity import verify_snapshot
 from literature_eval.archive_approval import load_approved_archive, verify_trial_archive
+from literature_eval.artifact_integrity import verify_snapshot
 from literature_eval.rag_collection import atomic_write
 from literature_eval.system_analysis import ROOT, require
 from literature_eval.system_source_explicit import (
@@ -23,7 +23,7 @@ from literature_eval.system_source_explicit import (
     verify_previous as verify_pre_source,
 )
 
-OUTPUT_DIRECTORY = ROOT / "results/private/phase4/4.8"
+OUTPUT_DIRECTORY = ROOT / "results/private/system-synthesis"
 BASELINE_PIN = "579ecf610a43c65773f8d210dd4bc92fb66d99188ff2f752f3dae9bff240022a"
 
 
