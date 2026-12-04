@@ -4,7 +4,7 @@
 safely after the whitespace-generation HTTP 502 retry. Its immutable archive is
 review/phase4.2.1 at 409bae4. Do not rerun this command or reset the ledger.
 For current commands and the remaining five cases see
-[Phase 4.2.2 continuation](phase4-functionality-continuation.md). The original protocol
+[Phase 4.2.2 continuation](functionality-continuation.md). The original protocol
 and instructions below are retained for provenance, not for repeat execution.
 
 ## Fixed design

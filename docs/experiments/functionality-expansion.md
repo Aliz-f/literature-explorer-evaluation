@@ -50,5 +50,5 @@ under data/private/experiments/phase4.2/functionality-expansion-v1; stage direct
 copies prefixed functionality_expansion_ as appropriate and archive under
 review/phase4.2.4. Do not overwrite or rerun prior experiments.
 **Completed:** 16 attempts, no retries, ledger 385; archive at ef3ee64 independently verified.
-See [supplementary review](phase4-functionality-expansion-review.md). Commands above
+See [supplementary review](functionality-expansion-review.md). Commands above
 are historical; do not execute again.

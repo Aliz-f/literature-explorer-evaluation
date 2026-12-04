@@ -29,7 +29,7 @@ scores or measured outcomes used in selection. All 16 nonempty strata covered;
 combined difficulties 9 easy, 12 medium, 9 hard. Combined type counts 6 conceptual,
 7 paper-specific, 6 comparative, 4 multi-hop, 4 numerical, 3 unanswerable.
 Purposive descriptive sample, not probability sample. Exact queries in
-[phase4-consistency-expansion-cases.json](phase4-consistency-expansion-cases.json).
+[phase4-consistency-expansion-cases.json](../phase4-consistency-expansion-cases.json).
 
 | Question | Type | Difficulty |
 | --- | --- | --- |
@@ -91,5 +91,5 @@ and consistency_combined_summary.json. Stage direct copies under results/private
 with distinct filenames as needed; archive all eight in review/phase4.4.4.
 Preserve both initial snapshots. Stop on any unexplained issue; do not rerun
 or discard partial results. **Completed:** 80 successful attempts, no retries, ledger 369;
-archive at 9b048f2 independently verified. See [combined review](phase4-consistency-review.md).
+archive at 9b048f2 independently verified. See [combined review](consistency-review.md).
 Commands are historical; do not execute again.

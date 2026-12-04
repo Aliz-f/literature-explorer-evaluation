@@ -1,14 +1,14 @@
 # Phase 4.4 — Response consistency protocol
 
 **Historical live protocol:** all 40 calls completed. Do not execute again.
-See [offline correction](phase4-consistency-correction.md) for current steps.
+See [offline correction](consistency-correction.md) for current steps.
 Ten frozen questions, selected without inspecting baseline outcomes: take the
 lower median question ID of each fixed type/difficulty stratum. Strata chosen
 to cover all six types and three difficulty levels: conceptual easy/medium,
 paper-specific easy/hard, comparative medium/hard, multi-hop medium, numerical
 easy/medium, unanswerable hard. This is a small purposive stratified diagnostic,
 not a representative sample or random draw. Exact wording is frozen in
-[phase4-consistency-cases.json](phase4-consistency-cases.json).
+[phase4-consistency-cases.json](../phase4-consistency-cases.json).
 
 | Question | Type | Difficulty |
 | --- | --- | --- |

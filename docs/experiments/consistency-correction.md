@@ -31,10 +31,10 @@ review/phase4.4.2. The original result files are retained unchanged.
    consistency_summary_corrected.json under review/phase4.4.2.
 5. Commit both sanitized snapshots and formatting. **Completed:** both snapshots at
    cd39276 independently verified. All ten baseline pairs per metric restored;
-   fresh trial observations unchanged. See [supplementary protocol](phase4-consistency-expansion.md).
+   fresh trial observations unchanged. See [supplementary protocol](consistency-expansion.md).
 
 The 400 cumulative working ceiling was a project planning choice, not an
-assignment quota; the repository's assignment-constraints notes record guidance
+external quota; the repository's assignment-constraints notes record guidance
 to remain below approximately 1,000 target attempts, while 900 is our own
 conservative enforcement cap. These are distinct from the chosen per-experiment
 allocations. Do not confuse the working allocation with a course requirement.
