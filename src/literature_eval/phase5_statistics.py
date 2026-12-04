@@ -420,7 +420,7 @@ def build_statistics(root=ROOT):
     index = score_index(questions, scores)
     overall, subgroups, strata = descriptive_tables(questions, index)
     pairs, agreement = judge_tables(questions, index)
-    require(len(overall) == 24 and len(pairs) == 466 and len(agreement) == 8,
+    require(len(overall) == 24 and len(subgroups) == 322 and len(pairs) == 466 and len(agreement) == 8,
             "Statistics denominator changed")
     require(all(row["missing_count"] == 0 for row in overall + subgroups)
             and all(row["missing_pairs"] == 0 for row in agreement), "Missing approved observations")
