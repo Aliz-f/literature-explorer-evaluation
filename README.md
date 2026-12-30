@@ -1,5 +1,7 @@
 # LiteratureExplorer Evaluation
 
+**Project context:** Individual AI Engineering course project at the University of Oulu, evaluating an external RAG API rather than building the target service.
+
 **A reproducible, evidence-driven black-box evaluation of a scientific-literature retrieval-augmented generation (RAG) system.**
 
 [![Offline verification](https://github.com/Aliz-f/literature-explorer-evaluation/actions/workflows/offline-verify.yml/badge.svg?branch=main)](https://github.com/Aliz-f/literature-explorer-evaluation/actions/workflows/offline-verify.yml)
